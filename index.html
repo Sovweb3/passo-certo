@@ -1747,21 +1747,21 @@
         let source = null;
 
         try {
-          const data = await fetchWithTimeout('https://economia.awesomeapi.com.br/json/last/USD-BRL');
-          const ask = Number(data?.USDBRL?.ask);
-          if (Number.isFinite(ask) && ask > 0) {
-            newRate = ask;
-            source = 'AwesomeAPI';
+          const data = await fetchWithTimeout('https://open.er-api.com/v6/latest/USD');
+          const brl = Number(data?.rates?.BRL);
+          if (Number.isFinite(brl) && brl > 0) {
+            newRate = brl;
+            source = 'ExchangeRate';
           } else {
-            throw new Error('Invalid AwesomeAPI response');
+            throw new Error('Invalid ExchangeRate response');
           }
         } catch {
           try {
-            const fallback = await fetchWithTimeout('https://open.er-api.com/v6/latest/USD');
-            const brl = Number(fallback?.rates?.BRL);
-            if (Number.isFinite(brl) && brl > 0) {
-              newRate = brl;
-              source = 'ExchangeRate';
+            const fallback = await fetchWithTimeout('https://economia.awesomeapi.com.br/json/last/USD-BRL');
+            const ask = Number(fallback?.USDBRL?.ask);
+            if (Number.isFinite(ask) && ask > 0) {
+              newRate = ask;
+              source = 'AwesomeAPI';
             }
           } catch {
             // Keep cached rate

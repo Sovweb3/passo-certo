@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'passo-certo-shell-v1';
+const SHELL_CACHE = 'passo-certo-shell-v2';
 const RATE_CACHE = 'passo-certo-rates-v1';
 
 const APP_SHELL = [
@@ -12,8 +12,8 @@ const APP_SHELL = [
 ];
 
 const RATE_HOSTS = [
-  'economia.awesomeapi.com.br',
-  'open.er-api.com'
+  'open.er-api.com',
+  'economia.awesomeapi.com.br'
 ];
 
 self.addEventListener('install', (event) => {
