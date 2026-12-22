@@ -1,14 +1,16 @@
 # Passo Certo
 
-Calculadora mobile-first (PWA instalável e offline) de gasto em **Real (R$)** para cartões em dólar/cripto e maquininhas no Brasil, com cotação USD → BRL ao vivo.
+Calculadora mobile-first (PWA instalável e offline) de gasto em **Real (R$)** para cartões em dólar/cripto, cashback e maquininhas no Brasil, com cotação USD → BRL ao vivo e fusão das ferramentas do **Quanto Volta**.
 
 ## Funcionalidades
 
-- **Cotação USD → BRL ao vivo**: busca automática em `open.er-api.com` (com fallback para `economia.awesomeapi.com.br`), cache offline em `localStorage` e opção de edição manual.
-- **Zerar Saldo**: calcula o valor máximo seguro em R$ para passar sem dar recusado, com folga de segurança (`0,5%`, `1%`, `2%`), resumo da sobra estimada e simulação opcional na maquininha.
-- **Bater Meta**: calcula o valor mínimo em R$ (arredondado para cima) para atingir uma meta em USD, exibindo o débito estimado no cartão e o custo líquido real na maquininha.
-- **Cartões & Taxas**: 3 perfis prontos e editáveis, criação/edição/exclusão de cartões próprios e presets editáveis de maquininhas (Mercado Pago, Ton, PagSeguro, InfinitePay e SumUp).
+- **Cotação USD → BRL ao vivo**: fonte principal `open.er-api.com` (fallback para `economia.awesomeapi.com.br`), cache offline em `localStorage` e edição manual pelo lápis.
+- **Temas visuais**: alternância rápida entre **Escuro** (padrão Wise), **Claro** e **Sépia**, com atualização dinâmica de `theme-color` e persistência em `localStorage`.
+- **Zerar (Zerar Saldo)**: calcula o valor máximo seguro em R$ para não recusar, com folga (`0,5%`, `1%`, `2%`) e resultado em 3 blocos claros (**Passe no cartão**, **Cai líquido na conta** e **Volta de cashback / Custo líquido real**).
+- **Meta (Bater Meta)**: mostra referência do dólar comercial puro, recomendado **Dia útil (+1,5%)** e **Fim de semana (+2,5%)**, margem manual, **saldo mínimo necessário no cartão (USD)** e resultado em 3 blocos claros.
+- **Cashback % (Quanto Volta offline em BRL)**: calculadora rápida de cashback com teto máximo opcional (`R$`) e calculadora de **Desconto (-%) / Acréscimo (+%)**.
+- **Cartões & Taxas**: perfis com **Cashback (%)** (`Plasma One Premium`, `Plasma One Standard`, `Cartão EUA / Sem IOF`, `Cartão Cripto Padrão`, `Cartão BR Internacional` + cartões próprios) e maquininhas editáveis (**Stone**, **Mercado Pago**, **Inter Pag**, **SumUp**, **Ton**, **PagSeguro** e **InfinitePay**).
 
 ## Publicação
 
-Arquivos estáticos puros (`index.html`, `manifest.webmanifest`, `sw.js` e `icons/`), prontos para hospedagem via HTTPS (ex.: GitHub Pages).
+Arquivos estáticos puros (`index.html`, `manifest.webmanifest`, `sw.js` e `icons/`), hospedados via GitHub Pages com HTTPS obrigatório em https://sovweb3.github.io/passo-certo/.
