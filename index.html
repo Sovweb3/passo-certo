@@ -1740,21 +1740,6 @@
               <div class="block-value-lg accent" id="zerarMaqLiquido">R$ 0,00</div>
               <p class="block-context" id="zerarMaqTaxa">Taxa da maquininha: R$ 0,00</p>
             </div>
-
-            <div class="result-block hidden" id="zerarBlock3">
-              <div class="block-kicker neutral">
-                <span>Volta de cashback</span>
-                <span id="zerarCbPctTag"></span>
-              </div>
-              <div class="block-value-lg" id="zerarCbValue">R$ 0,00</div>
-              <p class="block-context" id="zerarCbSub">—</p>
-              <div class="breakdown-list">
-                <div class="breakdown-row final-pill">
-                  <span id="zerarFinalLabel">Resultado líquido real</span>
-                  <span class="val" id="zerarFinalValue">R$ 0,00</span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -1897,21 +1882,6 @@
               </div>
               <div class="block-value-lg accent" id="metaMaqLiquido">R$ 0,00</div>
               <p class="block-context" id="metaMaqTaxa">Taxa da maquininha: R$ 0,00</p>
-            </div>
-
-            <div class="result-block hidden" id="metaBlock3">
-              <div class="block-kicker neutral">
-                <span>Volta de cashback</span>
-                <span id="metaCbPctTag"></span>
-              </div>
-              <div class="block-value-lg" id="metaCbValue">R$ 0,00</div>
-              <p class="block-context" id="metaCbSub">—</p>
-              <div class="breakdown-list">
-                <div class="breakdown-row final-pill">
-                  <span id="metaFinalLabel">Resultado líquido real</span>
-                  <span class="val" id="metaFinalValue">R$ 0,00</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -2790,14 +2760,6 @@
           .join('');
       }
 
-      function formatNetOutcome(costBRL, cotacao) {
-        const usd = Math.abs(costBRL) / cotacao;
-        if (costBRL < -0.005) {
-          return { label: 'Lucro líquido real', value: `+ ${formatBRL(Math.abs(costBRL))} (${formatUSD(usd)})` };
-        }
-        return { label: 'Resultado líquido real', value: `${formatBRL(Math.max(0, costBRL))} (${formatUSD(usd)})` };
-      }
-
       // Tab 1 - Mode: Zerar Saldo
       function calculateZerar() {
         const saldoUSD = parseDecimal(document.getElementById('saldoInput').value);
@@ -2807,7 +2769,6 @@
         const folga = Number(state.prefs.folgaZerar) || 0;
         const fx = Number(card.fx) || 0;
         const iof = Number(card.iof) || 0;
-        const cbPct = Number(card.cashbackPct) || 0;
         const simMaq = Boolean(state.prefs.simulateMaqZerar);
 
         const resultEl = document.getElementById('zerarResultValue');
@@ -2815,10 +2776,8 @@
         const summaryEl = document.getElementById('zerarSummary');
         const breakdownEl = document.getElementById('zerarBreakdown');
         const block2 = document.getElementById('zerarBlock2');
-        const block3 = document.getElementById('zerarBlock3');
 
         block2.classList.toggle('hidden', !simMaq);
-        block3.classList.toggle('hidden', !(cbPct > 0));
 
         if (!Number.isFinite(saldoUSD) || saldoUSD <= 0 || !Number.isFinite(cotacao) || cotacao <= 0) {
           state.lastZerarBRL = null;
@@ -2829,11 +2788,6 @@
           document.getElementById('zerarMaqNameTag').textContent = `${machine.name} (${formatPct(machine.fee)})`;
           document.getElementById('zerarMaqLiquido').textContent = 'R$ 0,00';
           document.getElementById('zerarMaqTaxa').textContent = 'Taxa da maquininha: R$ 0,00';
-          document.getElementById('zerarCbPctTag').textContent = `${formatPct(cbPct)} no cartão`;
-          document.getElementById('zerarCbValue').textContent = 'R$ 0,00';
-          document.getElementById('zerarCbSub').textContent = 'Equivalente a US$ 0,00';
-          document.getElementById('zerarFinalLabel').textContent = 'Resultado líquido real';
-          document.getElementById('zerarFinalValue').textContent = 'R$ 0,00';
           return;
         }
 
@@ -2846,7 +2800,6 @@
         const iofUSD = baseUSD * (iof / 100);
         const folgaUSD = baseUSD * (folga / 100);
         const debitoSemFolgaUSD = baseUSD + fxUSD + iofUSD;
-        const debitoSemFolgaBRL = debitoSemFolgaUSD * cotacao;
         const sobraUSD = Math.max(0, saldoUSD - debitoSemFolgaUSD);
         const sobraBRL = sobraUSD * cotacao;
 
@@ -2867,19 +2820,6 @@
         document.getElementById('zerarMaqNameTag').textContent = `${machine.name} (${formatPct(machine.fee)})`;
         document.getElementById('zerarMaqLiquido').textContent = formatBRL(liquidoBRL);
         document.getElementById('zerarMaqTaxa').textContent = `Taxa da maquininha: ${formatBRL(taxaBRL)}`;
-
-        const cbBRL = valorSeguroBRL * (cbPct / 100);
-        const cbUSD = cbBRL / cotacao;
-        document.getElementById('zerarCbPctTag').textContent = `${formatPct(cbPct)} no cartão`;
-        document.getElementById('zerarCbValue').textContent = formatBRL(cbBRL);
-        document.getElementById('zerarCbSub').textContent = `Equivalente a ${formatUSD(cbUSD)} de volta`;
-
-        const netCostBRL = simMaq
-          ? debitoSemFolgaBRL - liquidoBRL - cbBRL
-          : debitoSemFolgaBRL - valorSeguroBRL - cbBRL;
-        const outcome = formatNetOutcome(netCostBRL, cotacao);
-        document.getElementById('zerarFinalLabel').textContent = outcome.label;
-        document.getElementById('zerarFinalValue').textContent = outcome.value;
       }
 
       // Tab 1 - Mode: Bater Meta
@@ -2892,7 +2832,6 @@
         const folga = Number.isFinite(folgaRaw) && folgaRaw >= 0 ? folgaRaw : 1.5;
         const fx = Number(card.fx) || 0;
         const iof = Number(card.iof) || 0;
-        const cbPct = Number(card.cashbackPct) || 0;
         const simMaq = Boolean(state.prefs.simulateMaqMeta);
 
         const recCard = document.getElementById('metaRecCard');
@@ -2901,10 +2840,8 @@
         const copyBtn = document.getElementById('copyMetaBtn');
         const breakdownEl = document.getElementById('metaBreakdown');
         const block2 = document.getElementById('metaBlock2');
-        const block3 = document.getElementById('metaBlock3');
 
         block2.classList.toggle('hidden', !simMaq);
-        block3.classList.toggle('hidden', !(cbPct > 0));
 
         if (!Number.isFinite(metaUSD) || metaUSD <= 0 || !Number.isFinite(cotacao) || cotacao <= 0) {
           state.lastMetaBRL = null;
@@ -2916,11 +2853,6 @@
           document.getElementById('metaMaqNameTag').textContent = `${machine.name} (${formatPct(machine.fee)})`;
           document.getElementById('metaMaqLiquido').textContent = 'R$ 0,00';
           document.getElementById('metaMaqTaxa').textContent = 'Taxa da maquininha: R$ 0,00';
-          document.getElementById('metaCbPctTag').textContent = `${formatPct(cbPct)} no cartão`;
-          document.getElementById('metaCbValue').textContent = 'R$ 0,00';
-          document.getElementById('metaCbSub').textContent = 'Equivalente a US$ 0,00';
-          document.getElementById('metaFinalLabel').textContent = 'Resultado líquido real';
-          document.getElementById('metaFinalValue').textContent = 'R$ 0,00';
           return;
         }
 
@@ -2938,7 +2870,6 @@
         const fxUSD = baseUSD * (fx / 100);
         const iofUSD = baseUSD * (iof / 100);
         const debitoCartaoUSD = baseUSD * (1 + fx / 100 + iof / 100);
-        const debitoCartaoBRL = debitoCartaoUSD * cotacao;
         const saldoMinUSD = Math.ceil((metaUSD * (1 + folga / 100) * (1 + fx / 100 + iof / 100)) * 100) / 100;
 
         resultEl.textContent = formatBRL(valorMetaBRL);
@@ -2958,19 +2889,6 @@
         document.getElementById('metaMaqNameTag').textContent = `${machine.name} (${formatPct(machine.fee)})`;
         document.getElementById('metaMaqLiquido').textContent = formatBRL(retornoLiquidoBRL);
         document.getElementById('metaMaqTaxa').textContent = `Taxa da maquininha: ${formatBRL(taxaBRL)}`;
-
-        const cbBRL = valorMetaBRL * (cbPct / 100);
-        const cbUSD = cbBRL / cotacao;
-        document.getElementById('metaCbPctTag').textContent = `${formatPct(cbPct)} no cartão`;
-        document.getElementById('metaCbValue').textContent = formatBRL(cbBRL);
-        document.getElementById('metaCbSub').textContent = `Equivalente a ${formatUSD(cbUSD)} de volta`;
-
-        const netCostBRL = simMaq
-          ? debitoCartaoBRL - retornoLiquidoBRL - cbBRL
-          : debitoCartaoBRL - valorMetaBRL - cbBRL;
-        const outcome = formatNetOutcome(netCostBRL, cotacao);
-        document.getElementById('metaFinalLabel').textContent = outcome.label;
-        document.getElementById('metaFinalValue').textContent = outcome.value;
       }
 
       // Tab 2: Cashback (Quanto Volta limpo)
