@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#111311" id="metaThemeColor">
-  <meta name="description" content="Calculadora de gasto em Real (R$) para cartões em dólar/cripto, cashback e maquininhas no Brasil, com cotação do dólar ao vivo.">
+  <meta name="description" content="Calculadora mobile-first (PWA) de gasto em Real (R$) para cartões em dólar/cripto, cashback e maquininhas no Brasil, com cotação USD/BRL ao vivo.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Passo Certo">
@@ -36,7 +36,7 @@
       --surface-3: #2e342e;
       --border: #2f352f;
       --border-strong: #434b43;
-      --text: #ffffff;
+      --text: #f2f5f2;
       --text-muted: #b1b9b1;
       --text-subtle: #8d968d;
       --accent: #9fe870;
@@ -52,8 +52,6 @@
       --warn-dim: rgba(245, 185, 81, 0.14);
       --danger: #ff7b7b;
       --danger-dim: rgba(255, 123, 123, 0.14);
-      --good: #9fe870;
-      --good-dim: rgba(159, 232, 112, 0.14);
       --radius-xl: 22px;
       --radius-lg: 16px;
       --radius-md: 12px;
@@ -76,20 +74,18 @@
       --text-muted: #455245;
       --text-subtle: #5f6d5f;
       --accent: #2d6a00;
-      --accent-hover: #1f4d00;
+      --accent-hover: #163300;
       --accent-dim: rgba(45, 106, 0, 0.1);
       --accent-border: rgba(45, 106, 0, 0.35);
       --accent-text: #ffffff;
       --hero-bg: linear-gradient(160deg, #e8f3e0 0%, #f5faf2 100%);
-      --summary-bg: rgba(255, 255, 255, 0.85);
+      --summary-bg: rgba(255, 255, 255, 0.88);
       --summary-border: rgba(22, 51, 0, 0.14);
       --nav-bg: rgba(255, 255, 255, 0.95);
       --warn: #8a5300;
       --warn-dim: rgba(196, 127, 0, 0.12);
       --danger: #b42318;
       --danger-dim: rgba(180, 35, 24, 0.1);
-      --good: #163300;
-      --good-dim: rgba(45, 106, 0, 0.12);
       --shadow-dialog: 0 24px 60px rgba(18, 23, 18, 0.22);
       --backdrop: rgba(18, 23, 18, 0.48);
     }
@@ -111,15 +107,13 @@
       --accent-border: rgba(47, 93, 47, 0.36);
       --accent-text: #fbf6e9;
       --hero-bg: linear-gradient(160deg, #e7e5d0 0%, #f6f0de 100%);
-      --summary-bg: rgba(251, 246, 233, 0.85);
+      --summary-bg: rgba(251, 246, 233, 0.88);
       --summary-border: rgba(44, 36, 27, 0.14);
       --nav-bg: rgba(244, 236, 216, 0.95);
       --warn: #805012;
       --warn-dim: rgba(154, 96, 22, 0.12);
       --danger: #9e2f24;
       --danger-dim: rgba(158, 47, 36, 0.1);
-      --good: #254d25;
-      --good-dim: rgba(47, 93, 47, 0.12);
       --shadow-dialog: 0 24px 60px rgba(44, 36, 27, 0.28);
       --backdrop: rgba(44, 36, 27, 0.5);
     }
@@ -237,14 +231,8 @@
       white-space: nowrap;
     }
 
-    .theme-cycle-btn:hover {
-      background: var(--surface-2);
-    }
-
-    .theme-cycle-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
+    .theme-cycle-btn:hover { background: var(--surface-2); }
+    .theme-cycle-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     .install-btn {
       display: none;
@@ -260,9 +248,7 @@
       font-weight: 700;
     }
 
-    .install-btn.visible {
-      display: inline-flex;
-    }
+    .install-btn.visible { display: inline-flex; }
 
     /* Rate Bar */
     .rate-strip {
@@ -349,13 +335,8 @@
       outline: none;
     }
 
-    .icon-btn:focus-visible {
-      box-shadow: 0 0 0 2px var(--accent);
-    }
-
-    .icon-btn.spinning svg {
-      animation: spin 0.8s linear infinite;
-    }
+    .icon-btn:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+    .icon-btn.spinning svg { animation: spin 0.8s linear infinite; }
 
     @keyframes spin {
       to { transform: rotate(360deg); }
@@ -369,14 +350,21 @@
       animation: fadeIn 0.16s ease;
     }
 
-    .tab-panel.active {
-      display: flex;
-    }
+    .tab-panel.active { display: flex; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(3px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Sub-mode panels inside Tab 1 */
+    .mode-panel {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .mode-panel.active { display: flex; }
 
     /* Cards */
     .card {
@@ -392,6 +380,7 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .label {
@@ -408,6 +397,85 @@
       margin: 0;
     }
 
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 2px 0;
+    }
+
+    .page-head h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .page-head p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .clear-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      min-height: 32px;
+      border-radius: var(--radius-pill);
+    }
+
+    .clear-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    /* Segmented controls */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+    }
+
+    .segmented.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .segmented.compact {
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      min-height: 40px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: background 0.15s ease, color 0.15s ease;
+      padding: 0 10px;
+      white-space: nowrap;
+    }
+
+    .segmented.compact .seg-btn {
+      min-height: 34px;
+      font-size: 0.78rem;
+      padding: 0 10px;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
     /* Big Amount Input */
     .amount-box {
       display: flex;
@@ -421,9 +489,7 @@
       transition: border-color 0.15s ease;
     }
 
-    .amount-box:focus-within {
-      border-color: var(--accent);
-    }
+    .amount-box:focus-within { border-color: var(--accent); }
 
     .currency-prefix {
       font-size: 1.25rem;
@@ -471,11 +537,6 @@
       margin-top: 10px;
     }
 
-    .chip-row.cols-5 {
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-
     .chip {
       min-height: 44px;
       border-radius: var(--radius-md);
@@ -500,16 +561,14 @@
       border-color: var(--accent);
     }
 
-    /* Select & Margin controls */
+    /* Selects & Margin controls */
     .field-stack {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .field-stack + .field-stack {
-      margin-top: 13px;
-    }
+    .field-stack + .field-stack { margin-top: 13px; }
 
     .select-wrap {
       position: relative;
@@ -533,9 +592,7 @@
       transition: border-color 0.15s ease;
     }
 
-    .select-control:focus {
-      border-color: var(--accent);
-    }
+    .select-control:focus { border-color: var(--accent); }
 
     .select-arrow {
       position: absolute;
@@ -566,14 +623,14 @@
     }
 
     .margin-btn strong {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       line-height: 1.1;
     }
 
     .margin-btn span {
-      font-size: 0.69rem;
+      font-size: 0.67rem;
       color: var(--text-muted);
       font-weight: 600;
       line-height: 1.15;
@@ -585,16 +642,14 @@
       color: var(--accent);
     }
 
-    .margin-btn.active span {
-      color: var(--accent);
-    }
+    .margin-btn.active span { color: var(--accent); }
 
     .custom-margin-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 10px;
       padding: 6px 10px;
       border-radius: var(--radius-md);
       background: var(--surface-2);
@@ -607,39 +662,49 @@
       font-weight: 600;
     }
 
-    /* Segmented toggle (Theme & Discount/Markup) */
-    .segmented {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--surface-2);
+    /* Accordion / details */
+    details.accordion {
+      margin-top: 10px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      padding: 0 12px;
     }
 
-    .segmented.cols-2 {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .seg-btn {
-      min-height: 40px;
-      border: none;
-      border-radius: var(--radius-pill);
-      background: transparent;
-      color: var(--text-muted);
+    details.accordion summary {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 0.82rem;
       font-weight: 700;
-      transition: background 0.15s ease, color 0.15s ease;
-      padding: 0 8px;
+      color: var(--text-muted);
+      cursor: pointer;
+      list-style: none;
     }
 
-    .seg-btn.active {
-      background: var(--accent);
-      color: var(--accent-text);
+    details.accordion summary::-webkit-details-marker { display: none; }
+    details.accordion summary::after {
+      content: "▾";
+      transition: transform 0.15s ease;
+    }
+    details.accordion[open] summary::after { transform: rotate(180deg); }
+
+    .accordion-body {
+      padding: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    /* Recommendation card on Meta tab */
+    .accordion-body span.hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Contextual recommendation card */
     .rec-card {
       background: var(--surface);
       border: 1px solid var(--border-strong);
@@ -650,6 +715,8 @@
       gap: 9px;
     }
 
+    .rec-card.hidden { display: none; }
+
     .rec-row {
       display: flex;
       align-items: flex-start;
@@ -659,10 +726,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .rec-row:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
+    .rec-row:last-child { padding-bottom: 0; border-bottom: none; }
 
     .rec-label {
       display: flex;
@@ -672,13 +736,13 @@
     }
 
     .rec-label strong {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .rec-label span {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--text-muted);
       line-height: 1.3;
     }
@@ -691,11 +755,9 @@
       color: var(--text);
     }
 
-    .rec-row.featured .rec-val {
-      color: var(--accent);
-    }
+    .rec-row.featured .rec-val { color: var(--accent); }
 
-    /* 3-Block Anti-Confusion Result Stack */
+    /* 3-Block Result Stack */
     .result-stack {
       display: flex;
       flex-direction: column;
@@ -717,25 +779,21 @@
       border: 1.5px solid var(--accent-border);
     }
 
-    .result-block.hidden {
-      display: none;
-    }
+    .result-block.hidden { display: none; }
 
     .block-kicker {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 800;
       color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
-    .block-kicker.neutral {
-      color: var(--text-muted);
-    }
+    .block-kicker.neutral { color: var(--text-muted); }
 
     .result-main-row {
       display: flex;
@@ -746,7 +804,7 @@
     }
 
     .result-value {
-      font-size: clamp(1.95rem, 9.2vw, 2.55rem);
+      font-size: clamp(1.95rem, 9vw, 2.55rem);
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.05;
@@ -763,16 +821,38 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .block-value-lg.accent {
-      color: var(--accent);
-    }
+    .block-value-lg.accent { color: var(--accent); }
 
     .block-context {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
       margin: 0;
       line-height: 1.4;
     }
+
+    .equiv-line {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin: -4px 0 0;
+    }
+
+    .cap-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 5px;
+      background: var(--warn-dim);
+      border: 1px solid var(--warn);
+      color: var(--warn);
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .cap-badge.hidden { display: none; }
 
     .copy-btn {
       display: inline-flex;
@@ -795,19 +875,24 @@
     .copy-btn:active { transform: scale(0.97); }
     .copy-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
+    .action-pair {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .summary-box {
       background: var(--summary-bg);
       border: 1px solid var(--summary-border);
       border-radius: var(--radius-md);
       padding: 11px 12px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text);
       line-height: 1.45;
     }
 
-    .summary-box strong {
-      color: var(--accent);
-    }
+    .summary-box strong { color: var(--accent); }
 
     .breakdown-list {
       display: flex;
@@ -840,9 +925,7 @@
       font-weight: 800;
     }
 
-    .breakdown-row.total .val {
-      color: var(--accent);
-    }
+    .breakdown-row.total .val { color: var(--accent); }
 
     .breakdown-row.final-pill {
       background: var(--accent-dim);
@@ -857,7 +940,7 @@
 
     .breakdown-row.final-pill .val {
       color: var(--accent);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .min-balance-pill {
@@ -872,11 +955,8 @@
       font-size: 0.82rem;
     }
 
-    .min-balance-pill span {
-      color: var(--text);
-      font-weight: 600;
-    }
-
+    .min-balance-pill.hidden { display: none; }
+    .min-balance-pill span { color: var(--text); font-weight: 600; }
     .min-balance-pill strong {
       color: var(--warn);
       font-size: 0.96rem;
@@ -907,12 +987,8 @@
       margin-left: 6px;
       transition: transform 0.15s ease;
     }
-    details.mini-details[open] summary::after {
-      transform: rotate(180deg);
-    }
-    details.mini-details .breakdown-list {
-      margin-top: 6px;
-    }
+    details.mini-details[open] summary::after { transform: rotate(180deg); }
+    details.mini-details .breakdown-list { margin-top: 6px; }
 
     /* Toggle Switch */
     .toggle-row {
@@ -930,15 +1006,8 @@
       gap: 1px;
     }
 
-    .toggle-text strong {
-      font-size: 0.93rem;
-      font-weight: 700;
-    }
-
-    .toggle-text span {
-      font-size: 0.77rem;
-      color: var(--text-muted);
-    }
+    .toggle-text strong { font-size: 0.93rem; font-weight: 700; }
+    .toggle-text span { font-size: 0.77rem; color: var(--text-muted); }
 
     .switch {
       position: relative;
@@ -948,12 +1017,7 @@
       flex-shrink: 0;
     }
 
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-      position: absolute;
-    }
+    .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
 
     .slider {
       position: absolute;
@@ -997,70 +1061,7 @@
       border-top: 1px solid var(--border);
     }
 
-    .machine-panel.open {
-      display: block;
-    }
-
-    /* Inline mini stats */
-    .two-col-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .stat-tile {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .stat-tile.highlight {
-      border-color: var(--accent-border);
-      background: var(--accent-dim);
-    }
-
-    .stat-tile .k {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .stat-tile .v {
-      font-size: 1.08rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-    }
-
-    .stat-tile.highlight .v {
-      color: var(--accent);
-    }
-
-    /* Forms in Cashback tab */
-    .inline-field-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .compact-field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .compact-field label {
-      font-size: 0.73rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
+    .machine-panel.open { display: block; }
 
     /* Buttons */
     .btn-primary {
@@ -1074,7 +1075,7 @@
       border: none;
       background: var(--accent);
       color: var(--accent-text);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 800;
     }
 
@@ -1091,9 +1092,11 @@
       border: 1px solid var(--border-strong);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
     }
+
+    .btn-secondary:hover { background: var(--surface-3); }
 
     .btn-danger {
       display: inline-flex;
@@ -1106,11 +1109,19 @@
       border: 1px solid var(--danger);
       background: var(--danger-dim);
       color: var(--danger);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
     }
 
-    /* Cards & Fees Tab */
+    .header-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    /* Profiles & Maquininhas */
     .profile-list {
       display: flex;
       flex-direction: column;
@@ -1185,7 +1196,7 @@
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -1212,19 +1223,20 @@
     }
 
     .machine-edit-row {
-      display: grid;
-      grid-template-columns: 1fr 106px;
+      display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 7px 10px 7px 12px;
+      padding: 7px 9px 7px 12px;
       min-height: 52px;
     }
 
     .machine-edit-name {
-      font-size: 0.91rem;
+      flex: 1;
+      min-width: 0;
+      font-size: 0.9rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -1240,11 +1252,10 @@
       border-radius: 10px;
       padding: 0 9px;
       min-height: 38px;
+      flex-shrink: 0;
     }
 
-    .rate-input-wrap:focus-within {
-      border-color: var(--accent);
-    }
+    .rate-input-wrap:focus-within { border-color: var(--accent); }
 
     .rate-input-wrap input {
       width: 100%;
@@ -1259,9 +1270,21 @@
     }
 
     .rate-input-wrap span {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 700;
+    }
+
+    .machine-del-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--danger);
+      background: var(--danger-dim);
+      color: var(--danger);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
 
     .disclaimer {
@@ -1272,6 +1295,16 @@
       border-radius: 0 var(--radius-md) var(--radius-md) 0;
       padding: 10px 12px;
       margin-top: 10px;
+    }
+
+    .field-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      margin: 2px 0 0;
+      line-height: 1.35;
     }
 
     .link-btn {
@@ -1290,11 +1323,61 @@
 
     .card-footer-actions {
       display: flex;
-      justify-content: flex-end;
-      margin-top: 8px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
     }
 
-    /* Bottom Navigation (4 tabs) */
+    /* History list in dialog */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .history-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-top .hl { color: var(--accent); }
+    .history-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .import-preview {
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      display: none;
+      line-height: 1.4;
+    }
+
+    .import-preview.show { display: block; }
+
+    /* Bottom Navigation (3 clean tabs) */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -1307,15 +1390,15 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
     }
 
     .bottom-nav-inner {
       width: 100%;
       max-width: 480px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
     .nav-btn {
@@ -1330,7 +1413,7 @@
       justify-content: center;
       gap: 3px;
       padding: 4px 2px;
-      font-size: 0.69rem;
+      font-size: 0.73rem;
       font-weight: 700;
       white-space: nowrap;
       transition: background 0.15s ease, color 0.15s ease;
@@ -1341,10 +1424,7 @@
       background: var(--accent-dim);
     }
 
-    .nav-btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: -2px;
-    }
+    .nav-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
     /* Native Dialog */
     dialog {
@@ -1360,9 +1440,7 @@
       box-shadow: var(--shadow-dialog);
     }
 
-    dialog:modal {
-      overscroll-behavior: contain;
-    }
+    dialog:modal { overscroll-behavior: contain; }
 
     dialog::backdrop {
       background: var(--backdrop);
@@ -1385,11 +1463,7 @@
       gap: 8px;
     }
 
-    .dialog-head h1 {
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin: 0;
-    }
+    .dialog-head h1 { font-size: 1.08rem; font-weight: 800; margin: 0; }
 
     .form-group {
       display: flex;
@@ -1416,13 +1490,17 @@
     }
 
     .text-area {
-      min-height: 70px;
+      min-height: 78px;
       resize: vertical;
     }
 
-    .text-input:focus, .text-area:focus {
-      border-color: var(--accent);
+    .text-area.code {
+      min-height: 118px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
     }
+
+    .text-input:focus, .text-area:focus { border-color: var(--accent); }
 
     .form-grid-3 {
       display: grid;
@@ -1444,6 +1522,35 @@
       color: var(--danger);
       margin: 0;
       min-height: 1.1em;
+    }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .file-label:hover { background: var(--surface-3); }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     /* Toast */
@@ -1470,10 +1577,7 @@
       text-overflow: ellipsis;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -1495,9 +1599,7 @@
           <span id="themeCycleIcon" aria-hidden="true"></span>
           <span id="themeCycleLabel">Escuro</span>
         </button>
-        <button type="button" id="installBtn" class="install-btn" aria-label="Instalar aplicativo">
-          Instalar
-        </button>
+        <button type="button" id="installBtn" class="install-btn" aria-label="Instalar aplicativo">Instalar</button>
       </div>
     </header>
 
@@ -1527,410 +1629,391 @@
     </section>
 
     <main>
-      <!-- ABA 1: ZERAR SALDO -->
-      <section id="tab-zerar" class="tab-panel active" role="tabpanel" aria-labelledby="nav-zerar">
-        <div class="card">
-          <div class="card-header">
-            <label for="saldoInput" class="label">Saldo disponível no cartão (USD)</label>
-          </div>
-          <div class="amount-box">
-            <span class="currency-prefix" aria-hidden="true">$</span>
-            <input id="saldoInput" class="amount-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="50">
-            <span class="currency-badge">USD</span>
-          </div>
-          <div class="chip-row" aria-label="Valores rápidos de saldo">
-            <button type="button" class="chip" data-saldo="10">$10</button>
-            <button type="button" class="chip" data-saldo="25">$25</button>
-            <button type="button" class="chip active" data-saldo="50">$50</button>
-            <button type="button" class="chip" data-saldo="100">$100</button>
-          </div>
+      <!-- ABA 1: CARTÃO (USD -> BRL com Zerar Saldo | Bater Meta) -->
+      <section id="tab-cartao" class="tab-panel active" role="tabpanel" aria-labelledby="nav-cartao">
+        <div class="segmented cols-2" role="tablist" aria-label="Modo de cálculo do cartão">
+          <button type="button" class="seg-btn active" id="modeZerarBtn" role="tab" aria-selected="true" data-card-mode="zerar">Zerar Saldo</button>
+          <button type="button" class="seg-btn" id="modeMetaBtn" role="tab" aria-selected="false" data-card-mode="meta">Bater Meta</button>
         </div>
 
-        <div class="card">
-          <div class="field-stack">
-            <label for="cardSelectZerar" class="label">Perfil do cartão</label>
-            <div class="select-wrap">
-              <select id="cardSelectZerar" class="select-control"></select>
-              <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
+        <!-- MODO: ZERAR SALDO -->
+        <div id="mode-zerar" class="mode-panel active">
+          <div class="card">
+            <div class="card-header">
+              <label for="saldoInput" class="label">Saldo disponível no cartão (USD)</label>
+              <button type="button" class="clear-btn" id="clearSaldoBtn">Limpar</button>
             </div>
-          </div>
-
-          <div class="field-stack">
-            <span class="label">Folga de segurança (oscilação dólar / bandeira)</span>
-            <div class="margin-row" id="zerarMarginGroup">
-              <button type="button" class="margin-btn" data-folga-zerar="0.5">
-                <strong>0,5%</strong>
-                <span>Justo</span>
-              </button>
-              <button type="button" class="margin-btn active" data-folga-zerar="1">
-                <strong>1%</strong>
-                <span>Seguro</span>
-              </button>
-              <button type="button" class="margin-btn" data-folga-zerar="2">
-                <strong>2%</strong>
-                <span>Folgado</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <label class="toggle-row" for="toggleMaqZerar">
-            <div class="toggle-text">
-              <strong>Simular na Maquininha</strong>
-              <span>Ver quanto cai líquido na conta e o custo real</span>
-            </div>
-            <span class="switch">
-              <input type="checkbox" id="toggleMaqZerar">
-              <span class="slider"></span>
-            </span>
-          </label>
-          <div class="machine-panel" id="maqPanelZerar">
-            <div class="field-stack">
-              <label for="maqSelectZerar" class="label">Maquininha</label>
-              <div class="select-wrap">
-                <select id="maqSelectZerar" class="select-control"></select>
-                <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3-Block Result Stack (Zerar) -->
-        <div class="result-stack" aria-live="polite">
-          <!-- Bloco 1 -->
-          <div class="result-block hero">
-            <div class="block-kicker">
-              <span>1 · Digite na maquininha / passe no cartão</span>
-            </div>
-            <div class="result-main-row">
-              <div class="result-value" id="zerarResultValue">R$ —</div>
-              <button type="button" class="copy-btn" id="copyZerarBtn">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                Copiar
-              </button>
-            </div>
-            <p class="block-context">Já desconta taxas para não recusar</p>
-            <div class="summary-box" id="zerarSummary">
-              Digite seu saldo em dólar para calcular o valor máximo seguro em Real.
-            </div>
-            <details class="mini-details">
-              <summary>Ver detalhamento de taxas</summary>
-              <div class="breakdown-list" id="zerarBreakdown"></div>
-            </details>
-          </div>
-
-          <!-- Bloco 2 -->
-          <div class="result-block hidden" id="zerarBlock2">
-            <div class="block-kicker neutral">
-              <span>2 · Cai líquido na sua conta</span>
-              <span id="zerarMaqNameTag"></span>
-            </div>
-            <div class="block-value-lg accent" id="zerarMaqLiquido">R$ —</div>
-            <p class="block-context" id="zerarMaqDiscount">Desconto da maquininha: —</p>
-          </div>
-
-          <!-- Bloco 3 -->
-          <div class="result-block" id="zerarBlock3">
-            <div class="block-kicker neutral">
-              <span>3 · Volta de cashback &amp; resultado final</span>
-              <span id="zerarCbPctTag"></span>
-            </div>
-            <div class="block-value-lg" id="zerarCbValue">R$ —</div>
-            <p class="block-context" id="zerarCbSub">—</p>
-            <div class="breakdown-list">
-              <div class="breakdown-row final-pill">
-                <span id="zerarFinalLabel">Resultado / Custo líquido real</span>
-                <span class="val" id="zerarFinalValue">R$ —</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ABA 2: BATER META -->
-      <section id="tab-meta" class="tab-panel" role="tabpanel" aria-labelledby="nav-meta">
-        <div class="card">
-          <div class="card-header">
-            <label for="metaInput" class="label">Meta da campanha (USD)</label>
-          </div>
-          <div class="amount-box">
-            <span class="currency-prefix" aria-hidden="true">$</span>
-            <input id="metaInput" class="amount-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="50">
-            <span class="currency-badge">USD</span>
-          </div>
-          <div class="chip-row" aria-label="Valores rápidos de meta">
-            <button type="button" class="chip" data-meta="20">$20</button>
-            <button type="button" class="chip active" data-meta="50">$50</button>
-            <button type="button" class="chip" data-meta="100">$100</button>
-            <button type="button" class="chip" data-meta="200">$200</button>
-          </div>
-        </div>
-
-        <!-- Contextual Margin Recommendation Card -->
-        <div class="rec-card" aria-label="Recomendação de margem">
-          <div class="label">Referência e recomendação de margem</div>
-          <div class="rec-row">
-            <div class="rec-label">
-              <strong>Valor integral bruto (dólar puro)</strong>
-              <span>meta × cotação comercial (referência tipo Wise)</span>
-            </div>
-            <div class="rec-val" id="metaRefBruto">R$ —</div>
-          </div>
-          <div class="rec-row featured">
-            <div class="rec-label">
-              <strong>Recomendado Dia Útil (+1,5%)</strong>
-              <span>Cobre diferença da bandeira Visa/Mastercard e oscilação até liquidar</span>
-            </div>
-            <div class="rec-val" id="metaRefDiaUtil">R$ —</div>
-          </div>
-          <div class="rec-row">
-            <div class="rec-label">
-              <strong>Recomendado Fim de Semana (+2,5%)</strong>
-              <span>Cobre spread de sexta a domingo e dólar volátil</span>
-            </div>
-            <div class="rec-val" id="metaRefFimSemana">R$ —</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="field-stack">
-            <label for="cardSelectMeta" class="label">Perfil do cartão</label>
-            <div class="select-wrap">
-              <select id="cardSelectMeta" class="select-control"></select>
-              <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </div>
-          </div>
-
-          <div class="field-stack">
-            <span class="label">Margem de segurança da meta</span>
-            <div class="margin-row" id="metaMarginGroup">
-              <button type="button" class="margin-btn" data-folga-meta="0.5">
-                <strong>0,5%</strong>
-                <span>Justo</span>
-              </button>
-              <button type="button" class="margin-btn active" data-folga-meta="1.5">
-                <strong>1,5%</strong>
-                <span>Dia útil (Recomendado)</span>
-              </button>
-              <button type="button" class="margin-btn" data-folga-meta="2.5">
-                <strong>2,5%</strong>
-                <span>Fim de semana</span>
-              </button>
-            </div>
-            <div class="custom-margin-row">
-              <label for="metaCustomFolgaInput">Ou margem manual:</label>
-              <div class="rate-input-wrap" style="width:104px;">
-                <input id="metaCustomFolgaInput" type="text" inputmode="decimal" placeholder="1,5" aria-label="Margem manual em por cento">
-                <span>%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <label class="toggle-row" for="toggleMaqMeta">
-            <div class="toggle-text">
-              <strong>Simular na Maquininha</strong>
-              <span>Ver retorno líquido e custo real para bater a meta</span>
-            </div>
-            <span class="switch">
-              <input type="checkbox" id="toggleMaqMeta">
-              <span class="slider"></span>
-            </span>
-          </label>
-          <div class="machine-panel" id="maqPanelMeta">
-            <div class="field-stack">
-              <label for="maqSelectMeta" class="label">Maquininha</label>
-              <div class="select-wrap">
-                <select id="maqSelectMeta" class="select-control"></select>
-                <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3-Block Result Stack (Meta) -->
-        <div class="result-stack" aria-live="polite">
-          <!-- Bloco 1 -->
-          <div class="result-block hero">
-            <div class="block-kicker">
-              <span>1 · Digite na maquininha / passe no cartão</span>
-            </div>
-            <div class="result-main-row">
-              <div class="result-value" id="metaResultValue">R$ —</div>
-              <button type="button" class="copy-btn" id="copyMetaBtn">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                Copiar
-              </button>
-            </div>
-            <p class="block-context">Já soma a margem para cravar a meta em USD</p>
-            <div class="min-balance-pill">
-              <span>Saldo mínimo necessário no cartão</span>
-              <strong id="metaMinBalanceUSD">US$ —</strong>
-            </div>
-            <details class="mini-details">
-              <summary>Ver detalhamento de taxas</summary>
-              <div class="breakdown-list" id="metaBreakdown"></div>
-            </details>
-          </div>
-
-          <!-- Bloco 2 -->
-          <div class="result-block hidden" id="metaBlock2">
-            <div class="block-kicker neutral">
-              <span>2 · Cai líquido na sua conta</span>
-              <span id="metaMaqNameTag"></span>
-            </div>
-            <div class="block-value-lg accent" id="metaMaqLiquido">R$ —</div>
-            <p class="block-context" id="metaMaqDiscount">Desconto da maquininha: —</p>
-          </div>
-
-          <!-- Bloco 3 -->
-          <div class="result-block" id="metaBlock3">
-            <div class="block-kicker neutral">
-              <span>3 · Volta de cashback &amp; resultado final</span>
-              <span id="metaCbPctTag"></span>
-            </div>
-            <div class="block-value-lg" id="metaCbValue">R$ —</div>
-            <p class="block-context" id="metaCbSub">—</p>
-            <div class="breakdown-list">
-              <div class="breakdown-row final-pill">
-                <span id="metaFinalLabel">Resultado / Custo líquido real</span>
-                <span class="val" id="metaFinalValue">R$ —</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ABA 3: CASHBACK % (QUANTO VOLTA) -->
-      <section id="tab-cashback" class="tab-panel" role="tabpanel" aria-labelledby="nav-cashback">
-        <!-- Calculadora rápida de Cashback -->
-        <div class="card">
-          <div class="card-header">
-            <h2 class="section-title">Calculadora de Cashback</h2>
-            <span class="tag accent">Offline BRL</span>
-          </div>
-          <div class="field-stack">
-            <label for="cbAmountInput" class="label">Valor da compra (R$)</label>
             <div class="amount-box">
-              <span class="currency-prefix" aria-hidden="true">R$</span>
-              <input id="cbAmountInput" class="amount-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="200">
-              <span class="currency-badge">BRL</span>
+              <span class="currency-prefix" aria-hidden="true">$</span>
+              <input id="saldoInput" class="amount-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="">
+              <span class="currency-badge">USD</span>
+            </div>
+            <div class="chip-row" aria-label="Valores rápidos de saldo">
+              <button type="button" class="chip" data-saldo="10">$10</button>
+              <button type="button" class="chip" data-saldo="25">$25</button>
+              <button type="button" class="chip" data-saldo="50">$50</button>
+              <button type="button" class="chip" data-saldo="100">$100</button>
             </div>
           </div>
 
-          <div class="field-stack" style="margin-top:12px;">
-            <span class="label">Percentual de cashback (%)</span>
-            <div class="chip-row cols-5" aria-label="Percentuais rápidos de cashback">
-              <button type="button" class="chip" data-cb-pct="1">1%</button>
-              <button type="button" class="chip" data-cb-pct="2">2%</button>
-              <button type="button" class="chip active" data-cb-pct="3">3%</button>
-              <button type="button" class="chip" data-cb-pct="5">5%</button>
-              <button type="button" class="chip" data-cb-pct="10">10%</button>
+          <div class="card">
+            <div class="field-stack">
+              <label for="cardSelectZerar" class="label">Perfil do cartão</label>
+              <div class="select-wrap">
+                <select id="cardSelectZerar" class="select-control"></select>
+                <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
             </div>
-            <div class="inline-field-grid">
-              <div class="compact-field">
-                <label for="cbPctInput">Outro % manual</label>
-                <div class="rate-input-wrap" style="min-height:44px;">
-                  <input id="cbPctInput" type="text" inputmode="decimal" placeholder="3" value="3">
+
+            <div class="field-stack">
+              <span class="label">Folga de segurança (oscilação / bandeira)</span>
+              <div class="margin-row">
+                <button type="button" class="margin-btn" data-folga-zerar="0.5">
+                  <strong>0,5%</strong>
+                  <span>Justo</span>
+                </button>
+                <button type="button" class="margin-btn active" data-folga-zerar="1">
+                  <strong>1%</strong>
+                  <span>Seguro</span>
+                </button>
+                <button type="button" class="margin-btn" data-folga-zerar="2">
+                  <strong>2%</strong>
+                  <span>Folgado</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <label class="toggle-row" for="toggleMaqZerar">
+              <div class="toggle-text">
+                <strong>Simular na Maquininha</strong>
+                <span>Ver quanto cai líquido na sua conta</span>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="toggleMaqZerar">
+                <span class="slider"></span>
+              </span>
+            </label>
+            <div class="machine-panel" id="maqPanelZerar">
+              <div class="field-stack">
+                <label for="maqSelectZerar" class="label">Maquininha</label>
+                <div class="select-wrap">
+                  <select id="maqSelectZerar" class="select-control"></select>
+                  <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Block Result Stack (Zerar) -->
+          <div class="result-stack" aria-live="polite">
+            <div class="result-block hero">
+              <div class="block-kicker"><span>Digite na maquininha / passe no cartão</span></div>
+              <div class="result-main-row">
+                <div class="result-value" id="zerarResultValue">R$ 0,00</div>
+                <button type="button" class="copy-btn" id="copyZerarBtn" disabled>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copiar
+                </button>
+              </div>
+              <p class="block-context">Já desconta taxas para passar sem recusar</p>
+              <div class="summary-box" id="zerarSummary">Digite o saldo em dólar ou toque em um atalho acima.</div>
+              <details class="mini-details">
+                <summary>Ver detalhamento de taxas</summary>
+                <div class="breakdown-list" id="zerarBreakdown"></div>
+              </details>
+            </div>
+
+            <div class="result-block hidden" id="zerarBlock2">
+              <div class="block-kicker neutral">
+                <span>Cai líquido na sua conta</span>
+                <span id="zerarMaqNameTag"></span>
+              </div>
+              <div class="block-value-lg accent" id="zerarMaqLiquido">R$ 0,00</div>
+              <p class="block-context" id="zerarMaqTaxa">Taxa da maquininha: R$ 0,00</p>
+            </div>
+
+            <div class="result-block hidden" id="zerarBlock3">
+              <div class="block-kicker neutral">
+                <span>Volta de cashback</span>
+                <span id="zerarCbPctTag"></span>
+              </div>
+              <div class="block-value-lg" id="zerarCbValue">R$ 0,00</div>
+              <p class="block-context" id="zerarCbSub">—</p>
+              <div class="breakdown-list">
+                <div class="breakdown-row final-pill">
+                  <span id="zerarFinalLabel">Resultado líquido real</span>
+                  <span class="val" id="zerarFinalValue">R$ 0,00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODO: BATER META -->
+        <div id="mode-meta" class="mode-panel">
+          <div class="card">
+            <div class="card-header">
+              <label for="metaInput" class="label">Meta da campanha (USD)</label>
+              <button type="button" class="clear-btn" id="clearMetaBtn">Limpar</button>
+            </div>
+            <div class="amount-box">
+              <span class="currency-prefix" aria-hidden="true">$</span>
+              <input id="metaInput" class="amount-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="">
+              <span class="currency-badge">USD</span>
+            </div>
+            <div class="chip-row" aria-label="Valores rápidos de meta">
+              <button type="button" class="chip" data-meta="20">$20</button>
+              <button type="button" class="chip" data-meta="50">$50</button>
+              <button type="button" class="chip" data-meta="100">$100</button>
+              <button type="button" class="chip" data-meta="200">$200</button>
+            </div>
+          </div>
+
+          <!-- Contextual Margin Recommendation (shown when value > 0) -->
+          <div class="rec-card hidden" id="metaRecCard" aria-label="Recomendação de margem">
+            <div class="label">Recomendação de margem</div>
+            <div class="rec-row">
+              <div class="rec-label">
+                <strong>Valor integral bruto (dólar comercial puro)</strong>
+                <span>meta × cotação (referência tipo Wise)</span>
+              </div>
+              <div class="rec-val" id="metaRefBruto">R$ 0,00</div>
+            </div>
+            <div class="rec-row featured">
+              <div class="rec-label">
+                <strong>Recomendado Dia Útil (+1,5%)</strong>
+                <span>Cobre taxa da bandeira e oscilação até liquidar</span>
+              </div>
+              <div class="rec-val" id="metaRefDiaUtil">R$ 0,00</div>
+            </div>
+            <div class="rec-row">
+              <div class="rec-label">
+                <strong>Recomendado Fim de Semana (+2,5%)</strong>
+                <span>Cobre spread de sexta a domingo e dólar volátil</span>
+              </div>
+              <div class="rec-val" id="metaRefFimSemana">R$ 0,00</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="field-stack">
+              <label for="cardSelectMeta" class="label">Perfil do cartão</label>
+              <div class="select-wrap">
+                <select id="cardSelectMeta" class="select-control"></select>
+                <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <div class="field-stack">
+              <span class="label">Folga de segurança da meta</span>
+              <div class="margin-row">
+                <button type="button" class="margin-btn" data-folga-meta="0.5">
+                  <strong>0,5%</strong>
+                  <span>Justo</span>
+                </button>
+                <button type="button" class="margin-btn active" data-folga-meta="1.5">
+                  <strong>1,5%</strong>
+                  <span>Dia útil (Recomendado)</span>
+                </button>
+                <button type="button" class="margin-btn" data-folga-meta="2.5">
+                  <strong>2,5%</strong>
+                  <span>Fim de semana</span>
+                </button>
+              </div>
+              <div class="custom-margin-row">
+                <label for="metaCustomFolgaInput">Ou margem manual:</label>
+                <div class="rate-input-wrap" style="width:100px;">
+                  <input id="metaCustomFolgaInput" type="text" inputmode="decimal" placeholder="1,5" aria-label="Margem manual em por cento">
                   <span>%</span>
                 </div>
               </div>
-              <div class="compact-field">
-                <label for="cbCapInput">Teto máximo (R$)</label>
-                <div class="rate-input-wrap" style="min-height:44px;">
-                  <span>R$</span>
-                  <input id="cbCapInput" type="text" inputmode="decimal" placeholder="Opcional">
+            </div>
+          </div>
+
+          <div class="card">
+            <label class="toggle-row" for="toggleMaqMeta">
+              <div class="toggle-text">
+                <strong>Simular na Maquininha</strong>
+                <span>Ver retorno líquido e custo real para bater a meta</span>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="toggleMaqMeta">
+                <span class="slider"></span>
+              </span>
+            </label>
+            <div class="machine-panel" id="maqPanelMeta">
+              <div class="field-stack">
+                <label for="maqSelectMeta" class="label">Maquininha</label>
+                <div class="select-wrap">
+                  <select id="maqSelectMeta" class="select-control"></select>
+                  <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="two-col-stats" style="margin-top:14px;" aria-live="polite">
-            <div class="stat-tile highlight">
-              <span class="k">Quanto volta</span>
-              <span class="v" id="cbBackValue">R$ 0,00</span>
+          <!-- 3-Block Result Stack (Meta) -->
+          <div class="result-stack" aria-live="polite">
+            <div class="result-block hero">
+              <div class="block-kicker"><span>Digite na maquininha / passe no cartão</span></div>
+              <div class="result-main-row">
+                <div class="result-value" id="metaResultValue">R$ 0,00</div>
+                <button type="button" class="copy-btn" id="copyMetaBtn" disabled>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copiar
+                </button>
+              </div>
+              <p class="block-context">Já soma margem para cravar a meta em USD</p>
+              <div class="min-balance-pill hidden" id="metaMinBalancePill">
+                <span>Saldo mínimo necessário no cartão</span>
+                <strong id="metaMinBalanceUSD">US$ 0,00</strong>
+              </div>
+              <details class="mini-details">
+                <summary>Ver detalhamento de taxas</summary>
+                <div class="breakdown-list" id="metaBreakdown"></div>
+              </details>
             </div>
-            <div class="stat-tile">
-              <span class="k">Valor líquido final</span>
-              <span class="v" id="cbNetValue">R$ 0,00</span>
+
+            <div class="result-block hidden" id="metaBlock2">
+              <div class="block-kicker neutral">
+                <span>Cai líquido na sua conta</span>
+                <span id="metaMaqNameTag"></span>
+              </div>
+              <div class="block-value-lg accent" id="metaMaqLiquido">R$ 0,00</div>
+              <p class="block-context" id="metaMaqTaxa">Taxa da maquininha: R$ 0,00</p>
             </div>
-          </div>
-          <p class="block-context" id="cbCapNote" style="margin-top:8px;"></p>
-          <div class="card-footer-actions">
-            <button type="button" class="mini-btn use" id="copyCbBackBtn">Copiar quanto volta</button>
+
+            <div class="result-block hidden" id="metaBlock3">
+              <div class="block-kicker neutral">
+                <span>Volta de cashback</span>
+                <span id="metaCbPctTag"></span>
+              </div>
+              <div class="block-value-lg" id="metaCbValue">R$ 0,00</div>
+              <p class="block-context" id="metaCbSub">—</p>
+              <div class="breakdown-list">
+                <div class="breakdown-row final-pill">
+                  <span id="metaFinalLabel">Resultado líquido real</span>
+                  <span class="val" id="metaFinalValue">R$ 0,00</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <!-- Calculadora rápida de Desconto / Porcentagem -->
+      <!-- ABA 2: CASHBACK (Quanto Volta limpo) -->
+      <section id="tab-cashback" class="tab-panel" role="tabpanel" aria-labelledby="nav-cashback">
+        <div class="page-head">
+          <div>
+            <h1>Quanto vou ganhar de volta?</h1>
+            <p>Cálculo rápido de cashback em R$ ou US$</p>
+          </div>
+          <button type="button" class="mini-btn" id="openHistoryBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
+            </svg>
+            Histórico
+          </button>
+        </div>
+
         <div class="card">
           <div class="card-header">
-            <h2 class="section-title">Desconto / Acréscimo (%)</h2>
-          </div>
-
-          <div class="segmented cols-2" role="group" aria-label="Modo de cálculo">
-            <button type="button" class="seg-btn active" id="modeDiscountBtn" data-pct-mode="discount">Desconto (-%)</button>
-            <button type="button" class="seg-btn" id="modeMarkupBtn" data-pct-mode="markup">Acréscimo (+%)</button>
-          </div>
-
-          <div class="field-stack" style="margin-top:12px;">
-            <label for="pctBaseInput" class="label">Valor base (R$)</label>
-            <div class="amount-box">
-              <span class="currency-prefix" aria-hidden="true">R$</span>
-              <input id="pctBaseInput" class="amount-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="100">
-              <span class="currency-badge">BRL</span>
+            <label for="cbAmountInput" class="label">Valor da compra</label>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div class="segmented cols-2 compact" role="group" aria-label="Moeda da compra">
+                <button type="button" class="seg-btn active" data-cb-currency="BRL">R$</button>
+                <button type="button" class="seg-btn" data-cb-currency="USD">US$</button>
+              </div>
+              <button type="button" class="clear-btn" id="clearCbBtn">Limpar</button>
             </div>
           </div>
+          <div class="amount-box">
+            <span class="currency-prefix" id="cbCurrencyPrefix" aria-hidden="true">R$</span>
+            <input id="cbAmountInput" class="amount-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="">
+            <span class="currency-badge" id="cbCurrencyBadge">BRL</span>
+          </div>
 
-          <div class="field-stack" style="margin-top:12px;">
-            <span class="label">Porcentagem (%)</span>
-            <div class="chip-row" aria-label="Porcentagens rápidas">
-              <button type="button" class="chip" data-disc-pct="5">5%</button>
-              <button type="button" class="chip active" data-disc-pct="10">10%</button>
-              <button type="button" class="chip" data-disc-pct="15">15%</button>
-              <button type="button" class="chip" data-disc-pct="20">20%</button>
+          <div class="field-stack" style="margin-top:13px;">
+            <span class="label">Porcentagem de cashback</span>
+            <div class="chip-row" aria-label="Porcentagens rápidas de cashback">
+              <button type="button" class="chip" data-cb-pct="1">1%</button>
+              <button type="button" class="chip" data-cb-pct="2">2%</button>
+              <button type="button" class="chip" data-cb-pct="5">5%</button>
+              <button type="button" class="chip" data-cb-pct="10">10%</button>
+              <button type="button" class="chip" data-cb-pct="15">15%</button>
+              <button type="button" class="chip" data-cb-pct="20">20%</button>
+              <button type="button" class="chip" data-cb-pct="50">50%</button>
+              <button type="button" class="chip" data-cb-pct="100">100%</button>
             </div>
             <div class="custom-margin-row">
-              <label for="pctRateInput">Ou porcentagem manual:</label>
+              <label for="cbPctInput">Outra %:</label>
               <div class="rate-input-wrap" style="width:104px;">
-                <input id="pctRateInput" type="text" inputmode="decimal" placeholder="10" value="10">
+                <input id="cbPctInput" type="text" inputmode="decimal" placeholder="0" value="">
                 <span>%</span>
               </div>
             </div>
           </div>
 
-          <div class="two-col-stats" style="margin-top:14px;" aria-live="polite">
-            <div class="stat-tile">
-              <span class="k" id="pctDeltaLabel">Quanto economiza</span>
-              <span class="v" id="pctDeltaValue">R$ 0,00</span>
+          <details class="accordion" id="cbCapAccordion">
+            <summary>Limite máximo de cashback (opcional)</summary>
+            <div class="accordion-body">
+              <span class="hint">Teto por compra (<span id="cbCapCurrLabel">R$</span>)</span>
+              <div class="rate-input-wrap" style="width:124px;">
+                <span id="cbCapPrefix">R$</span>
+                <input id="cbCapInput" type="text" inputmode="decimal" placeholder="Sem teto" value="">
+              </div>
             </div>
-            <div class="stat-tile highlight">
-              <span class="k">Quanto paga no final</span>
-              <span class="v" id="pctFinalValue">R$ 0,00</span>
+          </details>
+        </div>
+
+        <div class="result-stack" aria-live="polite">
+          <div class="result-block hero">
+            <div class="block-kicker"><span>Você ganha de volta</span></div>
+            <div class="result-value" id="cbBackValue">R$ 0,00</div>
+            <p class="equiv-line" id="cbBackEquiv">≈ US$ 0,00</p>
+            <span class="cap-badge hidden" id="cbCapBadge">Teto máximo atingido</span>
+            <div class="breakdown-list" style="margin-top:2px;">
+              <div class="breakdown-row final-pill">
+                <span>Compra sai por</span>
+                <span class="val" id="cbNetValue">R$ 0,00</span>
+              </div>
+            </div>
+            <div class="action-pair">
+              <button type="button" class="copy-btn" id="copyCbBtn" disabled>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copiar
+              </button>
+              <button type="button" class="btn-secondary" id="saveCbBtn" disabled>Salvar no histórico</button>
             </div>
           </div>
-          <div class="card-footer-actions">
-            <button type="button" class="mini-btn use" id="copyPctFinalBtn">Copiar valor final</button>
+
+          <div class="summary-box" id="cbSummaryLine">
+            Digite o valor da compra e escolha a porcentagem para ver quanto volta.
           </div>
         </div>
       </section>
 
-      <!-- ABA 4: CARTÕES & TAXAS -->
+      <!-- ABA 3: CARTÕES, IMPORTAÇÃO IA/ARQUIVO, MAQUININHAS E TEMAS -->
       <section id="tab-cartoes" class="tab-panel" role="tabpanel" aria-labelledby="nav-cartoes">
         <div class="card">
           <div class="card-header">
@@ -1946,7 +2029,10 @@
         <div class="card">
           <div class="card-header">
             <h2 class="section-title">Perfis de Cartão</h2>
-            <button type="button" class="btn-primary" id="newCardBtn">+ Novo cartão</button>
+            <div class="header-actions-row">
+              <button type="button" class="btn-primary" id="newCardBtn">+ Novo cartão</button>
+              <button type="button" class="btn-secondary" id="openImportBtn">Importar via IA / Arquivo</button>
+            </div>
           </div>
           <div class="profile-list" id="cardsList"></div>
           <div class="card-footer-actions">
@@ -1957,46 +2043,41 @@
         <div class="card">
           <div class="card-header">
             <h2 class="section-title">Maquininhas</h2>
-            <button type="button" class="link-btn" id="resetMaqBtn">Restaurar padrões</button>
+            <button type="button" class="btn-primary" id="newMachineBtn">+ Nova maquininha</button>
           </div>
           <div class="machine-edit-list" id="machinesEditList"></div>
+          <div class="card-footer-actions">
+            <button type="button" class="link-btn" id="resetMaqBtn">Restaurar taxas padrão</button>
+          </div>
           <div class="disclaimer">
-            As taxas acima são presets de referência para crédito à vista e podem ser ajustadas livremente conforme o seu plano, bandeira e prazo de recebimento. Tudo fica salvo neste dispositivo.
+            As taxas acima são presets de referência para crédito à vista e podem ser ajustadas livremente conforme o seu plano e prazo de recebimento. Tudo fica salvo neste dispositivo.
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Fixed Bottom Navigation (4 compact tabs) -->
+  <!-- Fixed Bottom Navigation (3 clean tabs) -->
   <nav class="bottom-nav" aria-label="Navegação principal">
     <div class="bottom-nav-inner" role="tablist">
-      <button type="button" class="nav-btn active" id="nav-zerar" role="tab" aria-selected="true" aria-controls="tab-zerar" data-tab="zerar">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button type="button" class="nav-btn active" id="nav-cartao" role="tab" aria-selected="true" aria-controls="tab-cartao" data-tab="cartao">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
           <path d="M2 10h20"></path>
           <path d="M7 15h4"></path>
         </svg>
-        Zerar
-      </button>
-      <button type="button" class="nav-btn" id="nav-meta" role="tab" aria-selected="false" aria-controls="tab-meta" data-tab="meta">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"></circle>
-          <circle cx="12" cy="12" r="5"></circle>
-          <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
-        </svg>
-        Meta
+        Cartão
       </button>
       <button type="button" class="nav-btn" id="nav-cashback" role="tab" aria-selected="false" aria-controls="tab-cashback" data-tab="cashback">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="19" y1="5" x2="5" y2="19"></line>
-          <circle cx="6.5" cy="6.5" r="2.5"></circle>
-          <circle cx="17.5" cy="17.5" r="2.5"></circle>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M14.8 9.2a3 3 0 0 0-5.1 1.3c-.4 1.6.9 2.3 2.3 2.6 1.5.3 2.7 1 2.3 2.6a3 3 0 0 1-5.1 1.2"></path>
+          <line x1="12" y1="6.5" x2="12" y2="17.5"></line>
         </svg>
-        Cashback %
+        Cashback
       </button>
       <button type="button" class="nav-btn" id="nav-cartoes" role="tab" aria-selected="false" aria-controls="tab-cartoes" data-tab="cartoes">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="4" y1="7" x2="20" y2="7"></line>
           <line x1="4" y1="17" x2="20" y2="17"></line>
           <circle cx="9" cy="7" r="2.5" fill="var(--bg)"></circle>
@@ -2025,7 +2106,7 @@
       </div>
       <p class="dialog-error" id="rateDialogError" aria-live="polite"></p>
       <div class="dialog-actions">
-        <button type="button" class="btn-secondary" id="useLiveRateBtn">Usar cotação ao vivo</button>
+        <button type="button" class="btn-secondary" id="useLiveRateBtn">Usar ao vivo</button>
         <button type="submit" class="btn-primary">Salvar cotação</button>
       </div>
     </form>
@@ -2049,9 +2130,10 @@
         <input id="cardNameInput" class="text-input" type="text" maxlength="48" placeholder="Ex.: Plasma One Premium" autofocus>
       </div>
       <div class="form-group">
-        <label for="cardBrandInput">Bandeira</label>
+        <label for="cardBrandInput">Bandeira (opcional)</label>
         <div class="select-wrap">
           <select id="cardBrandInput" class="select-control">
+            <option value="">Qualquer / Não informar</option>
             <option value="Visa">Visa</option>
             <option value="Mastercard">Mastercard</option>
           </select>
@@ -2059,6 +2141,7 @@
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </div>
+        <p class="field-note">O IOF depende do país de emissão do cartão (Brasil vs. exterior), não da bandeira.</p>
       </div>
       <div class="form-grid-3">
         <div class="form-group">
@@ -2076,7 +2159,7 @@
       </div>
       <div class="form-group">
         <label for="cardNotesInput">Notas (opcional)</label>
-        <textarea id="cardNotesInput" class="text-area" maxlength="140" placeholder="Ex.: Cobra spread só em finais de semana"></textarea>
+        <textarea id="cardNotesInput" class="text-area" maxlength="160" placeholder="Ex.: Cobra spread só em finais de semana"></textarea>
       </div>
       <p class="dialog-error" id="cardDialogError" aria-live="polite"></p>
       <div class="dialog-actions">
@@ -2084,6 +2167,87 @@
         <button type="submit" class="btn-primary">Salvar cartão</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- Dialog: Import Cards via AI / File -->
+  <dialog id="importDialog" closedby="any" aria-labelledby="importDialogTitle">
+    <form class="dialog-body" id="importForm" novalidate>
+      <div class="dialog-head">
+        <h1 id="importDialogTitle">Importar via IA / Arquivo</h1>
+        <button type="button" class="icon-btn" data-close-dialog="importDialog" aria-label="Fechar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <p class="block-context">Peça à sua IA (Gemini/ChatGPT) para ler o PDF, link ou termos do cartão e colar aqui o JSON gerado — os cartões existentes não serão apagados.</p>
+      <div class="action-pair">
+        <button type="button" class="btn-secondary" id="copyPromptBtn">Copiar prompt para IA</button>
+        <label class="file-label" for="importFileInput">
+          Carregar arquivo (.json / .txt)
+        </label>
+        <input type="file" id="importFileInput" class="visually-hidden" accept=".json,.txt">
+      </div>
+      <div class="form-group">
+        <label for="importJsonInput">Cole o JSON retornado pela IA</label>
+        <textarea id="importJsonInput" class="text-area code" placeholder='[{"name":"Nome do Cartão","brand":"Visa","fxPct":0,"iofPct":0,"cashbackPct":2,"notes":"Resumo curto"}]'></textarea>
+      </div>
+      <div class="import-preview" id="importPreview"></div>
+      <p class="dialog-error" id="importDialogError" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary" data-close-dialog="importDialog">Cancelar</button>
+        <button type="submit" class="btn-primary" id="importSubmitBtn" disabled>Importar cartões</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Add Custom Machine -->
+  <dialog id="machineDialog" closedby="any" aria-labelledby="machineDialogTitle">
+    <form class="dialog-body" id="machineForm" novalidate>
+      <div class="dialog-head">
+        <h1 id="machineDialogTitle">Nova maquininha</h1>
+        <button type="button" class="icon-btn" data-close-dialog="machineDialog" aria-label="Fechar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="form-group">
+        <label for="machineNameInput">Nome da maquininha</label>
+        <input id="machineNameInput" class="text-input" type="text" maxlength="40" placeholder="Ex.: Cielo, Rede, Getnet" autofocus>
+      </div>
+      <div class="form-group">
+        <label for="machineFeeInput">Taxa (%)</label>
+        <input id="machineFeeInput" class="text-input" type="text" inputmode="decimal" placeholder="Ex.: 3,49">
+      </div>
+      <p class="dialog-error" id="machineDialogError" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-secondary" data-close-dialog="machineDialog">Cancelar</button>
+        <button type="submit" class="btn-primary">Salvar maquininha</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Cashback History -->
+  <dialog id="historyDialog" closedby="any" aria-labelledby="historyDialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h1 id="historyDialogTitle">Histórico de Cashback</h1>
+        <button type="button" class="icon-btn" data-close-dialog="historyDialog" aria-label="Fechar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn-danger" id="clearHistoryBtn">Limpar histórico</button>
+        <button type="button" class="btn-primary" data-close-dialog="historyDialog">Fechar</button>
+      </div>
+    </div>
   </dialog>
 
   <!-- Dialog: Delete Confirmation -->
@@ -2110,8 +2274,20 @@
         rate: 'passoCerto.rate.v1',
         cards: 'passoCerto.cards.v1',
         machines: 'passoCerto.machines.v1',
+        history: 'passoCerto.cbHistory.v1',
         prefs: 'passoCerto.prefs.v1'
       };
+
+      const AI_PROMPT = [
+        'Leia o PDF, link oficial ou texto de termos do cartão que vou enviar e responda SOMENTE com um JSON válido (sem markdown, sem texto extra) no formato:',
+        '[{"name":"Nome do Cartão","brand":"Visa","fxPct":0,"iofPct":0,"cashbackPct":2,"notes":"Resumo curto"}]',
+        'Regras:',
+        '- brand deve ser "Visa", "Mastercard" ou "" (vazio se não informar).',
+        '- fxPct: spread/taxa de câmbio em % (número).',
+        '- iofPct: IOF em % (número; cartões emitidos fora do Brasil costumam ser 0).',
+        '- cashbackPct: cashback padrão em % (número).',
+        '- notes: observação curta e objetiva em português.'
+      ].join('\n');
 
       const THEME_META = {
         dark: { label: 'Escuro', color: '#111311', next: 'light', icon: 'moon' },
@@ -2133,7 +2309,7 @@
           fx: 0,
           iof: 0,
           cashbackPct: 3,
-          notes: 'Preset Plasma One Premium (0% FX · 0% IOF · 3% Cashback).'
+          notes: '0% FX · 0% IOF · 3% Cashback.'
         },
         {
           id: 'plasma-one-standard',
@@ -2142,65 +2318,50 @@
           fx: 2,
           iof: 0,
           cashbackPct: 1,
-          notes: 'Preset Plasma One Standard (2% FX · 0% IOF · 1% Cashback).'
+          notes: '2% FX · 0% IOF · 1% Cashback.'
         },
         {
-          id: 'eua-sem-iof',
-          name: 'Cartão EUA / Sem IOF',
-          brand: 'Visa',
-          fx: 0,
-          iof: 0,
-          cashbackPct: 0,
-          notes: 'Sem spread adicional e sem IOF brasileiro.'
-        },
-        {
-          id: 'cripto-padrao',
-          name: 'Cartão Cripto Padrão',
-          brand: 'Mastercard',
+          id: 'cripto-exterior',
+          name: 'Cartão Cripto / Exterior',
+          brand: '',
           fx: 1.5,
           iof: 0,
           cashbackPct: 1,
-          notes: 'Referência típica para cartões cripto internacionais.'
+          notes: 'Referência típica para cartões cripto emitidos no exterior.'
         },
         {
           id: 'br-internacional',
           name: 'Cartão BR Internacional',
-          brand: 'Mastercard',
+          brand: '',
           fx: 4,
           iof: 3.5,
-          cashbackPct: 1,
+          cashbackPct: 0,
           notes: 'Spread bancário médio + IOF de compras no exterior.'
         }
       ];
 
       const DEFAULT_MACHINES = [
-        { id: 'stone', name: 'Stone', fee: 3.49 },
         { id: 'mercado-pago', name: 'Mercado Pago', fee: 4.98 },
-        { id: 'inter-pag', name: 'Inter Pag', fee: 3.29 },
-        { id: 'sumup', name: 'SumUp', fee: 3.99 },
         { id: 'ton', name: 'Ton', fee: 3.15 },
-        { id: 'pagseguro', name: 'PagSeguro', fee: 4.99 },
-        { id: 'infinitepay', name: 'InfinitePay', fee: 3.15 }
+        { id: 'pagseguro', name: 'PagSeguro / PagBank', fee: 4.99 },
+        { id: 'infinitepay', name: 'InfinitePay', fee: 3.15 },
+        { id: 'sumup', name: 'SumUp', fee: 3.99 },
+        { id: 'inter-pag', name: 'Inter Pag', fee: 3.27 },
+        { id: 'stone', name: 'Stone', fee: 2.99 }
       ];
 
       const DEFAULT_PREFS = {
         theme: 'dark',
-        activeTab: 'zerar',
+        activeTab: 'cartao',
+        cardMode: 'zerar',
         selectedCardId: 'plasma-one-premium',
         folgaZerar: 1,
         folgaMeta: 1.5,
         selectedMachineId: 'stone',
         simulateMaqZerar: false,
         simulateMaqMeta: false,
-        saldoUSD: '50',
-        metaUSD: '50',
-        cbAmount: '200',
-        cbPct: '3',
-        cbCap: '',
-        pctBase: '100',
-        pctRate: '10',
-        pctMode: 'discount',
-        migratedV4: true
+        cbCurrency: 'BRL',
+        migratedV5: true
       };
 
       // Helpers
@@ -2224,20 +2385,8 @@
         return Number.isFinite(n) ? n : NaN;
       }
 
-      const brlFmt = new Intl.NumberFormat('pt-BR', {
-        style: 'currency',
-        currency: 'BRL',
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-
-      const usdFmt = new Intl.NumberFormat('pt-BR', {
-        style: 'currency',
-        currency: 'USD',
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-
+      const brlFmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const usdFmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const formatBRL = (v) => brlFmt.format(Number.isFinite(v) ? v : 0);
       const formatUSD = (v) => usdFmt.format(Number.isFinite(v) ? v : 0);
       const formatRate = (v) => Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
@@ -2273,17 +2422,68 @@
         try {
           localStorage.setItem(key, JSON.stringify(value));
         } catch {
-          // Ignore storage quota errors
+          // Ignore quota errors
         }
       }
 
-      // Load & migrate v3 -> v4 safely
+      // Normalize imported card JSON (object or array)
+      function parseImportedCards(text) {
+        let cleaned = String(text || '').trim();
+        if (!cleaned) return { cards: [], error: 'Cole o JSON ou carregue um arquivo .json / .txt.' };
+        // Strip optional markdown code fences returned by LLMs
+        cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        let data;
+        try {
+          data = JSON.parse(cleaned);
+        } catch {
+          return { cards: [], error: 'JSON inválido. Verifique se copiou apenas o bloco JSON.' };
+        }
+        const items = Array.isArray(data) ? data : (data && typeof data === 'object' ? [data] : null);
+        if (!items || items.length === 0) {
+          return { cards: [], error: 'Nenhum cartão encontrado no JSON.' };
+        }
+        const valid = [];
+        for (const item of items) {
+          if (!item || typeof item !== 'object') continue;
+          const name = String(item.name || '').trim().slice(0, 48);
+          if (!name) continue;
+          const rawBrand = String(item.brand || '').trim().toLowerCase();
+          const brand = rawBrand === 'visa' ? 'Visa' : rawBrand === 'mastercard' ? 'Mastercard' : '';
+          const fx = parseDecimal(item.fxPct ?? item.fx ?? 0);
+          const iof = parseDecimal(item.iofPct ?? item.iof ?? 0);
+          const cashbackPct = parseDecimal(item.cashbackPct ?? item.cashback ?? 0);
+          if (!Number.isFinite(fx) || fx < 0 || fx > 50) continue;
+          if (!Number.isFinite(iof) || iof < 0 || iof > 50) continue;
+          if (!Number.isFinite(cashbackPct) || cashbackPct < 0 || cashbackPct > 50) continue;
+          valid.push({
+            id: `card-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            name,
+            brand,
+            fx,
+            iof,
+            cashbackPct,
+            notes: String(item.notes || '').trim().slice(0, 160)
+          });
+        }
+        if (valid.length === 0) {
+          return { cards: [], error: 'Nenhum cartão válido (verifique nome e taxas entre 0 e 50%).' };
+        }
+        return { cards: valid, error: '' };
+      }
+
+      // Load & safely migrate existing localStorage
       function loadState() {
         const rawPrefs = loadJSON(STORAGE_KEYS.prefs, {}) || {};
-        const isFresh = Object.keys(rawPrefs).length === 0;
         const prefs = Object.assign({}, DEFAULT_PREFS, rawPrefs);
 
-        // Legacy folga field migration
+        // Map old tab names cleanly
+        if (prefs.activeTab === 'zerar') { prefs.activeTab = 'cartao'; prefs.cardMode = 'zerar'; }
+        if (prefs.activeTab === 'meta') { prefs.activeTab = 'cartao'; prefs.cardMode = 'meta'; }
+        if (!['cartao', 'cashback', 'cartoes'].includes(prefs.activeTab)) prefs.activeTab = 'cartao';
+        if (!['zerar', 'meta'].includes(prefs.cardMode)) prefs.cardMode = 'zerar';
+        if (!['BRL', 'USD'].includes(prefs.cbCurrency)) prefs.cbCurrency = 'BRL';
+        if (!THEME_META[prefs.theme]) prefs.theme = 'dark';
+
         if (rawPrefs.folga !== undefined) {
           if (rawPrefs.folgaZerar === undefined) prefs.folgaZerar = Number(rawPrefs.folga) || 1;
           if (rawPrefs.folgaMeta === undefined) prefs.folgaMeta = 1.5;
@@ -2292,23 +2492,15 @@
         const storedCards = loadJSON(STORAGE_KEYS.cards, null);
         let cards;
         if (Array.isArray(storedCards) && storedCards.length > 0) {
-          const presetMap = Object.fromEntries(DEFAULT_CARDS.map((c) => [c.id, c]));
+          const presetById = Object.fromEntries(DEFAULT_CARDS.map((c) => [c.id, c]));
           cards = storedCards.map((c) => {
-            const preset = presetMap[c.id];
+            const p = presetById[c.id];
             const cb = c.cashbackPct !== undefined && Number.isFinite(Number(c.cashbackPct))
               ? Number(c.cashbackPct)
-              : (preset ? preset.cashbackPct : 0);
-            return Object.assign({}, c, { cashbackPct: cb });
+              : (p ? p.cashbackPct : 0);
+            const brand = c.brand === 'Visa' || c.brand === 'Mastercard' ? c.brand : '';
+            return Object.assign({}, c, { cashbackPct: cb, brand });
           });
-          if (!rawPrefs.migratedV4) {
-            const existingIds = new Set(cards.map((c) => c.id));
-            const toPrepend = ['plasma-one-premium', 'plasma-one-standard']
-              .filter((id) => !existingIds.has(id))
-              .map((id) => structuredClone(presetMap[id]));
-            if (toPrepend.length > 0) {
-              cards = [...toPrepend, ...cards];
-            }
-          }
         } else {
           cards = structuredClone(DEFAULT_CARDS);
         }
@@ -2317,12 +2509,11 @@
         let machines;
         if (Array.isArray(storedMachines) && storedMachines.length > 0) {
           machines = storedMachines.slice();
-          if (!rawPrefs.migratedV4) {
-            const existingMIds = new Set(machines.map((m) => m.id));
+          if (!rawPrefs.migratedV5) {
+            const ids = new Set(machines.map((m) => m.id));
             for (const preset of DEFAULT_MACHINES) {
-              if (!existingMIds.has(preset.id)) {
-                if (preset.id === 'stone') machines.unshift(structuredClone(preset));
-                else machines.push(structuredClone(preset));
+              if (!ids.has(preset.id)) {
+                machines.push(structuredClone(preset));
               }
             }
           }
@@ -2330,36 +2521,32 @@
           machines = structuredClone(DEFAULT_MACHINES);
         }
 
-        if (!THEME_META[prefs.theme]) prefs.theme = 'dark';
-        if (!['zerar', 'meta', 'cashback', 'cartoes'].includes(prefs.activeTab)) prefs.activeTab = 'zerar';
         if (!cards.some((c) => c.id === prefs.selectedCardId)) prefs.selectedCardId = cards[0].id;
         if (!machines.some((m) => m.id === prefs.selectedMachineId)) prefs.selectedMachineId = machines[0].id;
 
-        if (!isFresh && !rawPrefs.migratedV4) {
-          prefs.migratedV4 = true;
+        if (!rawPrefs.migratedV5) {
+          prefs.migratedV5 = true;
           saveJSON(STORAGE_KEYS.cards, cards);
           saveJSON(STORAGE_KEYS.machines, machines);
           saveJSON(STORAGE_KEYS.prefs, prefs);
-        } else if (isFresh) {
-          prefs.migratedV4 = true;
         }
 
+        const storedHistory = loadJSON(STORAGE_KEYS.history, []);
+        const history = Array.isArray(storedHistory) ? storedHistory : [];
+
         return {
-          rate: loadJSON(STORAGE_KEYS.rate, {
-            value: 5.80,
-            updatedAt: null,
-            source: 'offline',
-            isManual: false
-          }),
+          rate: loadJSON(STORAGE_KEYS.rate, { value: 5.80, updatedAt: null, source: 'offline', isManual: false }),
           cards,
           machines,
+          history,
           prefs,
           fetchingRate: false,
           pendingDeleteCardId: null,
+          pendingImportCards: [],
           lastZerarBRL: null,
           lastMetaBRL: null,
-          lastCbBackBRL: null,
-          lastPctFinalBRL: null
+          lastCbBack: null,
+          lastCbRecord: null
         };
       }
 
@@ -2386,20 +2573,17 @@
 
         document.getElementById('themeCycleIcon').innerHTML = THEME_ICONS[meta.icon];
         document.getElementById('themeCycleLabel').textContent = meta.label;
-        document.getElementById('themeCycleBtn').setAttribute('title', `Tema atual: ${meta.label} (toque para alternar)`);
-
+        document.getElementById('themeCycleBtn').setAttribute('title', `Tema: ${meta.label} (toque para alternar)`);
         document.querySelectorAll('[data-theme-select]').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.themeSelect === valid);
         });
-
         if (save) saveJSON(STORAGE_KEYS.prefs, state.prefs);
       }
 
-      // Active getters
       const getActiveCard = () => state.cards.find((c) => c.id === state.prefs.selectedCardId) || state.cards[0];
       const getActiveMachine = () => state.machines.find((m) => m.id === state.prefs.selectedMachineId) || state.machines[0];
 
-      // Fetch USD/BRL live rate (open.er-api.com primary, awesomeapi fallback)
+      // Live USD/BRL rate (open.er-api.com primary, awesomeapi fallback)
       async function fetchWithTimeout(url, timeoutMs = 6000) {
         const controller = new AbortController();
         const id = setTimeout(() => controller.abort(), timeoutMs);
@@ -2413,10 +2597,7 @@
       }
 
       async function fetchLiveRate({ force = false } = {}) {
-        if (state.rate.isManual && !force) {
-          renderRateStrip();
-          return;
-        }
+        if (state.rate.isManual && !force) { renderRateStrip(); return; }
         state.fetchingRate = true;
         renderRateStrip();
 
@@ -2446,7 +2627,6 @@
         }
 
         state.fetchingRate = false;
-
         if (newRate) {
           state.rate = { value: newRate, updatedAt: Date.now(), source, isManual: false };
           saveJSON(STORAGE_KEYS.rate, state.rate);
@@ -2454,7 +2634,6 @@
         } else if (force) {
           showToast('Sem conexão — usando última cotação salva');
         }
-
         renderRateStrip();
         recalculateAll();
       }
@@ -2463,9 +2642,7 @@
         const dot = document.getElementById('rateDot');
         const headline = document.getElementById('rateHeadline');
         const meta = document.getElementById('rateMeta');
-        const refreshBtn = document.getElementById('refreshRateBtn');
-
-        refreshBtn.classList.toggle('spinning', state.fetchingRate);
+        document.getElementById('refreshRateBtn').classList.toggle('spinning', state.fetchingRate);
         dot.className = 'rate-dot';
         headline.textContent = `1 USD = R$ ${formatRate(state.rate.value)}`;
 
@@ -2479,21 +2656,20 @@
         } else if (state.rate.updatedAt) {
           const isOnline = navigator.onLine !== false;
           if (!isOnline) dot.classList.add('offline');
-          const suffix = isOnline ? state.rate.source : 'salva offline';
-          meta.textContent = `atualizado às ${formatTimeHHMM(state.rate.updatedAt)} · ${suffix}`;
+          meta.textContent = `atualizado às ${formatTimeHHMM(state.rate.updatedAt)} · ${isOnline ? state.rate.source : 'salva offline'}`;
         } else {
           dot.classList.add('offline');
           meta.textContent = 'cotação offline de referência';
         }
       }
 
-      // Render selectors & lists
+      // Renderers
       function renderCardSelectors() {
         const optionsHtml = state.cards
           .map((c) => {
             const cb = Number(c.cashbackPct) || 0;
-            const label = `${c.name} (${formatPct(c.fx)} FX · ${formatPct(c.iof)} IOF · ${formatPct(cb)} CB)`;
-            return `<option value="${escapeHtml(c.id)}">${escapeHtml(label)}</option>`;
+            const cbPart = cb > 0 ? ` · ${formatPct(cb)} CB` : '';
+            return `<option value="${escapeHtml(c.id)}">${escapeHtml(`${c.name} (${formatPct(c.fx)} FX · ${formatPct(c.iof)} IOF${cbPart})`)}</option>`;
           })
           .join('');
         for (const id of ['cardSelectZerar', 'cardSelectMeta']) {
@@ -2534,8 +2710,6 @@
         document.querySelectorAll('[data-meta]').forEach((btn) => btn.classList.toggle('active', Number(btn.dataset.meta) === mVal));
         const cbVal = parseDecimal(document.getElementById('cbPctInput').value);
         document.querySelectorAll('[data-cb-pct]').forEach((btn) => btn.classList.toggle('active', Number(btn.dataset.cbPct) === cbVal));
-        const dVal = parseDecimal(document.getElementById('pctRateInput').value);
-        document.querySelectorAll('[data-disc-pct]').forEach((btn) => btn.classList.toggle('active', Number(btn.dataset.discPct) === dVal));
       }
 
       function renderCardsTab() {
@@ -2544,12 +2718,13 @@
           .map((c) => {
             const isSelected = c.id === state.prefs.selectedCardId;
             const cb = Number(c.cashbackPct) || 0;
+            const brandTag = c.brand ? `<span class="tag">${escapeHtml(c.brand)}</span>` : '';
             return `
               <article class="profile-item ${isSelected ? 'selected' : ''}">
                 <div>
                   <div class="profile-name">
                     <span>${escapeHtml(c.name)}</span>
-                    <span class="tag">${escapeHtml(c.brand)}</span>
+                    ${brandTag}
                     ${isSelected ? '<span class="tag accent">Ativo</span>' : ''}
                   </div>
                   <div class="profile-rates">FX ${formatPct(c.fx)} · IOF ${formatPct(c.iof)} · Cashback ${formatPct(cb)}</div>
@@ -2572,7 +2747,7 @@
           .map((m) => `
             <div class="machine-edit-row">
               <div class="machine-edit-name">${escapeHtml(m.name)}</div>
-              <div class="rate-input-wrap">
+              <div class="rate-input-wrap" style="width:102px;">
                 <input
                   type="text"
                   inputmode="decimal"
@@ -2582,27 +2757,48 @@
                 >
                 <span>%</span>
               </div>
+              ${m.custom ? `
+                <button type="button" class="machine-del-btn" data-delete-machine="${escapeHtml(m.id)}" aria-label="Excluir ${escapeHtml(m.name)}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>` : ''}
             </div>
           `)
           .join('');
       }
 
-      // Format net outcome (cost vs profit)
+      function renderHistory() {
+        const list = document.getElementById('historyList');
+        const clearBtn = document.getElementById('clearHistoryBtn');
+        clearBtn.disabled = state.history.length === 0;
+        if (state.history.length === 0) {
+          list.innerHTML = '<p class="block-context" style="text-align:center;padding:12px 0;">Nenhum cálculo salvo ainda.</p>';
+          return;
+        }
+        list.innerHTML = state.history
+          .map((h) => `
+            <div class="history-item">
+              <div class="history-top">
+                <span>${escapeHtml(h.pctLabel)} de ${escapeHtml(h.amountLabel)}</span>
+                <span class="hl">${escapeHtml(h.backLabel)}</span>
+              </div>
+              <div class="history-sub">Compra sai por ${escapeHtml(h.netLabel)} · ${escapeHtml(h.equivLabel)}${h.capped ? ' · Teto aplicado' : ''} · ${escapeHtml(h.timeLabel)}</div>
+            </div>
+          `)
+          .join('');
+      }
+
       function formatNetOutcome(costBRL, cotacao) {
         const usd = Math.abs(costBRL) / cotacao;
         if (costBRL < -0.005) {
-          return {
-            label: 'Lucro líquido estimado',
-            value: `+ ${formatBRL(Math.abs(costBRL))} (${formatUSD(usd)})`
-          };
+          return { label: 'Lucro líquido real', value: `+ ${formatBRL(Math.abs(costBRL))} (${formatUSD(usd)})` };
         }
-        return {
-          label: 'Custo líquido real',
-          value: `${formatBRL(Math.max(0, costBRL))} (${formatUSD(usd)})`
-        };
+        return { label: 'Resultado líquido real', value: `${formatBRL(Math.max(0, costBRL))} (${formatUSD(usd)})` };
       }
 
-      // Tab 1: Zerar Saldo
+      // Tab 1 - Mode: Zerar Saldo
       function calculateZerar() {
         const saldoUSD = parseDecimal(document.getElementById('saldoInput').value);
         const cotacao = Number(state.rate.value);
@@ -2619,30 +2815,25 @@
         const summaryEl = document.getElementById('zerarSummary');
         const breakdownEl = document.getElementById('zerarBreakdown');
         const block2 = document.getElementById('zerarBlock2');
-        const maqNameTag = document.getElementById('zerarMaqNameTag');
-        const maqLiqEl = document.getElementById('zerarMaqLiquido');
-        const maqDiscEl = document.getElementById('zerarMaqDiscount');
-        const cbPctTag = document.getElementById('zerarCbPctTag');
-        const cbValEl = document.getElementById('zerarCbValue');
-        const cbSubEl = document.getElementById('zerarCbSub');
-        const finalLabelEl = document.getElementById('zerarFinalLabel');
-        const finalValEl = document.getElementById('zerarFinalValue');
+        const block3 = document.getElementById('zerarBlock3');
 
         block2.classList.toggle('hidden', !simMaq);
-        cbPctTag.textContent = `${formatPct(cbPct)} no cartão`;
+        block3.classList.toggle('hidden', !(cbPct > 0));
 
         if (!Number.isFinite(saldoUSD) || saldoUSD <= 0 || !Number.isFinite(cotacao) || cotacao <= 0) {
           state.lastZerarBRL = null;
           resultEl.textContent = 'R$ 0,00';
           copyBtn.disabled = true;
-          summaryEl.textContent = 'Digite um saldo maior que zero em dólar para calcular.';
+          summaryEl.textContent = 'Digite o saldo em dólar ou toque em um atalho acima.';
           breakdownEl.innerHTML = '';
-          maqLiqEl.textContent = 'R$ 0,00';
-          maqDiscEl.textContent = 'Desconto da maquininha: R$ 0,00';
-          cbValEl.textContent = 'R$ 0,00';
-          cbSubEl.textContent = 'Equivalente a US$ 0,00';
-          finalLabelEl.textContent = 'Resultado / Custo líquido real';
-          finalValEl.textContent = 'R$ 0,00';
+          document.getElementById('zerarMaqNameTag').textContent = `${machine.name} (${formatPct(machine.fee)})`;
+          document.getElementById('zerarMaqLiquido').textContent = 'R$ 0,00';
+          document.getElementById('zerarMaqTaxa').textContent = 'Taxa da maquininha: R$ 0,00';
+          document.getElementById('zerarCbPctTag').textContent = `${formatPct(cbPct)} no cartão`;
+          document.getElementById('zerarCbValue').textContent = 'R$ 0,00';
+          document.getElementById('zerarCbSub').textContent = 'Equivalente a US$ 0,00';
+          document.getElementById('zerarFinalLabel').textContent = 'Resultado líquido real';
+          document.getElementById('zerarFinalValue').textContent = 'R$ 0,00';
           return;
         }
 
@@ -2661,7 +2852,6 @@
 
         resultEl.textContent = formatBRL(valorSeguroBRL);
         copyBtn.disabled = valorSeguroBRL <= 0;
-
         summaryEl.innerHTML = `Com <strong>${escapeHtml(card.name)}</strong> e folga de <strong>${formatPct(folga)}</strong>, devem sobrar cerca de <strong>${formatUSD(sobraUSD)}</strong> (${formatBRL(sobraBRL)}) no cartão.`;
 
         breakdownEl.innerHTML = `
@@ -2674,82 +2864,74 @@
 
         const taxaBRL = valorSeguroBRL * ((Number(machine.fee) || 0) / 100);
         const liquidoBRL = valorSeguroBRL - taxaBRL;
-        maqNameTag.textContent = `${machine.name} (${formatPct(machine.fee)})`;
-        maqLiqEl.textContent = formatBRL(liquidoBRL);
-        maqDiscEl.textContent = `Desconto da maquininha: - ${formatBRL(taxaBRL)}`;
+        document.getElementById('zerarMaqNameTag').textContent = `${machine.name} (${formatPct(machine.fee)})`;
+        document.getElementById('zerarMaqLiquido').textContent = formatBRL(liquidoBRL);
+        document.getElementById('zerarMaqTaxa').textContent = `Taxa da maquininha: ${formatBRL(taxaBRL)}`;
 
         const cbBRL = valorSeguroBRL * (cbPct / 100);
         const cbUSD = cbBRL / cotacao;
-        cbValEl.textContent = formatBRL(cbBRL);
-        cbSubEl.textContent = `Equivalente a ${formatUSD(cbUSD)} de volta (${formatPct(cbPct)} de cashback)`;
+        document.getElementById('zerarCbPctTag').textContent = `${formatPct(cbPct)} no cartão`;
+        document.getElementById('zerarCbValue').textContent = formatBRL(cbBRL);
+        document.getElementById('zerarCbSub').textContent = `Equivalente a ${formatUSD(cbUSD)} de volta`;
 
         const netCostBRL = simMaq
           ? debitoSemFolgaBRL - liquidoBRL - cbBRL
           : debitoSemFolgaBRL - valorSeguroBRL - cbBRL;
         const outcome = formatNetOutcome(netCostBRL, cotacao);
-        finalLabelEl.textContent = outcome.label;
-        finalValEl.textContent = outcome.value;
+        document.getElementById('zerarFinalLabel').textContent = outcome.label;
+        document.getElementById('zerarFinalValue').textContent = outcome.value;
       }
 
-      // Tab 2: Bater Meta
+      // Tab 1 - Mode: Bater Meta
       function calculateMeta() {
         const metaUSD = parseDecimal(document.getElementById('metaInput').value);
         const cotacao = Number(state.rate.value);
         const card = getActiveCard();
         const machine = getActiveMachine();
-        const folga = Number(state.prefs.folgaMeta);
-        const folgaSafe = Number.isFinite(folga) && folga >= 0 ? folga : 1.5;
+        const folgaRaw = Number(state.prefs.folgaMeta);
+        const folga = Number.isFinite(folgaRaw) && folgaRaw >= 0 ? folgaRaw : 1.5;
         const fx = Number(card.fx) || 0;
         const iof = Number(card.iof) || 0;
         const cbPct = Number(card.cashbackPct) || 0;
         const simMaq = Boolean(state.prefs.simulateMaqMeta);
 
-        const refBrutoEl = document.getElementById('metaRefBruto');
-        const refDiaEl = document.getElementById('metaRefDiaUtil');
-        const refFdsEl = document.getElementById('metaRefFimSemana');
+        const recCard = document.getElementById('metaRecCard');
+        const minPill = document.getElementById('metaMinBalancePill');
         const resultEl = document.getElementById('metaResultValue');
         const copyBtn = document.getElementById('copyMetaBtn');
-        const minBalEl = document.getElementById('metaMinBalanceUSD');
         const breakdownEl = document.getElementById('metaBreakdown');
         const block2 = document.getElementById('metaBlock2');
-        const maqNameTag = document.getElementById('metaMaqNameTag');
-        const maqLiqEl = document.getElementById('metaMaqLiquido');
-        const maqDiscEl = document.getElementById('metaMaqDiscount');
-        const cbPctTag = document.getElementById('metaCbPctTag');
-        const cbValEl = document.getElementById('metaCbValue');
-        const cbSubEl = document.getElementById('metaCbSub');
-        const finalLabelEl = document.getElementById('metaFinalLabel');
-        const finalValEl = document.getElementById('metaFinalValue');
+        const block3 = document.getElementById('metaBlock3');
 
         block2.classList.toggle('hidden', !simMaq);
-        cbPctTag.textContent = `${formatPct(cbPct)} no cartão`;
+        block3.classList.toggle('hidden', !(cbPct > 0));
 
         if (!Number.isFinite(metaUSD) || metaUSD <= 0 || !Number.isFinite(cotacao) || cotacao <= 0) {
           state.lastMetaBRL = null;
-          refBrutoEl.textContent = 'R$ 0,00';
-          refDiaEl.textContent = 'R$ 0,00';
-          refFdsEl.textContent = 'R$ 0,00';
+          recCard.classList.add('hidden');
+          minPill.classList.add('hidden');
           resultEl.textContent = 'R$ 0,00';
-          minBalEl.textContent = 'US$ 0,00';
           copyBtn.disabled = true;
           breakdownEl.innerHTML = '';
-          maqLiqEl.textContent = 'R$ 0,00';
-          maqDiscEl.textContent = 'Desconto da maquininha: R$ 0,00';
-          cbValEl.textContent = 'R$ 0,00';
-          cbSubEl.textContent = 'Equivalente a US$ 0,00';
-          finalLabelEl.textContent = 'Resultado / Custo líquido real';
-          finalValEl.textContent = 'R$ 0,00';
+          document.getElementById('metaMaqNameTag').textContent = `${machine.name} (${formatPct(machine.fee)})`;
+          document.getElementById('metaMaqLiquido').textContent = 'R$ 0,00';
+          document.getElementById('metaMaqTaxa').textContent = 'Taxa da maquininha: R$ 0,00';
+          document.getElementById('metaCbPctTag').textContent = `${formatPct(cbPct)} no cartão`;
+          document.getElementById('metaCbValue').textContent = 'R$ 0,00';
+          document.getElementById('metaCbSub').textContent = 'Equivalente a US$ 0,00';
+          document.getElementById('metaFinalLabel').textContent = 'Resultado líquido real';
+          document.getElementById('metaFinalValue').textContent = 'R$ 0,00';
           return;
         }
 
-        const brutoBRL = metaUSD * cotacao;
-        const diaUtilBRL = Math.ceil((metaUSD * cotacao * 1.015) * 100) / 100;
-        const fimSemanaBRL = Math.ceil((metaUSD * cotacao * 1.025) * 100) / 100;
-        refBrutoEl.textContent = formatBRL(brutoBRL);
-        refDiaEl.textContent = formatBRL(diaUtilBRL);
-        refFdsEl.textContent = formatBRL(fimSemanaBRL);
+        recCard.classList.remove('hidden');
+        minPill.classList.remove('hidden');
 
-        const valorMetaBRL = Math.ceil((metaUSD * cotacao * (1 + folgaSafe / 100)) * 100) / 100;
+        document.getElementById('metaRefBruto').textContent = formatBRL(metaUSD * cotacao);
+        document.getElementById('metaRefDiaUtil').textContent = formatBRL(Math.ceil((metaUSD * cotacao * 1.015) * 100) / 100);
+        document.getElementById('metaRefFimSemana').textContent = formatBRL(Math.ceil((metaUSD * cotacao * 1.025) * 100) / 100);
+
+        const valorMetaBRL = Math.ceil((metaUSD * cotacao * (1 + folga / 100)) * 100) / 100;
         state.lastMetaBRL = valorMetaBRL;
 
         const baseUSD = valorMetaBRL / cotacao;
@@ -2757,15 +2939,15 @@
         const iofUSD = baseUSD * (iof / 100);
         const debitoCartaoUSD = baseUSD * (1 + fx / 100 + iof / 100);
         const debitoCartaoBRL = debitoCartaoUSD * cotacao;
-        const saldoMinUSD = Math.ceil((metaUSD * (1 + folgaSafe / 100) * (1 + fx / 100 + iof / 100)) * 100) / 100;
+        const saldoMinUSD = Math.ceil((metaUSD * (1 + folga / 100) * (1 + fx / 100 + iof / 100)) * 100) / 100;
 
         resultEl.textContent = formatBRL(valorMetaBRL);
         copyBtn.disabled = valorMetaBRL <= 0;
-        minBalEl.textContent = formatUSD(saldoMinUSD);
+        document.getElementById('metaMinBalanceUSD').textContent = formatUSD(saldoMinUSD);
 
         breakdownEl.innerHTML = `
           <div class="breakdown-row"><span>Compra base na maquininha</span><span class="val">${formatUSD(baseUSD)}</span></div>
-          <div class="breakdown-row"><span>Margem aplicada (${formatPct(folgaSafe)})</span><span class="val">+ ${formatUSD(Math.max(0, baseUSD - metaUSD))}</span></div>
+          <div class="breakdown-row"><span>Margem aplicada (${formatPct(folga)})</span><span class="val">+ ${formatUSD(Math.max(0, baseUSD - metaUSD))}</span></div>
           <div class="breakdown-row"><span>Spread / FX (${formatPct(fx)})</span><span class="val">${formatUSD(fxUSD)}</span></div>
           <div class="breakdown-row"><span>IOF (${formatPct(iof)})</span><span class="val">${formatUSD(iofUSD)}</span></div>
           <div class="breakdown-row total"><span>Total debitado no cartão</span><span class="val">${formatUSD(debitoCartaoUSD)}</span></div>
@@ -2773,90 +2955,104 @@
 
         const taxaBRL = valorMetaBRL * ((Number(machine.fee) || 0) / 100);
         const retornoLiquidoBRL = valorMetaBRL - taxaBRL;
-        maqNameTag.textContent = `${machine.name} (${formatPct(machine.fee)})`;
-        maqLiqEl.textContent = formatBRL(retornoLiquidoBRL);
-        maqDiscEl.textContent = `Desconto da maquininha: - ${formatBRL(taxaBRL)}`;
+        document.getElementById('metaMaqNameTag').textContent = `${machine.name} (${formatPct(machine.fee)})`;
+        document.getElementById('metaMaqLiquido').textContent = formatBRL(retornoLiquidoBRL);
+        document.getElementById('metaMaqTaxa').textContent = `Taxa da maquininha: ${formatBRL(taxaBRL)}`;
 
         const cbBRL = valorMetaBRL * (cbPct / 100);
         const cbUSD = cbBRL / cotacao;
-        cbValEl.textContent = formatBRL(cbBRL);
-        cbSubEl.textContent = `Equivalente a ${formatUSD(cbUSD)} de volta (${formatPct(cbPct)} de cashback)`;
+        document.getElementById('metaCbPctTag').textContent = `${formatPct(cbPct)} no cartão`;
+        document.getElementById('metaCbValue').textContent = formatBRL(cbBRL);
+        document.getElementById('metaCbSub').textContent = `Equivalente a ${formatUSD(cbUSD)} de volta`;
 
         const netCostBRL = simMaq
           ? debitoCartaoBRL - retornoLiquidoBRL - cbBRL
           : debitoCartaoBRL - valorMetaBRL - cbBRL;
         const outcome = formatNetOutcome(netCostBRL, cotacao);
-        finalLabelEl.textContent = outcome.label;
-        finalValEl.textContent = outcome.value;
+        document.getElementById('metaFinalLabel').textContent = outcome.label;
+        document.getElementById('metaFinalValue').textContent = outcome.value;
       }
 
-      // Tab 3: Cashback % (Quanto Volta offline BRL)
-      function calculateCashbackTab() {
+      // Tab 2: Cashback (Quanto Volta limpo)
+      function calculateCashback() {
+        const curr = state.prefs.cbCurrency === 'USD' ? 'USD' : 'BRL';
+        const fmt = curr === 'USD' ? formatUSD : formatBRL;
+        const otherFmt = curr === 'USD' ? formatBRL : formatUSD;
+        const cotacao = Number(state.rate.value) || 5.80;
+
+        document.querySelectorAll('[data-cb-currency]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.cbCurrency === curr);
+        });
+        document.getElementById('cbCurrencyPrefix').textContent = curr === 'USD' ? '$' : 'R$';
+        document.getElementById('cbCurrencyBadge').textContent = curr;
+        document.getElementById('cbCapCurrLabel').textContent = curr === 'USD' ? 'US$' : 'R$';
+        document.getElementById('cbCapPrefix').textContent = curr === 'USD' ? '$' : 'R$';
+
         const amount = parseDecimal(document.getElementById('cbAmountInput').value);
         const pct = parseDecimal(document.getElementById('cbPctInput').value);
         const capRaw = document.getElementById('cbCapInput').value.trim();
         const cap = capRaw ? parseDecimal(capRaw) : NaN;
 
         const backEl = document.getElementById('cbBackValue');
+        const equivEl = document.getElementById('cbBackEquiv');
+        const capBadge = document.getElementById('cbCapBadge');
         const netEl = document.getElementById('cbNetValue');
-        const capNote = document.getElementById('cbCapNote');
+        const summaryEl = document.getElementById('cbSummaryLine');
+        const copyBtn = document.getElementById('copyCbBtn');
+        const saveBtn = document.getElementById('saveCbBtn');
 
-        if (!Number.isFinite(amount) || amount <= 0 || !Number.isFinite(pct) || pct < 0) {
-          state.lastCbBackBRL = null;
-          backEl.textContent = 'R$ 0,00';
-          netEl.textContent = 'R$ 0,00';
-          capNote.textContent = '';
-        } else {
-          let back = amount * (pct / 100);
-          let capped = false;
-          if (Number.isFinite(cap) && cap > 0 && back > cap) {
-            back = cap;
-            capped = true;
-          }
-          const net = Math.max(0, amount - back);
-          state.lastCbBackBRL = back;
-          backEl.textContent = formatBRL(back);
-          netEl.textContent = formatBRL(net);
-          capNote.textContent = capped
-            ? `Limitado pelo teto máximo de ${formatBRL(cap)}.`
-            : `Cashback efetivo de ${formatPct(pct)} sobre ${formatBRL(amount)}.`;
+        if (!Number.isFinite(amount) || amount <= 0 || !Number.isFinite(pct) || pct <= 0) {
+          state.lastCbBack = null;
+          state.lastCbRecord = null;
+          backEl.textContent = fmt(0);
+          equivEl.textContent = `≈ ${otherFmt(0)}`;
+          capBadge.classList.add('hidden');
+          netEl.textContent = fmt(Number.isFinite(amount) && amount > 0 ? amount : 0);
+          copyBtn.disabled = true;
+          saveBtn.disabled = true;
+          summaryEl.textContent = 'Digite o valor da compra e escolha a porcentagem para ver quanto volta.';
+          return;
         }
 
-        // Desconto / Acréscimo (%)
-        const base = parseDecimal(document.getElementById('pctBaseInput').value);
-        const rate = parseDecimal(document.getElementById('pctRateInput').value);
-        const mode = state.prefs.pctMode === 'markup' ? 'markup' : 'discount';
-        const deltaLabel = document.getElementById('pctDeltaLabel');
-        const deltaEl = document.getElementById('pctDeltaValue');
-        const finalEl = document.getElementById('pctFinalValue');
-
-        document.getElementById('modeDiscountBtn').classList.toggle('active', mode === 'discount');
-        document.getElementById('modeMarkupBtn').classList.toggle('active', mode === 'markup');
-        deltaLabel.textContent = mode === 'markup' ? 'Quanto aumenta' : 'Quanto economiza';
-
-        if (!Number.isFinite(base) || base <= 0 || !Number.isFinite(rate) || rate < 0) {
-          state.lastPctFinalBRL = null;
-          deltaEl.textContent = 'R$ 0,00';
-          finalEl.textContent = 'R$ 0,00';
-        } else {
-          const delta = base * (rate / 100);
-          const final = mode === 'markup' ? base + delta : Math.max(0, base - delta);
-          state.lastPctFinalBRL = final;
-          deltaEl.textContent = (mode === 'markup' ? '+ ' : '- ') + formatBRL(delta);
-          finalEl.textContent = formatBRL(final);
+        let back = amount * (pct / 100);
+        let capped = false;
+        if (Number.isFinite(cap) && cap > 0 && back > cap) {
+          back = cap;
+          capped = true;
         }
+        const net = Math.max(0, amount - back);
+        const equiv = curr === 'USD' ? back * cotacao : back / cotacao;
+
+        state.lastCbBack = { amount: back, currency: curr };
+        state.lastCbRecord = {
+          pctLabel: formatPct(pct),
+          amountLabel: fmt(amount),
+          backLabel: fmt(back),
+          netLabel: fmt(net),
+          equivLabel: `≈ ${otherFmt(equiv)}`,
+          capped,
+          timeLabel: formatTimeHHMM(Date.now())
+        };
+
+        backEl.textContent = fmt(back);
+        equivEl.textContent = `≈ ${otherFmt(equiv)}`;
+        capBadge.classList.toggle('hidden', !capped);
+        netEl.textContent = fmt(net);
+        copyBtn.disabled = false;
+        saveBtn.disabled = false;
+        summaryEl.innerHTML = `<strong>${formatPct(pct)}</strong> de <strong>${fmt(amount)}</strong> = <strong>${fmt(back)}</strong> de volta. Na prática, a compra sai por <strong>${fmt(net)}</strong>.`;
       }
 
       function recalculateAll() {
         renderQuickChips();
         calculateZerar();
         calculateMeta();
-        calculateCashbackTab();
+        calculateCashback();
       }
 
-      // Tabs
+      // Tabs & Card sub-mode
       function switchTab(tabName) {
-        if (!['zerar', 'meta', 'cashback', 'cartoes'].includes(tabName)) tabName = 'zerar';
+        if (!['cartao', 'cashback', 'cartoes'].includes(tabName)) tabName = 'cartao';
         state.prefs.activeTab = tabName;
         saveJSON(STORAGE_KEYS.prefs, state.prefs);
 
@@ -2870,10 +3066,21 @@
         });
       }
 
+      function switchCardMode(mode) {
+        if (!['zerar', 'meta'].includes(mode)) mode = 'zerar';
+        state.prefs.cardMode = mode;
+        saveJSON(STORAGE_KEYS.prefs, state.prefs);
+
+        document.getElementById('mode-zerar').classList.toggle('active', mode === 'zerar');
+        document.getElementById('mode-meta').classList.toggle('active', mode === 'meta');
+        document.getElementById('modeZerarBtn').classList.toggle('active', mode === 'zerar');
+        document.getElementById('modeMetaBtn').classList.toggle('active', mode === 'meta');
+        document.getElementById('modeZerarBtn').setAttribute('aria-selected', String(mode === 'zerar'));
+        document.getElementById('modeMetaBtn').setAttribute('aria-selected', String(mode === 'meta'));
+      }
+
       // Clipboard helper
-      async function copyValueBRL(amount) {
-        if (!Number.isFinite(amount) || amount < 0) return;
-        const text = amount.toFixed(2).replace('.', ',');
+      async function copyText(text, toastMsg) {
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(text);
@@ -2887,13 +3094,20 @@
             document.execCommand('copy');
             tmp.remove();
           }
-          showToast(`Copiado: R$ ${text}`);
+          showToast(toastMsg || `Copiado: ${text}`);
         } catch {
-          showToast(`Valor: R$ ${text}`);
+          showToast(toastMsg || `Valor: ${text}`);
         }
       }
 
-      // Dialog light-dismiss fallback for browsers without closedby (Safari)
+      function copyFormattedAmount(amount, currency = 'BRL') {
+        if (!Number.isFinite(amount) || amount < 0) return;
+        const text = amount.toFixed(2).replace('.', ',');
+        const prefix = currency === 'USD' ? 'US$' : 'R$';
+        copyText(text, `Copiado: ${prefix} ${text}`);
+      }
+
+      // Safari fallback for closedby="any"
       function installClosedByFallback() {
         if ('closedBy' in HTMLDialogElement.prototype) return;
         const outside = (e, dialog) => {
@@ -2907,22 +3121,22 @@
         });
       }
 
-      // Theme buttons
+      // Wire Theme controls
       document.getElementById('themeCycleBtn').addEventListener('click', () => {
         const next = THEME_META[state.prefs.theme]?.next || 'dark';
         applyTheme(next);
         showToast(`Tema: ${THEME_META[next].label}`);
       });
-
       document.querySelectorAll('[data-theme-select]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          applyTheme(btn.dataset.themeSelect);
-        });
+        btn.addEventListener('click', () => applyTheme(btn.dataset.themeSelect));
       });
 
-      // Dialog actions
+      // Wire Dialogs
       const rateDialog = document.getElementById('rateDialog');
       const cardDialog = document.getElementById('cardDialog');
+      const importDialog = document.getElementById('importDialog');
+      const machineDialog = document.getElementById('machineDialog');
+      const historyDialog = document.getElementById('historyDialog');
       const confirmDialog = document.getElementById('confirmDialog');
 
       document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
@@ -2960,11 +3174,12 @@
         showToast(`Cotação manual: R$ ${formatRate(val)}`);
       });
 
+      // Card add/edit
       function openCardModal(card = null) {
         document.getElementById('cardDialogTitle').textContent = card ? 'Editar cartão' : 'Novo cartão';
         document.getElementById('cardIdInput').value = card ? card.id : '';
         document.getElementById('cardNameInput').value = card ? card.name : '';
-        document.getElementById('cardBrandInput').value = card ? card.brand : 'Visa';
+        document.getElementById('cardBrandInput').value = card ? (card.brand || '') : '';
         document.getElementById('cardFxInput').value = card ? String(card.fx).replace('.', ',') : '0';
         document.getElementById('cardIofInput').value = card ? String(card.iof).replace('.', ',') : '0';
         document.getElementById('cardCbInput').value = card ? String(card.cashbackPct ?? 0).replace('.', ',') : '0';
@@ -2986,22 +3201,10 @@
         const cashbackPct = parseDecimal(document.getElementById('cardCbInput').value || '0');
         const notes = document.getElementById('cardNotesInput').value.trim();
 
-        if (!name) {
-          err.textContent = 'Informe um nome para o cartão.';
-          return;
-        }
-        if (!Number.isFinite(fx) || fx < 0 || fx > 50) {
-          err.textContent = 'FX/Spread deve estar entre 0% e 50%.';
-          return;
-        }
-        if (!Number.isFinite(iof) || iof < 0 || iof > 50) {
-          err.textContent = 'IOF deve estar entre 0% e 50%.';
-          return;
-        }
-        if (!Number.isFinite(cashbackPct) || cashbackPct < 0 || cashbackPct > 50) {
-          err.textContent = 'Cashback deve estar entre 0% e 50%.';
-          return;
-        }
+        if (!name) { err.textContent = 'Informe um nome para o cartão.'; return; }
+        if (!Number.isFinite(fx) || fx < 0 || fx > 50) { err.textContent = 'FX/Spread deve estar entre 0% e 50%.'; return; }
+        if (!Number.isFinite(iof) || iof < 0 || iof > 50) { err.textContent = 'IOF deve estar entre 0% e 50%.'; return; }
+        if (!Number.isFinite(cashbackPct) || cashbackPct < 0 || cashbackPct > 50) { err.textContent = 'Cashback deve estar entre 0% e 50%.'; return; }
 
         if (id) {
           const idx = state.cards.findIndex((c) => c.id === id);
@@ -3014,7 +3217,6 @@
           saveJSON(STORAGE_KEYS.prefs, state.prefs);
           showToast('Cartão salvo');
         }
-
         saveJSON(STORAGE_KEYS.cards, state.cards);
         cardDialog.close();
         renderCardSelectors();
@@ -3078,7 +3280,77 @@
         showToast('Cartões padrão restaurados');
       });
 
-      // Maquininhas editor
+      // Import via AI / File
+      const importJsonInput = document.getElementById('importJsonInput');
+      const importPreview = document.getElementById('importPreview');
+      const importError = document.getElementById('importDialogError');
+      const importSubmitBtn = document.getElementById('importSubmitBtn');
+
+      function updateImportPreview() {
+        const raw = importJsonInput.value;
+        if (!raw.trim()) {
+          state.pendingImportCards = [];
+          importPreview.classList.remove('show');
+          importPreview.textContent = '';
+          importError.textContent = '';
+          importSubmitBtn.disabled = true;
+          return;
+        }
+        const res = parseImportedCards(raw);
+        if (res.error) {
+          state.pendingImportCards = [];
+          importPreview.classList.remove('show');
+          importPreview.textContent = '';
+          importError.textContent = res.error;
+          importSubmitBtn.disabled = true;
+          return;
+        }
+        state.pendingImportCards = res.cards;
+        importError.textContent = '';
+        importPreview.textContent = `${res.cards.length} cartão(ões) pronto(s): ${res.cards.map((c) => `${c.name} (${formatPct(c.fx)} FX · ${formatPct(c.iof)} IOF · ${formatPct(c.cashbackPct)} CB)`).join('; ')}`;
+        importPreview.classList.add('show');
+        importSubmitBtn.disabled = false;
+      }
+
+      document.getElementById('openImportBtn').addEventListener('click', () => {
+        importJsonInput.value = '';
+        updateImportPreview();
+        importDialog.showModal();
+      });
+
+      document.getElementById('copyPromptBtn').addEventListener('click', () => {
+        copyText(AI_PROMPT, 'Prompt para IA copiado!');
+      });
+
+      importJsonInput.addEventListener('input', updateImportPreview);
+
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          importJsonInput.value = String(reader.result || '');
+          updateImportPreview();
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('importForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (state.pendingImportCards.length === 0) return;
+        state.cards.push(...state.pendingImportCards);
+        saveJSON(STORAGE_KEYS.cards, state.cards);
+        const count = state.pendingImportCards.length;
+        state.pendingImportCards = [];
+        importDialog.close();
+        renderCardSelectors();
+        renderCardsTab();
+        recalculateAll();
+        showToast(`${count} cartão(ões) importado(s)!`);
+      });
+
+      // Machines editor & custom machine
       document.getElementById('machinesEditList').addEventListener('input', (e) => {
         const input = e.target.closest('[data-machine-fee]');
         if (!input) return;
@@ -3092,8 +3364,54 @@
         recalculateAll();
       });
 
+      document.getElementById('machinesEditList').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-delete-machine]');
+        if (!delBtn) return;
+        const id = delBtn.dataset.deleteMachine;
+        state.machines = state.machines.filter((m) => m.id !== id);
+        if (!state.machines.some((m) => m.id === state.prefs.selectedMachineId)) {
+          state.prefs.selectedMachineId = state.machines[0].id;
+          saveJSON(STORAGE_KEYS.prefs, state.prefs);
+        }
+        saveJSON(STORAGE_KEYS.machines, state.machines);
+        renderMachinesEditor();
+        renderMachineSelectors();
+        recalculateAll();
+        showToast('Maquininha removida');
+      });
+
+      document.getElementById('newMachineBtn').addEventListener('click', () => {
+        document.getElementById('machineNameInput').value = '';
+        document.getElementById('machineFeeInput').value = '';
+        document.getElementById('machineDialogError').textContent = '';
+        machineDialog.showModal();
+      });
+
+      document.getElementById('machineForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const err = document.getElementById('machineDialogError');
+        const name = document.getElementById('machineNameInput').value.trim();
+        const fee = parseDecimal(document.getElementById('machineFeeInput').value);
+        if (!name) { err.textContent = 'Informe o nome da maquininha.'; return; }
+        if (!Number.isFinite(fee) || fee < 0 || fee > 50) { err.textContent = 'Informe uma taxa válida entre 0% e 50%.'; return; }
+        const id = `maq-${Date.now()}`;
+        state.machines.push({ id, name, fee, custom: true });
+        state.prefs.selectedMachineId = id;
+        saveJSON(STORAGE_KEYS.machines, state.machines);
+        saveJSON(STORAGE_KEYS.prefs, state.prefs);
+        machineDialog.close();
+        renderMachinesEditor();
+        renderMachineSelectors();
+        recalculateAll();
+        showToast(`Maquininha "${name}" salva`);
+      });
+
       document.getElementById('resetMaqBtn').addEventListener('click', () => {
         state.machines = structuredClone(DEFAULT_MACHINES);
+        if (!state.machines.some((m) => m.id === state.prefs.selectedMachineId)) {
+          state.prefs.selectedMachineId = state.machines[0].id;
+          saveJSON(STORAGE_KEYS.prefs, state.prefs);
+        }
         saveJSON(STORAGE_KEYS.machines, state.machines);
         renderMachinesEditor();
         renderMachineSelectors();
@@ -3101,9 +3419,33 @@
         showToast('Taxas padrão restauradas');
       });
 
-      // Navigation & input bindings
+      // Cashback history
+      document.getElementById('openHistoryBtn').addEventListener('click', () => {
+        renderHistory();
+        historyDialog.showModal();
+      });
+
+      document.getElementById('saveCbBtn').addEventListener('click', () => {
+        if (!state.lastCbRecord) return;
+        state.history.unshift(state.lastCbRecord);
+        state.history = state.history.slice(0, 30);
+        saveJSON(STORAGE_KEYS.history, state.history);
+        showToast('Salvo no histórico!');
+      });
+
+      document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+        state.history = [];
+        saveJSON(STORAGE_KEYS.history, state.history);
+        renderHistory();
+        showToast('Histórico limpo');
+      });
+
+      // Navigation & input wiring
       document.querySelectorAll('.nav-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-card-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => switchCardMode(btn.dataset.cardMode));
       });
 
       const saldoInput = document.getElementById('saldoInput');
@@ -3111,75 +3453,37 @@
       const cbAmountInput = document.getElementById('cbAmountInput');
       const cbPctInput = document.getElementById('cbPctInput');
       const cbCapInput = document.getElementById('cbCapInput');
-      const pctBaseInput = document.getElementById('pctBaseInput');
-      const pctRateInput = document.getElementById('pctRateInput');
       const metaCustomFolgaInput = document.getElementById('metaCustomFolgaInput');
 
-      saldoInput.value = state.prefs.saldoUSD;
-      metaInput.value = state.prefs.metaUSD;
-      cbAmountInput.value = state.prefs.cbAmount;
-      cbPctInput.value = state.prefs.cbPct;
-      cbCapInput.value = state.prefs.cbCap;
-      pctBaseInput.value = state.prefs.pctBase;
-      pctRateInput.value = state.prefs.pctRate;
+      saldoInput.addEventListener('input', recalculateAll);
+      metaInput.addEventListener('input', recalculateAll);
+      cbAmountInput.addEventListener('input', recalculateAll);
+      cbPctInput.addEventListener('input', recalculateAll);
+      cbCapInput.addEventListener('input', recalculateAll);
 
-      const bindPrefInput = (el, key) => {
-        el.addEventListener('input', () => {
-          state.prefs[key] = el.value;
-          saveJSON(STORAGE_KEYS.prefs, state.prefs);
-          recalculateAll();
-        });
-      };
-
-      bindPrefInput(saldoInput, 'saldoUSD');
-      bindPrefInput(metaInput, 'metaUSD');
-      bindPrefInput(cbAmountInput, 'cbAmount');
-      bindPrefInput(cbPctInput, 'cbPct');
-      bindPrefInput(cbCapInput, 'cbCap');
-      bindPrefInput(pctBaseInput, 'pctBase');
-      bindPrefInput(pctRateInput, 'pctRate');
+      document.getElementById('clearSaldoBtn').addEventListener('click', () => { saldoInput.value = ''; recalculateAll(); });
+      document.getElementById('clearMetaBtn').addEventListener('click', () => { metaInput.value = ''; recalculateAll(); });
+      document.getElementById('clearCbBtn').addEventListener('click', () => {
+        cbAmountInput.value = '';
+        cbPctInput.value = '';
+        cbCapInput.value = '';
+        recalculateAll();
+      });
 
       document.querySelectorAll('[data-saldo]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          saldoInput.value = btn.dataset.saldo;
-          state.prefs.saldoUSD = btn.dataset.saldo;
-          saveJSON(STORAGE_KEYS.prefs, state.prefs);
-          recalculateAll();
-        });
+        btn.addEventListener('click', () => { saldoInput.value = btn.dataset.saldo; recalculateAll(); });
       });
-
       document.querySelectorAll('[data-meta]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          metaInput.value = btn.dataset.meta;
-          state.prefs.metaUSD = btn.dataset.meta;
-          saveJSON(STORAGE_KEYS.prefs, state.prefs);
-          recalculateAll();
-        });
+        btn.addEventListener('click', () => { metaInput.value = btn.dataset.meta; recalculateAll(); });
       });
-
       document.querySelectorAll('[data-cb-pct]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          cbPctInput.value = btn.dataset.cbPct;
-          state.prefs.cbPct = btn.dataset.cbPct;
-          saveJSON(STORAGE_KEYS.prefs, state.prefs);
-          recalculateAll();
-        });
+        btn.addEventListener('click', () => { cbPctInput.value = btn.dataset.cbPct; recalculateAll(); });
       });
-
-      document.querySelectorAll('[data-disc-pct]').forEach((btn) => {
+      document.querySelectorAll('[data-cb-currency]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          pctRateInput.value = btn.dataset.discPct;
-          state.prefs.pctRate = btn.dataset.discPct;
+          state.prefs.cbCurrency = btn.dataset.cbCurrency;
           saveJSON(STORAGE_KEYS.prefs, state.prefs);
-          recalculateAll();
-        });
-      });
-
-      document.querySelectorAll('[data-pct-mode]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.prefs.pctMode = btn.dataset.pctMode;
-          saveJSON(STORAGE_KEYS.prefs, state.prefs);
-          calculateCashbackTab();
+          calculateCashback();
         });
       });
 
@@ -3188,19 +3492,17 @@
           state.prefs.folgaZerar = Number(btn.dataset.folgaZerar);
           saveJSON(STORAGE_KEYS.prefs, state.prefs);
           renderMarginButtons();
-          recalculateAll();
+          calculateZerar();
         });
       });
-
       document.querySelectorAll('[data-folga-meta]').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.prefs.folgaMeta = Number(btn.dataset.folgaMeta);
           saveJSON(STORAGE_KEYS.prefs, state.prefs);
           renderMarginButtons();
-          recalculateAll();
+          calculateMeta();
         });
       });
-
       metaCustomFolgaInput.addEventListener('input', () => {
         const val = parseDecimal(metaCustomFolgaInput.value);
         if (!Number.isFinite(val) || val < 0 || val > 50) return;
@@ -3219,7 +3521,6 @@
           recalculateAll();
         });
       }
-
       for (const id of ['maqSelectZerar', 'maqSelectMeta']) {
         document.getElementById(id).addEventListener('change', (e) => {
           state.prefs.selectedMachineId = e.target.value;
@@ -3245,7 +3546,6 @@
         saveJSON(STORAGE_KEYS.prefs, state.prefs);
         calculateZerar();
       });
-
       toggleMaqMeta.addEventListener('change', () => {
         state.prefs.simulateMaqMeta = toggleMaqMeta.checked;
         maqPanelMeta.classList.toggle('open', toggleMaqMeta.checked);
@@ -3253,10 +3553,11 @@
         calculateMeta();
       });
 
-      document.getElementById('copyZerarBtn').addEventListener('click', () => copyValueBRL(state.lastZerarBRL));
-      document.getElementById('copyMetaBtn').addEventListener('click', () => copyValueBRL(state.lastMetaBRL));
-      document.getElementById('copyCbBackBtn').addEventListener('click', () => copyValueBRL(state.lastCbBackBRL));
-      document.getElementById('copyPctFinalBtn').addEventListener('click', () => copyValueBRL(state.lastPctFinalBRL));
+      document.getElementById('copyZerarBtn').addEventListener('click', () => copyFormattedAmount(state.lastZerarBRL, 'BRL'));
+      document.getElementById('copyMetaBtn').addEventListener('click', () => copyFormattedAmount(state.lastMetaBRL, 'BRL'));
+      document.getElementById('copyCbBtn').addEventListener('click', () => {
+        if (state.lastCbBack) copyFormattedAmount(state.lastCbBack.amount, state.lastCbBack.currency);
+      });
 
       window.addEventListener('online', () => {
         renderRateStrip();
@@ -3284,14 +3585,13 @@
         showToast('Passo Certo instalado!');
       });
 
-      // Register Service Worker
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
         });
       }
 
-      // Init
+      // Init (all value inputs start empty with placeholder 0,00)
       installClosedByFallback();
       applyTheme(state.prefs.theme, { save: false });
       renderCardSelectors();
@@ -3299,7 +3599,8 @@
       renderMarginButtons();
       renderCardsTab();
       renderMachinesEditor();
-      switchTab(state.prefs.activeTab || 'zerar');
+      switchCardMode(state.prefs.cardMode || 'zerar');
+      switchTab(state.prefs.activeTab || 'cartao');
       renderRateStrip();
       recalculateAll();
       fetchLiveRate();
