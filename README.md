@@ -1,15 +1,15 @@
 # Passo Certo
 
-Calculadora mobile-first (PWA instalável e offline) de gasto em **Real (R$)** para cartões em dólar/cripto, cashback e maquininhas no Brasil, com cotação USD → BRL ao vivo e fusão limpa da calculadora de **Cashback** do Quanto Volta.
+Calculadora mobile-first (PWA instalável e offline) de gasto em **Real (R$)** para cartões em dólar/cripto, conversor de moedas estilo Wise, cashback e maquininhas no Brasil.
 
 ## Funcionalidades
 
-- **Cotação USD → BRL ao vivo**: `open.er-api.com` como fonte principal (fallback para `economia.awesomeapi.com.br`), cache offline em `localStorage` e edição manual pelo lápis.
-- **3 abas enxutas na barra inferior**:
-  1. **Cartão** (`Zerar Saldo` | `Bater Meta`): campos iniciam vazios (`0,00`), resultado em até 3 blocos claros (**Passe no cartão**, **Cai líquido na conta** e **Volta de cashback / Resultado líquido real**) e recomendação contextual de margem no modo **Bater Meta** (bruto, Dia útil `+1,5%`, Fim de semana `+2,5%` e saldo mínimo necessário em USD).
-  2. **Cashback**: calculadora estilo Quanto Volta em **R$ ou US$** com equivalência automática pela cotação ao vivo, grade `2×4` (`1%` a `100%`), campo `Outra %`, teto máximo recolhido por padrão e **Histórico** local.
-  3. **Cartões**: perfis com **Cashback (%)** e **Bandeira opcional**, **Importação via IA / Arquivo** (prompt pronto + colar JSON + `.json`/`.txt`), **7 maquininhas editáveis** (`Mercado Pago`, `Ton`, `PagSeguro / PagBank`, `InfinitePay`, `SumUp`, `Inter Pag` e `Stone`) + **`+ Nova maquininha`** e temas **Escuro / Claro / Sépia**.
-- **Temas visuais**: alternância rápida no cabeçalho e na aba **Cartões** com atualização dinâmica de `theme-color`.
+- **Cotação ao vivo (160+ moedas)**: `open.er-api.com` como fonte principal (com mapa completo `data.rates` salvo em `localStorage` para uso offline e conversão cruzada via USD), fallback para `economia.awesomeapi.com.br` e edição manual pelo lápis.
+- **4 abas enxutas na barra inferior**:
+  1. **Cartão** (`Zerar Saldo` | `Bater Meta`): campos iniciam vazios (`0,00`), Bloco 1 (**Passe no cartão**) + Bloco 2 (**Cai líquido na sua conta** quando a maquininha está ligada) e recomendação contextual de margem no modo **Bater Meta** (bruto, Dia útil `+1,5%`, Fim de semana `+2,5%` e saldo mínimo necessário em USD).
+  2. **Converter**: conversor bidirecional estilo Wise (sem anúncios nem comparativos externos), inversão rápida (`⇅`), seletor pesquisável de moedas com populares e lista **A–Z** em português (`Intl.DisplayNames`), **Copiar** / **Limpar** e **Pares favoritos** salvos em `localStorage`.
+  3. **Cashback**: calculadora estilo Quanto Volta em **R$ ou US$** com equivalência automática pela cotação ao vivo, grade `2×4` (`1%` a `100%`), campo `Outra %`, teto máximo recolhido por padrão e **Histórico** local.
+  4. **Ajustes**: temas **Escuro / Claro / Sépia**, perfis de cartão com **Cashback (%)** e **Bandeira opcional**, **Importação via IA / Arquivo**, **7 maquininhas editáveis** (`Mercado Pago`, `Ton`, `PagSeguro / PagBank`, `InfinitePay`, `SumUp`, `Inter Pag` e `Stone`) e **`+ Nova maquininha`**.
 
 ## Publicação
 

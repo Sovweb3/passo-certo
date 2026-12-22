@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'passo-certo-shell-v6';
+const SHELL_CACHE = 'passo-certo-shell-v7';
 const RATE_CACHE = 'passo-certo-rates-v1';
 
 const APP_SHELL = [

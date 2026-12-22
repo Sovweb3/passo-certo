@@ -1377,7 +1377,7 @@
 
     .import-preview.show { display: block; }
 
-    /* Bottom Navigation (3 clean tabs) */
+    /* Bottom Navigation (4 clean tabs) */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -1390,15 +1390,15 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
-      padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     }
 
     .bottom-nav-inner {
       width: 100%;
       max-width: 480px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
     }
 
     .nav-btn {
@@ -1413,7 +1413,7 @@
       justify-content: center;
       gap: 3px;
       padding: 4px 2px;
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       font-weight: 700;
       white-space: nowrap;
       transition: background 0.15s ease, color 0.15s ease;
@@ -1425,6 +1425,331 @@
     }
 
     .nav-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+    /* Converter Tab (Wise-style) */
+    .fav-star-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .fav-star-btn:hover { background: var(--surface-2); color: var(--text); }
+    .fav-star-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .converter-stack {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .conv-field {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease;
+    }
+
+    .conv-field:focus-within { border-color: var(--accent); }
+
+    .conv-field-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .conv-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .currency-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 11px 0 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .currency-pill:hover {
+      background: var(--surface-3);
+      border-color: var(--accent-border);
+    }
+
+    .currency-flag {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .conv-input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      text-align: right;
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      outline: none;
+      padding: 2px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .conv-input::placeholder {
+      color: var(--text-subtle);
+      opacity: 0.65;
+    }
+
+    .swap-wrap {
+      display: flex;
+      justify-content: center;
+      margin: -22px 0;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .swap-btn {
+      pointer-events: auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 3px solid var(--surface);
+      background: var(--accent);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease, background 0.15s ease;
+    }
+
+    .swap-btn:hover { background: var(--accent-hover); }
+    .swap-btn:active { transform: rotate(180deg) scale(0.95); }
+
+    .conv-rate-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .conv-rate-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 0;
+      flex: 1 1 170px;
+    }
+
+    .conv-rate-text strong { color: var(--text); }
+
+    .conv-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .conv-mini-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .conv-mini-btn.primary {
+      background: var(--accent-dim);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .conv-mini-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Favorite pairs */
+    .fav-pairs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fav-pair-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px 6px 4px 10px;
+      min-height: 48px;
+    }
+
+    .fav-pair-load {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      padding: 6px 4px;
+      min-height: 40px;
+    }
+
+    .fav-pair-codes {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .fav-pair-rate {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .fav-pair-del {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .fav-pair-del:hover { background: var(--danger-dim); color: var(--danger); }
+
+    .fav-empty {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Currency picker dialog */
+    .curr-picker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 52dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+    }
+
+    .curr-group-title {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 6px 4px;
+    }
+
+    .curr-group-title:first-child { padding-top: 2px; }
+
+    .curr-option {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--text);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      transition: background 0.12s ease;
+    }
+
+    .curr-option:hover { background: var(--surface-2); }
+    .curr-option.selected {
+      background: var(--accent-dim);
+      border-color: var(--accent-border);
+    }
+
+    .curr-opt-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .curr-opt-code {
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .curr-opt-name {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .curr-opt-rate {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
 
     /* Native Dialog */
     dialog {
@@ -1591,7 +1916,7 @@
         </div>
         <div>
           <div class="brand-name">Passo Certo</div>
-          <div class="brand-sub">USD/BRL · Cashback · Maquininhas</div>
+          <div class="brand-sub">Câmbio · Cashback · Maquininhas</div>
         </div>
       </div>
       <div class="topbar-actions">
@@ -1887,7 +2212,69 @@
         </div>
       </section>
 
-      <!-- ABA 2: CASHBACK (Quanto Volta limpo) -->
+      <!-- ABA 2: CONVERTER (estilo Wise, limpo e compacto) -->
+      <section id="tab-converter" class="tab-panel" role="tabpanel" aria-labelledby="nav-converter">
+        <div class="page-head">
+          <div>
+            <h1>Converter</h1>
+            <p>Câmbio comercial em tempo real (160+ moedas)</p>
+          </div>
+          <button type="button" class="fav-star-btn" id="convFavBtn" aria-label="Favoritar par de moedas" title="Favoritar par">☆</button>
+        </div>
+
+        <div class="card">
+          <div class="converter-stack">
+            <div class="conv-field">
+              <label for="convFromInput" class="conv-field-label">De</label>
+              <div class="conv-row">
+                <button type="button" class="currency-pill" id="convFromBtn" aria-label="Selecionar moeda de origem">
+                  <span class="currency-flag" id="convFromFlag" aria-hidden="true">🇺🇸</span>
+                  <span id="convFromCode">USD</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <input id="convFromInput" class="conv-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="">
+              </div>
+            </div>
+
+            <div class="swap-wrap">
+              <button type="button" class="swap-btn" id="convSwapBtn" aria-label="Inverter moedas" title="Inverter moedas">⇅</button>
+            </div>
+
+            <div class="conv-field">
+              <label for="convToInput" class="conv-field-label">Para</label>
+              <div class="conv-row">
+                <button type="button" class="currency-pill" id="convToBtn" aria-label="Selecionar moeda de destino">
+                  <span class="currency-flag" id="convToFlag" aria-hidden="true">🇧🇷</span>
+                  <span id="convToCode">BRL</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <input id="convToInput" class="conv-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="">
+              </div>
+            </div>
+          </div>
+
+          <div class="conv-rate-bar">
+            <div class="conv-rate-text" id="convRateText">1 USD = 5,8000 BRL · taxa comercial</div>
+            <div class="conv-actions">
+              <button type="button" class="conv-mini-btn primary" id="convCopyBtn" disabled>Copiar</button>
+              <button type="button" class="conv-mini-btn" id="convClearBtn">Limpar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <h2 class="section-title">Pares favoritos</h2>
+          </div>
+          <div class="fav-pairs-list" id="favPairsList"></div>
+        </div>
+      </section>
+
+      <!-- ABA 3: CASHBACK (Quanto Volta limpo) -->
       <section id="tab-cashback" class="tab-panel" role="tabpanel" aria-labelledby="nav-cashback">
         <div class="page-head">
           <div>
@@ -1983,8 +2370,8 @@
         </div>
       </section>
 
-      <!-- ABA 3: CARTÕES, IMPORTAÇÃO IA/ARQUIVO, MAQUININHAS E TEMAS -->
-      <section id="tab-cartoes" class="tab-panel" role="tabpanel" aria-labelledby="nav-cartoes">
+      <!-- ABA 4: AJUSTES (Temas, Perfis de Cartão, Importação IA/Arquivo e Maquininhas) -->
+      <section id="tab-ajustes" class="tab-panel" role="tabpanel" aria-labelledby="nav-ajustes">
         <div class="card">
           <div class="card-header">
             <h2 class="section-title">Tema visual</h2>
@@ -2027,33 +2414,40 @@
     </main>
   </div>
 
-  <!-- Fixed Bottom Navigation (3 clean tabs) -->
+  <!-- Fixed Bottom Navigation (4 clean tabs) -->
   <nav class="bottom-nav" aria-label="Navegação principal">
     <div class="bottom-nav-inner" role="tablist">
       <button type="button" class="nav-btn active" id="nav-cartao" role="tab" aria-selected="true" aria-controls="tab-cartao" data-tab="cartao">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
           <path d="M2 10h20"></path>
           <path d="M7 15h4"></path>
         </svg>
         Cartão
       </button>
+      <button type="button" class="nav-btn" id="nav-converter" role="tab" aria-selected="false" aria-controls="tab-converter" data-tab="converter">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="17 2 21 6 17 10"></polyline>
+          <path d="M3 6h18"></path>
+          <polyline points="7 22 3 18 7 14"></polyline>
+          <path d="M21 18H3"></path>
+        </svg>
+        Converter
+      </button>
       <button type="button" class="nav-btn" id="nav-cashback" role="tab" aria-selected="false" aria-controls="tab-cashback" data-tab="cashback">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9"></circle>
           <path d="M14.8 9.2a3 3 0 0 0-5.1 1.3c-.4 1.6.9 2.3 2.3 2.6 1.5.3 2.7 1 2.3 2.6a3 3 0 0 1-5.1 1.2"></path>
           <line x1="12" y1="6.5" x2="12" y2="17.5"></line>
         </svg>
         Cashback
       </button>
-      <button type="button" class="nav-btn" id="nav-cartoes" role="tab" aria-selected="false" aria-controls="tab-cartoes" data-tab="cartoes">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <line x1="4" y1="17" x2="20" y2="17"></line>
-          <circle cx="9" cy="7" r="2.5" fill="var(--bg)"></circle>
-          <circle cx="15" cy="17" r="2.5" fill="var(--bg)"></circle>
+      <button type="button" class="nav-btn" id="nav-ajustes" role="tab" aria-selected="false" aria-controls="tab-ajustes" data-tab="ajustes">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
-        Cartões
+        Ajustes
       </button>
     </div>
   </nav>
@@ -2220,6 +2614,25 @@
     </div>
   </dialog>
 
+  <!-- Dialog: Currency Picker -->
+  <dialog id="currencyDialog" closedby="any" aria-labelledby="currencyDialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h1 id="currencyDialogTitle">Selecionar moeda</h1>
+        <button type="button" class="icon-btn" data-close-dialog="currencyDialog" aria-label="Fechar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="form-group">
+        <input id="currencySearchInput" class="text-input" type="search" autocomplete="off" placeholder="Buscar código ou nome (ex.: USD, Euro, Rupia)" autofocus>
+      </div>
+      <div class="curr-picker-list" id="currencyPickerList"></div>
+    </div>
+  </dialog>
+
   <!-- Dialog: Delete Confirmation -->
   <dialog id="confirmDialog" aria-labelledby="confirmDialogTitle">
     <form class="dialog-body" method="dialog">
@@ -2242,11 +2655,42 @@
 
       const STORAGE_KEYS = {
         rate: 'passoCerto.rate.v1',
+        allRates: 'passoCerto.ratesMap.v1',
+        favPairs: 'passoCerto.favPairs.v1',
         cards: 'passoCerto.cards.v1',
         machines: 'passoCerto.machines.v1',
         history: 'passoCerto.cbHistory.v1',
         prefs: 'passoCerto.prefs.v1'
       };
+
+      const POPULAR_CURRENCIES = [
+        'USD', 'BRL', 'EUR', 'GBP', 'CAD', 'AUD', 'CHF',
+        'JPY', 'ARS', 'MXN', 'INR', 'IDR', 'CNY', 'AED'
+      ];
+
+      const CURRENCY_FLAGS = {
+        USD: '🇺🇸', BRL: '🇧🇷', EUR: '🇪🇺', GBP: '🇬🇧', CAD: '🇨🇦', AUD: '🇦🇺',
+        CHF: '🇨🇭', JPY: '🇯🇵', ARS: '🇦🇷', MXN: '🇲🇽', INR: '🇮🇳', IDR: '🇮🇩',
+        CNY: '🇨🇳', AED: '🇦🇪', CLP: '🇨🇱', COP: '🇨🇴', PEN: '🇵🇪', UYU: '🇺🇾',
+        PYG: '🇵🇾', BOB: '🇧🇴', NZD: '🇳🇿', SEK: '🇸🇪', NOK: '🇳🇴', DKK: '🇩🇰',
+        PLN: '🇵🇱', CZK: '🇨🇿', HUF: '🇭🇺', TRY: '🇹🇷', RUB: '🇷🇺', ZAR: '🇿🇦',
+        KRW: '🇰🇷', HKD: '🇭🇰', SGD: '🇸🇬', THB: '🇹🇭', MYR: '🇲🇾', PHP: '🇵🇭',
+        VND: '🇻🇳', TWD: '🇹🇼', ILS: '🇮🇱', SAR: '🇸🇦', QAR: '🇶🇦', KWD: '🇰🇼',
+        EGP: '🇪🇬', MAD: '🇲🇦', NGN: '🇳🇬', KES: '🇰🇪', PKR: '🇵🇰', BDT: '🇧🇩',
+        UAH: '🇺🇦', RON: '🇷🇴', BGN: '🇧🇬', HRK: '🇭🇷', ISK: '🇮🇸', CRC: '🇨🇷',
+        DOP: '🇩🇴', GTQ: '🇬🇹', PAB: '🇵🇦', VES: '🇻🇪', CNH: '🇨🇳', XOF: '🌍'
+      };
+
+      const DEFAULT_RATES_MAP = {
+        USD: 1, BRL: 5.80, EUR: 0.92, GBP: 0.79, CAD: 1.38, AUD: 1.54,
+        CHF: 0.88, JPY: 152, ARS: 1020, MXN: 20.1, INR: 84.5, IDR: 15900,
+        CNY: 7.24, AED: 3.6725
+      };
+
+      const currencyNameFmt = (() => {
+        try { return new Intl.DisplayNames(['pt-BR'], { type: 'currency' }); }
+        catch { return null; }
+      })();
 
       const AI_PROMPT = [
         'Leia o PDF, link oficial ou texto de termos do cartão que vou enviar e responda SOMENTE com um JSON válido (sem markdown, sem texto extra) no formato:',
@@ -2331,6 +2775,8 @@
         simulateMaqZerar: false,
         simulateMaqMeta: false,
         cbCurrency: 'BRL',
+        convFrom: 'USD',
+        convTo: 'BRL',
         migratedV5: true
       };
 
@@ -2449,7 +2895,8 @@
         // Map old tab names cleanly
         if (prefs.activeTab === 'zerar') { prefs.activeTab = 'cartao'; prefs.cardMode = 'zerar'; }
         if (prefs.activeTab === 'meta') { prefs.activeTab = 'cartao'; prefs.cardMode = 'meta'; }
-        if (!['cartao', 'cashback', 'cartoes'].includes(prefs.activeTab)) prefs.activeTab = 'cartao';
+        if (prefs.activeTab === 'cartoes') { prefs.activeTab = 'ajustes'; }
+        if (!['cartao', 'converter', 'cashback', 'ajustes'].includes(prefs.activeTab)) prefs.activeTab = 'cartao';
         if (!['zerar', 'meta'].includes(prefs.cardMode)) prefs.cardMode = 'zerar';
         if (!['BRL', 'USD'].includes(prefs.cbCurrency)) prefs.cbCurrency = 'BRL';
         if (!THEME_META[prefs.theme]) prefs.theme = 'dark';
@@ -2503,9 +2950,22 @@
 
         const storedHistory = loadJSON(STORAGE_KEYS.history, []);
         const history = Array.isArray(storedHistory) ? storedHistory : [];
+        const storedRate = loadJSON(STORAGE_KEYS.rate, { value: 5.80, updatedAt: null, source: 'offline', isManual: false });
+        const storedAllRates = loadJSON(STORAGE_KEYS.allRates, null);
+        const allRates = storedAllRates && typeof storedAllRates === 'object' && storedAllRates.USD
+          ? Object.assign({}, DEFAULT_RATES_MAP, storedAllRates)
+          : Object.assign({}, DEFAULT_RATES_MAP, { BRL: Number(storedRate.value) || 5.80 });
+        if (!allRates[prefs.convFrom]) prefs.convFrom = 'USD';
+        if (!allRates[prefs.convTo]) prefs.convTo = 'BRL';
+        const storedFavs = loadJSON(STORAGE_KEYS.favPairs, []);
+        const favPairs = Array.isArray(storedFavs)
+          ? storedFavs.filter((p) => p && typeof p.from === 'string' && typeof p.to === 'string')
+          : [];
 
         return {
-          rate: loadJSON(STORAGE_KEYS.rate, { value: 5.80, updatedAt: null, source: 'offline', isManual: false }),
+          rate: storedRate,
+          allRates,
+          favPairs,
           cards,
           machines,
           history,
@@ -2513,6 +2973,8 @@
           fetchingRate: false,
           pendingDeleteCardId: null,
           pendingImportCards: [],
+          pickingCurrencySide: 'from',
+          lastConvEdited: 'from',
           lastZerarBRL: null,
           lastMetaBRL: null,
           lastCbBack: null,
@@ -2580,6 +3042,17 @@
           if (Number.isFinite(brl) && brl > 0) {
             newRate = brl;
             source = 'ExchangeRate';
+            const cleanRates = {};
+            for (const [code, val] of Object.entries(data.rates || {})) {
+              const num = Number(val);
+              if (/^[A-Z]{3}$/.test(code) && Number.isFinite(num) && num > 0) {
+                cleanRates[code] = num;
+              }
+            }
+            if (cleanRates.USD) {
+              state.allRates = cleanRates;
+              saveJSON(STORAGE_KEYS.allRates, state.allRates);
+            }
           } else {
             throw new Error('Invalid ExchangeRate response');
           }
@@ -2590,6 +3063,8 @@
             if (Number.isFinite(ask) && ask > 0) {
               newRate = ask;
               source = 'AwesomeAPI';
+              state.allRates = Object.assign({}, state.allRates, { USD: 1, BRL: ask });
+              saveJSON(STORAGE_KEYS.allRates, state.allRates);
             }
           } catch {
             // Keep cached rate
@@ -2961,16 +3436,194 @@
         summaryEl.innerHTML = `<strong>${formatPct(pct)}</strong> de <strong>${fmt(amount)}</strong> = <strong>${fmt(back)}</strong> de volta. Na prática, a compra sai por <strong>${fmt(net)}</strong>.`;
       }
 
+      // Tab 2: Converter (cross-rate via USD using open.er-api.com full rates map)
+      function getCurrencyFlag(code) {
+        return CURRENCY_FLAGS[code] || '🌐';
+      }
+
+      function getCurrencyName(code) {
+        try {
+          const n = currencyNameFmt && currencyNameFmt.of(code);
+          return n ? n.charAt(0).toUpperCase() + n.slice(1) : code;
+        } catch {
+          return code;
+        }
+      }
+
+      function getCrossRate(from, to) {
+        if (from === to) return 1;
+        const rFrom = Number(state.allRates[from]);
+        const rTo = Number(state.allRates[to]);
+        if (!Number.isFinite(rFrom) || rFrom <= 0 || !Number.isFinite(rTo) || rTo <= 0) return NaN;
+        return rTo / rFrom;
+      }
+
+      function formatConvRate(r) {
+        if (!Number.isFinite(r) || r <= 0) return '—';
+        if (r >= 100) return r.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (r >= 1) return r.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+        return r.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 6 });
+      }
+
+      function formatConvAmount(val, code) {
+        if (!Number.isFinite(val)) return '';
+        const decimals = (code === 'JPY' || code === 'KRW' || code === 'IDR' || code === 'VND' || code === 'CLP' || code === 'PYG') ? 0 : 2;
+        const fixed = val.toFixed(decimals);
+        return decimals === 0 ? fixed : fixed.replace('.', ',');
+      }
+
+      function isFavPair(from, to) {
+        return state.favPairs.some((p) => p.from === from && p.to === to);
+      }
+
+      function renderConverterHeader() {
+        const from = state.prefs.convFrom || 'USD';
+        const to = state.prefs.convTo || 'BRL';
+        document.getElementById('convFromFlag').textContent = getCurrencyFlag(from);
+        document.getElementById('convFromCode').textContent = from;
+        document.getElementById('convToFlag').textContent = getCurrencyFlag(to);
+        document.getElementById('convToCode').textContent = to;
+
+        const fav = isFavPair(from, to);
+        const starBtn = document.getElementById('convFavBtn');
+        starBtn.textContent = fav ? '★' : '☆';
+        starBtn.classList.toggle('active', fav);
+        starBtn.setAttribute('aria-label', fav ? `Remover ${from}/${to} dos favoritos` : `Favoritar par ${from}/${to}`);
+
+        const r = getCrossRate(from, to);
+        const rateEl = document.getElementById('convRateText');
+        rateEl.innerHTML = Number.isFinite(r)
+          ? `<strong>1 ${escapeHtml(from)} = ${escapeHtml(formatConvRate(r))} ${escapeHtml(to)}</strong> · taxa comercial`
+          : 'Taxa indisponível offline para este par';
+      }
+
+      function updateConverterValues(source = null) {
+        const from = state.prefs.convFrom || 'USD';
+        const to = state.prefs.convTo || 'BRL';
+        const fromInput = document.getElementById('convFromInput');
+        const toInput = document.getElementById('convToInput');
+        const copyBtn = document.getElementById('convCopyBtn');
+        const dir = source || state.lastConvEdited || 'from';
+        const r = getCrossRate(from, to);
+
+        if (dir === 'from') {
+          const val = parseDecimal(fromInput.value);
+          if (!fromInput.value.trim() || !Number.isFinite(val) || val < 0 || !Number.isFinite(r)) {
+            toInput.value = '';
+            copyBtn.disabled = true;
+          } else {
+            toInput.value = formatConvAmount(val * r, to);
+            copyBtn.disabled = false;
+          }
+        } else {
+          const val = parseDecimal(toInput.value);
+          if (!toInput.value.trim() || !Number.isFinite(val) || val < 0 || !Number.isFinite(r) || r <= 0) {
+            fromInput.value = '';
+            copyBtn.disabled = true;
+          } else {
+            fromInput.value = formatConvAmount(val / r, from);
+            copyBtn.disabled = false;
+          }
+        }
+      }
+
+      function renderConverter() {
+        renderConverterHeader();
+        updateConverterValues(state.lastConvEdited);
+        renderFavPairs();
+      }
+
+      function renderFavPairs() {
+        const container = document.getElementById('favPairsList');
+        if (state.favPairs.length === 0) {
+          container.innerHTML = '<p class="fav-empty">Toque na estrela ☆ acima para fixar seus pares favoritos.</p>';
+          return;
+        }
+        container.innerHTML = state.favPairs
+          .map((p, idx) => {
+            const r = getCrossRate(p.from, p.to);
+            const rateTxt = Number.isFinite(r) ? `1 ${p.from} = ${formatConvRate(r)} ${p.to}` : '—';
+            return `
+              <div class="fav-pair-row">
+                <button type="button" class="fav-pair-load" data-load-pair="${idx}">
+                  <span class="fav-pair-codes">${getCurrencyFlag(p.from)} ${escapeHtml(p.from)} → ${getCurrencyFlag(p.to)} ${escapeHtml(p.to)}</span>
+                  <span class="fav-pair-rate">${escapeHtml(rateTxt)}</span>
+                </button>
+                <button type="button" class="fav-pair-del" data-del-pair="${idx}" aria-label="Remover ${escapeHtml(p.from)}/${escapeHtml(p.to)} dos favoritos">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function normalizeSearch(str) {
+        return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      }
+
+      function renderCurrencyPicker(query = '') {
+        const list = document.getElementById('currencyPickerList');
+        const q = normalizeSearch(query);
+        const side = state.pickingCurrencySide === 'to' ? 'to' : 'from';
+        const activeCode = side === 'to' ? state.prefs.convTo : state.prefs.convFrom;
+        const baseCode = side === 'to' ? state.prefs.convFrom : state.prefs.convTo;
+        const allCodes = Object.keys(state.allRates).sort((a, b) => a.localeCompare(b));
+
+        const matches = (code) => {
+          if (!q) return true;
+          const name = getCurrencyName(code);
+          return normalizeSearch(code).includes(q) || normalizeSearch(name).includes(q);
+        };
+
+        const renderOption = (code) => {
+          const r = side === 'to' ? getCrossRate(baseCode, code) : getCrossRate(code, baseCode);
+          const rateLabel = code === baseCode ? '1,00' : (Number.isFinite(r) ? formatConvRate(r) : '');
+          return `
+            <button type="button" class="curr-option ${code === activeCode ? 'selected' : ''}" data-pick-currency="${escapeHtml(code)}">
+              <span class="currency-flag" aria-hidden="true">${getCurrencyFlag(code)}</span>
+              <span class="curr-opt-text">
+                <span class="curr-opt-code">${escapeHtml(code)}</span>
+                <span class="curr-opt-name">${escapeHtml(getCurrencyName(code))}</span>
+              </span>
+              <span class="curr-opt-rate">${escapeHtml(rateLabel)}</span>
+            </button>
+          `;
+        };
+
+        const popular = POPULAR_CURRENCIES.filter((c) => state.allRates[c] && matches(c));
+        const rest = allCodes.filter(matches);
+
+        let html = '';
+        if (popular.length > 0) {
+          html += `<div class="curr-group-title">Populares / Sugeridas</div>`;
+          html += popular.map(renderOption).join('');
+        }
+        if (rest.length > 0) {
+          html += `<div class="curr-group-title">Todas as moedas (A–Z) · ${rest.length}</div>`;
+          html += rest.map(renderOption).join('');
+        }
+        if (!html) {
+          html = '<p class="block-context" style="text-align:center;padding:18px 0;">Nenhuma moeda encontrada.</p>';
+        }
+        list.innerHTML = html;
+      }
+
       function recalculateAll() {
         renderQuickChips();
         calculateZerar();
         calculateMeta();
         calculateCashback();
+        renderConverter();
       }
 
       // Tabs & Card sub-mode
       function switchTab(tabName) {
-        if (!['cartao', 'cashback', 'cartoes'].includes(tabName)) tabName = 'cartao';
+        if (tabName === 'cartoes') tabName = 'ajustes';
+        if (!['cartao', 'converter', 'cashback', 'ajustes'].includes(tabName)) tabName = 'cartao';
         state.prefs.activeTab = tabName;
         saveJSON(STORAGE_KEYS.prefs, state.prefs);
 
@@ -3055,6 +3708,7 @@
       const importDialog = document.getElementById('importDialog');
       const machineDialog = document.getElementById('machineDialog');
       const historyDialog = document.getElementById('historyDialog');
+      const currencyDialog = document.getElementById('currencyDialog');
       const confirmDialog = document.getElementById('confirmDialog');
 
       document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
@@ -3085,7 +3739,9 @@
           return;
         }
         state.rate = { value: val, updatedAt: Date.now(), source: 'Manual', isManual: true };
+        state.allRates = Object.assign({}, state.allRates, { USD: 1, BRL: val });
         saveJSON(STORAGE_KEYS.rate, state.rate);
+        saveJSON(STORAGE_KEYS.allRates, state.allRates);
         rateDialog.close();
         renderRateStrip();
         recalculateAll();
@@ -3475,6 +4131,111 @@
       document.getElementById('copyMetaBtn').addEventListener('click', () => copyFormattedAmount(state.lastMetaBRL, 'BRL'));
       document.getElementById('copyCbBtn').addEventListener('click', () => {
         if (state.lastCbBack) copyFormattedAmount(state.lastCbBack.amount, state.lastCbBack.currency);
+      });
+
+      // Converter event listeners
+      const convFromInput = document.getElementById('convFromInput');
+      const convToInput = document.getElementById('convToInput');
+      const currencySearchInput = document.getElementById('currencySearchInput');
+
+      convFromInput.addEventListener('input', () => {
+        state.lastConvEdited = 'from';
+        updateConverterValues('from');
+      });
+
+      convToInput.addEventListener('input', () => {
+        state.lastConvEdited = 'to';
+        updateConverterValues('to');
+      });
+
+      document.getElementById('convSwapBtn').addEventListener('click', () => {
+        const oldFrom = state.prefs.convFrom;
+        state.prefs.convFrom = state.prefs.convTo;
+        state.prefs.convTo = oldFrom;
+        saveJSON(STORAGE_KEYS.prefs, state.prefs);
+        state.lastConvEdited = 'from';
+        renderConverter();
+      });
+
+      document.getElementById('convCopyBtn').addEventListener('click', () => {
+        const toCode = state.prefs.convTo || 'BRL';
+        const val = convToInput.value.trim();
+        if (!val) return;
+        copyText(val, `Copiado: ${val} ${toCode}`);
+      });
+
+      document.getElementById('convClearBtn').addEventListener('click', () => {
+        convFromInput.value = '';
+        convToInput.value = '';
+        document.getElementById('convCopyBtn').disabled = true;
+      });
+
+      document.getElementById('convFavBtn').addEventListener('click', () => {
+        const from = state.prefs.convFrom || 'USD';
+        const to = state.prefs.convTo || 'BRL';
+        const idx = state.favPairs.findIndex((p) => p.from === from && p.to === to);
+        if (idx >= 0) {
+          state.favPairs.splice(idx, 1);
+          showToast(`${from}/${to} removido dos favoritos`);
+        } else {
+          state.favPairs.unshift({ from, to });
+          showToast(`${from}/${to} salvo nos favoritos!`);
+        }
+        saveJSON(STORAGE_KEYS.favPairs, state.favPairs);
+        renderConverterHeader();
+        renderFavPairs();
+      });
+
+      document.getElementById('favPairsList').addEventListener('click', (e) => {
+        const loadBtn = e.target.closest('[data-load-pair]');
+        if (loadBtn) {
+          const pair = state.favPairs[Number(loadBtn.dataset.loadPair)];
+          if (!pair) return;
+          state.prefs.convFrom = pair.from;
+          state.prefs.convTo = pair.to;
+          saveJSON(STORAGE_KEYS.prefs, state.prefs);
+          renderConverter();
+          showToast(`Par carregado: ${pair.from} → ${pair.to}`);
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-pair]');
+        if (delBtn) {
+          const idx = Number(delBtn.dataset.delPair);
+          const removed = state.favPairs.splice(idx, 1)[0];
+          saveJSON(STORAGE_KEYS.favPairs, state.favPairs);
+          renderConverterHeader();
+          renderFavPairs();
+          if (removed) showToast(`${removed.from}/${removed.to} removido`);
+        }
+      });
+
+      function openCurrencyPicker(side) {
+        state.pickingCurrencySide = side;
+        currencySearchInput.value = '';
+        document.getElementById('currencyDialogTitle').textContent = side === 'to' ? 'Converter para' : 'Converter de';
+        renderCurrencyPicker('');
+        currencyDialog.showModal();
+      }
+
+      document.getElementById('convFromBtn').addEventListener('click', () => openCurrencyPicker('from'));
+      document.getElementById('convToBtn').addEventListener('click', () => openCurrencyPicker('to'));
+
+      currencySearchInput.addEventListener('input', () => {
+        renderCurrencyPicker(currencySearchInput.value);
+      });
+
+      document.getElementById('currencyPickerList').addEventListener('click', (e) => {
+        const opt = e.target.closest('[data-pick-currency]');
+        if (!opt) return;
+        const code = opt.dataset.pickCurrency;
+        if (state.pickingCurrencySide === 'to') {
+          state.prefs.convTo = code;
+        } else {
+          state.prefs.convFrom = code;
+        }
+        saveJSON(STORAGE_KEYS.prefs, state.prefs);
+        currencyDialog.close();
+        renderConverter();
       });
 
       window.addEventListener('online', () => {
