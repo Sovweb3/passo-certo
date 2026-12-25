@@ -609,6 +609,88 @@
       padding: 10px 0;
       text-align: left;
     }
+  
+    /* ==================== UI REFINEMENT V13 ==================== */
+    html { text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+    body {
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.42;
+    }
+    .panel { border-radius: 18px; }
+    .panel-soft { border-radius: 13px; }
+    .wise-title {
+      font-size: 26px;
+      letter-spacing: -0.035em;
+    }
+    .wise-amount-input,
+    .wise-hero-val,
+    .wise-kv-row,
+    .wise-rate-pill strong,
+    .tabular-nums {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .wise-hero-val {
+      font-size: clamp(2rem, 9vw, 2.55rem);
+      letter-spacing: -0.035em;
+    }
+    .wise-cta-btn {
+      min-height: 52px;
+      border-radius: 16px;
+      letter-spacing: -0.015em;
+      box-shadow: 0 2px 0 rgba(0,0,0,.12);
+    }
+    .wise-cta-btn:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .wise-rate-pill {
+      border-radius: 13px;
+    }
+    .wise-section-head {
+      letter-spacing: .01em;
+    }
+    .wise-kv-row {
+      min-height: 40px;
+      line-height: 1.35;
+    }
+    .dock-item {
+      min-height: 54px;
+      border: 1px solid transparent;
+      font-weight: 700;
+    }
+    .dock-item.active {
+      background: var(--surface-2);
+      color: var(--accent);
+      border-color: var(--border);
+      font-weight: 800;
+    }
+    .zoom-pill {
+      background: transparent !important;
+      border-color: transparent !important;
+    }
+    .theme-btn {
+      background: var(--surface) !important;
+    }
+    @media (max-width: 380px) {
+      .hdr-sub { font-size: 11px; }
+      .wise-title { font-size: 24px; }
+      .wise-amount-input { font-size: clamp(1.75rem, 8.5vw, 2.25rem); }
+      .wise-hero-val { font-size: clamp(1.9rem, 8.8vw, 2.35rem); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
   </style>
 </head>
 <body>
