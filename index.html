@@ -566,6 +566,49 @@
       font-size: 14px;
       line-height: 1.35;
     }
+    .wise-spark-sm {
+      width: 48px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .wise-hero-val {
+      font-size: clamp(2.1rem, 10vw, 2.75rem);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .wise-select-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      width: 100%;
+      min-height: 44px;
+    }
+    .wise-kv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .wise-kv-row:last-child { border-bottom: 0; }
+    .wise-accordion-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      text-align: left;
+    }
   </style>
 </head>
 <body>
@@ -617,51 +660,59 @@
       <button id="cancelManualFxBtn" type="button" class="chip px-2.5 py-1.5 rounded-xl text-xs">✕</button>
     </div>
 
-    <!-- ==================== TAB 1: CARTÃO & MAQUININHA ==================== -->
-    <main id="tab-cartao" class="flex-1 flex flex-col gap-3">
-      <section class="panel p-4 space-y-3.5">
-        <!-- Amount -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="cardUsdInput" id="cardUsdLabel" class="text-xs font-semibold" style="color: var(--text-muted);">Quanto você tem no cartão?</label>
-            <button id="clearCardUsdBtn" type="button" class="hidden text-xs font-semibold" style="color: var(--text-muted);">Limpar</button>
-          </div>
-          <div class="field flex items-center justify-between px-3.5 py-2.5 gap-2">
-            <div class="flex items-center gap-2 flex-1 min-w-0">
-              <span id="cardInputPrefix" class="text-xl font-bold" style="color: var(--text-muted);">$</span>
-              <input id="cardUsdInput" type="text" inputmode="decimal" placeholder="0,00" class="bg-transparent text-2xl font-extrabold w-full focus:outline-none tabular-nums" />
-            </div>
-            <div class="flex items-center gap-0.5 p-0.5 rounded-full flex-shrink-0" style="background: var(--surface); border: 1px solid var(--border);">
-              <button id="cardCurUsdBtn" type="button" class="text-xs font-bold px-2.5 py-1 rounded-full" style="background: var(--accent); color: var(--accent-text);">USD</button>
-              <button id="cardCurBrlBtn" type="button" class="text-xs font-bold px-2.5 py-1 rounded-full" style="color: var(--text-muted);">BRL</button>
-            </div>
-          </div>
-          <p id="cardEquivHint" class="hidden text-xs mt-1" style="color: var(--text-muted);"></p>
-        </div>
+    <!-- ==================== TAB 1: CARTÃO & MAQUININHA (WISE STYLE) ==================== -->
+    <main id="tab-cartao" class="flex-1 flex flex-col gap-3.5">
+      <div class="wise-header-row">
+        <h2 class="wise-title">Cartão</h2>
+        <button id="cardHistoryBtn" type="button" class="wise-circle-icon-btn" title="Histórico de operações" aria-label="Histórico de operações">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 14"></polyline>
+          </svg>
+        </button>
+      </div>
 
-        <!-- Card Select -->
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
-            <label for="cardProfileSelect" class="text-xs font-semibold" style="color: var(--text-muted);">Qual cartão vai usar?</label>
-            <div id="cardCalBadgeWrap" class="hidden flex items-center gap-1.5">
-              <span id="cardCalBadge" class="cal-badge">Calibrado: 0%</span>
-              <button id="restoreCardFxBtn" type="button" class="text-[10px] font-bold underline" style="color: var(--text-muted);">Restaurar padrão</button>
-            </div>
-          </div>
-          <select id="cardProfileSelect" class="field w-full px-3.5 py-2.5 text-sm font-bold" aria-label="Selecionar cartão"></select>
+      <!-- Amount + Currency Switch (Wise style) -->
+      <section class="flex flex-col gap-2">
+        <div class="flex items-center justify-between px-0.5">
+          <label for="cardUsdInput" id="cardUsdLabel" class="text-xs font-semibold" style="color: var(--text-muted);">Quanto você tem no cartão?</label>
+          <button id="clearCardUsdBtn" type="button" class="hidden text-xs font-bold" style="color: var(--text-muted);">Limpar</button>
         </div>
+        <div class="wise-pair-row">
+          <div class="flex items-center gap-0.5 p-1 rounded-full flex-shrink-0" style="background: var(--surface-2); border: 1px solid var(--border);">
+            <button id="cardCurUsdBtn" type="button" class="text-xs font-extrabold px-3 py-1.5 rounded-full min-h-[34px]" style="background: var(--accent); color: var(--accent-text);">USD</button>
+            <button id="cardCurBrlBtn" type="button" class="text-xs font-extrabold px-3 py-1.5 rounded-full min-h-[34px]" style="color: var(--text-muted);">BRL</button>
+          </div>
+          <div class="flex items-baseline justify-end gap-1 flex-1 min-w-0">
+            <span id="cardInputPrefix" class="text-xl font-black flex-shrink-0" style="color: var(--accent); opacity: 0.7;">$</span>
+            <input id="cardUsdInput" type="text" inputmode="decimal" placeholder="0,00" class="wise-amount-input" />
+          </div>
+        </div>
+        <p id="cardEquivHint" class="hidden text-xs text-right px-0.5" style="color: var(--text-muted);"></p>
+      </section>
 
-        <!-- Options Drawer -->
-        <div>
-          <button id="toggleOptionsBtn" type="button" class="w-full flex items-center justify-between py-1 text-xs font-semibold" style="color: var(--text-muted);">
-            <span id="optionsSummaryText">Folga 2% · Ton (3,08%)</span>
-            <span class="inline-flex items-center gap-1" style="color: var(--accent);">
+      <!-- Card Profile + Inline Summary Pill -->
+      <section class="flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2 px-0.5 flex-wrap">
+          <label for="cardProfileSelect" class="text-xs font-semibold" style="color: var(--text-muted);">Qual cartão vai usar?</label>
+          <div id="cardCalBadgeWrap" class="hidden flex items-center gap-1.5">
+            <span id="cardCalBadge" class="cal-badge">Calibrado: 0%</span>
+            <button id="restoreCardFxBtn" type="button" class="text-[10px] font-bold underline" style="color: var(--text-muted);">Restaurar padrão</button>
+          </div>
+        </div>
+        <select id="cardProfileSelect" class="wise-select-pill" aria-label="Selecionar cartão"></select>
+
+        <!-- Options Drawer Pill -->
+        <div class="wise-rate-pill flex-col items-stretch gap-0 py-2.5">
+          <button id="toggleOptionsBtn" type="button" class="w-full flex items-center justify-between text-xs font-bold">
+            <span id="optionsSummaryText" class="truncate" style="color: var(--text);">Folga 2% · Ton (3,08%)</span>
+            <span class="inline-flex items-center gap-1 flex-shrink-0" style="color: var(--accent);">
               <span id="optionsBtnLabel">Ajustar</span>
               <span id="optionsChevron">▾</span>
             </span>
           </button>
 
-          <div id="optionsDrawer" class="hidden pt-3 mt-1 space-y-3.5" style="border-top: 1px solid var(--border);">
+          <div id="optionsDrawer" class="hidden pt-3 mt-2.5 space-y-3.5" style="border-top: 1px solid var(--border);">
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <span class="text-xs font-semibold" style="color: var(--text-muted);">Folga de segurança</span>
@@ -717,59 +768,64 @@
         </div>
       </section>
 
-      <!-- Card Result -->
-      <section class="panel p-4 flex flex-col justify-between gap-3">
-        <div class="space-y-1">
+      <!-- Hero Result + Full-width Wise CTA -->
+      <section class="flex flex-col gap-3 pt-1">
+        <div class="px-0.5 space-y-1">
           <p class="text-xs font-semibold" style="color: var(--text-muted);">Digite na maquininha</p>
-          <div id="resBrlToType" class="text-3xl font-black tracking-tight tabular-nums" style="color: var(--accent);">R$ 0,00</div>
+          <div id="resBrlToType" class="wise-hero-val">R$ 0,00</div>
           <p id="resSubHint" class="text-xs" style="color: var(--text-muted);">Digite um valor acima para calcular.</p>
         </div>
 
-        <div class="grid grid-cols-3 gap-2">
-          <button id="copyBrlResultBtn" type="button" class="btn-gold py-2.5 px-2 rounded-xl text-xs">Copiar</button>
-          <button id="saveCardOpBtn" type="button" class="chip py-2.5 px-2 rounded-xl text-xs font-bold">Salvar</button>
-          <button id="cardHistoryBtn" type="button" class="chip py-2.5 px-2 rounded-xl text-xs font-bold">Histórico</button>
+        <div class="flex flex-col gap-2">
+          <button id="copyBrlResultBtn" type="button" class="wise-cta-btn">Copiar valor</button>
+          <button id="saveCardOpBtn" type="button" class="chip w-full py-2.5 px-3 rounded-full text-xs font-bold">Salvar no registro</button>
         </div>
+      </section>
 
-        <div id="resNetSummary" class="pt-2.5 space-y-1.5 text-xs" style="border-top: 1px solid var(--border);">
-          <div class="flex justify-between">
+      <!-- Clean Hairline Breakdown (no heavy boxes) -->
+      <section class="flex flex-col pt-1">
+        <div class="wise-section-head">
+          <span>Resumo da operação</span>
+        </div>
+        <div id="resNetSummary" class="flex flex-col">
+          <div class="wise-kv-row">
             <span style="color: var(--text-muted);">Cai líquido na conta</span>
-            <span id="resNetBrl" class="font-bold tabular-nums">R$ 0,00</span>
+            <span id="resNetBrl" class="font-extrabold tabular-nums">R$ 0,00</span>
           </div>
-          <div id="resCbRow" class="flex justify-between">
+          <div id="resCbRow" class="wise-kv-row">
             <span style="color: var(--text-muted);">Cashback estimado</span>
-            <span id="resCardCbBrl" class="font-bold tabular-nums" style="color: var(--gold);">+ R$ 0,00</span>
+            <span id="resCardCbBrl" class="font-extrabold tabular-nums" style="color: var(--gold);">+ R$ 0,00</span>
           </div>
-          <div class="flex justify-between pt-1 font-extrabold text-sm" style="border-top: 1px dashed var(--border);">
+          <div class="wise-kv-row font-black text-sm">
             <span>Total com cashback</span>
             <span id="resFinalGainBrl" style="color: var(--accent);" class="tabular-nums">R$ 0,00</span>
           </div>
         </div>
 
-        <div id="detailsSection" class="hidden pt-2" style="border-top: 1px solid var(--border);">
-          <button id="toggleDetailsBtn" type="button" class="w-full flex items-center justify-between text-xs font-semibold py-0.5" style="color: var(--text-muted);">
+        <div id="detailsSection" class="hidden" style="border-top: 1px solid var(--border);">
+          <button id="toggleDetailsBtn" type="button" class="wise-accordion-btn text-xs font-bold" style="color: var(--text-muted);">
             <span>Ver detalhes do cálculo</span>
-            <span id="detailsChevron">▾</span>
+            <span id="detailsChevron" style="color: var(--accent);">▾</span>
           </button>
-          <div id="detailsBody" class="hidden mt-2 space-y-1 text-xs">
-            <div class="flex justify-between"><span style="color: var(--text-muted);">Valor base (USD)</span><span id="detBaseUsd" class="font-semibold tabular-nums">$0,00</span></div>
-            <div class="flex justify-between"><span id="detFxLabel" style="color: var(--text-muted);">Spread / FX</span><span id="detFxUsd" class="font-semibold tabular-nums">$0,00</span></div>
-            <div class="flex justify-between"><span id="detIofLabel" style="color: var(--text-muted);">IOF</span><span id="detIofUsd" class="font-semibold tabular-nums">$0,00</span></div>
-            <div class="flex justify-between"><span id="detMarginLabel" style="color: var(--text-muted);">Folga</span><span id="detMarginUsd" class="font-semibold tabular-nums">$0,00</span></div>
-            <div class="flex justify-between"><span style="color: var(--text-muted);">Sobra estimada no cartão</span><span id="detLeftover" class="font-semibold tabular-nums" style="color: var(--accent);">$0,00</span></div>
+          <div id="detailsBody" class="hidden pb-2 space-y-1 text-xs">
+            <div class="flex justify-between py-0.5"><span style="color: var(--text-muted);">Valor base (USD)</span><span id="detBaseUsd" class="font-semibold tabular-nums">$0,00</span></div>
+            <div class="flex justify-between py-0.5"><span id="detFxLabel" style="color: var(--text-muted);">Spread / FX</span><span id="detFxUsd" class="font-semibold tabular-nums">$0,00</span></div>
+            <div class="flex justify-between py-0.5"><span id="detIofLabel" style="color: var(--text-muted);">IOF</span><span id="detIofUsd" class="font-semibold tabular-nums">$0,00</span></div>
+            <div class="flex justify-between py-0.5"><span id="detMarginLabel" style="color: var(--text-muted);">Folga</span><span id="detMarginUsd" class="font-semibold tabular-nums">$0,00</span></div>
+            <div class="flex justify-between py-0.5"><span style="color: var(--text-muted);">Sobra estimada no cartão</span><span id="detLeftover" class="font-semibold tabular-nums" style="color: var(--accent);">$0,00</span></div>
           </div>
         </div>
 
         <!-- DIFERENCIAL 1: Auto-Calibração Real do Cartão -->
-        <div class="pt-2" style="border-top: 1px solid var(--border);">
-          <button id="toggleCalibrateBtn" type="button" class="w-full flex items-center justify-between text-xs font-semibold py-0.5" style="color: var(--text-muted);">
+        <div style="border-top: 1px solid var(--border);">
+          <button id="toggleCalibrateBtn" type="button" class="wise-accordion-btn text-xs font-bold" style="color: var(--text-muted);">
             <span class="inline-flex items-center gap-1.5">
               <span style="color: var(--gold);">◎</span>
               <span>Calibrar com valor real</span>
             </span>
-            <span id="calibrateChevron">▾</span>
+            <span id="calibrateChevron" style="color: var(--accent);">▾</span>
           </button>
-          <div id="calibrateBody" class="hidden mt-2.5 panel-soft p-3 space-y-2.5 text-xs">
+          <div id="calibrateBody" class="hidden mb-2 panel-soft p-3 space-y-2.5 text-xs">
             <p class="text-[11px] leading-snug" style="color: var(--text-muted);">Informe o que realmente saiu no app do cartão para descobrir o spread real e salvar só para este cartão.</p>
             <div class="grid grid-cols-2 gap-2">
               <div>
@@ -789,38 +845,38 @@
             </div>
             <div id="calPreviewBox" class="hidden text-[11px] font-bold px-2.5 py-1.5 rounded-lg tabular-nums" style="background: var(--surface); border: 1px solid var(--border);"></div>
             <div class="flex items-center gap-2">
-              <button id="saveCalBtn" type="button" class="btn-primary flex-1 py-2 rounded-xl text-xs">Aplicar calibração</button>
-              <button id="restoreCalInsideBtn" type="button" class="hidden chip px-3 py-2 rounded-xl text-[11px] font-bold">Restaurar</button>
+              <button id="saveCalBtn" type="button" class="btn-primary flex-1 py-2 rounded-full text-xs">Aplicar calibração</button>
+              <button id="restoreCalInsideBtn" type="button" class="hidden chip px-3 py-2 rounded-full text-[11px] font-bold">Restaurar</button>
             </div>
             <div id="calHistoryMini" class="hidden space-y-1 pt-1" style="border-top: 1px dashed var(--border);"></div>
           </div>
         </div>
+
+        <!-- DIFERENCIAL 2: Rota Ótima Automática ("Waze da Maquininha") -->
+        <div style="border-top: 1px solid var(--border);">
+          <button id="toggleBestRouteBtn" type="button" class="wise-accordion-btn">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold">Comparar maquininhas <span class="font-semibold" style="color: var(--text-muted);">(Melhor rota)</span></div>
+              <div id="bestRouteSummary" class="text-[11px] font-semibold leading-snug mt-0.5" style="color: var(--accent);">Digite um valor para ver a melhor rota</div>
+            </div>
+            <span id="bestRouteChevron" class="text-xs flex-shrink-0" style="color: var(--accent);">▾</span>
+          </button>
+          <div id="bestRouteBody" class="hidden pb-2 space-y-2"></div>
+        </div>
       </section>
 
-      <!-- DIFERENCIAL 2: Rota Ótima Automática ("Waze da Maquininha") -->
-      <section class="panel p-3.5 flex-shrink-0">
-        <button id="toggleBestRouteBtn" type="button" class="w-full flex items-center justify-between gap-2 text-left">
-          <div class="min-w-0">
-            <div class="text-xs font-extrabold">Comparar maquininhas <span class="font-semibold" style="color: var(--text-muted);">(Melhor rota)</span></div>
-            <div id="bestRouteSummary" class="text-[11px] font-semibold leading-snug mt-0.5" style="color: var(--accent);">Digite um valor para ver a melhor rota</div>
-          </div>
-          <span id="bestRouteChevron" class="text-xs flex-shrink-0" style="color: var(--accent);">▾</span>
-        </button>
-        <div id="bestRouteBody" class="hidden mt-3 pt-2.5 space-y-2" style="border-top: 1px solid var(--border);"></div>
-      </section>
-
-      <!-- Card Operations History -->
-      <section id="cardHistorySection" class="hidden panel p-4 space-y-2.5 flex-shrink-0">
-        <div class="flex items-center justify-between gap-2">
+      <!-- Card Operations History (clean responsive header for 360px) -->
+      <section id="cardHistorySection" class="hidden panel p-4 space-y-3 flex-shrink-0">
+        <div class="flex items-start justify-between gap-2 flex-wrap">
           <div class="min-w-0">
             <h2 class="text-xs font-extrabold">Registro de operações</h2>
             <p id="cardHistoryCountLabel" class="text-[11px]" style="color: var(--text-muted);">Nenhuma operação salva ainda</p>
           </div>
           <div class="flex items-center gap-1.5 flex-shrink-0">
-            <button id="exportCardHistoryPdfBtn" type="button" class="hidden chip px-2 py-1 rounded-lg text-[11px] font-bold" style="color: var(--accent);">PDF</button>
-            <button id="exportCardHistoryCsvBtn" type="button" class="hidden chip px-2 py-1 rounded-lg text-[11px] font-bold">CSV</button>
+            <button id="exportCardHistoryPdfBtn" type="button" class="hidden chip px-2.5 py-1 rounded-full text-[11px] font-bold" style="color: var(--accent);">PDF</button>
+            <button id="exportCardHistoryCsvBtn" type="button" class="hidden chip px-2.5 py-1 rounded-full text-[11px] font-bold">CSV</button>
             <button id="clearCardHistoryBtn" type="button" class="hidden text-[11px] font-semibold px-1" style="color: var(--danger);">Limpar</button>
-            <button id="closeCardHistoryBtn" type="button" class="chip px-2.5 py-1 rounded-lg text-[11px] font-bold">Fechar</button>
+            <button id="closeCardHistoryBtn" type="button" class="chip px-2.5 py-1 rounded-full text-[11px] font-bold">Fechar</button>
           </div>
         </div>
         <div id="cardHistoryList" class="space-y-2"></div>
@@ -1006,160 +1062,174 @@
       </div>
     </main>
 
-    <!-- ==================== TAB 3: CASHBACK & PORCENTAGEM ==================== -->
-    <main id="tab-cashback" class="hidden flex-1 flex flex-col gap-3">
-      <div class="panel-soft p-1 grid grid-cols-2 gap-1 rounded-full flex-shrink-0">
-        <button id="subtabCashbackBtn" type="button" class="chip active border-0 rounded-full py-2 text-xs font-bold">Cashback</button>
-        <button id="subtabPercentBtn" type="button" class="chip border-0 rounded-full py-2 text-xs font-bold" style="background: transparent; color: var(--text-muted);">Porcentagem</button>
+    <!-- ==================== TAB 3: CASHBACK & PORCENTAGEM (WISE STYLE) ==================== -->
+    <main id="tab-cashback" class="hidden flex-1 flex flex-col gap-3.5">
+      <div class="wise-subtabs flex-shrink-0">
+        <button id="subtabCashbackBtn" type="button" class="wise-subtab active">Cashback</button>
+        <button id="subtabPercentBtn" type="button" class="wise-subtab">Porcentagem</button>
       </div>
 
       <!-- Mode A: Cashback -->
-      <div id="panel-cashback" class="flex-1 flex flex-col gap-3">
-        <section class="panel p-4 flex-1 flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="cbAmountInput" class="text-xs font-semibold" style="color: var(--text-muted);">Valor da compra</label>
-              <button id="cbClearBtn" type="button" class="hidden text-xs font-semibold" style="color: var(--text-muted);">Limpar</button>
-            </div>
-            <div class="field flex items-center justify-between px-3.5 py-2.5 gap-2">
-              <div class="flex items-center gap-2 flex-1 min-w-0">
-                <span id="cbPrefix" class="text-xl font-bold" style="color: var(--text-muted);">R$</span>
-                <input id="cbAmountInput" type="text" inputmode="decimal" placeholder="0,00" class="bg-transparent text-2xl font-extrabold w-full focus:outline-none tabular-nums" />
-              </div>
-              <div class="flex items-center gap-0.5 p-0.5 rounded-full flex-shrink-0" style="background: var(--surface); border: 1px solid var(--border);">
-                <button id="cbCurBrlBtn" type="button" class="text-xs font-bold px-2.5 py-1 rounded-full" style="background: var(--accent); color: var(--accent-text);">R$</button>
-                <button id="cbCurUsdBtn" type="button" class="text-xs font-bold px-2.5 py-1 rounded-full" style="color: var(--text-muted);">US$</button>
-              </div>
-            </div>
-          </div>
+      <div id="panel-cashback" class="flex flex-col gap-4">
+        <div class="wise-header-row">
+          <h2 class="wise-title">Cashback</h2>
+          <button id="cbHistoryBtn" type="button" class="cb-history-toggle wise-circle-icon-btn" title="Histórico salvo" aria-label="Histórico salvo">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 14"></polyline>
+            </svg>
+          </button>
+        </div>
 
-          <div>
-            <label for="cbPctInput" class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">Porcentagem de cashback</label>
-            <div class="grid grid-cols-[1fr_auto] gap-2 items-center">
-              <div class="grid grid-cols-4 gap-1.5">
-                <button type="button" data-cb="1" class="cb-preset chip py-2 rounded-xl text-xs font-bold">1%</button>
-                <button type="button" data-cb="2" class="cb-preset chip py-2 rounded-xl text-xs font-bold">2%</button>
-                <button type="button" data-cb="5" class="cb-preset chip py-2 rounded-xl text-xs font-bold">5%</button>
-                <button type="button" data-cb="10" class="cb-preset chip py-2 rounded-xl text-xs font-bold">10%</button>
-              </div>
-              <div class="field flex items-center px-2.5 py-2 w-[4.8rem]">
-                <input id="cbPctInput" type="text" inputmode="decimal" value="" placeholder="0" aria-label="Porcentagem de cashback" class="bg-transparent text-sm font-extrabold w-full text-center focus:outline-none tabular-nums" />
-                <span class="text-xs font-bold" style="color: var(--text-muted);">%</span>
-              </div>
-            </div>
+        <section class="flex flex-col gap-2">
+          <div class="flex items-center justify-between px-0.5">
+            <label for="cbAmountInput" class="text-xs font-semibold" style="color: var(--text-muted);">Valor da compra</label>
+            <button id="cbClearBtn" type="button" class="hidden text-xs font-bold" style="color: var(--text-muted);">Limpar</button>
           </div>
-
-          <div>
-            <label for="cbCapInput" id="capSummaryLabel" class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">Teto máximo (opcional)</label>
-            <div class="field flex items-center px-3.5 py-2.5 gap-2">
-              <span id="cbCapPrefix" class="text-sm font-bold" style="color: var(--text-muted);">R$</span>
-              <input id="cbCapInput" type="text" inputmode="decimal" placeholder="Sem limite (ex.: 50,00)" class="bg-transparent text-sm font-bold w-full focus:outline-none tabular-nums" />
+          <div class="wise-pair-row">
+            <div class="flex items-center gap-0.5 p-1 rounded-full flex-shrink-0" style="background: var(--surface-2); border: 1px solid var(--border);">
+              <button id="cbCurBrlBtn" type="button" class="text-xs font-extrabold px-3 py-1.5 rounded-full min-h-[34px]" style="background: var(--accent); color: var(--accent-text);">R$</button>
+              <button id="cbCurUsdBtn" type="button" class="text-xs font-extrabold px-3 py-1.5 rounded-full min-h-[34px]" style="color: var(--text-muted);">US$</button>
+            </div>
+            <div class="flex items-baseline justify-end gap-1 flex-1 min-w-0">
+              <span id="cbPrefix" class="text-xl font-black flex-shrink-0" style="color: var(--accent); opacity: 0.7;">R$</span>
+              <input id="cbAmountInput" type="text" inputmode="decimal" placeholder="0,00" class="wise-amount-input" />
             </div>
           </div>
         </section>
 
-        <section class="panel p-4 flex flex-col justify-between gap-3">
-          <div class="space-y-1">
+        <section class="flex flex-col gap-2">
+          <label for="cbPctInput" class="text-xs font-semibold px-0.5" style="color: var(--text-muted);">Porcentagem de cashback</label>
+          <div class="grid grid-cols-[1fr_auto] gap-2 items-center">
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" data-cb="1" class="cb-preset chip py-2.5 rounded-full text-xs font-extrabold">1%</button>
+              <button type="button" data-cb="2" class="cb-preset chip py-2.5 rounded-full text-xs font-extrabold">2%</button>
+              <button type="button" data-cb="5" class="cb-preset chip py-2.5 rounded-full text-xs font-extrabold">5%</button>
+              <button type="button" data-cb="10" class="cb-preset chip py-2.5 rounded-full text-xs font-extrabold">10%</button>
+            </div>
+            <div class="wise-pill px-3 py-1.5 gap-1 w-[4.8rem] justify-center">
+              <input id="cbPctInput" type="text" inputmode="decimal" value="" placeholder="0" aria-label="Porcentagem de cashback" class="bg-transparent text-sm font-black w-full text-center focus:outline-none tabular-nums" />
+              <span class="text-xs font-bold" style="color: var(--text-muted);">%</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="wise-rate-pill justify-between">
+          <label for="cbCapInput" id="capSummaryLabel" class="text-xs font-semibold flex-shrink-0" style="color: var(--text-muted);">Teto máx.</label>
+          <div class="flex items-center gap-1.5 flex-1 min-w-0 justify-end">
+            <span id="cbCapPrefix" class="text-xs font-bold" style="color: var(--text-muted);">R$</span>
+            <input id="cbCapInput" type="text" inputmode="decimal" placeholder="Sem limite (opcional)" class="bg-transparent text-xs font-extrabold text-right w-full min-w-0 focus:outline-none tabular-nums" />
+          </div>
+        </div>
+
+        <section class="flex flex-col gap-3 pt-1">
+          <div class="px-0.5 space-y-1">
             <p class="text-xs font-semibold" style="color: var(--text-muted);">Você recebe de volta</p>
-            <div id="cbReturnDisplay" class="text-3xl font-black tracking-tight tabular-nums" style="color: var(--accent);">R$ 0,00</div>
+            <div id="cbReturnDisplay" class="wise-hero-val">R$ 0,00</div>
             <p id="cbFinalCostDisplay" class="text-xs font-medium" style="color: var(--text-muted);">Digite o valor da compra acima.</p>
             <p id="cbCapWarning" class="hidden text-xs font-bold" style="color: var(--gold);">Limitado ao teto máximo informado.</p>
           </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <button id="cbCopyBtn" type="button" class="btn-gold py-2.5 px-2 rounded-xl text-xs">Copiar</button>
-            <button id="cbSaveBtn" type="button" class="chip py-2.5 px-2 rounded-xl text-xs font-bold">Salvar</button>
-            <button id="cbHistoryBtn" type="button" class="cb-history-toggle chip py-2.5 px-2 rounded-xl text-xs font-bold">Histórico</button>
+          <div class="flex flex-col gap-2">
+            <button id="cbCopyBtn" type="button" class="wise-cta-btn">Copiar resultado</button>
+            <button id="cbSaveBtn" type="button" class="chip w-full py-2.5 px-3 rounded-full text-xs font-bold">Salvar no histórico</button>
           </div>
         </section>
       </div>
 
       <!-- Mode B: Porcentagem -->
-      <div id="panel-percent" class="hidden flex-1 flex flex-col gap-3">
-        <section class="panel p-4 flex-1 flex flex-col justify-between gap-3">
-          <div class="grid grid-cols-2 gap-1.5">
-            <button type="button" data-mode="discount" class="pct-mode chip active py-2 px-2 rounded-xl text-[13px] font-bold whitespace-nowrap">Desconto (-%)</button>
-            <button type="button" data-mode="increase" class="pct-mode chip py-2 px-2 rounded-xl text-[13px] font-bold whitespace-nowrap">Acréscimo (+%)</button>
-            <button type="button" data-mode="of" class="pct-mode chip py-2 px-2 rounded-xl text-[13px] font-bold whitespace-nowrap">Quanto é X%?</button>
-            <button type="button" data-mode="ratio" class="pct-mode chip py-2 px-2 rounded-xl text-[13px] font-bold whitespace-nowrap">Qual a %?</button>
-          </div>
+      <div id="panel-percent" class="hidden flex flex-col gap-4">
+        <div class="wise-header-row">
+          <h2 class="wise-title">Porcentagem</h2>
+          <button id="pctHistoryBtn" type="button" class="cb-history-toggle wise-circle-icon-btn" title="Histórico salvo" aria-label="Histórico salvo">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 14"></polyline>
+            </svg>
+          </button>
+        </div>
 
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="pctBaseInput" id="pctBaseLabel" class="text-xs font-semibold" style="color: var(--text-muted);">Valor</label>
-              <div class="flex items-center gap-0.5 p-0.5 rounded-full" style="background: var(--surface-2); border: 1px solid var(--border);">
-                <button type="button" data-unit="BRL" class="pct-unit text-[11px] font-bold px-2 py-0.5 rounded-full" style="background: var(--accent); color: var(--accent-text);">R$</button>
-                <button type="button" data-unit="USD" class="pct-unit text-[11px] font-bold px-2 py-0.5 rounded-full" style="color: var(--text-muted);">US$</button>
-                <button type="button" data-unit="NUM" class="pct-unit text-[11px] font-bold px-2 py-0.5 rounded-full" style="color: var(--text-muted);">Nº</button>
-              </div>
-            </div>
-            <div class="field flex items-center px-3.5 py-2.5 gap-2">
-              <span id="pctBasePrefix" class="text-xl font-bold" style="color: var(--text-muted);">R$</span>
-              <input id="pctBaseInput" type="text" inputmode="decimal" placeholder="0,00" class="bg-transparent text-2xl font-extrabold w-full focus:outline-none tabular-nums" />
-            </div>
-          </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" data-mode="discount" class="pct-mode chip active py-2.5 px-2 rounded-full text-[13px] font-bold whitespace-nowrap">Desconto (-%)</button>
+          <button type="button" data-mode="increase" class="pct-mode chip py-2.5 px-2 rounded-full text-[13px] font-bold whitespace-nowrap">Acréscimo (+%)</button>
+          <button type="button" data-mode="of" class="pct-mode chip py-2.5 px-2 rounded-full text-[13px] font-bold whitespace-nowrap">Quanto é X%?</button>
+          <button type="button" data-mode="ratio" class="pct-mode chip py-2.5 px-2 rounded-full text-[13px] font-bold whitespace-nowrap">Qual a %?</button>
+        </div>
 
-          <div id="pctRateWrap">
-            <label for="pctRateInput" class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">Porcentagem</label>
-            <div class="grid grid-cols-[1fr_auto] gap-2 items-center">
-              <div class="grid grid-cols-4 gap-1.5">
-                <button type="button" data-pct="5" class="pct-preset chip py-2 rounded-xl text-xs font-bold">5%</button>
-                <button type="button" data-pct="10" class="pct-preset chip py-2 rounded-xl text-xs font-bold">10%</button>
-                <button type="button" data-pct="20" class="pct-preset chip py-2 rounded-xl text-xs font-bold">20%</button>
-                <button type="button" data-pct="50" class="pct-preset chip py-2 rounded-xl text-xs font-bold">50%</button>
-              </div>
-              <div class="field flex items-center px-2.5 py-2 w-[4.8rem]">
-                <input id="pctRateInput" type="text" inputmode="decimal" value="" placeholder="0" aria-label="Porcentagem" class="bg-transparent text-sm font-extrabold w-full text-center focus:outline-none tabular-nums" />
-                <span class="text-xs font-bold" style="color: var(--text-muted);">%</span>
-              </div>
-            </div>
+        <section class="flex flex-col gap-2">
+          <div class="flex items-center justify-between px-0.5">
+            <label for="pctBaseInput" id="pctBaseLabel" class="text-xs font-semibold" style="color: var(--text-muted);">Valor</label>
           </div>
-
-          <div id="pctPartWrap" class="hidden">
-            <label for="pctPartInput" class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">Parte do total</label>
-            <div class="field flex items-center px-3.5 py-2.5 gap-2">
-              <span id="pctPartPrefix" class="text-xl font-bold" style="color: var(--text-muted);">R$</span>
-              <input id="pctPartInput" type="text" inputmode="decimal" placeholder="0,00" class="bg-transparent text-2xl font-extrabold w-full focus:outline-none tabular-nums" />
+          <div class="wise-pair-row">
+            <div class="flex items-center gap-0.5 p-1 rounded-full flex-shrink-0" style="background: var(--surface-2); border: 1px solid var(--border);">
+              <button type="button" data-unit="BRL" class="pct-unit text-[11px] font-extrabold px-2.5 py-1 rounded-full" style="background: var(--accent); color: var(--accent-text);">R$</button>
+              <button type="button" data-unit="USD" class="pct-unit text-[11px] font-extrabold px-2.5 py-1 rounded-full" style="color: var(--text-muted);">US$</button>
+              <button type="button" data-unit="NUM" class="pct-unit text-[11px] font-extrabold px-2.5 py-1 rounded-full" style="color: var(--text-muted);">Nº</button>
+            </div>
+            <div class="flex items-baseline justify-end gap-1 flex-1 min-w-0">
+              <span id="pctBasePrefix" class="text-xl font-black flex-shrink-0" style="color: var(--accent); opacity: 0.7;">R$</span>
+              <input id="pctBaseInput" type="text" inputmode="decimal" placeholder="0,00" class="wise-amount-input" />
             </div>
           </div>
         </section>
 
-        <section class="panel p-4 flex flex-col justify-between gap-3">
-          <div class="space-y-1">
+        <section id="pctRateWrap" class="flex flex-col gap-2">
+          <label for="pctRateInput" class="text-xs font-semibold px-0.5" style="color: var(--text-muted);">Porcentagem</label>
+          <div class="grid grid-cols-[1fr_auto] gap-2 items-center">
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" data-pct="5" class="pct-preset chip py-2.5 rounded-full text-xs font-extrabold">5%</button>
+              <button type="button" data-pct="10" class="pct-preset chip py-2.5 rounded-full text-xs font-extrabold">10%</button>
+              <button type="button" data-pct="20" class="pct-preset chip py-2.5 rounded-full text-xs font-extrabold">20%</button>
+              <button type="button" data-pct="50" class="pct-preset chip py-2.5 rounded-full text-xs font-extrabold">50%</button>
+            </div>
+            <div class="wise-pill px-3 py-1.5 gap-1 w-[4.8rem] justify-center">
+              <input id="pctRateInput" type="text" inputmode="decimal" value="" placeholder="0" aria-label="Porcentagem" class="bg-transparent text-sm font-black w-full text-center focus:outline-none tabular-nums" />
+              <span class="text-xs font-bold" style="color: var(--text-muted);">%</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="pctPartWrap" class="hidden flex flex-col gap-2">
+          <label for="pctPartInput" class="text-xs font-semibold px-0.5" style="color: var(--text-muted);">Parte do total</label>
+          <div class="wise-pair-row">
+            <span id="pctPartPrefix" class="text-xl font-black" style="color: var(--accent); opacity: 0.7;">R$</span>
+            <input id="pctPartInput" type="text" inputmode="decimal" placeholder="0,00" class="wise-amount-input" />
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-3 pt-1">
+          <div class="px-0.5 space-y-1">
             <p id="pctResultLabel" class="text-xs font-semibold" style="color: var(--text-muted);">Valor com desconto</p>
-            <div id="pctMainResult" class="text-3xl font-black tracking-tight tabular-nums" style="color: var(--accent);">R$ 0,00</div>
+            <div id="pctMainResult" class="wise-hero-val">R$ 0,00</div>
             <p id="pctSubResult" class="text-xs font-medium" style="color: var(--text-muted);">Digite os valores acima para calcular.</p>
           </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <button id="pctCopyBtn" type="button" class="btn-gold py-2.5 px-2 rounded-xl text-xs">Copiar</button>
-            <button id="pctSaveBtn" type="button" class="chip py-2.5 px-2 rounded-xl text-xs font-bold">Salvar</button>
-            <button id="pctHistoryBtn" type="button" class="cb-history-toggle chip py-2.5 px-2 rounded-xl text-xs font-bold">Histórico</button>
+          <div class="flex flex-col gap-2">
+            <button id="pctCopyBtn" type="button" class="wise-cta-btn">Copiar resultado</button>
+            <button id="pctSaveBtn" type="button" class="chip w-full py-2.5 px-3 rounded-full text-xs font-bold">Salvar no histórico</button>
           </div>
         </section>
       </div>
 
       <!-- DIFERENCIAL 4: Semáforo de Ponto de Equilíbrio / Break-Even -->
-      <section class="panel p-3.5 flex-shrink-0">
-        <button id="toggleBeBtn" type="button" class="w-full flex items-center justify-between gap-2 text-left">
+      <section style="border-top: 1px solid var(--border);" class="pt-1 flex-shrink-0">
+        <button id="toggleBeBtn" type="button" class="wise-accordion-btn">
           <div class="min-w-0">
             <div class="text-xs font-extrabold">Vale a pena? <span class="font-semibold" style="color: var(--text-muted);">(Ponto de Equilíbrio)</span></div>
             <div id="beSummaryMini" class="text-[11px] font-semibold truncate mt-0.5" style="color: var(--text-muted);">Compare Cashback × Taxa da Maquininha</div>
           </div>
           <span id="beChevron" class="text-xs flex-shrink-0" style="color: var(--accent);">▾</span>
         </button>
-        <div id="beBody" class="hidden mt-3 pt-2.5 space-y-2.5 text-xs" style="border-top: 1px solid var(--border);">
+        <div id="beBody" class="hidden pb-3 pt-1 space-y-2.5 text-xs">
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label for="beAmountInput" class="block text-[10px] font-bold mb-1" style="color: var(--text-muted);">Valor base (R$)</label>
-              <div class="field flex items-center px-2.5 py-1.5 gap-1">
+              <div class="field flex items-center px-2.5 py-2 gap-1">
                 <span class="text-[11px] font-bold" style="color: var(--text-muted);">R$</span>
                 <input id="beAmountInput" type="text" inputmode="decimal" placeholder="100,00" class="bg-transparent text-xs font-bold w-full min-w-0 focus:outline-none tabular-nums" />
               </div>
             </div>
             <div>
               <label for="beCbInput" class="block text-[10px] font-bold mb-1" style="color: var(--text-muted);">Cashback (%)</label>
-              <div class="field flex items-center px-2.5 py-1.5 gap-1">
+              <div class="field flex items-center px-2.5 py-2 gap-1">
                 <input id="beCbInput" type="text" inputmode="decimal" placeholder="0" class="bg-transparent text-xs font-bold w-full min-w-0 focus:outline-none tabular-nums text-right" />
                 <span class="text-[11px] font-bold" style="color: var(--text-muted);">%</span>
               </div>
@@ -1168,11 +1238,11 @@
           <div class="grid grid-cols-[1fr_auto] gap-2 items-end">
             <div class="min-w-0">
               <label for="bePosSelect" class="block text-[10px] font-bold mb-1" style="color: var(--text-muted);">Maquininha</label>
-              <select id="bePosSelect" class="field w-full px-2.5 py-1.5 text-[11px] font-bold"></select>
+              <select id="bePosSelect" class="field w-full px-2.5 py-2 text-[11px] font-bold"></select>
             </div>
             <div class="w-20">
               <label for="bePosRateInput" class="block text-[10px] font-bold mb-1" style="color: var(--text-muted);">Taxa %</label>
-              <div class="field flex items-center px-2 py-1.5 gap-0.5">
+              <div class="field flex items-center px-2 py-2 gap-0.5">
                 <input id="bePosRateInput" type="text" inputmode="decimal" placeholder="0" class="bg-transparent text-xs font-bold w-full min-w-0 focus:outline-none tabular-nums text-right" />
                 <span class="text-[10px] font-bold" style="color: var(--text-muted);">%</span>
               </div>
@@ -1180,18 +1250,18 @@
           </div>
           <div>
             <label for="beExtraInput" class="block text-[10px] font-bold mb-1" style="color: var(--text-muted);">Spread / IOF extra (%)</label>
-            <div class="field flex items-center px-2.5 py-1.5 gap-1">
+            <div class="field flex items-center px-2.5 py-2 gap-1">
               <input id="beExtraInput" type="text" inputmode="decimal" placeholder="0" class="bg-transparent text-xs font-bold w-full min-w-0 focus:outline-none tabular-nums" />
               <span class="text-[11px] font-bold" style="color: var(--text-muted);">%</span>
             </div>
           </div>
           <div id="beStatusBanner" class="be-banner be-even text-xs tabular-nums">EMPATE (~R$ 0,00)</div>
           <div class="grid grid-cols-2 gap-2 text-[11px]">
-            <div class="panel-soft p-2 text-center">
+            <div class="panel-soft p-2.5 text-center">
               <div style="color: var(--text-muted);">Taxa máx. p/ empatar</div>
               <div id="beMaxPos" class="font-extrabold tabular-nums mt-0.5">0%</div>
             </div>
-            <div class="panel-soft p-2 text-center">
+            <div class="panel-soft p-2.5 text-center">
               <div style="color: var(--text-muted);">Cashback mín. p/ empatar</div>
               <div id="beMinCb" class="font-extrabold tabular-nums mt-0.5">0%</div>
             </div>
@@ -1201,14 +1271,14 @@
 
       <!-- Shared Cashback/Pct History -->
       <section id="cbHistorySection" class="hidden panel p-4 space-y-2.5 flex-shrink-0">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-start justify-between gap-2 flex-wrap">
           <div>
             <h2 class="text-xs font-extrabold">Histórico salvo</h2>
             <p id="cbHistoryCountLabel" class="text-[11px]" style="color: var(--text-muted);">Nenhum cálculo salvo ainda</p>
           </div>
           <div class="flex items-center gap-2">
             <button id="clearCbHistoryBtn" type="button" class="hidden text-xs font-semibold" style="color: var(--danger);">Limpar</button>
-            <button id="closeCbHistoryBtn" type="button" class="chip px-2.5 py-1 rounded-lg text-[11px] font-bold">Fechar</button>
+            <button id="closeCbHistoryBtn" type="button" class="chip px-2.5 py-1 rounded-full text-[11px] font-bold">Fechar</button>
           </div>
         </div>
         <div id="cbHistoryList" class="space-y-2"></div>
@@ -1323,23 +1393,26 @@
       </section>
     </main>
 
-    <!-- ==================== TAB 5: AJUSTES ==================== -->
-    <main id="tab-ajustes" class="hidden flex-1 flex flex-col gap-3">
+    <!-- ==================== TAB 5: AJUSTES (WISE STYLE) ==================== -->
+    <main id="tab-ajustes" class="hidden flex-1 flex flex-col gap-5">
+      <div class="wise-header-row">
+        <h2 class="wise-title">Ajustes</h2>
+      </div>
+
       <!-- Cards -->
-      <section class="panel p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-extrabold">Cartões</h2>
-            <p id="ajustesCardsSubtitle" class="text-xs" style="color: var(--text-muted);">15 cartões salvos</p>
+      <section class="flex flex-col gap-2.5">
+        <div class="wise-section-head">
+          <div class="min-w-0">
+            <span class="font-extrabold" style="color: var(--text);">Cartões</span>
+            <span id="ajustesCardsSubtitle" class="ml-1.5 text-[11px]" style="color: var(--text-muted);">15 cartões salvos</span>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button id="openImportModalBtn" type="button" class="chip px-2.5 py-1.5 rounded-full text-xs font-semibold">Importar IA</button>
-            <button id="addCardBtn" type="button" class="btn-primary px-2.5 py-1.5 rounded-full text-xs">+ Novo</button>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button id="openImportModalBtn" type="button" class="chip px-2.5 py-1 rounded-full text-[11px] font-bold">Importar IA</button>
+            <button id="addCardBtn" type="button" class="btn-primary px-2.5 py-1 rounded-full text-[11px]">+ Novo</button>
           </div>
         </div>
-
-        <select id="ajustesCardSelect" class="field w-full px-3.5 py-2.5 text-xs font-bold" aria-label="Selecionar cartão"></select>
-        <button id="toggleAjustesCardDetailsBtn" type="button" class="w-full flex items-center justify-between text-xs font-semibold px-1" style="color: var(--text-muted);">
+        <select id="ajustesCardSelect" class="wise-select-pill text-xs" aria-label="Selecionar cartão"></select>
+        <button id="toggleAjustesCardDetailsBtn" type="button" class="wise-accordion-btn text-xs font-bold py-1" style="color: var(--text-muted);">
           <span id="ajustesCardToggleLabel">Ver detalhes</span>
           <span id="ajustesCardToggleChevron" style="color: var(--accent);">▾</span>
         </button>
@@ -1347,17 +1420,16 @@
       </section>
 
       <!-- POS -->
-      <section class="panel p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-extrabold">Maquininhas</h2>
-            <p id="ajustesPosSubtitle" class="text-xs" style="color: var(--text-muted);">7 maquininhas</p>
+      <section class="flex flex-col gap-2.5">
+        <div class="wise-section-head">
+          <div class="min-w-0">
+            <span class="font-extrabold" style="color: var(--text);">Maquininhas</span>
+            <span id="ajustesPosSubtitle" class="ml-1.5 text-[11px]" style="color: var(--text-muted);">7 maquininhas</span>
           </div>
-          <button id="addPosBtn" type="button" class="btn-primary px-2.5 py-1.5 rounded-full text-xs">+ Nova</button>
+          <button id="addPosBtn" type="button" class="btn-primary px-2.5 py-1 rounded-full text-[11px] flex-shrink-0">+ Nova</button>
         </div>
-
-        <select id="ajustesPosSelect" class="field w-full px-3.5 py-2.5 text-xs font-bold" aria-label="Selecionar maquininha"></select>
-        <button id="toggleAjustesPosDetailsBtn" type="button" class="w-full flex items-center justify-between text-xs font-semibold px-1" style="color: var(--text-muted);">
+        <select id="ajustesPosSelect" class="wise-select-pill text-xs" aria-label="Selecionar maquininha"></select>
+        <button id="toggleAjustesPosDetailsBtn" type="button" class="wise-accordion-btn text-xs font-bold py-1" style="color: var(--text-muted);">
           <span id="ajustesPosToggleLabel">Ver detalhes</span>
           <span id="ajustesPosToggleChevron" style="color: var(--accent);">▾</span>
         </button>
@@ -1365,45 +1437,45 @@
       </section>
 
       <!-- DIFERENCIAL 5: Compartilhar Preset por Link / QR Code (sem servidor) -->
-      <section class="panel p-4 space-y-2.5">
-        <div>
-          <h2 class="text-sm font-extrabold">Compartilhar minhas taxas</h2>
-          <p class="text-xs" style="color: var(--text-muted);">Link ou QR Code apenas com cartões e maquininhas (sem histórico).</p>
+      <section class="flex flex-col gap-2.5">
+        <div class="wise-section-head">
+          <span class="font-extrabold" style="color: var(--text);">Compartilhar minhas taxas</span>
         </div>
+        <p class="text-xs leading-snug px-0.5" style="color: var(--text-muted);">Link ou QR Code apenas com cartões e maquininhas (sem histórico).</p>
         <div class="grid grid-cols-2 gap-2">
-          <button id="copyPresetLinkBtn" type="button" class="btn-primary py-2.5 px-2 rounded-xl text-xs">Copiar link pronto</button>
-          <button id="showPresetQrBtn" type="button" class="btn-gold py-2.5 px-2 rounded-xl text-xs">Mostrar QR Code</button>
+          <button id="copyPresetLinkBtn" type="button" class="wise-cta-btn min-h-[44px] text-xs">Copiar link</button>
+          <button id="showPresetQrBtn" type="button" class="chip py-2.5 px-3 rounded-full text-xs font-extrabold" style="color: var(--accent); border-color: var(--accent);">Mostrar QR Code</button>
         </div>
       </section>
 
       <!-- Backup -->
-      <section class="panel p-4 space-y-2.5">
-        <div>
-          <h2 class="text-sm font-extrabold">Backup dos dados</h2>
-          <p class="text-xs" style="color: var(--text-muted);">Exporte seus cartões e maquininhas.</p>
+      <section class="flex flex-col gap-2.5">
+        <div class="wise-section-head">
+          <span class="font-extrabold" style="color: var(--text);">Backup dos dados</span>
         </div>
+        <p class="text-xs leading-snug px-0.5" style="color: var(--text-muted);">Exporte seus cartões e maquininhas.</p>
         <div class="grid grid-cols-2 gap-2">
-          <button id="exportAllCsvBtn" type="button" class="chip py-2.5 rounded-xl text-xs font-semibold">Exportar CSV</button>
-          <button id="exportAllTxtBtn" type="button" class="chip py-2.5 rounded-xl text-xs font-semibold">Exportar TXT</button>
+          <button id="exportAllCsvBtn" type="button" class="chip py-2.5 rounded-full text-xs font-bold">Exportar CSV</button>
+          <button id="exportAllTxtBtn" type="button" class="chip py-2.5 rounded-full text-xs font-bold">Exportar TXT</button>
         </div>
       </section>
 
       <!-- WhatsApp Support -->
-      <section class="panel p-4 space-y-3">
-        <div>
-          <h2 class="text-sm font-extrabold">Falta um cartão ou achou erro?</h2>
-          <p class="text-xs" style="color: var(--text-muted);">Avise no WhatsApp para atualizar.</p>
+      <section class="flex flex-col gap-2.5 pb-1">
+        <div class="wise-section-head">
+          <span class="font-extrabold" style="color: var(--text);">Falta um cartão ou achou erro?</span>
         </div>
-        <select id="feedbackReasonSelect" class="field w-full px-3 py-2 text-xs font-semibold">
+        <p class="text-xs leading-snug px-0.5" style="color: var(--text-muted);">Avise no WhatsApp para atualizar.</p>
+        <select id="feedbackReasonSelect" class="wise-select-pill text-xs">
           <option value="Falta um cartão">Falta um cartão na lista</option>
           <option value="Taxa desatualizada">Taxa ou cashback incorreto</option>
           <option value="Bug no aplicativo">Erro no aplicativo</option>
           <option value="Sugestão">Sugestão</option>
         </select>
-        <input id="feedbackDetailInput" type="text" placeholder="Nome do cartão ou detalhe..." class="field w-full px-3 py-2 text-xs" />
+        <input id="feedbackDetailInput" type="text" placeholder="Nome do cartão ou detalhe..." class="wise-select-pill text-xs font-semibold" />
         <div class="grid grid-cols-[1fr_auto] gap-2">
-          <a id="sendWhatsappFeedbackBtn" href="https://wa.me/5585988848127" target="_blank" rel="noopener noreferrer" class="btn-gold py-2.5 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center no-underline">Enviar no WhatsApp</a>
-          <button id="copyWhatsappFeedbackBtn" type="button" class="chip py-2.5 px-3 rounded-xl text-xs font-semibold">Copiar</button>
+          <a id="sendWhatsappFeedbackBtn" href="https://wa.me/5585988848127" target="_blank" rel="noopener noreferrer" class="wise-cta-btn min-h-[44px] text-xs no-underline">Enviar no WhatsApp</a>
+          <button id="copyWhatsappFeedbackBtn" type="button" class="chip px-4 py-2.5 rounded-full text-xs font-bold">Copiar</button>
         </div>
       </section>
     </main>
@@ -2869,7 +2941,7 @@
         if (!isConv) renderWiseRatesView();
       }
 
-      function makeSparklineSvg(seedStr, up) {
+      function makeSparklineSvg(seedStr, up, compact) {
         let h = 7;
         for (let i = 0; i < seedStr.length; i++) h = (h * 31 + seedStr.charCodeAt(i)) % 997;
         const pts = [];
@@ -2881,7 +2953,7 @@
           pts.push(`${x},${y.toFixed(1)}`);
         }
         const stroke = up ? 'var(--accent)' : '#e5989b';
-        return `<svg class="wise-spark" viewBox="0 0 72 28" fill="none" aria-hidden="true"><polyline points="${pts.join(' ')}" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        return `<svg class="${compact ? 'wise-spark-sm' : 'wise-spark'}" viewBox="0 0 72 28" fill="none" aria-hidden="true"><polyline points="${pts.join(' ')}" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       }
 
       function renderWiseRatesView() {
@@ -2913,11 +2985,11 @@
                 </div>
                 <div class="min-w-0">
                   <div class="text-[15px] font-extrabold truncate">${pair.from} para ${pair.to}</div>
-                  <div class="text-xs tabular-nums truncate" style="color: var(--text-muted);">1 ${pair.from} = ${fmtRateWise(rate)} ${pair.to}</div>
+                  <div class="text-xs tabular-nums whitespace-nowrap" style="color: var(--text-muted);">1 ${pair.from} = ${fmtRateWise(rate)} ${pair.to}</div>
                 </div>
               </button>
               <div class="flex items-center gap-2 flex-shrink-0">
-                ${makeSparklineSvg(pair.from + pair.to, true)}
+                ${makeSparklineSvg(pair.from + pair.to, true, true)}
                 <button type="button" class="chip w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold" aria-label="Remover favorito" title="Remover">×</button>
               </div>`;
             row.querySelector('button').addEventListener('click', () => {
@@ -3180,17 +3252,11 @@
       // ==================== TAB 3: CASHBACK & PORCENTAGEM ====================
       function switchCbSubtab(sub) {
         state.cbSubtab = sub;
-        document.getElementById('panel-cashback').classList.toggle('hidden', sub !== 'cashback');
-        document.getElementById('panel-percent').classList.toggle('hidden', sub !== 'percent');
-        const cbBtn = document.getElementById('subtabCashbackBtn');
-        const pctBtn = document.getElementById('subtabPercentBtn');
-        if (sub === 'cashback') {
-          cbBtn.classList.add('active'); cbBtn.style.background = ''; cbBtn.style.color = '';
-          pctBtn.classList.remove('active'); pctBtn.style.background = 'transparent'; pctBtn.style.color = 'var(--text-muted)';
-        } else {
-          pctBtn.classList.add('active'); pctBtn.style.background = ''; pctBtn.style.color = '';
-          cbBtn.classList.remove('active'); cbBtn.style.background = 'transparent'; cbBtn.style.color = 'var(--text-muted)';
-        }
+        const isCb = sub === 'cashback';
+        document.getElementById('panel-cashback').classList.toggle('hidden', !isCb);
+        document.getElementById('panel-percent').classList.toggle('hidden', isCb);
+        document.getElementById('subtabCashbackBtn').classList.toggle('active', isCb);
+        document.getElementById('subtabPercentBtn').classList.toggle('active', !isCb);
       }
 
       function renderCashback() {
