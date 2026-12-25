@@ -1181,20 +1181,8 @@
           <div class="grid grid-cols-3 gap-2">
             <button id="saveConvBtn" type="button" class="chip py-2 px-2 rounded-full text-[11px] font-bold">Salvar</button>
             <button id="convHistoryBtn" type="button" class="chip py-2 px-2 rounded-full text-[11px] font-bold">Histórico</button>
-            <button id="wiseRefreshSourcesBtn" type="button" class="chip py-2 px-2 rounded-full text-[11px] font-bold">Atualizar</button>
           </div>
         </div>
-
-        <!-- Multi-source Comparison (Wise "Selecione uma empresa" clone) -->
-        <section class="flex flex-col gap-1 pt-1">
-          <div class="wise-section-head">
-            <span>Compare as cotações</span>
-            <span id="wiseCompStatus" class="text-[11px] font-semibold" style="color: var(--text-muted);">ao vivo</span>
-          </div>
-          <div id="wiseCompList" class="flex flex-col">
-            <p class="text-xs py-3 text-center" style="color: var(--text-muted);">Digite um valor acima para comparar cotações em tempo real.</p>
-          </div>
-        </section>
 
         <!-- DIFERENCIAL 3: Preço Real no Meu Cartão -->
         <section class="panel p-3.5 space-y-2.5 flex-shrink-0">
@@ -2120,7 +2108,6 @@ Regras obrigatórias:
         convHistory: [],
         convSubtab: 'converter',
         convFavPairs: [],
-        altSources: { frankfurter: null, fawaz: null },
         // Cashback & Pct (zeroed on start)
         cbSubtab: 'cashback',
         cbCurrency: 'BRL',
@@ -2580,33 +2567,6 @@ Regras obrigatórias:
         else ageEl.textContent = age ? `Cotação ${age}` : 'Cotação ao vivo';
       }
 
-      async function fetchAltSources() {
-        const withTimeout = (url, ms = 6000) => {
-          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          const t = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
-          return fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
-            .finally(() => { if (t) clearTimeout(t); });
-        };
-        const [ffRes, fzRes] = await Promise.allSettled([
-          withTimeout('https://api.frankfurter.dev/v1/latest?base=USD').then(r => r.ok ? r.json() : null),
-          withTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json').then(r => r.ok ? r.json() : null)
-        ]);
-        let updated = false;
-        if (ffRes.status === 'fulfilled' && ffRes.value && ffRes.value.rates) {
-          state.altSources.frankfurter = { USD: 1, ...ffRes.value.rates };
-          updated = true;
-        }
-        if (fzRes.status === 'fulfilled' && fzRes.value && fzRes.value.usd) {
-          const upper = { USD: 1 };
-          Object.keys(fzRes.value.usd).forEach(k => {
-            if (/^[a-z]{3}$/.test(k)) upper[k.toUpperCase()] = Number(fzRes.value.usd[k]);
-          });
-          state.altSources.fawaz = upper;
-          updated = true;
-        }
-        if (updated) renderConverter();
-      }
-
       async function fetchLiveRates(silent) {
         const icon = document.getElementById('refreshFxIcon');
         if (icon) icon.classList.add('spin-anim');
@@ -2634,7 +2594,6 @@ Regras obrigatórias:
         } finally {
           if (icon) icon.classList.remove('spin-anim');
         }
-        fetchAltSources().catch(() => {});
       }
 
       // ==================== TAB 1: CARTÃO & MAQUININHA ====================
@@ -3550,96 +3509,6 @@ Regras obrigatórias:
         });
       }
 
-      function renderWiseComparison(fromAmt) {
-        const list = document.getElementById('wiseCompList');
-        const statusEl = document.getElementById('wiseCompStatus');
-        if (!list) return;
-
-        if (!(fromAmt > 0)) {
-          if (statusEl) statusEl.textContent = 'ao vivo';
-          list.innerHTML = `<p class="text-xs py-3 text-center" style="color: var(--text-muted);">Digite um valor acima para comparar cotações em tempo real.</p>`;
-          return;
-        }
-
-        const sources = [];
-        const erRate = getRate(state.from, state.to);
-        if (erRate > 0) {
-          sources.push({
-            id: 'er',
-            badge: 'ER',
-            name: 'ExchangeRate',
-            sub: state.fxManual ? 'taxa manual / comercial' : 'open.er-api.com',
-            amount: fromAmt * erRate
-          });
-        }
-        const ffRate = getRateFromMap(state.altSources.frankfurter, state.from, state.to);
-        if (ffRate && ffRate > 0) {
-          sources.push({
-            id: 'ff',
-            badge: 'BCE',
-            name: 'Frankfurter',
-            sub: 'Banco Central Europeu',
-            amount: fromAmt * ffRate
-          });
-        }
-        const fzRate = getRateFromMap(state.altSources.fawaz, state.from, state.to);
-        if (fzRate && fzRate > 0) {
-          sources.push({
-            id: 'fz',
-            badge: 'CA',
-            name: 'Currency API',
-            sub: 'jsDelivr / mercado',
-            amount: fromAmt * fzRate
-          });
-        }
-
-        const card = state.cards.find(c => c.id === state.convCardId) || getSelectedCard();
-        if (card && erRate > 0) {
-          const fxPct = getEffectiveFxPct(card);
-          const iofPct = Number(card.iofPct) || 0;
-          const cbPct = Number(card.cashbackPct) || 0;
-          const netFactor = (1 + (fxPct + iofPct) / 100) * (1 - cbPct / 100);
-          // For direct comparison (how much destination you get per source unit)
-          const cardAmt = netFactor > 0 ? (fromAmt * erRate) / netFactor : (fromAmt * erRate);
-          sources.push({
-            id: 'card',
-            badge: '💳',
-            name: card.name.length > 18 ? card.name.slice(0, 18) + '…' : card.name,
-            sub: `Cartão · FX ${fmtPct(fxPct)} · IOF ${fmtPct(iofPct)}`,
-            amount: cardAmt
-          });
-        }
-
-        sources.sort((a, b) => b.amount - a.amount);
-        const bestAmt = sources.length ? sources[0].amount : 0;
-        const liveCount = sources.filter(s => s.id !== 'card').length;
-        if (statusEl) statusEl.textContent = `${liveCount} fonte${liveCount !== 1 ? 's' : ''} ao vivo`;
-
-        list.innerHTML = '';
-        sources.forEach((s, idx) => {
-          const isBest = idx === 0;
-          const diff = s.amount - bestAmt;
-          const deltaHtml = isBest
-            ? `<div class="wise-delta-best">Melhor preço</div>`
-            : `<div class="wise-delta-neg">−${fmtAmount(Math.abs(diff), state.to)} ${state.to}</div>`;
-          const row = document.createElement('div');
-          row.className = 'wise-comp-row';
-          row.innerHTML = `
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="wise-comp-logo${isBest ? ' best' : ''}">${s.badge}</div>
-              <div class="min-w-0">
-                <div class="text-[15px] font-extrabold truncate">${escapeHtml(s.name)}</div>
-                <div class="text-[11px] truncate" style="color: var(--text-muted);">${escapeHtml(s.sub)}</div>
-              </div>
-            </div>
-            <div class="text-right flex-shrink-0">
-              <div class="text-[15px] font-extrabold tabular-nums">${fmtAmount(s.amount, state.to)} ${state.to}</div>
-              ${deltaHtml}
-            </div>`;
-          list.appendChild(row);
-        });
-      }
-
       function renderConverter() {
         const fromC = getCur(state.from);
         const toC = getCur(state.to);
@@ -3664,7 +3533,6 @@ Regras obrigatórias:
         }
         document.getElementById('clearConvBtn').classList.toggle('hidden', !(String(state.fromVal).trim() || String(state.toVal).trim()));
         renderWiseFavStar();
-        renderWiseComparison(parseNum(state.fromVal));
         renderConverterCardCost();
         if (state.convSubtab === 'rates') renderWiseRatesView();
 
@@ -4892,12 +4760,10 @@ Regras obrigatórias:
         document.getElementById('convCardSelect').addEventListener('change', e => {
           state.convCardId = e.target.value;
           renderConverterCardCost();
-          renderWiseComparison(parseNum(state.fromVal));
         });
         document.getElementById('wiseTabConvBtn').addEventListener('click', () => switchWiseSubtab('converter'));
         document.getElementById('wiseTabRatesBtn').addEventListener('click', () => switchWiseSubtab('rates'));
         document.getElementById('wiseFavPairBtn').addEventListener('click', () => togglePairFav(state.from, state.to));
-        document.getElementById('wiseRefreshSourcesBtn').addEventListener('click', () => fetchLiveRates(false));
         document.getElementById('wiseAddFavBtn').addEventListener('click', () => {
           if (!isPairFav(state.from, state.to)) {
             togglePairFav(state.from, state.to);
