@@ -716,7 +716,7 @@
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <span class="text-xs font-semibold" style="color: var(--text-muted);">Folga de segurança</span>
-                <button id="openCompareModalBtn" type="button" class="text-xs font-bold" style="color: var(--gold);">Comparar cartões →</button>
+                <button id="openCompareModalBtn" type="button" class="text-xs font-bold whitespace-nowrap flex-shrink-0" style="color: var(--gold);">Comparar cartões →</button>
               </div>
               <div class="grid grid-cols-4 gap-1.5">
                 <button type="button" data-margin="0" class="margin-preset chip py-1.5 px-1 rounded-xl flex flex-col items-center leading-tight">
@@ -3389,8 +3389,9 @@
         const clearBtn = document.getElementById('clearCbHistoryBtn');
         const n = state.cbHistory.length;
         document.querySelectorAll('.cb-history-toggle').forEach(btn => {
-          btn.textContent = n > 0 ? `Histórico (${n})` : 'Histórico';
-          btn.classList.toggle('active', state.cbHistoryOpen);
+          btn.title = n > 0 ? `Histórico (${n})` : 'Histórico';
+          btn.setAttribute('aria-label', btn.title);
+          btn.style.borderColor = state.cbHistoryOpen ? 'var(--accent)' : 'var(--border)';
         });
         countLbl.textContent = n ? (n === 1 ? '1 cálculo salvo' : `${n} cálculos salvos`) : 'Nenhum cálculo salvo ainda';
         clearBtn.classList.toggle('hidden', n === 0);
