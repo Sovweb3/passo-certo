@@ -1675,7 +1675,7 @@
   </div>
 
   <!-- Clean 5-Tab Bottom Navigation -->
-  <nav class="floating-dock fixed bottom-0 left-0 right-0 z-40">
+  <nav class="floating-dock fixed bottom-0 left-0 right-0 z-40" aria-label="Navegação principal">
     <div class="max-w-md mx-auto grid grid-cols-5 gap-1 px-2 py-2">
       <button type="button" data-tab="cartao" class="dock-item active flex flex-col items-center justify-center gap-1 py-2 rounded-2xl font-bold">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -2182,14 +2182,14 @@ Regras obrigatórias:
       }
 
       function normalizeCardName(name) {
-        return String(name || '').trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR');
+        return String(name || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
       }
 
       function parseImportedPercent(value) {
         if (typeof value === 'number') return Number.isFinite(value) ? value : null;
         if (typeof value !== 'string') return null;
         const normalized = value.trim().replace(',', '.');
-        if (!/^(?:\\d+(?:\\.\\d+)?|\\.\\d+)$/.test(normalized)) return null;
+        if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(normalized)) return null;
         const n = Number(normalized);
         return Number.isFinite(n) ? n : null;
       }
