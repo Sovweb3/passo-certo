@@ -189,3 +189,9 @@ html[data-theme=light] .metric-row.total-row strong,html[data-theme=sepia] .metr
 @media(min-width:620px){.main-content{padding:0 22px}.topbar{padding-left:24px;padding-right:24px}.panel{padding:18px}.amount-panel,.options-panel,.settings-section{padding:19px}.result-panel{padding:22px}.route-item,.simple-item,.managed-item{padding:13px 15px}}
 @media(max-width:390px){.topbar{padding:14px 12px}.main-content{padding:0 12px}.brand-mark{width:39px;height:39px}.fx-pill{min-width:94px;padding:6px 8px}.icon-btn{width:40px;height:40px}.page-heading h2{font-size:26px}.profile-stats{gap:5px}.profile-stats div{padding:8px}.amount-entry{gap:8px}.currency-btn{min-width:51px;padding:0 9px}.inline-field{align-items:flex-start;flex-direction:column}.number-control{max-width:100%}.tight .small-btn{padding:0 9px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.copy-result-btn{width:100%;min-height:44px;margin:8px 0 7px;background:rgba(163,230,53,.1);border-color:rgba(163,230,53,.28);color:#b6ee69}
+html[data-theme=light] .copy-result-btn,html[data-theme=sepia] .copy-result-btn{color:#3f7014;background:rgba(77,124,15,.08);border-color:rgba(77,124,15,.24)}
+.copy-result-btn:disabled{opacity:.45;cursor:not-allowed}
+@keyframes rotateFx{to{transform:rotate(360deg)}}
+#refreshFxBtn.spinning{animation:rotateFx .65s linear infinite}
