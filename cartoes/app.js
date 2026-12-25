@@ -476,7 +476,7 @@
     document.querySelectorAll('[data-currency]').forEach(function (button) {
       button.classList.toggle('active', button.dataset.currency === state.cardInputCurrency);
     });
-    $('amountInput').value = state.cardAmountRaw;
+    if (document.activeElement !== $('amountInput')) $('amountInput').value = state.cardAmountRaw;
     $('clearAmountBtn').classList.toggle('hidden', !String(state.cardAmountRaw).trim());
 
     const raw = parseNum(state.cardAmountRaw);
@@ -507,6 +507,7 @@
     lastCardOp = result.valid ? result : null;
 
     $('brlToType').textContent = result.valid ? fmtBrl(result.brlToType) : 'R$ 0,00';
+    $('copyBrlResultBtn').disabled = !result.valid;
     $('resultHint').textContent = result.valid
       ? 'Este é o valor para digitar na maquininha selecionada.'
       : 'Preencha o saldo do cartão para calcular.';
@@ -1277,6 +1278,10 @@
     $('calUsdInput').addEventListener('input', computeCalibrationPreview);
     $('applyCalibrationBtn').addEventListener('click', applyCalibration);
     $('restoreCalibrationBtn').addEventListener('click', restoreCalibration);
+    $('copyBrlResultBtn').addEventListener('click', function () {
+      if (!lastCardOp || !lastCardOp.valid) return showToast('Digite um saldo para calcular primeiro.');
+      copyText(fmtBrl(lastCardOp.brlToType), 'Valor para cobrança copiado.');
+    });
     $('saveOperationBtn').addEventListener('click', addCardHistory);
     $('clearHistoryBtn').addEventListener('click', function () {
       if (!state.cardHistory.length) return showToast('O histórico já está vazio.');
