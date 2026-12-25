@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#090b08" id="metaThemeColor" />
   <meta name="color-scheme" content="dark light" />
   <meta name="description" content="Passo Certo — Calculadora mobile-first para cartões em dólar/cripto, auto-calibração, rota ótima de maquininhas, conversor real, cashback break-even e presets offline." />
@@ -42,10 +42,10 @@
       --border: #dde5d8;
       --text: #121710;
       --text-muted: #5d6a57;
-      --accent: #65a30d;
-      --accent-hover: #4d7c0f;
+      --accent: #4d7c0f;
+      --accent-hover: #3f650c;
       --accent-text: #ffffff;
-      --gold: #ca8a04;
+      --gold: #8a5a00;
       --gold-text: #ffffff;
       --danger: #dc2626;
       --dock-bg: rgba(255, 255, 255, 0.96);
@@ -58,10 +58,10 @@
       --border: #dfd4c0;
       --text: #272118;
       --text-muted: #6f6452;
-      --accent: #6b8e23;
-      --accent-hover: #55731a;
+      --accent: #55731a;
+      --accent-hover: #496515;
       --accent-text: #ffffff;
-      --gold: #b47d10;
+      --gold: #805400;
       --gold-text: #ffffff;
       --danger: #c2410c;
       --dock-bg: rgba(251, 248, 241, 0.96);
@@ -676,6 +676,143 @@
     .theme-btn {
       background: var(--surface) !important;
     }
+
+    /* ACCESSIBILITY / TOUCH TARGETS V14 */
+    button.btn-primary,
+    button.btn-gold,
+    button.chip,
+    button.wise-cta-btn,
+    button.wise-circle-icon-btn,
+    button.wise-pill,
+    button.wise-swap-btn,
+    button.wise-subtab,
+    button.wise-accordion-btn,
+    button.dock-item,
+    button.margin-preset,
+    button.cb-preset,
+    button.pct-preset,
+    button.pf-preset,
+    button#clearCardUsdBtn,
+    button#cbClearBtn,
+    button#pfClearBtn,
+    button#editFxBtn,
+    button#refreshFxBtn {
+      min-height: 48px;
+    }
+
+    .zoom-pill {
+      height: auto;
+      padding: 2px;
+    }
+    .zoom-btn,
+    .zoom-label {
+      min-width: 48px;
+      min-height: 48px;
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theme-btn,
+    .wise-circle-icon-btn {
+      min-width: 48px;
+      min-height: 48px;
+      width: 48px;
+      height: 48px;
+    }
+    .wise-subtab { padding-block: 10px; }
+    .dock-item {
+      min-height: 56px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    .dock-item svg { width: 20px; height: 20px; }
+
+    /* The switch has a 48px hit area while keeping a compact visual track. */
+    .toggle-track {
+      width: 52px;
+      min-width: 52px;
+      height: 48px;
+      min-height: 48px;
+      background: transparent !important;
+      border: 0;
+    }
+    .toggle-track::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 12px;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: background-color 0.2s ease;
+    }
+    .toggle-track.on::before { background: var(--accent); }
+    .toggle-thumb {
+      top: 15px;
+      left: 7px;
+    }
+    .toggle-track.on .toggle-thumb { transform: translateX(20px); }
+
+    input.field,
+    select.field,
+    textarea.field,
+    .field input,
+    .field select,
+    .field textarea {
+      min-height: 48px;
+    }
+    label[class~="text-[10px]"],
+    label[class~="text-[11px]"] {
+      font-size: 12px !important;
+      line-height: 1.4;
+    }
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [role="switch"]:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+    .field:focus-within,
+    input.field:focus,
+    select.field:focus,
+    textarea.field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+
+    @media (max-width: 480px) {
+      .app-header {
+        flex-wrap: wrap;
+        row-gap: 8px;
+      }
+      .app-header > div:first-child {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+      .app-header > div:last-child {
+        margin-left: auto;
+      }
+      .app-header .hdr-sub button {
+        width: 48px;
+        min-width: 48px;
+        height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .app-header .hdr-sub button svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
     @media (max-width: 380px) {
       .hdr-sub { font-size: 11px; }
       .wise-title { font-size: 24px; }
@@ -698,7 +835,7 @@
 
   <div class="w-full max-w-md mx-auto min-h-[100dvh] flex flex-col px-3.5 pt-3 pb-[calc(80px+env(safe-area-inset-bottom))]">
     <!-- Unified Compact Header with Live FX + Zoom + Theme -->
-    <header class="flex items-center justify-between gap-2 mb-3 flex-shrink-0">
+    <header class="app-header flex items-center justify-between gap-2 mb-3 flex-shrink-0">
       <div class="flex items-center gap-2 min-w-0">
         <div class="hdr-logo rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--accent); color: var(--accent-text);">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -1337,15 +1474,15 @@
               <span class="text-[11px] font-bold" style="color: var(--text-muted);">%</span>
             </div>
           </div>
-          <div id="beStatusBanner" class="be-banner be-even text-xs tabular-nums">EMPATE (~R$ 0,00)</div>
+          <div id="beStatusBanner" class="be-banner text-xs tabular-nums" aria-live="polite">Preencha o valor, o cashback e a taxa da maquininha.</div>
           <div class="grid grid-cols-2 gap-2 text-[11px]">
             <div class="panel-soft p-2.5 text-center">
               <div style="color: var(--text-muted);">Taxa máx. p/ empatar</div>
-              <div id="beMaxPos" class="font-extrabold tabular-nums mt-0.5">0%</div>
+              <div id="beMaxPos" class="font-extrabold tabular-nums mt-0.5">—</div>
             </div>
             <div class="panel-soft p-2.5 text-center">
               <div style="color: var(--text-muted);">Cashback mín. p/ empatar</div>
-              <div id="beMinCb" class="font-extrabold tabular-nums mt-0.5">0%</div>
+              <div id="beMinCb" class="font-extrabold tabular-nums mt-0.5">—</div>
             </div>
           </div>
         </div>
@@ -1564,7 +1701,7 @@
   </div>
 
   <!-- Clean 5-Tab Bottom Navigation -->
-  <nav class="floating-dock fixed bottom-0 left-0 right-0 z-40">
+  <nav class="floating-dock fixed bottom-0 left-0 right-0 z-40" aria-label="Navegação principal">
     <div class="max-w-md mx-auto grid grid-cols-5 gap-1 px-2 py-2">
       <button type="button" data-tab="cartao" class="dock-item active flex flex-col items-center justify-center gap-1 py-2 rounded-2xl font-bold">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1694,17 +1831,31 @@
     </div>
   </div>
 
-  <!-- Import AI JSON Modal -->
+  <!-- Import AI JSON Modal: preview and confirmation -->
   <div id="importModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-3">
-    <div class="panel w-full max-w-md p-4 space-y-3 max-h-[86vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-extrabold">Importar cartão com IA</h3>
-        <button id="closeImportModalBtn" type="button" class="text-lg font-bold px-2" style="color: var(--text-muted);">✕</button>
+    <div class="panel w-full max-w-md p-4 space-y-3 max-h-[86vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+      <div class="flex items-center justify-between gap-2">
+        <h3 id="importModalTitle" class="text-sm font-extrabold">Importar cartão com IA</h3>
+        <button id="closeImportModalBtn" type="button" class="text-lg font-bold px-2" style="color: var(--text-muted);" aria-label="Fechar importação">✕</button>
       </div>
-      <p class="text-xs leading-relaxed" style="color: var(--text-muted);">Copie o prompt, peça para o Gemini ler os termos do cartão e cole o JSON abaixo.</p>
+      <p class="text-xs leading-relaxed" style="color: var(--text-muted);">Copie o prompt, consulte os termos oficiais na IA e cole o JSON abaixo. A IA organiza os dados; ela não comprova que as taxas estão corretas.</p>
       <button id="copyAiPromptBtn" type="button" class="chip w-full py-2.5 rounded-xl text-xs font-bold">Copiar prompt para IA</button>
-      <textarea id="importJsonInput" rows="4" class="field w-full p-3 text-xs font-mono" placeholder='[{"name":"Nome","brand":"Visa","fxPct":0,"iofPct":0,"cashbackPct":2,"notes":"Resumo"}]'></textarea>
-      <button id="applyImportBtn" type="button" class="btn-gold w-full py-2.5 rounded-xl text-xs">Importar cartões</button>
+      <label for="importJsonInput" class="block text-xs font-semibold">JSON retornado pela IA</label>
+      <textarea id="importJsonInput" rows="5" class="field w-full p-3 text-xs font-mono" aria-describedby="importJsonHelp" placeholder='[{"name":"Nome","brand":"Visa","fxPct":0,"iofPct":0,"cashbackPct":2,"sourceName":"Fonte oficial","sourceUrl":"https://...","notes":"Condições"}]'></textarea>
+      <p id="importJsonHelp" class="text-[11px] leading-relaxed" style="color: var(--text-muted);">Spread/FX, IOF e cashback precisam estar informados como números. Use 0 somente quando a fonte confirmar taxa zero. Campo ausente ou null não será convertido silenciosamente em 0.</p>
+      <div id="importJsonFeedback" class="text-xs leading-relaxed" role="status" aria-live="polite" style="color: var(--text-muted);"></div>
+      <section id="importPreview" class="hidden panel-soft p-3 space-y-2" aria-live="polite">
+        <h4 class="text-xs font-extrabold">Prévia dos dados</h4>
+        <div id="importPreviewList" class="space-y-2"></div>
+        <div id="importPreviewWarnings" class="text-[11px] leading-relaxed" style="color: var(--gold);"></div>
+        <label id="importReviewLabel" class="hidden flex items-start gap-2 text-xs leading-relaxed">
+          <input id="importReviewCheckbox" type="checkbox" class="mt-0.5" />
+          <span>Entendi que os dados foram estruturados por IA e vou conferir as taxas e condições na fonte oficial antes de utilizá-los.</span>
+        </label>
+      </section>
+      <button id="applyImportBtn" type="button" class="btn-gold w-full py-2.5 rounded-xl text-xs">Conferir dados</button>
+      <button id="confirmImportBtn" type="button" class="btn-primary w-full py-2.5 rounded-xl text-xs hidden" disabled>Importar cartões</button>
+      <button id="cancelImportBtn" type="button" class="chip w-full py-2.5 rounded-xl text-xs">Cancelar</button>
     </div>
   </div>
 
@@ -1903,8 +2054,15 @@
         creative: 'Ilustração cinematográfica autoral com iluminação dramática, textura rica e atmosfera futurista elegante'
       };
 
-      const AI_PROMPT_TEMPLATE = `Leia o PDF, link oficial ou texto de termos do cartão [NOME DO CARTÃO] e responda SOMENTE com um JSON válido (sem markdown, sem texto extra) no formato:\n[{"name":"Nome do Cartão","brand":"Visa","fxPct":0,"iofPct":0,"cashbackPct":2,"notes":"Resumo curto"}]\nRegras:\n- brand deve ser "Visa", "Mastercard" ou "" (vazio se não informar).\n- fxPct: spread/taxa de câmbio em % (número).\n- iofPct: IOF em % (número; cartões emitidos fora do Brasil costumam ser 0).\n- cashbackPct: cashback padrão em % (número).\n- notes: observação curta e objetiva em português.`;
-
+      const AI_PROMPT_TEMPLATE = `Leia os termos oficiais do cartão [NOME DO CARTÃO] e retorne SOMENTE JSON válido, sem markdown ou explicações fora do JSON, neste formato:
+[{"name":"Nome do cartão","brand":"Visa","fxPct":null,"iofPct":null,"cashbackPct":null,"sourceName":"","sourceUrl":"","notes":"Condições, limites e observações relevantes"}]
+Regras obrigatórias:
+- Não invente, estime ou deduza taxas. Use null quando não houver confirmação nos termos consultados.
+- fxPct, iofPct e cashbackPct devem ser números percentuais; use 0 somente quando a fonte confirmar que a taxa é zero.
+- brand deve ser "Visa", "Mastercard" ou "" se não estiver informado.
+- sourceName e sourceUrl devem apontar para a fonte oficial consultada; não invente links.
+- Em notes, explique limites, condições, elegibilidade e diferenças entre taxa padrão e promocional.
+- Se não conseguir consultar uma fonte oficial, deixe os percentuais como null e explique a limitação em notes.`;
       const MASTER_IMAGE_PROMPT = `Atue como Arquiteto Sênior de Prompts Visuais (Fábrica de Prompts — Base Oficial Dez/2026).\nModelos atualizados: Nano Banana 3 (Gemini), ChatGPT Images 2.6 (Sunburst/Flare), Muse Image (Meta), Grok Imagine 2.0 (xAI), Ideogram 4.6 e Midjourney.\n\nRegras:\n1. Analise minha ideia (campanha promocional ou criação livre) e recomende o melhor modelo atual explicando o porquê.\n2. Aplique as boas práticas oficiais do modelo escolhido (enquadramento positivo, câmera/lente, iluminação, paleta/HEX, composição hierárquica e texto literal entre aspas duplas).\n3. Entregue: Ficha Técnica (Modelo, Proporção, Estratégia, até 3 justificativas técnicas) + 2 versões de prompt prontas para copiar (Inglês otimizado + referência em PT-BR).`;
 
       const state = {
@@ -1972,6 +2130,8 @@
         pfHistory: []
       };
 
+      let pendingCardImports = [];
+      let importPreviewHasErrors = false;
       let lastBrlToType = 0;
       let lastCardOp = null;
       let lastCbText = '';
@@ -2045,6 +2205,188 @@
 
       function escapeHtml(str) {
         return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function normalizeCardName(name) {
+        return String(name || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+      }
+
+      function parseImportedPercent(value) {
+        if (typeof value === 'number') return Number.isFinite(value) ? value : null;
+        if (typeof value !== 'string') return null;
+        const normalized = value.trim().replace(',', '.');
+        if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(normalized)) return null;
+        const n = Number(normalized);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function resetImportPreview(message = '') {
+        pendingCardImports = [];
+        importPreviewHasErrors = false;
+        const preview = document.getElementById('importPreview');
+        const feedback = document.getElementById('importJsonFeedback');
+        const reviewLabel = document.getElementById('importReviewLabel');
+        const review = document.getElementById('importReviewCheckbox');
+        const confirm = document.getElementById('confirmImportBtn');
+        const check = document.getElementById('applyImportBtn');
+        preview.classList.add('hidden');
+        document.getElementById('importPreviewList').innerHTML = '';
+        document.getElementById('importPreviewWarnings').textContent = '';
+        review.checked = false;
+        reviewLabel.classList.add('hidden');
+        confirm.classList.add('hidden');
+        confirm.disabled = true;
+        check.classList.remove('hidden');
+        check.textContent = 'Conferir dados';
+        feedback.textContent = message;
+        feedback.style.color = 'var(--text-muted)';
+      }
+
+      function prepareCardImportPreview() {
+        resetImportPreview();
+        const raw = document.getElementById('importJsonInput').value.trim();
+        const feedback = document.getElementById('importJsonFeedback');
+        if (!raw) {
+          feedback.textContent = 'Cole o JSON retornado pela IA antes de continuar.';
+          feedback.style.color = 'var(--danger)';
+          return;
+        }
+
+        let parsed;
+        try {
+          parsed = JSON.parse(raw);
+        } catch (e) {
+          feedback.textContent = 'JSON inválido. Volte à IA, copie a resposta completa e tente novamente.';
+          feedback.style.color = 'var(--danger)';
+          return;
+        }
+
+        const items = Array.isArray(parsed) ? parsed : [parsed];
+        if (!items.length || items.length > 20) {
+          feedback.textContent = 'Informe de 1 a 20 cartões por importação.';
+          feedback.style.color = 'var(--danger)';
+          return;
+        }
+
+        const candidates = [];
+        const duplicates = [];
+        const errors = [];
+        const seen = new Set();
+
+        items.forEach((item, index) => {
+          const row = index + 1;
+          if (!item || typeof item !== 'object' || Array.isArray(item)) {
+            errors.push(`Item ${row}: formato de cartão inválido.`);
+            return;
+          }
+
+          const name = typeof item.name === 'string' ? item.name.trim() : '';
+          if (!name || name.length > 60) {
+            errors.push(`Item ${row}: informe um nome com até 60 caracteres.`);
+            return;
+          }
+
+          const brand = item.brand == null ? '' : String(item.brand).trim();
+          if (!['', 'Visa', 'Mastercard'].includes(brand)) {
+            errors.push(`Item ${row} (${name}): bandeira inválida. Use Visa, Mastercard ou vazio.`);
+            return;
+          }
+
+          const fxPct = parseImportedPercent(item.fxPct);
+          const iofPct = parseImportedPercent(item.iofPct);
+          const cashbackPct = parseImportedPercent(item.cashbackPct);
+          if ([fxPct, iofPct, cashbackPct].some(v => v === null || v < 0 || v > 50)) {
+            errors.push(`Item ${row} (${name}): spread/FX, IOF e cashback precisam ser números entre 0 e 50. Não use null nem omita taxas.`);
+            return;
+          }
+
+          const notes = item.notes == null ? '' : String(item.notes).trim();
+          const sourceName = item.sourceName == null ? '' : String(item.sourceName).trim();
+          const sourceUrl = item.sourceUrl == null ? '' : String(item.sourceUrl).trim();
+          if (notes.length > 600 || sourceName.length > 120) {
+            errors.push(`Item ${row} (${name}): observações ou nome da fonte muito longos.`);
+            return;
+          }
+          if (sourceUrl) {
+            try {
+              const url = new URL(sourceUrl);
+              if (url.protocol !== 'https:') throw new Error('URL não segura');
+            } catch (e) {
+              errors.push(`Item ${row} (${name}): o link da fonte deve ser uma URL HTTPS válida.`);
+              return;
+            }
+          }
+
+          const normalizedName = normalizeCardName(name);
+          if (seen.has(normalizedName) || state.cards.some(c => normalizeCardName(c.name) === normalizedName)) {
+            duplicates.push(name);
+            seen.add(normalizedName);
+            return;
+          }
+          seen.add(normalizedName);
+
+          candidates.push({
+            name, brand, fxPct, iofPct, cashbackPct, notes, sourceName, sourceUrl,
+            importedWithAI: true,
+            verificationStatus: 'needs_verification'
+          });
+        });
+
+        pendingCardImports = errors.length ? [] : candidates;
+        importPreviewHasErrors = errors.length > 0;
+        document.getElementById('importPreviewList').innerHTML = candidates.length
+          ? candidates.map(c => `
+              <div class="border-b pb-2 last:border-b-0" style="border-color:var(--border);">
+                <div class="font-bold text-xs">${escapeHtml(c.name)} <span style="color:var(--text-muted);">${escapeHtml(c.brand || 'Bandeira não informada')}</span></div>
+                <div class="text-[11px] mt-1" style="color:var(--text-muted);">FX: ${fmtPct(c.fxPct)} · IOF: ${fmtPct(c.iofPct)} · Cashback: ${fmtPct(c.cashbackPct)}</div>
+                <div class="text-[11px] mt-1" style="color:var(--text-muted);">${c.sourceName ? `Fonte informada: ${escapeHtml(c.sourceName)}` : 'Fonte oficial não informada'}${c.sourceUrl ? ` · ${escapeHtml(c.sourceUrl)}` : ''}</div>
+                ${c.notes ? `<p class="text-[11px] mt-1" style="color:var(--text-muted);">${escapeHtml(c.notes)}</p>` : ''}
+              </div>`).join('')
+          : '<p class="text-xs" style="color:var(--text-muted);">Nenhum cartão novo e válido para importar.</p>';
+
+        const warningParts = [];
+        if (duplicates.length) warningParts.push(`Já cadastrados e ignorados: ${duplicates.map(escapeHtml).join(', ')}.`);
+        if (errors.length) warningParts.push(errors.map(escapeHtml).join(' '));
+        if (candidates.length) warningParts.push('A prévia não certifica as taxas. Confirme os termos, limites e elegibilidade na fonte oficial.');
+        document.getElementById('importPreviewWarnings').innerHTML = warningParts.join('<br>');
+        document.getElementById('importPreview').classList.remove('hidden');
+
+        if (errors.length) {
+          feedback.textContent = 'Há campos que precisam ser corrigidos. Nenhum cartão será importado enquanto houver erros.';
+          feedback.style.color = 'var(--danger)';
+        } else if (candidates.length) {
+          feedback.textContent = `${candidates.length} cartão(ões) pronto(s) para revisão.`;
+          feedback.style.color = 'var(--accent)';
+          document.getElementById('importReviewLabel').classList.remove('hidden');
+          document.getElementById('confirmImportBtn').classList.remove('hidden');
+          document.getElementById('applyImportBtn').textContent = 'Atualizar prévia';
+        } else {
+          feedback.textContent = 'Não há cartões novos para importar. Verifique os nomes já cadastrados.';
+          feedback.style.color = 'var(--gold)';
+        }
+      }
+
+      function confirmCardImport() {
+        const review = document.getElementById('importReviewCheckbox');
+        if (!pendingCardImports.length || importPreviewHasErrors || !review.checked) {
+          showToast('Revise a prévia e marque a confirmação antes de importar');
+          return;
+        }
+
+        const imported = pendingCardImports.map((item, index) => ({
+          ...item,
+          id: `imp-${Date.now()}-${index}-${Math.random().toString(36).slice(2, 6)}`,
+          importedAt: Date.now()
+        }));
+        state.cards.unshift(...imported);
+        state.selectedCardId = imported[0].id;
+        saveState();
+        renderCardSelects();
+        renderCardCalc();
+        document.getElementById('importModal').classList.add('hidden');
+        document.getElementById('importJsonInput').value = '';
+        resetImportPreview();
+        showToast(`${imported.length} cartão(ões) importado(s) · confira as fontes`);
       }
 
       function showToast(msg) {
@@ -2273,9 +2615,10 @@
         };
         if (!state.convCardId || !state.cards.some(c => c.id === state.convCardId)) state.convCardId = state.selectedCardId;
         if (!state.bePosId || !state.posList.some(p => p.id === state.bePosId)) state.bePosId = state.selectedPosId;
-        fill('cardProfileSelect', state.cards, state.selectedCardId, c => typeof c.calibratedFxPct === 'number' ? `${c.name} ★` : c.name);
-        fill('convCardSelect', state.cards, state.convCardId, c => c.name);
-        fill('ajustesCardSelect', state.cards, state.selectedCardId, c => c.name);
+        const cardLabel = c => `${c.name}${typeof c.calibratedFxPct === 'number' ? ' ★' : ''}${c.verificationStatus === 'needs_verification' ? ' · conferir' : ''}`;
+        fill('cardProfileSelect', state.cards, state.selectedCardId, cardLabel);
+        fill('convCardSelect', state.cards, state.convCardId, cardLabel);
+        fill('ajustesCardSelect', state.cards, state.selectedCardId, cardLabel);
         fill('posSelect', state.posList, state.selectedPosId, p => p.name);
         fill('bePosSelect', state.posList, state.bePosId, p => `${p.name} (${fmtPct(p.ratePct)})`);
         fill('ajustesPosSelect', state.posList, state.selectedPosId, p => `${p.name} (${fmtPct(p.ratePct)})`);
@@ -3634,6 +3977,9 @@
           div.innerHTML = `
             <div class="flex items-center justify-between"><span class="font-extrabold">${escapeHtml(card.name)}</span><span class="font-bold" style="color: var(--gold);">${escapeHtml(card.brand || 'Internacional')}</span></div>
             <div style="color: var(--text-muted);">Spread/FX: <strong style="color: var(--text);">${fmtPct(card.fxPct)}</strong> · IOF: <strong style="color: var(--text);">${fmtPct(card.iofPct)}</strong> · Cashback: <strong style="color: var(--accent);">${fmtPct(card.cashbackPct)}</strong></div>
+            ${card.verificationStatus === 'needs_verification' ? '<p class="text-[11px] font-bold" style="color: var(--gold);">Importado com IA · confira os valores na fonte oficial antes de usar.</p>' : ''}
+            ${card.sourceName ? `<p class="text-[11px]" style="color: var(--text-muted);">Fonte informada: ${escapeHtml(card.sourceName)}</p>` : ''}
+            ${card.sourceUrl ? `<p class="text-[11px]"><a href="${escapeHtml(card.sourceUrl)}" target="_blank" rel="noopener noreferrer">Abrir fonte informada</a></p>` : ''}
             ${card.notes ? `<p class="text-[11px]" style="color: var(--text-muted);">${escapeHtml(card.notes)}</p>` : ''}
             <div class="grid grid-cols-2 gap-2 pt-1">
               <button type="button" id="editSelectedCardBtn" class="chip py-2 rounded-xl font-bold">Editar</button>
@@ -3896,17 +4242,41 @@
       function renderBreakEven() {
         const amtEl = document.getElementById('beAmountInput');
         if (!amtEl) return;
-        const base = parseNum(amtEl.value) || parseNum(state.cbAmount) || 100;
-        const cbPct = parseNum(document.getElementById('beCbInput').value);
-        const posPct = parseNum(document.getElementById('bePosRateInput').value);
-        const extraPct = parseNum(document.getElementById('beExtraInput').value);
+
+        const cbEl = document.getElementById('beCbInput');
+        const posEl = document.getElementById('bePosRateInput');
+        const extraEl = document.getElementById('beExtraInput');
+        const amountRaw = amtEl.value.trim();
+        const cbRaw = cbEl.value.trim();
+        const posRaw = posEl.value.trim();
+        const extraRaw = extraEl.value.trim();
+
+        const base = parseNum(amountRaw);
+        const cbPct = parseNum(cbRaw);
+        const posPct = parseNum(posRaw);
+        const extraPct = extraRaw ? parseNum(extraRaw) : 0;
+
+        const banner = document.getElementById('beStatusBanner');
+        const mini = document.getElementById('beSummaryMini');
+        const maxPosEl = document.getElementById('beMaxPos');
+        const minCbEl = document.getElementById('beMinCb');
+
+        // Empty or incomplete input is neutral: never invent a R$100 example or a loss.
+        if (!amountRaw || base <= 0 || !cbRaw || !posRaw) {
+          banner.className = 'be-banner text-xs tabular-nums';
+          banner.textContent = 'Preencha o valor, o cashback e a taxa da maquininha.';
+          mini.textContent = 'Aguardando dados para calcular';
+          mini.style.color = 'var(--text-muted)';
+          maxPosEl.textContent = '—';
+          minCbEl.textContent = '—';
+          return;
+        }
+
         const diffPct = cbPct - (posPct + extraPct);
         const diffBrl = round2(base * (diffPct / 100));
         const maxPosPct = Math.max(0, cbPct - extraPct);
         const minCbPct = posPct + extraPct;
 
-        const banner = document.getElementById('beStatusBanner');
-        const mini = document.getElementById('beSummaryMini');
         banner.className = 'be-banner text-xs tabular-nums';
 
         if (Math.abs(diffBrl) <= 0.01 && Math.abs(diffPct) < 0.05) {
@@ -3925,8 +4295,8 @@
           mini.textContent = `Prejuízo: −${fmtBrl(Math.abs(diffBrl))}`;
           mini.style.color = 'var(--danger)';
         }
-        document.getElementById('beMaxPos').textContent = fmtPct(maxPosPct);
-        document.getElementById('beMinCb').textContent = fmtPct(minCbPct);
+        maxPosEl.textContent = fmtPct(maxPosPct);
+        minCbEl.textContent = fmtPct(minCbPct);
       }
 
       // ==================== DIFERENCIAL 5: PRESET SHARE + PURE JS QR CODE ====================
@@ -4492,7 +4862,7 @@
           document.getElementById('beBody').classList.toggle('hidden', !state.beOpen);
           document.getElementById('beChevron').textContent = state.beOpen ? '▴' : '▾';
           if (state.beOpen) {
-            if (!document.getElementById('beAmountInput').value.trim() && String(state.cbAmount).trim()) {
+            if (!document.getElementById('beAmountInput').value.trim() && String(state.cbAmount).trim() && parseNum(state.cbAmount) > 0) {
               document.getElementById('beAmountInput').value = state.cbAmount;
             }
             if (!document.getElementById('beCbInput').value.trim() && String(state.cbPct).trim()) {
@@ -4600,7 +4970,9 @@
         document.getElementById('saveCardModalBtn').addEventListener('click', () => {
           const name = document.getElementById('cmName').value.trim();
           if (!name) return showToast('Informe o nome do cartão');
+          const existingCard = state.cards.find(c => c.id === state.editingCardId) || {};
           const data = {
+            ...existingCard,
             id: state.editingCardId || `card-${Date.now()}`,
             name,
             brand: document.getElementById('cmBrand').value,
@@ -4638,36 +5010,28 @@
           showToast('Maquininha salva');
         });
 
-        document.getElementById('openImportModalBtn').addEventListener('click', () => { document.getElementById('importJsonInput').value = ''; document.getElementById('importModal').classList.remove('hidden'); });
-        document.getElementById('closeImportModalBtn').addEventListener('click', () => document.getElementById('importModal').classList.add('hidden'));
+        document.getElementById('openImportModalBtn').addEventListener('click', () => {
+          document.getElementById('importJsonInput').value = '';
+          resetImportPreview('Cole o JSON depois de copiar o prompt e consultar os termos do cartão.');
+          document.getElementById('importModal').classList.remove('hidden');
+        });
+        const closeImportModal = () => {
+          document.getElementById('importModal').classList.add('hidden');
+          document.getElementById('importJsonInput').value = '';
+          resetImportPreview();
+        };
+        document.getElementById('closeImportModalBtn').addEventListener('click', closeImportModal);
+        document.getElementById('cancelImportBtn').addEventListener('click', closeImportModal);
         document.getElementById('copyAiPromptBtn').addEventListener('click', () => copyText(AI_PROMPT_TEMPLATE, 'Prompt copiado'));
-        document.getElementById('applyImportBtn').addEventListener('click', () => {
-          try {
-            const parsed = JSON.parse(document.getElementById('importJsonInput').value.trim());
-            const arr = Array.isArray(parsed) ? parsed : [parsed];
-            let added = 0;
-            arr.forEach(item => {
-              if (!item || !item.name) return;
-              const obj = {
-                id: `imp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-                name: String(item.name).trim(),
-                brand: ['Visa', 'Mastercard', ''].includes(item.brand) ? item.brand : '',
-                fxPct: parseNum(item.fxPct),
-                iofPct: parseNum(item.iofPct),
-                cashbackPct: parseNum(item.cashbackPct),
-                notes: String(item.notes || '').trim()
-              };
-              state.cards.unshift(obj);
-              state.selectedCardId = obj.id;
-              added++;
-            });
-            if (!added) return showToast('Nenhum cartão válido no JSON');
-            saveState();
-            renderCardSelects();
-            renderCardCalc();
-            document.getElementById('importModal').classList.add('hidden');
-            showToast(`${added} cartão(ões) importado(s)`);
-          } catch (e) { showToast('JSON inválido'); }
+        document.getElementById('applyImportBtn').addEventListener('click', prepareCardImportPreview);
+        document.getElementById('confirmImportBtn').addEventListener('click', confirmCardImport);
+        document.getElementById('importReviewCheckbox').addEventListener('change', e => {
+          document.getElementById('confirmImportBtn').disabled = !e.target.checked || !pendingCardImports.length || importPreviewHasErrors;
+        });
+        document.getElementById('importJsonInput').addEventListener('input', () => {
+          if (pendingCardImports.length || !document.getElementById('importPreview').classList.contains('hidden')) {
+            resetImportPreview('O JSON foi alterado. Gere uma nova prévia antes de importar.');
+          }
         });
 
         document.getElementById('exportAllCsvBtn').addEventListener('click', () => {
