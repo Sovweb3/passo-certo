@@ -330,8 +330,10 @@
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const data = await response.json();
       if (!data || !data.rates || !(Number(data.rates.BRL) > 0)) throw new Error('Cotação indisponível');
-      if (!state.fxManual) state.fxRate = Number(data.rates.BRL);
-      state.fxUpdatedAt = Date.now();
+      if (!state.fxManual) {
+        state.fxRate = Number(data.rates.BRL);
+        state.fxUpdatedAt = Date.now();
+      }
       state.isOffline = false;
       saveFxCache();
       renderAll();
