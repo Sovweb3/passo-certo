@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10150e" id="themeColor">
+  <meta name="description" content="Passo Certo Cartões — calcule o valor de cobrança, integre maquininhas e configure suas taxas.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Passo Certo Cartões">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <title>Passo Certo · Cartões</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">PC</div>
+        <div class="brand-copy">
+          <span class="eyebrow">PASSO CERTO</span>
+          <h1>Cartões</h1>
+          <span class="brand-subtitle">Cartões · Maquininhas</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="fx-pill" aria-label="Cotação do dólar para os cálculos">
+          <span class="fx-label">USD/BRL</span>
+          <strong id="fxRateDisplay">R$ 5,65</strong>
+          <small id="fxStatus">Cotação de referência</small>
+        </div>
+        <button class="icon-btn" id="refreshFxBtn" type="button" aria-label="Atualizar cotação" title="Atualizar cotação">↻</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar tema" title="Alternar tema">☼</button>
+      </div>
+    </header>
+
+    <div id="legacyNotice" class="notice hidden" role="status">
+      <strong>Dados copiados da versão completa.</strong>
+      <span>Cartões, calibrações, maquininhas e histórico foram copiados para este aplicativo. A versão anterior e seus dados originais continuam intactos.</span>
+      <button id="dismissLegacyNotice" class="notice-close" type="button" aria-label="Fechar aviso">×</button>
+    </div>
+
+    <main class="main-content">
+      <section id="view-card" class="view active" aria-labelledby="cardTitle">
+        <div class="page-heading">
+          <div>
+            <span class="section-kicker">SIMULAÇÃO</span>
+            <h2 id="cardTitle">Cartão</h2>
+            <p>Calcule quanto cobrar e quanto sobra depois das taxas.</p>
+          </div>
+          <span class="live-dot"><i></i> cálculo local</span>
+        </div>
+
+        <section class="panel card-profile-panel">
+          <div class="field-label-row">
+            <label for="cardSelect" class="field-label">Cartão selecionado</label>
+            <span id="cardVerificationBadge" class="status-badge hidden">Conferir taxas</span>
+          </div>
+          <select id="cardSelect" class="select-control" aria-label="Selecionar cartão"></select>
+          <div class="profile-stats">
+            <div><span>FX efetivo</span><strong id="profileFx">—</strong></div>
+            <div><span>IOF</span><strong id="profileIof">—</strong></div>
+            <div><span>Cashback</span><strong id="profileCashback">—</strong></div>
+          </div>
+        </section>
+
+        <section class="panel amount-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">SALDO DISPONÍVEL</span>
+              <h3>Quanto você tem no cartão?</h3>
+            </div>
+            <button id="clearAmountBtn" class="text-btn hidden" type="button">Limpar</button>
+          </div>
+          <div class="amount-entry">
+            <div class="segmented-control" role="group" aria-label="Moeda do saldo">
+              <button type="button" class="currency-btn active" data-currency="USD">USD</button>
+              <button type="button" class="currency-btn" data-currency="BRL">BRL</button>
+            </div>
+            <div class="amount-input-wrap">
+              <span id="amountPrefix" class="amount-prefix">$</span>
+              <input id="amountInput" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Saldo disponível no cartão">
+            </div>
+          </div>
+          <p id="amountHint" class="helper-text">Digite o saldo disponível para calcular.</p>
+        </section>
+
+        <section class="panel options-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">CONFIGURAÇÃO DA OPERAÇÃO</span>
+              <h3>Folga e maquininha</h3>
+            </div>
+          </div>
+          <div class="field-block">
+            <label class="field-label">Folga de segurança</label>
+            <div class="chip-row" id="marginPresets">
+              <button type="button" class="choice-chip" data-margin="0">0% · Raspar</button>
+              <button type="button" class="choice-chip" data-margin="0.5">0,5%</button>
+              <button type="button" class="choice-chip" data-margin="1">1%</button>
+              <button type="button" class="choice-chip" data-margin="2">2%</button>
+            </div>
+            <div class="inline-field compact-field">
+              <label for="customMarginInput">Personalizar folga (%)</label>
+              <input id="customMarginInput" class="number-control" type="text" inputmode="decimal" value="2">
+            </div>
+            <p id="marginHint" class="helper-text">A folga reduz o valor que será cobrado para deixar margem contra variação cambial.</p>
+          </div>
+          <div class="separator"></div>
+          <div class="pos-selection">
+            <div class="switch-copy">
+              <div>
+                <strong>Considerar taxa da maquininha</strong>
+                <span>A taxa será descontada do valor de cobrança.</span>
+              </div>
+              <label class="switch" aria-label="Considerar taxa da maquininha">
+                <input id="posEnabled" type="checkbox" checked>
+                <span class="switch-track"></span>
+              </label>
+            </div>
+            <div id="posSelectBlock" class="field-block">
+              <label for="posSelect" class="field-label">Maquininha usada</label>
+              <select id="posSelect" class="select-control"></select>
+              <p id="posRateHint" class="helper-text">Taxa cadastrada: —</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="result-panel">
+          <span class="result-kicker">VALOR PARA DIGITAR NA MAQUININHA</span>
+          <div class="result-value" id="brlToType">R$ 0,00</div>
+          <p id="resultHint" class="result-hint">Preencha o saldo do cartão para calcular.</p>
+          <button id="copyBrlResultBtn" class="btn-secondary copy-result-btn" type="button" disabled>Copiar valor para cobrança</button>
+          <div class="result-metrics">
+            <div class="metric-row"><span>Desconto da maquininha</span><strong id="posFeeValue">R$ 0,00</strong></div>
+            <div class="metric-row"><span>Cai líquido na conta</span><strong id="netBrlValue">R$ 0,00</strong></div>
+            <div class="metric-row" id="cashbackMetric"><span>Cashback estimado</span><strong id="cashbackValue">+ R$ 0,00</strong></div>
+            <div class="metric-row total-row"><span>Líquido + cashback</span><strong id="finalGainValue">R$ 0,00</strong></div>
+          </div>
+        </section>
+
+        <details class="panel details-panel" id="calculationDetails">
+          <summary>Ver detalhes do cálculo</summary>
+          <div class="detail-list">
+            <div><span>Saldo convertido para USD</span><strong id="detailUsdTotal">US$ 0,00</strong></div>
+            <div><span>Valor base (USD)</span><strong id="detailBaseUsd">US$ 0,00</strong></div>
+            <div><span>Spread / FX aplicado</span><strong id="detailFxUsd">US$ 0,00</strong></div>
+            <div><span>IOF aplicado</span><strong id="detailIofUsd">US$ 0,00</strong></div>
+            <div><span>Folga reservada</span><strong id="detailMarginUsd">US$ 0,00</strong></div>
+            <div><span>Sobra estimada no cartão</span><strong id="detailLeftoverUsd">US$ 0,00</strong></div>
+            <div><span>Taxa da maquininha</span><strong id="detailPosPct">0%</strong></div>
+          </div>
+        </details>
+
+        <details class="panel calibration-panel">
+          <summary>
+            <span><strong>Calibrar com valor real</strong><small>Use o valor que realmente saiu no app do cartão.</small></span>
+            <span class="summary-tag" id="calibrationTag">Ajuste opcional</span>
+          </summary>
+          <div class="calibration-body">
+            <div class="field-grid">
+              <div class="field-block">
+                <label for="calBrlInput" class="field-label">BRL cobrado na maquininha</label>
+                <input id="calBrlInput" class="input-control" type="text" inputmode="decimal" placeholder="Ex.: 100,00">
+              </div>
+              <div class="field-block">
+                <label for="calUsdInput" class="field-label">USD descontado do cartão</label>
+                <input id="calUsdInput" class="input-control" type="text" inputmode="decimal" placeholder="Ex.: 18,20">
+              </div>
+            </div>
+            <div id="calPreview" class="cal-preview hidden" aria-live="polite"></div>
+            <div class="button-row">
+              <button id="applyCalibrationBtn" class="btn-primary" type="button">Aplicar calibração</button>
+              <button id="restoreCalibrationBtn" class="btn-secondary hidden" type="button">Restaurar taxa padrão</button>
+            </div>
+            <div id="calHistoryMini" class="cal-history"></div>
+            <p class="helper-text">A calibração altera apenas o FX efetivo deste cartão. IOF, cashback e taxa da maquininha permanecem separados.</p>
+          </div>
+        </details>
+
+        <section class="history-section">
+          <div class="section-heading-row">
+            <div><span class="section-kicker">REGISTRO</span><h3>Operações salvas</h3><p id="historyCount">Nenhuma operação salva.</p></div>
+            <button id="exportHistoryBtn" class="btn-secondary small-btn" type="button">Exportar CSV</button>
+          </div>
+          <div class="button-row history-actions">
+            <button id="saveOperationBtn" class="btn-primary" type="button">Salvar operação</button>
+            <button id="clearHistoryBtn" class="text-btn danger-text" type="button">Limpar histórico</button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </section>
+
+      <section id="view-pos" class="view" aria-labelledby="posTitle">
+        <div class="page-heading">
+          <div><span class="section-kicker">INTEGRAÇÃO</span><h2 id="posTitle">Maquininhas</h2><p>Compare o valor líquido e selecione a melhor rota.</p></div>
+        </div>
+        <section class="panel route-summary-panel">
+          <span class="section-kicker">BASE DA COMPARAÇÃO</span>
+          <strong id="routeBaseValue">Digite um saldo na aba Cartão.</strong>
+          <p id="routeBaseHint">A comparação usa o valor calculado para cobrar, desconta a taxa de cada maquininha e considera o cashback do cartão.</p>
+        </section>
+        <section class="panel">
+          <div class="section-heading-row">
+            <div><h3>Melhor rota</h3><p id="bestRouteSummary">Informe um valor para comparar.</p></div>
+            <span class="rank-badge">Líquido + cashback</span>
+          </div>
+          <div id="routeRanking" class="route-list"></div>
+        </section>
+        <section class="panel">
+          <div class="section-heading-row"><div><h3>Taxas cadastradas</h3><p>Valores configurados nos Ajustes.</p></div><button class="text-btn" type="button" data-go-settings="pos">Configurar</button></div>
+          <div id="posQuickList" class="simple-list"></div>
+        </section>
+      </section>
+
+      <section id="view-settings" class="view" aria-labelledby="settingsTitle">
+        <div class="page-heading">
+          <div><span class="section-kicker">PERSONALIZAÇÃO</span><h2 id="settingsTitle">Ajustes</h2><p>Configure seus cartões, maquininhas e preferências.</p></div>
+        </div>
+
+        <section class="panel settings-section">
+          <div class="section-heading-row">
+            <div><h3>Meus cartões</h3><p id="myCardsCount">1 cartão salvo</p></div>
+            <div class="button-row tight"><button id="importAiBtn" class="btn-secondary small-btn" type="button">Importar IA</button><button id="newCardBtn" class="btn-primary small-btn" type="button">+ Novo</button></div>
+          </div>
+          <label for="settingsCardSelect" class="field-label">Cartão para configurar</label>
+          <select id="settingsCardSelect" class="select-control"></select>
+          <div id="selectedCardDetails" class="managed-card"></div>
+          <div class="separator"></div>
+          <div class="section-heading-row"><div><h3>Catálogo de cartões</h3><p id="catalogCount">14 de 15 disponíveis</p></div></div>
+          <div class="inline-field">
+            <label for="catalogSelect">Adicionar um perfil predefinido</label>
+            <select id="catalogSelect" class="select-control"></select>
+          </div>
+          <button id="addCatalogBtn" class="btn-secondary full-btn" type="button">Adicionar a Meus cartões</button>
+          <p class="helper-text">O catálogo é uma base de perfis. Ao adicionar, uma cópia independente entra em Meus cartões. Confira taxas e condições na fonte oficial antes de usar.</p>
+        </section>
+
+        <section class="panel settings-section" id="posSettingsSection">
+          <div class="section-heading-row"><div><h3>Configurar maquininhas</h3><p id="posSettingsCount">8 maquininhas</p></div><button id="newPosBtn" class="btn-primary small-btn" type="button">+ Nova</button></div>
+          <div id="posSettingsList" class="managed-list"></div>
+          <p class="helper-text">As taxas cadastradas alimentam automaticamente a comparação de rotas e o cálculo líquido.</p>
+        </section>
+
+        <section class="panel settings-section">
+          <div class="section-heading-row"><div><h3>Cotação usada no cálculo</h3><p>Somente USD/BRL para transformar o saldo em valor de cobrança.</p></div></div>
+          <div class="fx-settings">
+            <div class="field-block"><label for="manualFxInput" class="field-label">USD/BRL manual</label><input id="manualFxInput" class="input-control" type="text" inputmode="decimal" placeholder="Ex.: 5,65"></div>
+            <div class="fx-settings-actions"><button id="saveManualFxBtn" class="btn-primary" type="button">Salvar taxa</button><button id="useLiveFxBtn" class="btn-secondary" type="button">Usar cotação ao vivo</button></div>
+          </div>
+          <p class="helper-text" id="fxSettingsHint">A cotação automática é obtida de uma fonte externa e fica salva para uso offline. A taxa manual tem prioridade até você voltar ao modo automático.</p>
+        </section>
+
+        <section class="panel settings-section">
+          <div class="section-heading-row"><div><h3>Aparência</h3><p>Escolha o tema do aplicativo.</p></div></div>
+          <div class="chip-row theme-choices">
+            <button class="choice-chip theme-choice active" data-theme-choice="dark" type="button">Escuro</button>
+            <button class="choice-chip theme-choice" data-theme-choice="light" type="button">Claro</button>
+            <button class="choice-chip theme-choice" data-theme-choice="sepia" type="button">Sépia</button>
+          </div>
+        </section>
+
+        <section class="panel settings-section">
+          <div class="section-heading-row"><div><h3>Backup</h3><p>Exporte cartões, maquininhas, taxas e histórico deste aplicativo.</p></div></div>
+          <button id="exportBackupBtn" class="btn-secondary full-btn" type="button">Exportar backup JSON</button>
+          <p class="helper-text">O backup deste aplicativo é independente. Os dados da versão completa não são apagados nem atualizados por aqui.</p>
+        </section>
+
+        <footer class="app-footer"><span>Passo Certo · Cartões v1</span><span>Dados salvos neste aparelho</span></footer>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item active" type="button" data-view="card"><span class="nav-icon">▣</span><span>Cartão</span></button>
+      <button class="nav-item" type="button" data-view="pos"><span class="nav-icon">⇄</span><span>Maquininhas</span></button>
+      <button class="nav-item" type="button" data-view="settings"><span class="nav-icon">⚙</span><span>Ajustes</span></button>
+    </nav>
+  </div>
+
+  <div id="cardModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+    <div class="modal-card">
+      <div class="modal-header"><div><span class="section-kicker">PERFIL DE CARTÃO</span><h2 id="cardModalTitle">Novo cartão</h2></div><button class="icon-btn modal-close" type="button" data-close="cardModal" aria-label="Fechar">×</button></div>
+      <div class="modal-fields">
+        <div class="field-block"><label for="cardNameInput">Nome</label><input id="cardNameInput" class="input-control" maxlength="60" autocomplete="off"></div>
+        <div class="field-grid">
+          <div class="field-block"><label for="cardBrandInput">Bandeira</label><select id="cardBrandInput" class="select-control"><option value="Visa">Visa</option><option value="Mastercard">Mastercard</option><option value="">Outra / não informada</option></select></div>
+          <div class="field-block"><label for="cardFxInput">Spread / FX (%)</label><input id="cardFxInput" class="input-control" type="text" inputmode="decimal"></div>
+          <div class="field-block"><label for="cardIofInput">IOF (%)</label><input id="cardIofInput" class="input-control" type="text" inputmode="decimal"></div>
+          <div class="field-block"><label for="cardCashbackInput">Cashback (%)</label><input id="cardCashbackInput" class="input-control" type="text" inputmode="decimal"></div>
+        </div>
+        <div class="field-block"><label for="cardNotesInput">Observações</label><textarea id="cardNotesInput" class="textarea-control" rows="3" maxlength="600"></textarea></div>
+      </div>
+      <div class="modal-actions"><button id="saveCardBtn" class="btn-primary" type="button">Salvar cartão</button><button class="btn-secondary" type="button" data-close="cardModal">Cancelar</button></div>
+    </div>
+  </div>
+
+  <div id="posModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="posModalTitle">
+    <div class="modal-card">
+      <div class="modal-header"><div><span class="section-kicker">TAXA DA MAQUININHA</span><h2 id="posModalTitle">Nova maquininha</h2></div><button class="icon-btn modal-close" type="button" data-close="posModal" aria-label="Fechar">×</button></div>
+      <div class="modal-fields">
+        <div class="field-block"><label for="posNameInput">Nome</label><input id="posNameInput" class="input-control" maxlength="60"></div>
+        <div class="field-block"><label for="posRateInput">Taxa (%)</label><input id="posRateInput" class="input-control" type="text" inputmode="decimal" placeholder="Ex.: 3,08"></div>
+      </div>
+      <div class="modal-actions"><button id="savePosBtn" class="btn-primary" type="button">Salvar maquininha</button><button class="btn-secondary" type="button" data-close="posModal">Cancelar</button></div>
+    </div>
+  </div>
+
+  <div id="aiModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header"><div><span class="section-kicker">IMPORTAÇÃO ASSISTIDA</span><h2 id="aiModalTitle">Importar cartões com IA</h2></div><button class="icon-btn modal-close" type="button" data-close="aiModal" aria-label="Fechar">×</button></div>
+      <p class="helper-text">A IA organiza os dados, mas não comprova taxas. Confira as condições na fonte oficial antes de usar.</p>
+      <button id="copyAiPromptBtn" class="btn-secondary full-btn" type="button">Copiar prompt para IA</button>
+      <div class="field-block"><label for="aiJsonInput">JSON retornado pela IA</label><textarea id="aiJsonInput" class="textarea-control code-area" rows="8" placeholder='Cole aqui o JSON com name, brand, fxPct, iofPct e cashbackPct.'></textarea></div>
+      <button id="previewAiBtn" class="btn-primary full-btn" type="button">Conferir dados</button>
+      <div id="aiPreview" class="ai-preview hidden">
+        <h3>Prévia</h3>
+        <div id="aiPreviewList"></div>
+        <p id="aiPreviewWarnings" class="helper-text"></p>
+        <label id="aiReviewLabel" class="review-check hidden"><input id="aiReviewCheck" type="checkbox"><span>Entendi que os dados foram estruturados por IA e vou conferir taxas, limites e condições na fonte oficial antes de usar.</span></label>
+        <button id="confirmAiImportBtn" class="btn-primary full-btn hidden" type="button" disabled>Importar cartões</button>
+      </div>
+      <p id="aiFeedback" class="form-feedback" role="status"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Passo Certo — Cartões",
+  "short_name": "PC Cartões",
+  "description": "Cartões, maquininhas e ajustes de taxas.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b100a",
+  "theme_color": "#10150e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

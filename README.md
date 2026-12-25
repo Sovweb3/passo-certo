@@ -11,3 +11,6 @@ Aplicativo web mobile-first (instalável e offline, pronto para GitHub Pages sem
 
 ## Publicação
 Arquivos estáticos puros (`index.html`, `manifest.webmanifest`, `sw.js`, `icons/`). Backup da versão anterior (4 abas) preservado na tag git `backup-pre-suite-5tabs`.
+
+## Aplicativos independentes
+- **[Passo Certo · Cartões](./cartoes/)** — app independente de cartões, maquininhas, calibração e ajustes. A publicação no GitHub Pages fica em `/cartoes/`.
