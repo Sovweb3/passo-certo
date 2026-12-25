@@ -45,8 +45,8 @@
       --accent: #4d7c0f;
       --accent-hover: #3f650c;
       --accent-text: #ffffff;
-      --gold: #ca8a04;
-      --gold-text: #171305;
+      --gold: #8a5a00;
+      --gold-text: #ffffff;
       --danger: #dc2626;
       --dock-bg: rgba(255, 255, 255, 0.96);
     }
@@ -61,8 +61,8 @@
       --accent: #55731a;
       --accent-hover: #496515;
       --accent-text: #ffffff;
-      --gold: #b47d10;
-      --gold-text: #171305;
+      --gold: #805400;
+      --gold-text: #ffffff;
       --danger: #c2410c;
       --dock-bg: rgba(251, 248, 241, 0.96);
     }
@@ -787,6 +787,32 @@
       box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
     }
 
+
+    @media (max-width: 420px) {
+      .app-header {
+        flex-wrap: wrap;
+        row-gap: 8px;
+      }
+      .app-header > div:first-child {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+      .app-header > div:last-child {
+        margin-left: auto;
+      }
+      .app-header .hdr-sub button {
+        width: 48px;
+        min-width: 48px;
+        height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .app-header .hdr-sub button svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
     @media (max-width: 380px) {
       .hdr-sub { font-size: 11px; }
       .wise-title { font-size: 24px; }
@@ -809,7 +835,7 @@
 
   <div class="w-full max-w-md mx-auto min-h-[100dvh] flex flex-col px-3.5 pt-3 pb-[calc(80px+env(safe-area-inset-bottom))]">
     <!-- Unified Compact Header with Live FX + Zoom + Theme -->
-    <header class="flex items-center justify-between gap-2 mb-3 flex-shrink-0">
+    <header class="app-header flex items-center justify-between gap-2 mb-3 flex-shrink-0">
       <div class="flex items-center gap-2 min-w-0">
         <div class="hdr-logo rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--accent); color: var(--accent-text);">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
