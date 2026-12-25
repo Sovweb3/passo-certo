@@ -2329,9 +2329,7 @@ Regras obrigatórias:
           }
 
           const normalizedName = normalizeCardName(name);
-          if (seen.has(normalizedName) ||
-              state.cards.some(c => normalizeCardName(c.name) === normalizedName) ||
-              DEFAULT_CARDS.some(c => normalizeCardName(c.name) === normalizedName)) {
+          if (seen.has(normalizedName) || state.cards.some(c => normalizeCardName(c.name) === normalizedName)) {
             duplicates.push(name);
             seen.add(normalizedName);
             return;
@@ -5192,7 +5190,10 @@ Regras obrigatórias:
           renderCardCalc();
           renderConverter();
           clearPresetHash();
-          showToast(`Importado: ${cards.length} cartões e ${posList.length} maquininhas`);
+          const skippedCards = cards.length - newCards.length;
+          const skippedPos = posList.length - newPosList.length;
+          const skippedText = skippedCards + skippedPos > 0 ? ` · ${skippedCards + skippedPos} duplicado(s) ignorado(s)` : '';
+          showToast(`Importado: ${newCards.length} cartões e ${newPosList.length} maquininhas${skippedText}`);
         });
       }
 
