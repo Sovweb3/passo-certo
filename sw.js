@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'passo-certo-shell-v9';
+const SHELL_CACHE = 'passo-certo-shell-v10';
 const RATE_CACHE = 'passo-certo-rates-v1';
 const CDN_CACHE = 'passo-certo-cdn-v1';
 
@@ -14,7 +14,9 @@ const APP_SHELL = [
 
 const RATE_HOSTS = [
   'open.er-api.com',
-  'economia.awesomeapi.com.br'
+  'economia.awesomeapi.com.br',
+  'api.frankfurter.dev',
+  'cdn.jsdelivr.net'
 ];
 
 const CDN_HOSTS = [

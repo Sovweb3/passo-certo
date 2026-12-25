@@ -308,6 +308,264 @@
     }
 
     .spin-anim { animation: spinOnce 0.65s linear infinite; }
+
+    /* ==================== WISE-STYLE CONVERTER (SCOPED) ==================== */
+    .wise-subtabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .wise-subtab {
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: transparent;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .wise-subtab.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+    .wise-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 2px 0;
+    }
+    .wise-title {
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .wise-circle-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, border-color 0.16s ease;
+    }
+    .wise-circle-icon-btn:active { transform: scale(0.94); }
+    .wise-pair-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+    .wise-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px 8px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      flex-shrink: 0;
+      min-height: 44px;
+      transition: border-color 0.15s ease;
+    }
+    .wise-pill:active { border-color: var(--accent); }
+    .wise-flag {
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wise-amount-input {
+      background: transparent;
+      border: 0;
+      outline: none;
+      width: 100%;
+      min-width: 0;
+      text-align: right;
+      font-size: clamp(1.9rem, 9.2vw, 2.55rem);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      padding: 4px 0;
+    }
+    .wise-amount-input::placeholder {
+      color: var(--accent);
+      opacity: 0.38;
+    }
+    .wise-swap-row {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 4px;
+      margin: -2px 0;
+    }
+    .wise-swap-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(159, 232, 112, 0.16);
+      border: 1px solid rgba(159, 232, 112, 0.28);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.16s ease;
+    }
+    [data-theme="light"] .wise-swap-btn,
+    [data-theme="sepia"] .wise-swap-btn {
+      background: rgba(45, 106, 0, 0.12);
+      border-color: rgba(45, 106, 0, 0.28);
+    }
+    .wise-swap-btn:active { transform: rotate(180deg) scale(0.95); }
+    .wise-rate-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.3;
+      min-width: 0;
+    }
+    .wise-rate-pill strong {
+      color: var(--text);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .wise-cta-btn {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .wise-cta-btn:active { transform: scale(0.98); filter: brightness(0.94); }
+    .wise-section-head {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .wise-comp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .wise-comp-row:last-child { border-bottom: 0; padding-bottom: 4px; }
+    .wise-comp-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .wise-comp-logo.best {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .wise-delta-neg {
+      color: #e5989b;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-theme="light"] .wise-delta-neg,
+    [data-theme="sepia"] .wise-delta-neg {
+      color: #b91c1c;
+    }
+    .wise-delta-best {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .wise-rate-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      width: 100%;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .wise-rate-row:last-child { border-bottom: 0; }
+    .wise-flag-stack {
+      position: relative;
+      width: 44px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+    .wise-flag-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 2px solid var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      line-height: 1;
+      position: absolute;
+    }
+    .wise-flag-circle.top { top: 0; left: 0; z-index: 1; }
+    .wise-flag-circle.bot { bottom: 0; right: 0; z-index: 2; }
+    .wise-spark {
+      width: 72px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .wise-empty-fav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 4px;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.35;
+    }
   </style>
 </head>
 <body>
@@ -569,113 +827,183 @@
       </section>
     </main>
 
-    <!-- ==================== TAB 2: CONVERTER ==================== -->
+    <!-- ==================== TAB 2: CONVERTER (WISE CLONE) ==================== -->
     <main id="tab-converter" class="hidden flex-1 flex flex-col gap-3">
-      <section class="panel p-4 flex-1 flex flex-col justify-between gap-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold" style="color: var(--text-muted);">Converter valor</span>
-          <button id="clearConvBtn" type="button" class="hidden text-xs font-semibold" style="color: var(--text-muted);">Limpar</button>
+      <!-- Internal Wise view switcher (Converter | Taxas de câmbio) -->
+      <div class="wise-subtabs flex-shrink-0" role="tablist" aria-label="Visualização do conversor">
+        <button id="wiseTabConvBtn" type="button" role="tab" aria-selected="true" class="wise-subtab active">Converter</button>
+        <button id="wiseTabRatesBtn" type="button" role="tab" aria-selected="false" class="wise-subtab">Taxas de câmbio</button>
+      </div>
+
+      <!-- VIEW A: CONVERTER -->
+      <div id="wiseViewConverter" class="flex flex-col gap-4">
+        <div class="wise-header-row">
+          <h2 class="wise-title">Converter</h2>
+          <button id="wiseFavPairBtn" type="button" class="wise-circle-icon-btn" title="Favoritar par de moedas" aria-label="Favoritar par de moedas">
+            <svg id="wiseFavStarSvg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </button>
         </div>
 
-        <div class="space-y-2">
-          <div class="field p-3.5 space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <button id="pickFromBtn" type="button" class="flex items-center gap-1.5 text-sm font-extrabold px-3 py-1.5 rounded-full flex-shrink-0" style="background: var(--surface); border: 1px solid var(--border);">
-                <span id="fromFlag">🇺🇸</span>
-                <span id="fromCode">USD</span>
-                <span class="text-[10px]" style="color: var(--text-muted);">▾</span>
-              </button>
-              <input id="fromInput" type="text" inputmode="decimal" placeholder="0,00" class="bg-transparent text-2xl font-extrabold text-right w-full min-w-0 focus:outline-none tabular-nums" aria-label="Valor de origem" />
-            </div>
-            <div id="fromName" class="text-xs pl-1" style="color: var(--text-muted);">Dólar americano</div>
+        <section class="flex flex-col gap-2">
+          <!-- FROM row -->
+          <div class="wise-pair-row">
+            <button id="pickFromBtn" type="button" class="wise-pill" aria-label="Selecionar moeda de origem">
+              <span id="fromFlag" class="wise-flag">🇺🇸</span>
+              <span id="fromCode">USD</span>
+              <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <input id="fromInput" type="text" inputmode="decimal" placeholder="0,00" class="wise-amount-input" aria-label="Valor de origem" />
+          </div>
+          <div class="flex items-center justify-between px-1 -mt-1">
+            <span id="fromName" class="text-[11px] truncate" style="color: var(--text-muted);">Dólar americano</span>
+            <button id="clearConvBtn" type="button" class="hidden text-[11px] font-bold" style="color: var(--text-muted);">Limpar</button>
           </div>
 
-          <div class="flex justify-center -my-1.5 relative z-10">
-            <button id="swapBtn" type="button" class="btn-primary w-10 h-10 rounded-full flex items-center justify-center shadow-md" title="Inverter moedas" aria-label="Inverter moedas">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="17 1 21 5 17 9"></polyline>
-                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-                <polyline points="7 23 3 19 7 15"></polyline>
-                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          <!-- Swap button (right-aligned Wise style) -->
+          <div class="wise-swap-row">
+            <button id="swapBtn" type="button" class="wise-swap-btn" title="Inverter moedas" aria-label="Inverter moedas">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="5" x2="8" y2="19"></line>
+                <polyline points="4 9 8 5 12 9"></polyline>
+                <line x1="16" y1="19" x2="16" y2="5"></line>
+                <polyline points="12 15 16 19 20 15"></polyline>
               </svg>
             </button>
           </div>
 
-          <div class="field p-3.5 space-y-1">
-            <div class="flex items-center justify-between gap-2">
-              <button id="pickToBtn" type="button" class="flex items-center gap-1.5 text-sm font-extrabold px-3 py-1.5 rounded-full flex-shrink-0" style="background: var(--surface); border: 1px solid var(--border);">
-                <span id="toFlag">🇧🇷</span>
-                <span id="toCode">BRL</span>
-                <span class="text-[10px]" style="color: var(--text-muted);">▾</span>
-              </button>
-              <input id="toInput" type="text" inputmode="decimal" placeholder="0,00" class="bg-transparent text-2xl font-extrabold text-right w-full min-w-0 focus:outline-none tabular-nums" style="color: var(--accent);" aria-label="Valor convertido" />
-            </div>
-            <div id="toName" class="text-xs pl-1" style="color: var(--text-muted);">Real brasileiro</div>
+          <!-- TO row -->
+          <div class="wise-pair-row">
+            <button id="pickToBtn" type="button" class="wise-pill" aria-label="Selecionar moeda de destino">
+              <span id="toFlag" class="wise-flag">🇧🇷</span>
+              <span id="toCode">BRL</span>
+              <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <input id="toInput" type="text" inputmode="decimal" placeholder="0,00" class="wise-amount-input" aria-label="Valor convertido" />
           </div>
+          <div class="px-1 -mt-1">
+            <span id="toName" class="text-[11px] truncate block" style="color: var(--text-muted);">Real brasileiro</span>
+          </div>
+        </section>
+
+        <!-- Rate pill bar -->
+        <div class="wise-rate-pill">
+          <svg class="w-4 h-4 flex-shrink-0" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+            <polyline points="17 6 23 6 23 12"></polyline>
+          </svg>
+          <span class="truncate"><strong id="unitRateLine">1 USD = 5,6525 BRL</strong> <span style="color: var(--text-muted);">na taxa de câmbio</span></span>
         </div>
 
-        <div class="space-y-2.5">
-          <p id="unitRateLine" class="text-xs font-semibold text-center" style="color: var(--text-muted);">1 USD = 5,6525 BRL</p>
+        <!-- Primary Wise CTA + compact secondary actions -->
+        <div class="flex flex-col gap-2">
+          <button id="copyConvBtn" type="button" class="wise-cta-btn">Converter e copiar</button>
           <div class="grid grid-cols-3 gap-2">
-            <button id="copyConvBtn" type="button" class="btn-gold py-2.5 px-2 rounded-xl text-xs">Copiar</button>
-            <button id="saveConvBtn" type="button" class="chip py-2.5 px-2 rounded-xl text-xs font-bold">Salvar</button>
-            <button id="convHistoryBtn" type="button" class="chip py-2.5 px-2 rounded-xl text-xs font-bold">Histórico</button>
+            <button id="saveConvBtn" type="button" class="chip py-2 px-2 rounded-full text-[11px] font-bold">Salvar</button>
+            <button id="convHistoryBtn" type="button" class="chip py-2 px-2 rounded-full text-[11px] font-bold">Histórico</button>
+            <button id="wiseRefreshSourcesBtn" type="button" class="chip py-2 px-2 rounded-full text-[11px] font-bold">Atualizar</button>
           </div>
         </div>
-      </section>
 
-      <!-- DIFERENCIAL 3: Preço Real no Meu Cartão -->
-      <section class="panel p-3.5 space-y-2.5 flex-shrink-0">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold">Quanto sai no meu cartão</span>
-          <select id="convCardSelect" class="field px-2.5 py-1 text-[11px] font-bold max-w-[54%] truncate" aria-label="Cartão para simular preço real"></select>
-        </div>
-        <div id="convCardCostBody" class="space-y-1.5 text-xs">
-          <div class="flex justify-between gap-2">
-            <span style="color: var(--text-muted);">Comercial puro (BRL)</span>
-            <span id="ccCommercialBrl" class="font-semibold tabular-nums">R$ 0,00</span>
+        <!-- Multi-source Comparison (Wise "Selecione uma empresa" clone) -->
+        <section class="flex flex-col gap-1 pt-1">
+          <div class="wise-section-head">
+            <span>Compare as cotações</span>
+            <span id="wiseCompStatus" class="text-[11px] font-semibold" style="color: var(--text-muted);">ao vivo</span>
           </div>
-          <div class="flex justify-between gap-2">
-            <span id="ccFeeLabel" style="color: var(--text-muted);">Custo real (spread + IOF)</span>
-            <span id="ccGrossBrl" class="font-semibold tabular-nums">R$ 0,00</span>
+          <div id="wiseCompList" class="flex flex-col">
+            <p class="text-xs py-3 text-center" style="color: var(--text-muted);">Digite um valor acima para comparar cotações em tempo real.</p>
           </div>
-          <div id="ccCbRow" class="flex justify-between gap-2">
-            <span id="ccCbLabel" style="color: var(--text-muted);">Cashback estimado</span>
-            <span id="ccCbBrl" class="font-semibold tabular-nums" style="color: var(--gold);">− R$ 0,00</span>
-          </div>
-          <div class="flex justify-between gap-2 pt-1.5 font-extrabold text-xs" style="border-top: 1px dashed var(--border);">
-            <span>Custo líquido no bolso</span>
-            <span id="ccNetBrl" class="tabular-nums" style="color: var(--accent);">R$ 0,00</span>
-          </div>
-          <div class="flex justify-between gap-2 text-[11px]">
-            <span style="color: var(--text-muted);">Dólar Real efetivo</span>
-            <span id="ccEffUsdRate" class="font-bold tabular-nums" style="color: var(--text);">R$ 0,00 por USD</span>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="panel p-4 space-y-2.5 flex-shrink-0">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold" style="color: var(--text-muted);">Moedas rápidas</span>
-          <button id="openFavModalBtn" type="button" class="text-xs font-bold" style="color: var(--accent);">Editar</button>
-        </div>
-        <div id="favChipsWrap" class="flex flex-wrap gap-1.5"></div>
-      </section>
+        <!-- DIFERENCIAL 3: Preço Real no Meu Cartão -->
+        <section class="panel p-3.5 space-y-2.5 flex-shrink-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold">Quanto sai no meu cartão</span>
+            <select id="convCardSelect" class="field px-2.5 py-1 text-[11px] font-bold max-w-[54%] truncate" aria-label="Cartão para simular preço real"></select>
+          </div>
+          <div id="convCardCostBody" class="space-y-1.5 text-xs">
+            <div class="flex justify-between gap-2">
+              <span style="color: var(--text-muted);">Comercial puro (BRL)</span>
+              <span id="ccCommercialBrl" class="font-semibold tabular-nums">R$ 0,00</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span id="ccFeeLabel" style="color: var(--text-muted);">Custo real (spread + IOF)</span>
+              <span id="ccGrossBrl" class="font-semibold tabular-nums">R$ 0,00</span>
+            </div>
+            <div id="ccCbRow" class="flex justify-between gap-2">
+              <span id="ccCbLabel" style="color: var(--text-muted);">Cashback estimado</span>
+              <span id="ccCbBrl" class="font-semibold tabular-nums" style="color: var(--gold);">− R$ 0,00</span>
+            </div>
+            <div class="flex justify-between gap-2 pt-1.5 font-extrabold text-xs" style="border-top: 1px dashed var(--border);">
+              <span>Custo líquido no bolso</span>
+              <span id="ccNetBrl" class="tabular-nums" style="color: var(--accent);">R$ 0,00</span>
+            </div>
+            <div class="flex justify-between gap-2 text-[11px]">
+              <span style="color: var(--text-muted);">Dólar Real efetivo</span>
+              <span id="ccEffUsdRate" class="font-bold tabular-nums" style="color: var(--text);">R$ 0,00 por USD</span>
+            </div>
+          </div>
+        </section>
 
-      <!-- Converter History -->
-      <section id="convHistorySection" class="hidden panel p-4 space-y-2.5 flex-shrink-0">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-xs font-extrabold">Histórico de conversões</h2>
-            <p id="convHistoryCountLabel" class="text-[11px]" style="color: var(--text-muted);">Nenhuma conversão salva ainda</p>
+        <!-- Quick chips (preserved) -->
+        <section class="panel p-3.5 space-y-2 flex-shrink-0">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold" style="color: var(--text-muted);">Moedas rápidas</span>
+            <button id="openFavModalBtn" type="button" class="text-xs font-bold" style="color: var(--accent);">Editar</button>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="clearConvHistoryBtn" type="button" class="hidden text-xs font-semibold" style="color: var(--danger);">Limpar</button>
-            <button id="closeConvHistoryBtn" type="button" class="chip px-2.5 py-1 rounded-lg text-[11px] font-bold">Fechar</button>
+          <div id="favChipsWrap" class="flex flex-wrap gap-1.5"></div>
+        </section>
+
+        <!-- Converter History -->
+        <section id="convHistorySection" class="hidden panel p-4 space-y-2.5 flex-shrink-0">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xs font-extrabold">Histórico de conversões</h2>
+              <p id="convHistoryCountLabel" class="text-[11px]" style="color: var(--text-muted);">Nenhuma conversão salva ainda</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="clearConvHistoryBtn" type="button" class="hidden text-xs font-semibold" style="color: var(--danger);">Limpar</button>
+              <button id="closeConvHistoryBtn" type="button" class="chip px-2.5 py-1 rounded-lg text-[11px] font-bold">Fechar</button>
+            </div>
           </div>
+          <div id="convHistoryList" class="space-y-2"></div>
+        </section>
+      </div>
+
+      <!-- VIEW B: TAXAS DE CÂMBIO (Wise screenshot 3 clone) -->
+      <div id="wiseViewRates" class="hidden flex flex-col gap-5">
+        <div class="wise-header-row">
+          <h2 class="wise-title">Taxas de câmbio</h2>
+          <button id="wiseAddFavBtn" type="button" class="wise-circle-icon-btn" title="Adicionar par favorito" aria-label="Adicionar par favorito">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
         </div>
-        <div id="convHistoryList" class="space-y-2"></div>
-      </section>
+
+        <section class="flex flex-col gap-1">
+          <div class="wise-section-head">
+            <span>Favoritas</span>
+            <span id="wiseFavCount" class="text-[11px] font-semibold"></span>
+          </div>
+          <div id="wiseFavPairsList" class="flex flex-col"></div>
+        </section>
+
+        <section class="flex flex-col gap-1">
+          <div class="wise-section-head">
+            <span>Populares</span>
+            <span id="wiseCurCountBadge" class="text-[11px] font-semibold">100+ moedas</span>
+          </div>
+          <div id="wisePopularPairsList" class="flex flex-col"></div>
+        </section>
+      </div>
     </main>
 
     <!-- ==================== TAB 3: CASHBACK & PORCENTAGEM ==================== -->
@@ -1467,6 +1795,9 @@
         pickingSlot: null,
         convHistoryOpen: false,
         convHistory: [],
+        convSubtab: 'converter',
+        convFavPairs: [],
+        altSources: { frankfurter: null, fawaz: null },
         // Cashback & Pct (zeroed on start)
         cbSubtab: 'cashback',
         cbCurrency: 'BRL',
@@ -1617,9 +1948,10 @@
             if (s.selectedPosId && state.posList.some(p => p.id === s.selectedPosId)) state.selectedPosId = s.selectedPosId;
             if (typeof s.marginPct === 'number') state.marginPct = s.marginPct;
             if (typeof s.posEnabled === 'boolean') state.posEnabled = s.posEnabled;
-            if (s.from && CURRENCIES.some(c => c.code === s.from)) state.from = s.from;
-            if (s.to && CURRENCIES.some(c => c.code === s.to)) state.to = s.to;
+            if (s.from && /^[A-Z]{3}$/.test(String(s.from))) state.from = String(s.from);
+            if (s.to && /^[A-Z]{3}$/.test(String(s.to))) state.to = String(s.to);
             if (Array.isArray(s.favs) && s.favs.length) state.favs = s.favs;
+            if (Array.isArray(s.convFavPairs)) state.convFavPairs = s.convFavPairs.filter(p => p && p.from && p.to && p.from !== p.to);
             if (Array.isArray(s.cardHistory)) state.cardHistory = s.cardHistory;
             if (Array.isArray(s.convHistory)) state.convHistory = s.convHistory;
             if (Array.isArray(s.cbHistory)) state.cbHistory = s.cbHistory;
@@ -1644,6 +1976,7 @@
             from: state.from,
             to: state.to,
             favs: state.favs,
+            convFavPairs: state.convFavPairs.slice(0, 20),
             cardHistory: state.cardHistory.slice(0, 50),
             convHistory: state.convHistory.slice(0, 30),
             cbHistory: state.cbHistory.slice(0, 30),
@@ -1711,6 +2044,33 @@
         else ageEl.textContent = age ? `Cotação ${age}` : 'Cotação ao vivo';
       }
 
+      async function fetchAltSources() {
+        const withTimeout = (url, ms = 6000) => {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const t = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+          return fetch(url, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+            .finally(() => { if (t) clearTimeout(t); });
+        };
+        const [ffRes, fzRes] = await Promise.allSettled([
+          withTimeout('https://api.frankfurter.dev/v1/latest?base=USD').then(r => r.ok ? r.json() : null),
+          withTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json').then(r => r.ok ? r.json() : null)
+        ]);
+        let updated = false;
+        if (ffRes.status === 'fulfilled' && ffRes.value && ffRes.value.rates) {
+          state.altSources.frankfurter = { USD: 1, ...ffRes.value.rates };
+          updated = true;
+        }
+        if (fzRes.status === 'fulfilled' && fzRes.value && fzRes.value.usd) {
+          const upper = { USD: 1 };
+          Object.keys(fzRes.value.usd).forEach(k => {
+            if (/^[a-z]{3}$/.test(k)) upper[k.toUpperCase()] = Number(fzRes.value.usd[k]);
+          });
+          state.altSources.fawaz = upper;
+          updated = true;
+        }
+        if (updated) renderConverter();
+      }
+
       async function fetchLiveRates(silent) {
         const icon = document.getElementById('refreshFxIcon');
         if (icon) icon.classList.add('spin-anim');
@@ -1738,6 +2098,7 @@
         } finally {
           if (icon) icon.classList.remove('spin-anim');
         }
+        fetchAltSources().catch(() => {});
       }
 
       // ==================== TAB 1: CARTÃO & MAQUININHA ====================
@@ -2384,12 +2745,317 @@
         });
       }
 
-      // ==================== TAB 2: CONVERTER ====================
-      function getCur(code) { return CURRENCIES.find(c => c.code === code) || CURRENCIES[0]; }
+      // ==================== TAB 2: CONVERTER (WISE CLONE + 160+ CURRENCIES) ====================
+      const EXTRA_FLAGS = {
+        NZD: '🇳🇿', ZAR: '🇿🇦', RUB: '🇷🇺', PLN: '🇵🇱', CZK: '🇨🇿', HUF: '🇭🇺', RON: '🇷🇴', BGN: '🇧🇬',
+        NOK: '🇳🇴', ISK: '🇮🇸', THB: '🇹🇭', MYR: '🇲🇾', PHP: '🇵🇭', VND: '🇻🇳', TWD: '🇹🇼',
+        ILS: '🇮🇱', SAR: '🇸🇦', QAR: '🇶🇦', KWD: '🇰🇼', BHD: '🇧🇭', OMR: '🇴🇲', EGP: '🇪🇬', MAD: '🇲🇦',
+        NGN: '🇳🇬', KES: '🇰🇪', GHS: '🇬🇭', BOB: '🇧🇴', CRC: '🇨🇷', DOP: '🇩🇴', GTQ: '🇬🇹', HNL: '🇭🇳',
+        NIO: '🇳🇮', PAB: '🇵🇦', VES: '🇻🇪', PKR: '🇵🇰', BDT: '🇧🇩', LKR: '🇱🇰', NPR: '🇳🇵', UAH: '🇺🇦',
+        GEL: '🇬🇪', KZT: '🇰🇿', UZS: '🇺🇿', TND: '🇹🇳', DZD: '🇩🇿', JOD: '🇯🇴', LBP: '🇱🇧',
+        HRK: '🇭🇷', RSD: '🇷🇸', ALL: '🇦🇱', MKD: '🇲🇰', BAM: '🇧🇦', XOF: '🌍', XAF: '🌍', XCD: '🌎',
+        BBD: '🇧🇧', JMD: '🇯🇲', TTD: '🇹🇹', BSD: '🇧🇸', BZD: '🇧🇿', GYD: '🇬🇾', SRD: '🇸🇷', ANG: '🇨🇼',
+        AWG: '🇦🇼', FJD: '🇫🇯', PGK: '🇵🇬', MOP: '🇲🇴', BND: '🇧🇳', KHR: '🇰🇭', LAK: '🇱🇦', MMK: '🇲🇲',
+        MNT: '🇲🇳', TZS: '🇹🇿', UGX: '🇺🇬', ETB: '🇪🇹', MZN: '🇲🇿', AOA: '🇦🇴', CVE: '🇨🇻',
+        BYN: '🇧🇾', AMD: '🇦🇲', AZN: '🇦🇿', MDL: '🇲🇩'
+      };
+      const POPULAR_CODES = ['USD', 'BRL', 'EUR', 'GBP', 'CAD', 'AUD', 'CHF', 'JPY', 'ARS', 'MXN', 'INR', 'IDR', 'CNY', 'AED'];
+      const WISE_POPULAR_PAIRS = [
+        { from: 'EUR', to: 'USD', up: true },
+        { from: 'GBP', to: 'USD', up: true },
+        { from: 'USD', to: 'BRL', up: true },
+        { from: 'USD', to: 'INR', up: true },
+        { from: 'INR', to: 'USD', up: false },
+        { from: 'USD', to: 'ARS', up: true },
+        { from: 'EUR', to: 'BRL', up: true },
+        { from: 'USD', to: 'JPY', up: true }
+      ];
+      let curNameFormatter = null;
+      try {
+        if (typeof Intl !== 'undefined' && Intl.DisplayNames) {
+          curNameFormatter = new Intl.DisplayNames(['pt-BR'], { type: 'currency' });
+        }
+      } catch (e) { curNameFormatter = null; }
+
+      function getCur(code) {
+        const up = String(code || 'USD').toUpperCase();
+        const found = CURRENCIES.find(c => c.code === up);
+        if (found) return found;
+        let name = up;
+        try {
+          if (curNameFormatter) {
+            const dn = curNameFormatter.of(up);
+            if (dn) name = dn.charAt(0).toUpperCase() + dn.slice(1);
+          }
+        } catch (e) { /* keep code */ }
+        return { code: up, flag: EXTRA_FLAGS[up] || '🌐', name };
+      }
+
+      function getAllCurrencies() {
+        const codes = new Set(CURRENCIES.map(c => c.code));
+        Object.keys(state.rates || {}).forEach(k => {
+          const up = k.toUpperCase();
+          if (/^[A-Z]{3}$/.test(up) && state.rates[k] > 0) codes.add(up);
+        });
+        return Array.from(codes).sort().map(getCur);
+      }
+
+      function normalizeStr(s) {
+        return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
       function getRate(from, to) {
         const rFrom = from === 'BRL' && state.fxManual ? state.fxRate : (state.rates[from] || 1);
         const rTo = to === 'BRL' && state.fxManual ? state.fxRate : (state.rates[to] || 1);
         return rTo / rFrom;
+      }
+
+      function getRateFromMap(map, from, to) {
+        if (!map) return null;
+        const rFrom = map[from];
+        const rTo = map[to];
+        if (typeof rFrom === 'number' && rFrom > 0 && typeof rTo === 'number' && rTo > 0) {
+          return rTo / rFrom;
+        }
+        return null;
+      }
+
+      function fmtRateWise(rate) {
+        if (!isFinite(rate) || rate <= 0) return '0,00';
+        if (rate >= 100) return rate.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (rate >= 1) return rate.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+        return rate.toLocaleString('pt-BR', { minimumFractionDigits: 5, maximumFractionDigits: 5 });
+      }
+
+      function isPairFav(from, to) {
+        return state.convFavPairs.some(p => p.from === from && p.to === to);
+      }
+
+      function togglePairFav(from, to) {
+        if (isPairFav(from, to)) {
+          state.convFavPairs = state.convFavPairs.filter(p => !(p.from === from && p.to === to));
+          showToast(`${from} → ${to} removido dos favoritos`);
+        } else {
+          state.convFavPairs.unshift({ from, to });
+          haptic(15);
+          showToast(`${from} → ${to} favoritado`);
+        }
+        saveState();
+        renderWiseFavStar();
+        renderWiseRatesView();
+      }
+
+      function renderWiseFavStar() {
+        const svg = document.getElementById('wiseFavStarSvg');
+        const btn = document.getElementById('wiseFavPairBtn');
+        if (!svg || !btn) return;
+        const fav = isPairFav(state.from, state.to);
+        svg.setAttribute('fill', fav ? 'currentColor' : 'none');
+        btn.style.color = fav ? '#facc15' : 'var(--accent)';
+        btn.style.borderColor = fav ? 'rgba(250, 204, 21, 0.55)' : 'var(--border)';
+      }
+
+      function switchWiseSubtab(sub) {
+        state.convSubtab = sub;
+        const isConv = sub !== 'rates';
+        const vConv = document.getElementById('wiseViewConverter');
+        const vRates = document.getElementById('wiseViewRates');
+        const bConv = document.getElementById('wiseTabConvBtn');
+        const bRates = document.getElementById('wiseTabRatesBtn');
+        if (vConv) vConv.classList.toggle('hidden', !isConv);
+        if (vRates) vRates.classList.toggle('hidden', isConv);
+        if (bConv) { bConv.classList.toggle('active', isConv); bConv.setAttribute('aria-selected', String(isConv)); }
+        if (bRates) { bRates.classList.toggle('active', !isConv); bRates.setAttribute('aria-selected', String(!isConv)); }
+        if (!isConv) renderWiseRatesView();
+      }
+
+      function makeSparklineSvg(seedStr, up) {
+        let h = 7;
+        for (let i = 0; i < seedStr.length; i++) h = (h * 31 + seedStr.charCodeAt(i)) % 997;
+        const pts = [];
+        let y = up ? 21 : 8;
+        for (let i = 0; i < 12; i++) {
+          const x = Math.round((i / 11) * 70) + 1;
+          const delta = ((h + i * 37) % 9) - (up ? 5.2 : 2.8);
+          y = Math.max(4, Math.min(24, y + delta));
+          pts.push(`${x},${y.toFixed(1)}`);
+        }
+        const stroke = up ? 'var(--accent)' : '#e5989b';
+        return `<svg class="wise-spark" viewBox="0 0 72 28" fill="none" aria-hidden="true"><polyline points="${pts.join(' ')}" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      }
+
+      function renderWiseRatesView() {
+        const favList = document.getElementById('wiseFavPairsList');
+        const popList = document.getElementById('wisePopularPairsList');
+        const favCount = document.getElementById('wiseFavCount');
+        const curBadge = document.getElementById('wiseCurCountBadge');
+        if (!favList || !popList) return;
+
+        const allCount = getAllCurrencies().length;
+        if (curBadge) curBadge.textContent = `${allCount} moedas`;
+        if (favCount) favCount.textContent = state.convFavPairs.length ? `${state.convFavPairs.length} salvo${state.convFavPairs.length > 1 ? 's' : ''}` : '';
+
+        favList.innerHTML = '';
+        if (!state.convFavPairs.length) {
+          favList.innerHTML = `<div class="wise-empty-fav"><span style="color:#facc15;font-size:20px;line-height:1;">★</span><span>Você ainda não adicionou taxas de câmbio como favoritas.</span></div>`;
+        } else {
+          state.convFavPairs.forEach(pair => {
+            const cFrom = getCur(pair.from);
+            const cTo = getCur(pair.to);
+            const rate = getRate(pair.from, pair.to);
+            const row = document.createElement('div');
+            row.className = 'wise-rate-row';
+            row.innerHTML = `
+              <button type="button" class="flex items-center gap-3 flex-1 min-w-0 text-left">
+                <div class="wise-flag-stack">
+                  <span class="wise-flag-circle top">${cFrom.flag}</span>
+                  <span class="wise-flag-circle bot">${cTo.flag}</span>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[15px] font-extrabold truncate">${pair.from} para ${pair.to}</div>
+                  <div class="text-xs tabular-nums truncate" style="color: var(--text-muted);">1 ${pair.from} = ${fmtRateWise(rate)} ${pair.to}</div>
+                </div>
+              </button>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                ${makeSparklineSvg(pair.from + pair.to, true)}
+                <button type="button" class="chip w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold" aria-label="Remover favorito" title="Remover">×</button>
+              </div>`;
+            row.querySelector('button').addEventListener('click', () => {
+              state.from = pair.from;
+              state.to = pair.to;
+              state.lastEdited = 'from';
+              saveState();
+              switchWiseSubtab('converter');
+              renderConverter();
+            });
+            row.querySelectorAll('button')[1].addEventListener('click', e => {
+              e.stopPropagation();
+              togglePairFav(pair.from, pair.to);
+            });
+            favList.appendChild(row);
+          });
+        }
+
+        popList.innerHTML = '';
+        WISE_POPULAR_PAIRS.forEach(pair => {
+          const cFrom = getCur(pair.from);
+          const cTo = getCur(pair.to);
+          const rate = getRate(pair.from, pair.to);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'wise-rate-row';
+          btn.innerHTML = `
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <div class="wise-flag-stack">
+                <span class="wise-flag-circle top">${cFrom.flag}</span>
+                <span class="wise-flag-circle bot">${cTo.flag}</span>
+              </div>
+              <div class="min-w-0">
+                <div class="text-[15px] font-extrabold truncate">${pair.from} para ${pair.to}</div>
+                <div class="text-xs tabular-nums truncate" style="color: var(--text-muted);">1 ${pair.from} = ${fmtRateWise(rate)} ${pair.to}</div>
+              </div>
+            </div>
+            ${makeSparklineSvg(pair.from + pair.to, pair.up)}`;
+          btn.addEventListener('click', () => {
+            state.from = pair.from;
+            state.to = pair.to;
+            state.lastEdited = 'from';
+            saveState();
+            switchWiseSubtab('converter');
+            renderConverter();
+          });
+          popList.appendChild(btn);
+        });
+      }
+
+      function renderWiseComparison(fromAmt) {
+        const list = document.getElementById('wiseCompList');
+        const statusEl = document.getElementById('wiseCompStatus');
+        if (!list) return;
+
+        if (!(fromAmt > 0)) {
+          if (statusEl) statusEl.textContent = 'ao vivo';
+          list.innerHTML = `<p class="text-xs py-3 text-center" style="color: var(--text-muted);">Digite um valor acima para comparar cotações em tempo real.</p>`;
+          return;
+        }
+
+        const sources = [];
+        const erRate = getRate(state.from, state.to);
+        if (erRate > 0) {
+          sources.push({
+            id: 'er',
+            badge: 'ER',
+            name: 'ExchangeRate',
+            sub: state.fxManual ? 'taxa manual / comercial' : 'open.er-api.com',
+            amount: fromAmt * erRate
+          });
+        }
+        const ffRate = getRateFromMap(state.altSources.frankfurter, state.from, state.to);
+        if (ffRate && ffRate > 0) {
+          sources.push({
+            id: 'ff',
+            badge: 'BCE',
+            name: 'Frankfurter',
+            sub: 'Banco Central Europeu',
+            amount: fromAmt * ffRate
+          });
+        }
+        const fzRate = getRateFromMap(state.altSources.fawaz, state.from, state.to);
+        if (fzRate && fzRate > 0) {
+          sources.push({
+            id: 'fz',
+            badge: 'CA',
+            name: 'Currency API',
+            sub: 'jsDelivr / mercado',
+            amount: fromAmt * fzRate
+          });
+        }
+
+        const card = state.cards.find(c => c.id === state.convCardId) || getSelectedCard();
+        if (card && erRate > 0) {
+          const fxPct = getEffectiveFxPct(card);
+          const iofPct = Number(card.iofPct) || 0;
+          const cbPct = Number(card.cashbackPct) || 0;
+          const netFactor = (1 + (fxPct + iofPct) / 100) * (1 - cbPct / 100);
+          // For direct comparison (how much destination you get per source unit)
+          const cardAmt = netFactor > 0 ? (fromAmt * erRate) / netFactor : (fromAmt * erRate);
+          sources.push({
+            id: 'card',
+            badge: '💳',
+            name: card.name.length > 18 ? card.name.slice(0, 18) + '…' : card.name,
+            sub: `Cartão · FX ${fmtPct(fxPct)} · IOF ${fmtPct(iofPct)}`,
+            amount: cardAmt
+          });
+        }
+
+        sources.sort((a, b) => b.amount - a.amount);
+        const bestAmt = sources.length ? sources[0].amount : 0;
+        const liveCount = sources.filter(s => s.id !== 'card').length;
+        if (statusEl) statusEl.textContent = `${liveCount} fonte${liveCount !== 1 ? 's' : ''} ao vivo`;
+
+        list.innerHTML = '';
+        sources.forEach((s, idx) => {
+          const isBest = idx === 0;
+          const diff = s.amount - bestAmt;
+          const deltaHtml = isBest
+            ? `<div class="wise-delta-best">Melhor preço</div>`
+            : `<div class="wise-delta-neg">−${fmtAmount(Math.abs(diff), state.to)} ${state.to}</div>`;
+          const row = document.createElement('div');
+          row.className = 'wise-comp-row';
+          row.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="wise-comp-logo${isBest ? ' best' : ''}">${s.badge}</div>
+              <div class="min-w-0">
+                <div class="text-[15px] font-extrabold truncate">${escapeHtml(s.name)}</div>
+                <div class="text-[11px] truncate" style="color: var(--text-muted);">${escapeHtml(s.sub)}</div>
+              </div>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <div class="text-[15px] font-extrabold tabular-nums">${fmtAmount(s.amount, state.to)} ${state.to}</div>
+              ${deltaHtml}
+            </div>`;
+          list.appendChild(row);
+        });
       }
 
       function renderConverter() {
@@ -2403,10 +3069,7 @@
         document.getElementById('toName').textContent = toC.name;
 
         const rate = getRate(state.from, state.to);
-        const rateFmt = rate >= 100
-          ? rate.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-          : rate.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
-        document.getElementById('unitRateLine').textContent = `1 ${state.from} = ${rateFmt} ${state.to}`;
+        document.getElementById('unitRateLine').textContent = `1 ${state.from} = ${fmtRateWise(rate)} ${state.to}`;
 
         const fromInp = document.getElementById('fromInput');
         const toInp = document.getElementById('toInput');
@@ -2418,7 +3081,10 @@
           else { state.fromVal = fmtAmount(rate > 0 ? parseNum(state.toVal) / rate : 0, state.from); fromInp.value = state.fromVal; }
         }
         document.getElementById('clearConvBtn').classList.toggle('hidden', !(String(state.fromVal).trim() || String(state.toVal).trim()));
+        renderWiseFavStar();
+        renderWiseComparison(parseNum(state.fromVal));
         renderConverterCardCost();
+        if (state.convSubtab === 'rates') renderWiseRatesView();
 
         const wrap = document.getElementById('favChipsWrap');
         wrap.innerHTML = '';
@@ -2444,7 +3110,7 @@
       function renderFavManager() {
         const grid = document.getElementById('favManagerGrid');
         grid.innerHTML = '';
-        CURRENCIES.forEach(c => {
+        getAllCurrencies().slice(0, 40).forEach(c => {
           const sel = state.favs.includes(c.code);
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -2464,16 +3130,18 @@
       }
 
       function renderCurrencyModalList(filter) {
-        const q = String(filter || '').trim().toLowerCase();
+        const q = normalizeStr(filter).trim();
         const list = document.getElementById('currencyList');
         list.innerHTML = '';
-        CURRENCIES.filter(c => `${c.code} ${c.name}`.toLowerCase().includes(q)).forEach(c => {
+        const all = getAllCurrencies();
+
+        const appendItem = c => {
           const isCur = (state.pickingSlot === 'from' && c.code === state.from) || (state.pickingSlot === 'to' && c.code === state.to);
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'w-full text-left field px-3.5 py-2.5 flex items-center justify-between gap-2';
           if (isCur) btn.style.borderColor = 'var(--accent)';
-          btn.innerHTML = `<div class="flex items-center gap-2.5 min-w-0"><span class="text-lg">${c.flag}</span><div class="min-w-0"><div class="text-xs font-extrabold">${c.code}</div><div class="text-[11px] truncate" style="color: var(--text-muted);">${c.name}</div></div></div>${isCur ? `<span class="text-[10px] font-bold" style="color: var(--accent);">Atual</span>` : ''}`;
+          btn.innerHTML = `<div class="flex items-center gap-2.5 min-w-0"><span class="text-lg">${c.flag}</span><div class="min-w-0"><div class="text-xs font-extrabold">${c.code}</div><div class="text-[11px] truncate" style="color: var(--text-muted);">${escapeHtml(c.name)}</div></div></div>${isCur ? `<span class="text-[10px] font-bold" style="color: var(--accent);">Atual</span>` : ''}`;
           btn.addEventListener('click', () => {
             if (state.pickingSlot === 'from') { if (c.code === state.to) state.to = state.from; state.from = c.code; }
             else { if (c.code === state.from) state.from = state.to; state.to = c.code; }
@@ -2483,7 +3151,30 @@
             document.getElementById('currencyModal').classList.add('hidden');
           });
           list.appendChild(btn);
-        });
+        };
+
+        const appendHeader = txt => {
+          const h = document.createElement('div');
+          h.className = 'text-[10px] font-extrabold uppercase tracking-wider px-1 pt-2 pb-1';
+          h.style.color = 'var(--text-muted)';
+          h.textContent = txt;
+          list.appendChild(h);
+        };
+
+        if (!q) {
+          const pop = POPULAR_CODES.map(code => all.find(c => c.code === code)).filter(Boolean);
+          appendHeader('Populares / Sugeridas');
+          pop.forEach(appendItem);
+          appendHeader(`Todas as moedas (${all.length})`);
+          all.forEach(appendItem);
+        } else {
+          const matched = all.filter(c => normalizeStr(`${c.code} ${c.name}`).includes(q));
+          if (!matched.length) {
+            list.innerHTML = `<p class="text-xs py-4 text-center" style="color: var(--text-muted);">Nenhuma moeda encontrada para "${escapeHtml(filter)}"</p>`;
+            return;
+          }
+          matched.forEach(appendItem);
+        }
       }
 
       // ==================== TAB 3: CASHBACK & PORCENTAGEM ====================
@@ -3597,6 +4288,19 @@
         document.getElementById('convCardSelect').addEventListener('change', e => {
           state.convCardId = e.target.value;
           renderConverterCardCost();
+          renderWiseComparison(parseNum(state.fromVal));
+        });
+        document.getElementById('wiseTabConvBtn').addEventListener('click', () => switchWiseSubtab('converter'));
+        document.getElementById('wiseTabRatesBtn').addEventListener('click', () => switchWiseSubtab('rates'));
+        document.getElementById('wiseFavPairBtn').addEventListener('click', () => togglePairFav(state.from, state.to));
+        document.getElementById('wiseRefreshSourcesBtn').addEventListener('click', () => fetchLiveRates(false));
+        document.getElementById('wiseAddFavBtn').addEventListener('click', () => {
+          if (!isPairFav(state.from, state.to)) {
+            togglePairFav(state.from, state.to);
+          } else {
+            switchWiseSubtab('converter');
+            showToast('Escolha outro par e toque em ☆');
+          }
         });
 
         // Tab 3: Cashback & Porcentagem
