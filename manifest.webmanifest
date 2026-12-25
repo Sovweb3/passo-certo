@@ -1,15 +1,15 @@
 {
-  "name": "Passo Certo",
+  "name": "Passo Certo — Suíte Completa",
   "short_name": "Passo Certo",
-  "description": "Calculadora de gasto em Real (R$) para cartões em dólar/cripto e maquininhas no Brasil, com cotação do dólar ao vivo.",
+  "description": "Calculadora mobile-first para cartões em dólar/cripto, auto-calibração real, rota ótima de maquininhas, conversor real, cashback break-even e presets offline.",
   "lang": "pt-BR",
   "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#111311",
-  "theme_color": "#111311",
+  "background_color": "#090b08",
+  "theme_color": "#090b08",
   "categories": ["finance", "utilities"],
   "icons": [
     {

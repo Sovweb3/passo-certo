@@ -1,5 +1,6 @@
-const SHELL_CACHE = 'passo-certo-shell-v8';
+const SHELL_CACHE = 'passo-certo-shell-v9';
 const RATE_CACHE = 'passo-certo-rates-v1';
+const CDN_CACHE = 'passo-certo-cdn-v1';
 
 const APP_SHELL = [
   './',
@@ -16,6 +17,13 @@ const RATE_HOSTS = [
   'economia.awesomeapi.com.br'
 ];
 
+const CDN_HOSTS = [
+  'cdn.tailwindcss.com',
+  'cdnjs.cloudflare.com',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com'
+];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then((cache) => cache.addAll(APP_SHELL))
@@ -24,7 +32,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const validCaches = new Set([SHELL_CACHE, RATE_CACHE]);
+  const validCaches = new Set([SHELL_CACHE, RATE_CACHE, CDN_CACHE]);
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
@@ -47,7 +55,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for live USD/BRL exchange rate APIs
+  // Network-first for live FX APIs with offline cache fallback
   if (RATE_HOSTS.includes(url.hostname)) {
     event.respondWith(
       fetch(request)
@@ -59,6 +67,26 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  // Stale-while-revalidate for CDN assets (Tailwind, jsPDF, Google Fonts)
+  if (CDN_HOSTS.includes(url.hostname)) {
+    event.respondWith(
+      caches.open(CDN_CACHE).then((cache) =>
+        cache.match(request).then((cached) => {
+          const networkPromise = fetch(request)
+            .then((response) => {
+              if (response && (response.ok || response.type === 'opaque')) {
+                cache.put(request, response.clone());
+              }
+              return response;
+            })
+            .catch(() => cached || Response.error());
+          return cached || networkPromise;
+        })
+      )
     );
     return;
   }
