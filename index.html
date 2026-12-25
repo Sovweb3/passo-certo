@@ -1828,7 +1828,7 @@
         </label>
       </section>
       <button id="applyImportBtn" type="button" class="btn-gold w-full py-2.5 rounded-xl text-xs">Conferir dados</button>
-      <button id="confirmImportBtn" type="button" class="btn-primary w-full py-2.5 rounded-xl text-xs hidden" disabled>Importar cartões revisados</button>
+      <button id="confirmImportBtn" type="button" class="btn-primary w-full py-2.5 rounded-xl text-xs hidden" disabled>Importar cartões</button>
       <button id="cancelImportBtn" type="button" class="chip w-full py-2.5 rounded-xl text-xs">Cancelar</button>
     </div>
   </div>
@@ -2029,7 +2029,7 @@
       };
 
       const AI_PROMPT_TEMPLATE = `Leia os termos oficiais do cartão [NOME DO CARTÃO] e retorne SOMENTE JSON válido, sem markdown ou explicações fora do JSON, neste formato:
-[{"name":"Nome do cartão","brand":"Visa","fxPct":null,"iofPct":null,"cashbackPct":null,"sourceName":"Nome da fonte oficial","sourceUrl":"https://...","notes":"Condições, limites e observações relevantes"}]
+[{"name":"Nome do cartão","brand":"Visa","fxPct":null,"iofPct":null,"cashbackPct":null,"sourceName":"","sourceUrl":"","notes":"Condições, limites e observações relevantes"}]
 Regras obrigatórias:
 - Não invente, estime ou deduza taxas. Use null quando não houver confirmação nos termos consultados.
 - fxPct, iofPct e cashbackPct devem ser números percentuais; use 0 somente quando a fonte confirmar que a taxa é zero.
