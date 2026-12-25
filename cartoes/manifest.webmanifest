@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "Passo Certo — Cartões",
-  "short_name": "PC Cartões",
-  "description": "Cartões, maquininhas e ajustes de taxas.",
+  "name": "Passo Certo Cartões",
+  "short_name": "Passo Certo",
+  "description": "Passo Certo Cartões — quanto digitar na maquininha para zerar o saldo do cartão em dólar, recebendo em reais.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b100a",
-  "theme_color": "#10150e",
+  "background_color": "#050f24",
+  "theme_color": "#050f24",
   "icons": [
     {
       "src": "./icon.svg",
