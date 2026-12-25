@@ -34,14 +34,6 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.hostname === 'open.er-api.com') {
-    event.respondWith(
-      fetch(request).then(response => response)
-        .catch(() => caches.match(request))
-    );
-    return;
-  }
-
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request).then(response => {
