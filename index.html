@@ -1630,7 +1630,18 @@
             <button id="addCardBtn" type="button" class="btn-primary px-2.5 py-1 rounded-full text-[11px]">+ Novo</button>
           </div>
         </div>
-        <select id="ajustesCardSelect" class="wise-select-pill text-xs" aria-label="Selecionar cartão"></select>
+        <select id="ajustesCardSelect" class="wise-select-pill text-xs" aria-label="Selecionar cartão em Meus cartões"></select>
+        <div class="panel-soft p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold">Catálogo de cartões</span>
+            <span id="catalogCardCount" class="text-[11px]" style="color: var(--text-muted);">15 disponíveis</span>
+          </div>
+          <div class="flex items-center gap-2 min-w-0">
+            <select id="catalogCardSelect" class="wise-select-pill text-xs min-w-0 flex-1" aria-label="Selecionar cartão do catálogo"></select>
+            <button id="addCatalogCardBtn" type="button" class="btn-primary px-3 rounded-xl text-xs font-extrabold min-h-[48px] flex-shrink-0">Adicionar</button>
+          </div>
+          <p class="text-[11px] leading-snug" style="color: var(--text-muted);">Os perfis predefinidos ficam no catálogo. Adicione apenas os que pretende usar em Meus cartões.</p>
+        </div>
         <button id="toggleAjustesCardDetailsBtn" type="button" class="wise-accordion-btn text-xs font-bold py-1" style="color: var(--text-muted);">
           <span id="ajustesCardToggleLabel">Ver detalhes</span>
           <span id="ajustesCardToggleChevron" style="color: var(--accent);">▾</span>
@@ -2076,7 +2087,7 @@ Regras obrigatórias:
         fxUpdatedAt: null,
         isOffline: typeof navigator !== 'undefined' && navigator.onLine === false,
         // Card & POS
-        cards: JSON.parse(JSON.stringify(DEFAULT_CARDS)),
+        cards: [JSON.parse(JSON.stringify(DEFAULT_CARDS[0]))],
         posList: JSON.parse(JSON.stringify(DEFAULT_POS)),
         selectedCardId: 'startale',
         selectedPosId: 'ton',
@@ -2318,7 +2329,9 @@ Regras obrigatórias:
           }
 
           const normalizedName = normalizeCardName(name);
-          if (seen.has(normalizedName) || state.cards.some(c => normalizeCardName(c.name) === normalizedName)) {
+          if (seen.has(normalizedName) ||
+              state.cards.some(c => normalizeCardName(c.name) === normalizedName) ||
+              DEFAULT_CARDS.some(c => normalizeCardName(c.name) === normalizedName)) {
             duplicates.push(name);
             seen.add(normalizedName);
             return;
@@ -2423,6 +2436,17 @@ Regras obrigatórias:
         }
       }
 
+      function isCustomizedCatalogCard(card, preset) {
+        const coreKeys = ['name', 'brand', 'fxPct', 'iofPct', 'cashbackPct', 'notes'];
+        const changedCore = coreKeys.some(key => String(card[key] ?? '') !== String(preset[key] ?? ''));
+        const hasUserMetadata = Object.keys(card).some(key => !['id', ...coreKeys].includes(key));
+        return changedCore || hasUserMetadata;
+      }
+
+      function cloneCard(card) {
+        return JSON.parse(JSON.stringify(card));
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -2431,9 +2455,25 @@ Regras obrigatórias:
             if (s.theme) state.theme = s.theme;
             if (typeof s.appZoom === 'number' && !isNaN(s.appZoom)) state.appZoom = Math.min(125, Math.max(75, s.appZoom));
             if (s.cardInputCurrency === 'USD' || s.cardInputCurrency === 'BRL') state.cardInputCurrency = s.cardInputCurrency;
-            if (Array.isArray(s.cards) && s.cards.length) {
-              state.cards = s.cards;
-              DEFAULT_CARDS.forEach(dc => { if (!state.cards.some(c => c.id === dc.id)) state.cards.push(JSON.parse(JSON.stringify(dc))); });
+            const savedCards = Array.isArray(s.cards)
+              ? s.cards.filter(card => card && typeof card === 'object' && card.id)
+              : [];
+            if (s.cardModelVersion === 2) {
+              state.cards = savedCards.length ? savedCards : [cloneCard(DEFAULT_CARDS[0])];
+            } else if (savedCards.length) {
+              // Legacy storage mixed every preset with personal cards.
+              // Keep custom/modified profiles, and retain the profile the user last selected.
+              const personalCards = savedCards.filter(card => {
+                const preset = DEFAULT_CARDS.find(item => item.id === card.id);
+                return !preset || isCustomizedCatalogCard(card, preset);
+              });
+              const selectedSavedCard = savedCards.find(card => card.id === s.selectedCardId);
+              const selectedCatalogCard = DEFAULT_CARDS.find(card => card.id === s.selectedCardId);
+              const selectedCard = selectedSavedCard || selectedCatalogCard || DEFAULT_CARDS[0];
+              if (selectedCard && !personalCards.some(card => card.id === selectedCard.id)) {
+                personalCards.unshift(cloneCard(selectedCard));
+              }
+              state.cards = personalCards.length ? personalCards : [cloneCard(DEFAULT_CARDS[0])];
             }
             if (Array.isArray(s.posList) && s.posList.length) {
               state.posList = s.posList.filter(p => !(p.id === 'stone' && !p.custom && (Math.abs(Number(p.ratePct) - 2.99) < 0.001 || Math.abs(Number(p.ratePct) - 3.49) < 0.001))).map(p => p.id === 'inter-pag' && p.name === 'Inter Pag' ? { ...p, name: 'Inter Pag (Crédito)' } : p);
@@ -2441,6 +2481,7 @@ Regras obrigatórias:
               if (!state.posList.length) state.posList = JSON.parse(JSON.stringify(DEFAULT_POS));
             }
             if (s.selectedCardId && state.cards.some(c => c.id === s.selectedCardId)) state.selectedCardId = s.selectedCardId;
+            else if (!state.cards.some(c => c.id === state.selectedCardId)) state.selectedCardId = state.cards[0].id;
             if (s.selectedPosId && state.posList.some(p => p.id === s.selectedPosId)) state.selectedPosId = s.selectedPosId;
             if (typeof s.marginPct === 'number') state.marginPct = s.marginPct;
             if (typeof s.posEnabled === 'boolean') state.posEnabled = s.posEnabled;
@@ -2463,6 +2504,7 @@ Regras obrigatórias:
             theme: state.theme,
             appZoom: state.appZoom,
             cardInputCurrency: state.cardInputCurrency,
+            cardModelVersion: 2,
             cards: state.cards,
             posList: state.posList,
             selectedCardId: state.selectedCardId,
@@ -2623,10 +2665,55 @@ Regras obrigatórias:
         fill('bePosSelect', state.posList, state.bePosId, p => `${p.name} (${fmtPct(p.ratePct)})`);
         fill('ajustesPosSelect', state.posList, state.selectedPosId, p => `${p.name} (${fmtPct(p.ratePct)})`);
 
-        document.getElementById('ajustesCardsSubtitle').textContent = `${state.cards.length} cartões salvos`;
+        document.getElementById('ajustesCardsSubtitle').textContent = `${state.cards.length} em Meus cartões`;
         document.getElementById('ajustesPosSubtitle').textContent = `${state.posList.length} maquininhas`;
         document.getElementById('posInlineRateInput').value = getSelectedPos().ratePct.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        renderCatalogCardSelect();
         renderAjustesDetails();
+      }
+
+      function renderCatalogCardSelect() {
+        const select = document.getElementById('catalogCardSelect');
+        const button = document.getElementById('addCatalogCardBtn');
+        if (!select || !button) return;
+        const available = DEFAULT_CARDS.filter(preset =>
+          !state.cards.some(card =>
+            card.id === preset.id || normalizeCardName(card.name) === normalizeCardName(preset.name)
+          )
+        );
+        select.innerHTML = '';
+        available.forEach(card => {
+          const option = document.createElement('option');
+          option.value = card.id;
+          option.textContent = card.name;
+          select.appendChild(option);
+        });
+        if (!available.length) {
+          const option = document.createElement('option');
+          option.value = '';
+          option.textContent = 'Todos os perfis já foram adicionados';
+          option.disabled = true;
+          option.selected = true;
+          select.appendChild(option);
+        }
+        document.getElementById('catalogCardCount').textContent = `${available.length} de ${DEFAULT_CARDS.length} disponíveis`;
+        button.disabled = available.length === 0;
+      }
+
+      function addCatalogCardToMyCards() {
+        const id = document.getElementById('catalogCardSelect').value;
+        const preset = DEFAULT_CARDS.find(card => card.id === id);
+        if (!preset) return showToast('Selecione um perfil disponível no catálogo');
+        if (state.cards.some(card => card.id === preset.id)) return showToast('Esse cartão já está em Meus cartões');
+        const card = cloneCard(preset);
+        state.cards.unshift(card);
+        state.selectedCardId = card.id;
+        state.convCardId = card.id;
+        saveState();
+        renderCardSelects();
+        renderCardCalc();
+        renderConverterCardCost();
+        showToast(`${card.name} adicionado a Meus cartões`);
       }
 
       function renderCardCalc() {
@@ -4964,6 +5051,7 @@ Regras obrigatórias:
           document.getElementById('ajustesPosToggleChevron').textContent = state.ajustesPosDetailsOpen ? '▴' : '▾';
         });
 
+        document.getElementById('addCatalogCardBtn').addEventListener('click', addCatalogCardToMyCards);
         document.getElementById('addCardBtn').addEventListener('click', () => openCardModal(null));
         document.getElementById('closeCardModalBtn').addEventListener('click', () => document.getElementById('cardModal').classList.add('hidden'));
         document.getElementById('cancelCardModalBtn').addEventListener('click', () => document.getElementById('cardModal').classList.add('hidden'));
@@ -5078,16 +5166,26 @@ Regras obrigatórias:
         document.getElementById('confirmPresetImportBtn').addEventListener('click', () => {
           if (!pendingPresetImport) return clearPresetHash();
           const { cards, posList } = pendingPresetImport;
-          if (cards.length) {
-            state.cards = cards;
-            state.selectedCardId = cards[0].id;
-            state.convCardId = cards[0].id;
+          const existingCardNames = new Set(state.cards.map(card => normalizeCardName(card.name)));
+          const newCards = cards.filter(card => {
+            const name = normalizeCardName(card.name);
+            if (!name || existingCardNames.has(name)) return false;
+            existingCardNames.add(name);
+            return true;
+          });
+          const existingPosNames = new Set(state.posList.map(pos => normalizeCardName(pos.name)));
+          const newPosList = posList.filter(pos => {
+            const name = normalizeCardName(pos.name);
+            if (!name || existingPosNames.has(name)) return false;
+            existingPosNames.add(name);
+            return true;
+          });
+          if (newCards.length) {
+            state.cards.unshift(...newCards);
+            state.selectedCardId = newCards[0].id;
+            state.convCardId = newCards[0].id;
           }
-          if (posList.length) {
-            state.posList = posList;
-            state.selectedPosId = posList[0].id;
-            state.bePosId = posList[0].id;
-          }
+          if (newPosList.length) state.posList.unshift(...newPosList);
           saveState();
           haptic(15);
           renderCardSelects();
