@@ -7,7 +7,7 @@ Aplicativo web mobile-first (instalável e offline, pronto para GitHub Pages sem
 2. **Converter** — conversão comercial rápida bidirecional com histórico + card **"Quanto sai no meu cartão"** (spread calibrado/padrão + IOF + cashback + **Dólar Real efetivo**).
 3. **Cashback** — subabas **Cashback** e **Porcentagem** + bloco recolhível **"Vale a pena? (Ponto de Equilíbrio)"** com semáforo verde/amarelo/vermelho, taxa máxima de maquininha e cashback mínimo para empatar.
 4. **Criar** — Fábrica de Prompts visuais com modelos oficiais, voz e histórico.
-5. **Ajustes** — gestão de cartões (15 presets + Importar IA), maquininhas (8 presets), **Compartilhar minhas taxas (Link `#preset=...` + QR Code SVG 100% offline)**, backup CSV/TXT e suporte via WhatsApp.
+5. **Ajustes** — Catálogo separado com 15 perfis de cartão + **Meus cartões** (perfis adicionados, personalizados e importados), Importar IA, maquininhas (8 presets), **Compartilhar minhas taxas (Link `#preset=...` + QR Code SVG 100% offline)**, backup CSV/TXT e suporte via WhatsApp.
 
 ## Publicação
 Arquivos estáticos puros (`index.html`, `manifest.webmanifest`, `sw.js`, `icons/`). Backup da versão anterior (4 abas) preservado na tag git `backup-pre-suite-5tabs`.
