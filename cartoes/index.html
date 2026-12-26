@@ -11,53 +11,136 @@
 <link rel="icon" href="../icons/icon-192.png" type="image/png">
 <title>Passo Certo Cartões</title>
 <style>
+/* =====================================================================
+   DESIGN TOKENS UNIFICADOS — família Passo Certo (ver /workspace/DESIGN.md)
+   Token = variável de design: cor, espaço, raio ou tamanho com nome fixo.
+   Os dois apps usam exatamente este bloco, então nunca mais divergem.
+   ===================================================================== */
 :root{
-  --bg:#050f24; --block:#0A1E42; --block2:#0d2652; --line:rgba(247,168,184,.16);
-  --ink:#f4f7ff; --muted:#a9b8d8; --gold:#F2B705; --mint:#7ED3B2; --pink:#F7A8B8;
-  --white:#ffffff; --onwhite:#0A1E42; --mutedwhite:#5b6b8c; --field:#071633;
-  --shadow:0 18px 40px rgba(0,0,0,.35); --radius:1.35rem;
+  /* Cores — tema escuro (padrão) */
+  --bg:#050f24;            /* fundo da página (azul-marinho) */
+  --block:#0A1E42;         /* cartões e blocos */
+  --block2:#0e2652;        /* superfície elevada (botões de ícone, gradientes) */
+  --field:#071633;         /* fundo de campos de digitação */
+  --line:rgba(247,168,184,.16); /* bordas e divisórias sutis */
+  --ink:#f4f7ff;           /* texto principal */
+  --muted:#a9b8d8;         /* texto secundário */
+  --gold:#F2B705;          /* destaque principal */
+  --mint:#7ED3B2;          /* positivo / valor líquido */
+  --pink:#F7A8B8;          /* alerta suave / ações de apagar */
+  --white:#ffffff;         /* cartão de resultado */
+  --onwhite:#0A1E42;       /* texto sobre o cartão de resultado */
+  --mutedwhite:#5b6b8c;    /* texto secundário sobre o cartão de resultado */
+  --active-bg:#153060;     /* fundo do item selecionado (estado ativo neutro) */
+  --active-line:rgba(242,183,5,.48); /* borda do item selecionado */
+  --active-ink:#f6f8ff;    /* texto do item selecionado */
+  --active-accent:#f5d56d; /* detalhe dourado do item selecionado */
+  --shadow:0 18px 40px rgba(0,0,0,.35); /* sombra dos blocos */
+
+  /* Raios de borda (cantos arredondados) */
+  --radius-sm:12px;        /* controles internos: campos, botões pequenos */
+  --radius-md:16px;        /* campos principais, linhas de lista */
+  --radius-lg:20px;        /* blocos e cartões grandes */
+  --radius-pill:999px;     /* pílulas e cápsulas */
+  --radius:var(--radius-lg); /* nome antigo, mantido para não quebrar nada */
+
+  /* Espaçamento — grade de 4px (múltiplos de 4) */
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --space-8:32px;
+
+  /* Toque (Material Design 3): área mínima e confortável para o dedo */
+  --tap-min:44px;
+  --tap-comfort:48px;
+
+  /* Tipografia (rem acompanha o controle de tamanho do texto) */
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --text-xs:.75rem;    /* 12px — legendas */
+  --text-sm:.875rem;   /* 14px — apoio */
+  --text-md:1rem;      /* 16px — corpo */
+  --text-lg:1.125rem;  /* 18px — subtítulo */
+  --text-xl:1.25rem;   /* 20px — título de bloco */
+  --text-2xl:1.75rem;  /* 28px — título de tela */
+  --text-display:2.5rem; /* 40px — número principal do resultado */
+
+  /* Layout, camadas (z-index) e movimento */
+  --wrap-max:34rem;    /* largura máxima da coluna no celular/tablet */
+  --z-bar:50;          /* barra inferior */
+  --z-toast:60;        /* aviso rápido */
+  --z-sheet:70;        /* folha que sobe de baixo */
+  --z-modal:80;        /* caixa de confirmação */
+  --motion-fast:.16s;  /* transições de estado (toque, seleção) */
+  --motion-base:.24s;  /* transições de tema */
 }
 html[data-theme="light"]{
-  --bg:#eef2fb; --block:#ffffff; --block2:#f4f7ff; --line:rgba(10,30,66,.12);
-  --ink:#0A1E42; --muted:#5b6b8c; --field:#eef2fb; --shadow:0 14px 34px rgba(10,30,66,.12);
+  /* Cores — tema claro */
+  --bg:#eef2fb;
+  --block:#ffffff;
+  --block2:#f4f7ff;
+  --field:#eef2fb;
+  --line:rgba(10,30,66,.12);
+  --ink:#0A1E42;
+  --muted:#5b6b8c;
+  --active-bg:#ffffff;
+  --active-line:rgba(185,127,2,.52);
+  --active-ink:#0A1E42;
+  --active-accent:#8f6200;
+  --shadow:0 14px 34px rgba(10,30,66,.12);
 }
 html[data-theme="sepia"]{
-  --bg:#f3e9d7; --block:#fffaf0; --block2:#f8efdd; --line:rgba(94,64,28,.18);
-  --ink:#3d2c17; --muted:#7a6448; --field:#f3e9d7; --gold:#c98a04; --mint:#2e8b6e; --pink:#c96f84;
+  /* Cores — tema sépia (leitura confortável, tons de papel) */
+  --bg:#f3e9d7;
+  --block:#fffaf0;
+  --block2:#f8efdd;
+  --field:#f3e9d7;
+  --line:rgba(94,64,28,.18);
+  --ink:#3d2c17;
+  --muted:#7a6448;
+  --gold:#c98a04;
+  --mint:#2e8b6e;
+  --pink:#c96f84;
+  --active-bg:#fffaf0;
+  --active-line:rgba(201,138,4,.52);
+  --active-ink:#3d2c17;
+  --active-accent:#8a5e02;
   --shadow:0 14px 34px rgba(94,64,28,.16);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:16px;overflow-x:hidden;scroll-padding-bottom:calc(6.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body{
   margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-family:var(--font-sans);
   font-variant-numeric:tabular-nums;
   /* respiro no fim da página: a barra inferior fixa nunca cobre o último bloco,
      em nenhum tamanho de interface (tudo em rem, escala junto com o %) */
   padding-bottom:calc(7.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transition:background .25s,color .25s;
 }
-h1,h2,h3,.display{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,.display{font-family:var(--font-sans)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button,input,select,summary{min-height:2.75rem}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:34rem;margin:0 auto;padding:.9rem 1rem 1rem}
+.wrap{max-width:34rem;margin:0 auto;padding:var(--space-4) var(--space-4) var(--space-4)}
 @media(min-width:760px){.wrap{max-width:38rem;padding-top:1.6rem}}
 
 /* topo: grade de 2 colunas — dólar e tema, na mesma altura e sem
    sobrepor nunca. A pílula do dólar é a única que encolhe
    (minmax(0,1fr)); o tema tem largura própria. O tamanho do texto
    fica em Configurações. */
-.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.65rem;margin-bottom:.9rem;max-width:100%}
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.625rem;margin-bottom:1rem;max-width:100%}
 .quote-pill{
   min-width:0;max-width:100%;height:2.95rem;overflow:hidden;
   display:flex;align-items:center;gap:.45rem;text-align:left;
-  background:var(--block);border:1px solid var(--line);border-radius:999px;
+  background:var(--block);border:1px solid var(--line);border-radius:var(--radius-pill);
   padding:0 .35rem 0 .9rem;box-shadow:var(--shadow);
 }
 .quote-pill .q-label{flex:none;font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.quote-pill .q-value{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:1rem;white-space:nowrap}
+.quote-pill .q-value{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-sans);font-weight:700;font-size:1rem;white-space:nowrap}
 .quote-pill .q-when{flex:0 1 auto;min-width:0;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon-btn{
   flex:none;width:2.75rem;height:2.75rem;min-height:2.75rem;border-radius:50%;border:1px solid var(--line);
@@ -71,11 +154,11 @@ button,input,select,summary{min-height:2.75rem}
 .size-row{
   display:flex;align-items:center;gap:.75rem;
   background:linear-gradient(180deg,var(--block2),var(--block));
-  border:1px solid var(--line);border-radius:1.45rem;box-shadow:var(--shadow);
+  border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);
   padding:.45rem .55rem .45rem 1rem;margin:0 0 .7rem;
 }
-.size-row-label{flex:1;min-width:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:1.02rem;line-height:1.25}
-.size-ctl{flex:none;height:2.95rem;display:flex;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:999px;padding:.2rem}
+.size-row-label{flex:1;min-width:0;font-family:var(--font-sans);font-weight:700;font-size:1.02rem;line-height:1.25}
+.size-ctl{flex:none;height:2.95rem;display:flex;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:var(--radius-pill);padding:.2rem}
 .size-ctl button{flex:none;width:2.75rem;height:2.75rem;min-height:2.75rem;border:0;border-radius:50%;background:transparent;font-weight:900;font-size:1.2rem;line-height:1;color:var(--gold)}
 .size-ctl .pct{min-width:2.7rem;text-align:center;font-weight:800;font-size:.88rem;white-space:nowrap}
 .theme-ball{
@@ -89,7 +172,7 @@ html[data-theme="light"] .theme-ball .ico-sun,
 html[data-theme="sepia"] .theme-ball .ico-warm{display:block}
 @media(max-width:430px){
   /* celular: os três na mesma altura menor, proporcionais à tela */
-  .topbar{gap:.55rem}
+  .topbar{gap:.5rem}
   .quote-pill{height:2.9rem;padding:0 .28rem 0 .8rem;gap:.38rem}
   .quote-pill .q-when{display:none}
   .quote-pill .q-label{font-size:.64rem}
@@ -99,27 +182,32 @@ html[data-theme="sepia"] .theme-ball .ico-warm{display:block}
 }
 
 /* blocos */
-.block{background:var(--block);border:1px solid var(--line);border-radius:var(--radius);padding:1.05rem;box-shadow:var(--shadow);margin-bottom:.85rem}
-.question{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:1.28rem;line-height:1.2;margin:.1rem 0 .8rem}
-.amount-row{display:flex;align-items:stretch;gap:.55rem}
+.block{background:var(--block);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);margin-bottom:.75rem}
+.question{font-family:var(--font-sans);font-weight:700;font-size:1.28rem;line-height:1.2;margin:.125rem 0 .75rem}
+.amount-row{display:flex;align-items:stretch;gap:.5rem}
 .amount-field{
   flex:1;min-width:0;display:flex;align-items:center;gap:.6rem;background:var(--field);
-  border:1.5px solid var(--line);border-radius:1rem;padding:0 .4rem 0 .9rem;min-height:4.1rem;
+  border:1.5px solid var(--line);border-radius:var(--radius-md);padding:0 .4rem 0 .9rem;min-height:4.1rem;
 }
 .amount-field:focus-within{border-color:var(--gold)}
-.cur-chip{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:.95rem;color:var(--gold);letter-spacing:.03em}
+.cur-chip{font-family:var(--font-sans);font-weight:800;font-size:.95rem;color:var(--gold);letter-spacing:.03em}
 #amount{
   flex:1;min-width:0;width:100%;border:0;background:transparent;outline:none;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:1.9rem;padding:.4rem 0;
+  font-family:var(--font-sans);font-weight:700;font-size:1.9rem;padding:.4rem 0;
 }
 #amount::placeholder{color:var(--muted);opacity:.55}
 .swap-btn{
-  flex:none;width:3.4rem;border-radius:1rem;border:1px solid var(--line);
+  flex:none;width:3.4rem;border-radius:var(--radius-md);border:1px solid var(--line);
   background:var(--block2);color:var(--pink);display:grid;place-items:center;
 }
 .swap-btn svg{width:1.45rem;height:1.45rem}
-.selectors{display:grid;gap:.6rem;margin-top:.85rem}
-.selector{display:flex;align-items:center;gap:.8rem;background:var(--field);border:1.5px solid var(--line);border-radius:1rem;padding:.35rem .45rem .35rem .95rem}
+/* minmax(0,1fr): sem isso a coluna da grade respeita a largura mínima do <select>,
+   que é o texto da opção mais longa (ex.: "Inter Pag (Master 30d)"). Com o texto em 130%,
+   essa largura passava da tela e empurrava os dois seletores para fora, criando rolagem lateral. */
+.selectors{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin-top:.75rem}
+/* o próprio seletor também pode encolher abaixo do tamanho do seu conteúdo */
+.selectors>.selector{min-width:0;max-width:100%}
+.selector{display:flex;align-items:center;gap:.8rem;background:var(--field);border:1.5px solid var(--line);border-radius:var(--radius-md);padding:.35rem .45rem .35rem .95rem}
 .selector .sel-label{font-size:.78rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);flex:none}
 .selector select{
   flex:1;min-width:0;border:0;background:transparent;outline:none;appearance:none;-webkit-appearance:none;
@@ -140,18 +228,18 @@ html[data-theme="sepia"] .theme-ball .ico-warm{display:block}
 .sheet{
   position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(34rem,100%);
   max-height:88dvh;overflow-y:auto;background:var(--block);color:var(--ink);
-  border:1px solid var(--line);border-bottom:0;border-radius:1.4rem 1.4rem 0 0;
+  border:1px solid var(--line);border-bottom:0;border-radius:var(--radius-lg) var(--radius-lg) 0 0;
   padding:1rem 1rem calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   box-shadow:0 -18px 44px rgba(0,0,0,.45);
 }
 .sheet-head{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.85rem}
-.sheet-head h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.12rem;margin:0}
+.sheet-head h2{font-family:var(--font-sans);font-size:1.12rem;margin:0}
 .sheet-head p{margin:.15rem 0 0;font-size:.85rem;color:var(--muted);font-weight:600}
 .sheet-head .icon-btn{margin-left:auto}
 .brand-list{display:grid;gap:.45rem}
 .brand-row{
   display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;
-  background:var(--field);border:1.5px solid var(--line);border-radius:.95rem;
+  background:var(--field);border:1.5px solid var(--line);border-radius:var(--radius-md);
   padding:.7rem .9rem;font-weight:800;font-size:1rem;
 }
 .brand-row .dot{flex:none;width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center}
@@ -159,9 +247,9 @@ html[data-theme="sepia"] .theme-ball .ico-warm{display:block}
 .brand-row[aria-checked="true"] .dot{border-color:var(--mint)}
 .brand-row[aria-checked="true"] .dot::after{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--mint)}
 .sheet-label{font-size:.78rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .5rem}
-.segmented{display:flex;gap:.3rem;background:var(--field);border:1.5px solid var(--line);border-radius:999px;padding:.3rem}
+.segmented{display:flex;gap:.3rem;background:var(--field);border:1.5px solid var(--line);border-radius:var(--radius-pill);padding:.3rem}
 .segmented button{
-  flex:1;min-width:0;border:0;border-radius:999px;background:transparent;color:var(--ink);
+  flex:1;min-width:0;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink);
   padding:.5rem .2rem;font-weight:900;font-size:.98rem;line-height:1.25;
 }
 .segmented button small{display:block;font-size:.72rem;font-weight:800;color:var(--muted)}
@@ -178,12 +266,24 @@ html[data-theme="sepia"] .theme-ball .ico-warm{display:block}
 .sheet-machine .brand-list{
   flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px;align-content:start;
+  /* max-content: cada linha da grade fica com a altura do conteúdo. Sem isso, com o texto em 130%
+     a lista (que rola por dentro) espremia as linhas em 48px e o nome de 3 linhas
+     "Inter Pag (Master 30d)" vazava para fora do cartão. */
+  grid-auto-rows:max-content;
   padding:2px;
 }
 .sheet-machine .brand-row{min-height:48px;gap:.5rem;padding:.5rem .65rem;font-size:.95rem;line-height:1.2}
 .sheet-machine .brand-row .dot{width:1rem;height:1rem}
 .sheet-machine .brand-row .dot::after{width:.48rem;height:.48rem}
-.sheet-machine .brand-row .brand-name{min-width:0;overflow-wrap:anywhere}
+/* Nomes de marca nunca quebram no meio da palavra: a quebra só acontece nos espaços
+   (ex.: "Mercado Pago" vira duas linhas, mas "InfinitePay" fica inteiro). */
+.sheet-machine .brand-row .brand-name{min-width:0;overflow-wrap:normal;word-break:normal;hyphens:manual}
+/* Celular: menos respiro lateral e menos espaço entre a bolinha e o nome (8px e 4px, na grade de 4px).
+   Assim a palavra mais longa ("RecargaPay") cabe inteira mesmo com o texto em 130% numa tela de 360px.
+   A altura mínima de 48px do botão continua, então o toque segue confortável. */
+@media(max-width:430px){
+  .sheet-machine .brand-row{padding-left:8px;padding-right:8px;gap:4px}
+}
 .sheet-machine .sheet-foot{
   flex-shrink:0;margin-top:.7rem;padding-top:.1rem;border-top:1px solid var(--line);
 }
@@ -194,33 +294,33 @@ html[data-theme="sepia"] .theme-ball .ico-warm{display:block}
 }
 
 /* resultado */
-.result{background:var(--white);color:var(--onwhite);border-radius:var(--radius);padding:1.1rem 1.05rem;box-shadow:var(--shadow);margin-bottom:.85rem;border:1px solid rgba(10,30,66,.08)}
+.result{background:var(--white);color:var(--onwhite);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);margin-bottom:.75rem;border:1px solid rgba(10,30,66,.08)}
 /* tema escuro: cartão de resultado em off-white, menos contraste à noite */
 html[data-theme="dark"] .result{background:#EEF2F7}
 .result .r-label{font-size:.8rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--mutedwhite)}
-.result .r-big{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:2.55rem;line-height:1.08;letter-spacing:-.01em;word-break:break-word}
+.result .r-big{font-family:var(--font-sans);font-weight:800;font-size:2.55rem;line-height:1.08;letter-spacing:-.01em;word-break:break-word}
 .result .r-big.gold{color:#b97f02}
-.result .r-sep{height:1px;background:rgba(10,30,66,.1);margin:.85rem 0}
+.result .r-sep{height:1px;background:rgba(10,30,66,.1);margin:.75rem 0}
 .result .r-net{font-size:2.1rem;color:#177a5b}
 .cashback-line{margin-top:.7rem;font-size:.85rem;font-weight:700;color:var(--mutedwhite)}
 .cashback-line b{color:#177a5b}
 .result .r-hint{font-size:.82rem;color:var(--mutedwhite);margin-top:.35rem}
 
 /* recolhidos */
-details.fold{background:var(--block);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:.85rem;overflow:hidden}
+details.fold{background:var(--block);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:.75rem;overflow:hidden}
 details.fold>summary{
-  list-style:none;display:flex;align-items:center;gap:.6rem;padding:1rem 1.05rem;cursor:pointer;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:1.02rem;
+  list-style:none;display:flex;align-items:center;gap:.5rem;padding:1rem;cursor:pointer;
+  font-family:var(--font-sans);font-weight:600;font-size:1.02rem;
 }
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary .chev{margin-left:auto;color:var(--gold);transition:transform .2s;display:grid;place-items:center}
 details.fold[open]>summary .chev{transform:rotate(180deg)}
-details.fold .fold-body{padding:0 1.05rem 1.05rem}
+details.fold .fold-body{padding:0 1rem 1rem}
 .fold-sub{font-size:.78rem;color:var(--muted);font-weight:700}
 
 .folga-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem;margin:.2rem 0 .8rem}
 .folga-btn{
-  border:1.5px solid var(--line);background:var(--field);border-radius:999px;
+  border:1.5px solid var(--line);background:var(--field);border-radius:var(--radius-pill);
   width:100%;min-width:0;padding:.48rem .1rem;font-weight:800;
   font-size:clamp(.78rem,3.5vw,.92rem);min-height:2.75rem;white-space:nowrap;
 }
@@ -229,18 +329,35 @@ details.fold .fold-body{padding:0 1.05rem 1.05rem}
 .folga-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#231a00}
 .folga-btn[aria-pressed="true"] small{color:#5c4700}
 .raspa-note{
-  display:none;background:rgba(126,211,178,.13);border:1px solid rgba(126,211,178,.45);
-  border-radius:1rem;padding:.8rem .95rem;font-size:.92rem;font-weight:600;line-height:1.45;margin-bottom:.8rem;
+  /* Aviso do Raspa discreto: só uma barra dourada de 3px à esquerda e um fundo bem leve,
+     sem caixa alta. Respiro de 8px 12px e texto de 13px (0.8125rem) na cor secundária. */
+  display:none;background:rgba(126,211,178,.07);border:0;border-left:3px solid var(--gold);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:.5rem .75rem;
+  font-size:.8125rem;font-weight:600;line-height:1.35;color:var(--muted);margin:8px 0 12px;
 }
 .raspa-note.show{display:block}
-.custom-folga{display:flex;align-items:center;gap:.55rem;margin-bottom:.4rem}
-.custom-folga input{width:6.2rem;background:var(--field);border:1.5px solid var(--line);border-radius:.8rem;padding:.55rem .7rem;font-weight:800}
+.custom-folga{display:flex;align-items:center;gap:.55rem;margin-bottom:.4rem;flex-wrap:wrap}
+.custom-folga.quote-manual-row{margin-top:.7rem}
+.custom-folga label{min-width:0}
+/* confirmação na própria tela: a caixa nativa do navegador pode não abrir no celular */
+.confirm-backdrop{position:fixed;inset:0;background:rgba(2,8,20,.62);z-index:80;display:none;place-items:end center}
+.confirm-backdrop.show{display:grid}
+.confirm-box{
+  width:min(34rem,100%);max-width:100%;background:var(--block);color:var(--ink);
+  border:1px solid var(--line);border-bottom:0;border-radius:1.4rem 1.4rem 0 0;
+  padding:1.1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -18px 44px rgba(0,0,0,.45);
+}
+.confirm-msg{font-weight:700;font-size:1.02rem;line-height:1.45;margin:0 0 1rem;overflow-wrap:anywhere}
+.confirm-actions{display:flex;gap:.55rem;flex-wrap:wrap}
+.confirm-actions .btn{flex:1;min-width:7rem}
+.custom-folga input{width:6.2rem;background:var(--field);border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:.55rem .7rem;font-weight:800}
 .detail-rows{display:grid;gap:.45rem;margin-top:.8rem}
 .detail-row{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem}
 .detail-row span{color:var(--muted);font-weight:700}
 .detail-row b{font-weight:900;text-align:right}
 .btn{
-  border:0;border-radius:999px;padding:.7rem 1.15rem;font-weight:900;font-size:.98rem;
+  border:0;border-radius:var(--radius-pill);padding:.7rem 1.15rem;font-weight:900;font-size:.98rem;
   background:var(--gold);color:#231a00;display:inline-flex;align-items:center;gap:.5rem;justify-content:center;
 }
 .btn svg{width:1.1rem;height:1.1rem}
@@ -250,8 +367,8 @@ details.fold .fold-body{padding:0 1.05rem 1.05rem}
 .btn:disabled{opacity:.5;cursor:default}
 .rank-list{display:none;margin-top:.85rem;gap:.45rem}
 .rank-list.show{display:grid}
-.rank-row{display:flex;align-items:center;gap:.7rem;background:var(--field);border:1px solid var(--line);border-radius:.9rem;padding:.65rem .85rem}
-.rank-row .pos{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:800;color:var(--gold);width:1.4rem;text-align:center}
+.rank-row{display:flex;align-items:center;gap:.7rem;background:var(--field);border:1px solid var(--line);border-radius:var(--radius-sm);padding:.65rem .85rem}
+.rank-row .pos{font-family:var(--font-sans);font-weight:800;color:var(--gold);width:1.4rem;text-align:center}
 .rank-row .rname{flex:1;font-weight:800;min-width:0}
 .rank-row .rnet{font-weight:900;color:var(--mint)}
 .rank-row.best{border-color:var(--mint)}
@@ -261,20 +378,20 @@ details.fold .fold-body{padding:0 1.05rem 1.05rem}
 /* ajustes */
 .screen{display:none}
 .screen.active{display:block}
-.sec-title{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:1.18rem;margin:.15rem 0 .35rem}
+.sec-title{font-family:var(--font-sans);font-weight:700;font-size:1.18rem;margin:.15rem 0 .35rem}
 .sec-sub{font-size:.9rem;color:var(--muted);font-weight:600;line-height:1.45;margin:0 0 .9rem}
-.item-row{display:flex;align-items:center;gap:.6rem;background:var(--field);border:1px solid var(--line);border-radius:.95rem;padding:.55rem .55rem .55rem .9rem;margin-bottom:.5rem}
+.item-row{display:flex;align-items:center;gap:.6rem;background:var(--field);border:1px solid var(--line);border-radius:var(--radius-md);padding:.55rem .55rem .55rem .9rem;margin-bottom:.5rem}
 .item-row .iname{flex:1;min-width:0;font-weight:800;line-height:1.3;overflow-wrap:break-word}
 .item-row .imeta{font-size:.76rem;color:var(--muted);font-weight:700;display:block;white-space:normal}
 .item-row .inote{font-size:.8rem;color:var(--muted);font-weight:600;line-height:1.4;display:block;white-space:normal;margin-top:.3rem}
-.mini-btn{flex:none;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:.42rem .85rem;font-weight:900;font-size:.88rem;min-height:2.75rem;min-width:2.75rem}
+.mini-btn{flex:none;border:1.5px solid var(--line);background:transparent;border-radius:var(--radius-pill);padding:.42rem .85rem;font-weight:900;font-size:.88rem;min-height:2.75rem;min-width:2.75rem}
 .mini-btn.danger{color:var(--pink);border-color:rgba(247,168,184,.5)}
-.edit-form{display:none;background:var(--block2);border:1px dashed var(--line);border-radius:1rem;padding:.95rem;margin:.2rem 0 .8rem}
+.edit-form{display:none;background:var(--block2);border:1px dashed var(--line);border-radius:var(--radius-md);padding:.95rem;margin:.2rem 0 .8rem}
 .edit-form.show{display:block}
 .field{margin-bottom:.7rem}
 .field label{display:block;font-size:.8rem;font-weight:900;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:.32rem}
 .field input,.field select,.field textarea{
-  width:100%;background:var(--field);border:1.5px solid var(--line);border-radius:.8rem;
+  width:100%;background:var(--field);border:1.5px solid var(--line);border-radius:var(--radius-sm);
   padding:.6rem .8rem;font-weight:700;outline:none;
 }
 .field textarea{min-height:6.5rem;resize:vertical;line-height:1.45}
@@ -282,51 +399,45 @@ details.fold .fold-body{padding:0 1.05rem 1.05rem}
 .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 @media(max-width:380px){.field-grid{grid-template-columns:1fr}}
 .form-actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.4rem}
-.hist-row{display:flex;gap:.7rem;background:var(--field);border:1px solid var(--line);border-radius:.95rem;padding:.7rem .9rem;margin-bottom:.5rem;align-items:center}
+.hist-row{display:flex;gap:.7rem;background:var(--field);border:1px solid var(--line);border-radius:var(--radius-md);padding:.7rem .9rem;margin-bottom:.5rem;align-items:center}
 .hist-row .hmain{flex:1;min-width:0}
 .hist-row .hmain b{display:block}
 .hist-row .hmain span{font-size:.78rem;color:var(--muted);font-weight:700}
 .empty{font-size:.92rem;color:var(--muted);font-weight:600;padding:.4rem 0}
 .toast{
-  position:fixed;left:50%;transform:translate(-50%,1rem);bottom:calc(6.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  background:var(--gold);color:#231a00;font-weight:900;padding:.7rem 1.2rem;border-radius:999px;
-  opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:var(--shadow);max-width:92vw;text-align:center;
+  /* Aviso rápido no topo, centralizado, logo abaixo da área segura do Android.
+     Escondido, ele fica um pouco acima (desliza para baixo ao aparecer).
+     Camada 80: acima das folhas (70), para o aviso aparecer mesmo com uma folha aberta. */
+  position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;
+  transform:translate(-50%,-0.75rem);
+  background:var(--gold);color:#231a00;font-weight:800;font-size:.875rem;line-height:1.35;
+  padding:.5rem 1rem;border-radius:var(--radius-pill);
+  opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+  z-index:80;box-shadow:var(--shadow);max-width:min(92vw,26rem);text-align:center;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* barra inferior */
-.bottom-bar{
-  position:fixed;left:50%;transform:translateX(-50%);z-index:50;
-  bottom:calc(.7rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  display:flex;gap:.35rem;background:var(--block);border:1px solid var(--line);
-  border-radius:999px;padding:.35rem;box-shadow:0 20px 44px rgba(0,0,0,.45);
-}
-.bottom-bar button{
-  width:4.4rem;height:3.05rem;border:0;border-radius:999px;background:transparent;color:var(--muted);
-  display:grid;place-items:center;
-}
-.bottom-bar button svg{width:1.65rem;height:1.65rem}
-.bottom-bar button[aria-current="page"]{background:var(--gold);color:#231a00}
+/* a antiga barra inferior flutuante foi removida (opção A: engrenagem no topo) */
 /* celular: ritmo vertical um pouco mais justo para a tela principal caber
    acima da barra inferior, sem mudar cores nem componentes */
 @media(max-width:430px){
-  .wrap{padding-top:.65rem}
-  .topbar{margin-bottom:.65rem}
-  .block{padding:.9rem 1.05rem;margin-bottom:.65rem}
-  .question{margin-bottom:.65rem}
-  .selectors{margin-top:.65rem;gap:.5rem}
-  .result{padding:.95rem 1.05rem;margin-bottom:.65rem}
-  .result .r-sep{margin:.65rem 0}
-  details.fold{margin-bottom:.65rem}
-  details.fold>summary{padding:.85rem 1.05rem}
+  .wrap{padding-top:.75rem}
+  .topbar{margin-bottom:.75rem}
+  .block{padding:1rem;margin-bottom:.75rem}
+  .question{margin-bottom:.75rem}
+  .selectors{margin-top:.75rem;gap:.5rem}
+  .result{padding:1rem;margin-bottom:.75rem}
+  .result .r-sep{margin:.75rem 0}
+  details.fold{margin-bottom:.75rem}
+  details.fold>summary{padding:.75rem 1rem}
 }
 
 /* ===== Ajustes: blocos grandes recolhidos (minimalista) ===== */
-.settings-title{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:2rem;line-height:1.1;margin:.35rem 0 1rem;letter-spacing:-.01em}
+.settings-title{font-family:var(--font-sans);font-weight:800;font-size:2rem;line-height:1.1;margin:.35rem 0 1rem;letter-spacing:-.01em}
 .set-fold{
   scroll-margin-top:.8rem;
   background:linear-gradient(180deg,var(--block2),var(--block));
-  border:1px solid var(--line);border-radius:1.6rem;box-shadow:var(--shadow);
+  border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);
   margin-bottom:.85rem;overflow:hidden;
 }
 .set-fold>summary{
@@ -350,7 +461,7 @@ html[data-theme="light"] .set-icon.green{color:#177a5b}
 html[data-theme="sepia"] .set-icon.blue{color:#2a6b96}
 html[data-theme="sepia"] .set-icon.green{color:#2e8b6e}
 .set-text{flex:1;min-width:0;display:block}
-.set-title{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:1.22rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-title{display:block;font-family:var(--font-sans);font-weight:700;font-size:1.22rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .set-sub{display:block;font-size:.92rem;color:var(--muted);font-weight:600;line-height:1.35;margin-top:.18rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .set-fold>summary .chev{flex:none;color:var(--muted);display:grid;place-items:center;transition:transform .2s}
 .set-fold[open]>summary .chev{transform:rotate(180deg)}
@@ -358,7 +469,7 @@ html[data-theme="sepia"] .set-icon.green{color:#2e8b6e}
 .set-body .sec-sub{margin-bottom:.85rem}
 #screen-settings .item-row{gap:.45rem}
 #screen-settings .mini-btn{padding:.42rem .7rem}
-.set-subhead{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:1.02rem;margin:1.25rem 0 .35rem}
+.set-subhead{font-family:var(--font-sans);font-weight:700;font-size:1.02rem;margin:1.25rem 0 .35rem}
 .set-divider{height:1px;background:var(--line);margin:1.2rem 0 .2rem}
 .settings-foot{
   text-align:center;font-size:.8rem;color:var(--muted);font-weight:600;line-height:1.45;
@@ -374,7 +485,7 @@ html[data-theme="sepia"] .set-icon.green{color:#2e8b6e}
   /* celular: blocos um pouco mais baixos para os 6 caberem acima
      da cápsula, proporcionais à tela, sem mudar o estilo */
   .settings-title{font-size:1.7rem;margin:.2rem 0 .7rem}
-  .set-fold{margin-bottom:.55rem;border-radius:1.45rem}
+  .set-fold{margin-bottom:.5rem;border-radius:var(--radius-lg)}
   .set-fold>summary{gap:.8rem;padding:.8rem 1rem;min-height:4.35rem}
   .set-icon{width:2.9rem;height:2.9rem}
   .set-icon svg{width:1.4rem;height:1.4rem}
@@ -387,7 +498,7 @@ html[data-theme="sepia"] .set-icon.green{color:#2e8b6e}
 }
 /* dentro de Dados e privacidade: blocos discretos (Avançado e termos).
    Não usam a classe set-fold, então não entram no "um bloco aberto por vez" */
-.adv-fold{border:1px solid var(--line);border-radius:1rem;background:var(--field);margin-top:.9rem;overflow:hidden}
+.adv-fold{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--field);margin-top:.9rem;overflow:hidden}
 .adv-fold>summary{
   list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.6rem;
   padding:.7rem .95rem;font-weight:800;font-size:.95rem;color:var(--muted);
@@ -404,50 +515,60 @@ html[data-theme="sepia"] .set-icon.green{color:#2e8b6e}
 .legal h3:first-child{margin-top:.2rem}
 .legal p{margin:0 0 .55rem}
 .legal .legal-date{font-size:.8rem;margin-top:.9rem}
-/* modal interno de confirmação (substitui confirm/alert/prompt nativos) */
-.confirm-dialog{
-  width:min(24rem,calc(100% - 2rem));max-height:85dvh;overflow-y:auto;
-  background:var(--block);color:var(--ink);
-  border:1.5px solid var(--line);border-radius:var(--radius);
-  padding:1.25rem 1.15rem 1.15rem;box-shadow:0 22px 54px rgba(0,0,0,.55);
-  margin:auto;
-}
-.confirm-dialog:modal{overscroll-behavior:contain}
-.confirm-dialog::backdrop{
-  background:rgba(2,8,20,.68);
-  overflow:hidden;overscroll-behavior:contain;
-}
-.confirm-form{display:grid;gap:.8rem;margin:0}
-.confirm-title{font-size:1.14rem;font-weight:800;line-height:1.25;margin:0}
-.confirm-msg{font-size:.94rem;font-weight:600;line-height:1.45;color:var(--muted);margin:0;overflow-wrap:break-word}
-.confirm-actions{display:flex;gap:.55rem;justify-content:flex-end;flex-wrap:wrap;margin-top:.2rem}
-.confirm-actions .btn{flex:1;min-width:7rem}
-.btn.danger{background:var(--pink);color:#2b0912}
-
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== OPÇÃO A: engrenagem no topo, sem barra inferior ===== */
+/* 3 colunas: cotação (encolhe), tema e engrenagem. Espaço de 8px (grade de 4px). */
+.topbar{grid-template-columns:minmax(0,1fr) auto auto;gap:.5rem}
+/* engrenagem com o mesmo tamanho e formato da bola de tema, mínimo de 44px para o toque */
+.gear-btn{width:2.75rem;height:2.75rem;min-height:2.75rem;border-width:1px;border-color:var(--line);background:var(--block);color:var(--muted);box-shadow:var(--shadow)}
+.gear-btn span{display:grid;place-items:center}
+.gear-btn svg{display:block;width:1.35rem;height:1.35rem}
+.gear-btn .g-back{display:none}
+/* em Configurações: botão ativo em dourado e com seta de voltar */
+.gear-btn.is-settings{background:var(--gold);border-color:var(--gold);color:#231a00}
+.gear-btn.is-settings .g-gear{display:none}
+.gear-btn.is-settings .g-back{display:grid}
+/* sem barra inferior: só o respiro normal + área segura do Android */
+body{padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))}
+html{scroll-padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))}
+#screen-settings{padding-bottom:0}
+/* Celular com a engrenagem a mais: a pílula do dólar perde largura. Recupera espaço com
+   botões de 44px fixos (mínimo de toque) e menos respiro dentro da pílula, para "R$ 5,65"
+   aparecer inteiro mesmo em 360px com o texto em 130%. */
+@media(max-width:430px){
+  .topbar{gap:8px}
+  .theme-ball{width:44px;height:44px;min-height:44px}
+  .quote-pill{padding-left:12px;padding-right:4px;gap:4px}
+  .quote-pill .icon-btn{width:44px;height:44px;min-height:44px}
+}
 </style>
 </head>
 <body>
 <main class="wrap">
 
-  <!-- ======== TELA CARTÃO ======== -->
-  <section id="screen-card" class="screen active" aria-label="Cartão">
-    <div class="topbar">
+  <!-- ======== TOPO COMPARTILHADO (opção A) ======== -->
+  <div class="topbar">
       <div class="quote-pill" role="status" aria-label="Cotação do dólar">
         <span class="q-label">Dólar</span>
         <span class="q-value" id="quote-value">R$ —</span>
         <span class="q-when" id="quote-when"></span>
         <button class="icon-btn" id="quote-refresh" type="button" aria-label="Atualizar cotação" title="Atualizar cotação">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
         </button>
       </div>
       <button class="theme-ball" id="theme-ball" type="button" aria-label="Tema escuro. Toque para mudar para o tema claro" title="Tema escuro. Toque para mudar para o tema claro">
-        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.3A8.2 8.2 0 0 1 9.7 3.8 8.4 8.4 0 1 0 20.2 14.3z"/></svg>
-        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5 1.5M6.7 17.3l-1.5 1.5"/></svg>
-        <svg class="ico-warm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18.2h17"/><path d="M7.2 18.2a4.8 4.8 0 0 1 9.6 0"/><path d="M12 5.2v2.3M5.4 8.6l1.6 1.6M18.6 8.6l-1.6 1.6"/></svg>
+        <!-- Ícones Lucide: moon (escuro), sun (claro), sunrise (sépia) -->
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="ico-warm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6"/><path d="M16 17a4 4 0 0 0-8 0"/><path d="m19.07 9.93-1.41 1.41"/><path d="M2 17h2"/><path d="M20 17h2"/><path d="M22 21H2"/><path d="m4.93 9.93 1.41 1.41"/><path d="m9 6 3-3 3 3"/></svg>
       </button>
+      <!-- Opção A: engrenagem no topo. Abre Configurações; lá vira "voltar" (seta). -->
+      <button class="theme-ball gear-btn" id="nav-settings" type="button" aria-label="Configurações" title="Configurações"><span class="g-gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></span><span class="g-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span></button>
     </div>
 
+  <!-- ======== TELA CARTÃO ======== -->
+  <section id="screen-card" class="screen active" aria-label="Cartão">
     <div class="block">
       <h1 class="question" id="question">Quanto você tem em dólar?</h1>
       <div class="amount-row">
@@ -489,8 +610,7 @@ html[data-theme="sepia"] .set-icon.green{color:#2e8b6e}
       <div class="fold-body">
         <div class="folga-grid" id="folga-grid" role="group" aria-label="Folga"></div>
         <div class="raspa-note" id="raspa-note">
-          O Raspa deixa só centavos no cartão. Use com a cotação atualizada e passe logo em seguida.
-          Se recusar, não fique tentando várias vezes: volte para o Justo e passe uma vez só.
+          Deixa só centavos. Use com cotação atualizada; se recusar, volte ao Justo sem insistir.
         </div>
         <div class="custom-folga">
           <label for="folga-custom" style="font-weight:800">Outro %</label>
@@ -498,6 +618,13 @@ html[data-theme="sepia"] .set-icon.green{color:#2e8b6e}
           <button class="mini-btn" id="folga-custom-apply" type="button">Usar</button>
         </div>
         <div class="detail-rows" id="detail-rows"></div>
+        <div class="custom-folga quote-manual-row">
+          <label for="quote-manual" style="font-weight:800">Cotação manual</label>
+          <input id="quote-manual" type="text" min="0" inputmode="decimal" placeholder="5,65" aria-label="Cotação manual do dólar em reais">
+          <button class="mini-btn" id="quote-manual-apply" type="button">Usar</button>
+          <button class="mini-btn" id="quote-auto" type="button" hidden>Voltar à automática</button>
+        </div>
+        <p class="sec-sub" id="quote-manual-note" style="margin:.2rem 0 .4rem"></p>
         <button class="btn ghost block-btn" id="best-path" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
           Melhor caminho
@@ -694,27 +821,17 @@ html[data-theme="sepia"] .set-icon.green{color:#2e8b6e}
   </div>
 </div>
 
-<nav class="bottom-bar" aria-label="Telas">
-  <button type="button" id="nav-card" aria-current="page" aria-label="Cartão" title="Cartão">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>
-  </button>
-  <button type="button" id="nav-settings" aria-label="Configurações" title="Configurações">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>
-  </button>
-</nav>
-
-<dialog id="confirm-dialog" class="confirm-dialog" closedby="any" aria-labelledby="confirm-title">
-  <form method="dialog" class="confirm-form">
-    <h1 id="confirm-title" class="confirm-title">Confirmar ação</h1>
-    <p id="confirm-msg" class="confirm-msg"></p>
-    <div class="confirm-actions">
-      <button type="submit" value="cancel" class="btn ghost" id="confirm-cancel" autofocus>Cancelar</button>
-      <button type="submit" value="ok" class="btn" id="confirm-ok">Confirmar</button>
-    </div>
-  </form>
-</dialog>
-
+<!-- Opção A: barra inferior flutuante removida -->
 <div class="toast" id="toast" role="status"></div>
+<div class="confirm-backdrop" id="confirm-backdrop">
+  <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirm-msg">
+    <p class="confirm-msg" id="confirm-msg"></p>
+    <div class="confirm-actions">
+      <button class="btn ghost" type="button" id="confirm-cancel">Cancelar</button>
+      <button class="btn mint" type="button" id="confirm-ok">Confirmar</button>
+    </div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -741,7 +858,11 @@ var UNO_NOTE = "Visa, virtual e físico. Em compra em reais, tarifa de 1%. Cashb
    saldo em USDC. IOF 0% cobrado pela Peanut. Em compra em reais, taxa de 1%
    (a taxa da Visa); o contrato prevê até 2% somando a taxa de compra
    internacional. Em dólar, 0%. Sem cashback. */
-var PEANUT_NOTE = "IOF 0%. Em compra em reais, taxa de câmbio de 1% no câmbio da Visa; o contrato prevê até 2%. Sem cashback. Conferido em 25/12/2026.";
+/* Peanut Card, auditoria de 26/12/2026: o "IOF 0%" oficial fala de Pix, não do
+   cartão. Por isso a nota agora diz que o IOF do cartão não foi publicado.
+   O número iof continua 0 (sem confirmação oficial para mudar). */
+var OLD_PEANUT_NOTE = "IOF 0%. Em compra em reais, taxa de câmbio de 1% no câmbio da Visa; o contrato prevê até 2%. Sem cashback. Conferido em 25/12/2026.";
+var PEANUT_NOTE = "Em compra em reais, taxa de câmbio de 1% no câmbio da Visa; o contrato prevê até 2%. Sem cashback. IOF do cartão não publicado. Conferido em 26/12/2026.";
 
 /* Binance Card Brasil, conferido em 25/12/2026: Mastercard emitido no Brasil,
    em reais. Conversão de cripto de 0,9%, mais o spread mostrado no app.
@@ -750,7 +871,16 @@ var PEANUT_NOTE = "IOF 0%. Em compra em reais, taxa de câmbio de 1% no câmbio 
    R$ 5 mil) ou 3% (R$ 5 mil ou mais), pago em reais até o dia 10 do mês
    seguinte, com teto de R$ 500 por mês. O teto é em reais, e o campo de
    teto do app é em dólar, por isso fica 0 e a nota avisa. */
-var BINANCE_NOTE = "Em compra em reais: conversão de cripto de 0,9%, mais o spread do app, sem IOF. Cashback de 1,5% a 3%, teto de R$ 500 por mês. Conferido em 25/12/2026.";
+/* Binance Card Brasil, auditoria de 26/12/2026: compra em reais continua 0,9%
+   + spread do app, sem IOF. A nota ganha a mudança de 18/12/2026 (compra em
+   moeda estrangeira) e a taxa de inatividade. */
+var OLD_BINANCE_NOTE = "Em compra em reais: conversão de cripto de 0,9%, mais o spread do app, sem IOF. Cashback de 1,5% a 3%, teto de R$ 500 por mês. Conferido em 25/12/2026.";
+var BINANCE_NOTE = "Em compra em reais: conversão de cripto de 0,9%, mais o spread do app, sem IOF. Cashback de 1,5% a 3%, teto de R$ 500 por mês. Desde 18/12/2026, compra em moeda estrangeira tem câmbio de 3% a 4%, e há taxa de inatividade de R$ 10 após 6 meses sem uso. Conferido em 26/12/2026.";
+
+/* Plasma One Premium, auditoria de 26/12/2026: a página oficial de planos
+   ("As of November 2026") traz cashback de até 2% em XPL no Premium; 1% é do
+   Standard. Câmbio 0% só nos primeiros US$ 3.000/mês fora do dólar, depois 1,5%. */
+var PLASMA_NOTE = "Plano Premium, US$ 600 por ano. Em compra fora do dólar, câmbio 0% nos primeiros US$ 3.000 por mês; depois, 1,5%. Compra em dólar sem essa taxa. Cashback de até 2%, pago em XPL. IOF não publicado. Conferido em 26/12/2026.";
 
 /* Revolut Brasil, conferido em 25/12/2026: plano Standard em dia útil,
    dentro da cota de R$ 1.000/mês, converter dólar para real no app não tem
@@ -774,17 +904,26 @@ var ARQ_NOTE = "Plano Standard (antigo DolarApp): gastar USDs em compra em reais
    (isenção acabou em 31/07/2026); assetback 2% padrão / 3% novo titular ou US$ 100/mês. */
 var BITGET_NOTE = "Mastercard virtual (LATAM). Em compra em reais, taxa de 1,7% sobre o câmbio da Mastercard (pode haver pequena diferença não publicada). Isenção de taxa acabou em 31/07/2026. Assetback padrão de 2% (3% para novo titular ou gasto elegível de US$ 100/mês no Brasil; teto mensal só no app). IOF não publicado. Conferido em 25/12/2026.";
 
+/* Solid Card, conferido em 26/12/2026: Visa virtual grátis, tier Core (padrão).
+   Compra em reais convertida de dólar (cartão Wirex): FX 2% desde 22/12/2026
+   (era 1,5%). Compra em dólar: grátis. Prime 0,75% e Ultra 0%, mas custam
+   US$ 299 e US$ 1.199 por ano. Cashback Core: 3% nos primeiros US$ 250/mês,
+   depois 1%, sem teto mensal; desde 26/12/2026 cada compra rende sobre até
+   US$ 500. Pago 100% em FUSE ou 90% em USD/EUR/BTC, 14 dias depois. */
+var SOLID_NOTE = "Visa virtual, tier Core. Em compra em reais, FX de 2% desde 22/12/2026 (Prime 0,75%, Ultra 0%; Prime e Ultra são pagos). Compra em dólar sem taxa. A Visa pode converter o real com spread de até uns 0,5%. Os termos internacionais preveem até 3% de câmbio e até 3% transfronteiriça. IOF não publicado. Cashback de 3% nos primeiros US$ 250/mês, depois 1%, sem teto mensal; até US$ 500 por compra. Pago 100% em FUSE ou 90% em USD/EUR/BTC. Conferido em 26/12/2026.";
+
 var DEFAULT_STATE = {
   cards: [
     { id:"startale", name:"Startale Card",        spread:0,   cashback:1, teto:0,  iof:0, note:STARTALE_NOTE },
     { id:"uno",      name:"Cartão Uno",           spread:1,   cashback:5, teto:60, iof:0, note:UNO_NOTE },
-    { id:"plasma",   name:"Plasma One Premium",   spread:0,   cashback:1, teto:0, iof:0 },
+    { id:"plasma",   name:"Plasma One Premium",   spread:0,   cashback:2, teto:0, iof:0, note:PLASMA_NOTE },
     { id:"peanut",   name:"Peanut Card",         spread:1,   cashback:0,   teto:0, iof:0, note:PEANUT_NOTE },
     { id:"binance",  name:"Binance Card Brasil", spread:0.9, cashback:1.5, teto:0, iof:0, note:BINANCE_NOTE },
     { id:"revolut",  name:"Revolut",              spread:0,   cashback:0,   teto:0, iof:0, note:REVOLUT_NOTE },
     { id:"kast",     name:"Kast",                 spread:0,   cashback:1.5, teto:30, iof:0, note:KAST_NOTE },
     { id:"arq",           name:"ARQ",                  spread:0.5, cashback:0,   teto:0,  iof:0, note:ARQ_NOTE },
-    { id:"bitget-wallet", name:"Bitget Wallet",        spread:1.7, cashback:2,   teto:0,  iof:0, note:BITGET_NOTE }
+    { id:"bitget-wallet", name:"Bitget Wallet",        spread:1.7, cashback:2,   teto:0,  iof:0, note:BITGET_NOTE },
+    { id:"solid", name:"Solid Card", spread:2, cashback:3, teto:0, iof:0, note:SOLID_NOTE }
   ],
   /* Taxas do crédito à vista por modalidade. Ton: relatório oficial de
      25/12/2026 (TapTon 3,08% na hora; Link 3,19% em 30 dias; Física 3,36%
@@ -802,7 +941,7 @@ var DEFAULT_STATE = {
     { id:"interpag",        name:"Inter Pag",              fee:0,    fees:{ tap:0,    fisica:4.25, link:0 } },
     { id:"interpag-master", name:"Inter Pag (Master 30d)", fee:0,    fees:{ tap:0,    fisica:2.24, link:0 } },
     { id:"interpag-visa",   name:"Inter Pag (Visa 30d)",   fee:0,    fees:{ tap:0,    fisica:2.54, link:0 } },
-    { id:"sumup",        name:"SumUp",        fee:3.49, fees:{ tap:3.49, fisica:3.49, link:5.99 } },
+    { id:"sumup",        name:"SumUp",        fee:3.99, fees:{ tap:3.99, fisica:3.99, link:5.99 } },
     { id:"mercadopago",  name:"Mercado Pago", fee:3.09, fees:{ tap:3.09, fisica:3.86, link:4.98 } },
     { id:"pagseguro",    name:"PagSeguro",    fee:2.99, fees:{ tap:2.99, fisica:3.37, link:4.10 } },
     /* Taxas oficiais conferidas em 25/12/2026, crédito à vista.
@@ -831,6 +970,16 @@ var DEFAULT_STATE = {
   seededArq2512:true,
   seededInterPlano2512:true,
   seededBitget2512:true,
+  /* Marca que o Solid Card (tier Core) já entrou uma vez nos dados salvos.
+     Se a pessoa excluir o Solid depois, ele não volta sozinho. */
+  seededSolid2612:true,
+  /* Marca que a auditoria de 26/12/2026 (Plasma One Premium com cashback 2%
+     e nota nova) já passou uma vez pelos dados salvos. */
+  seededPlasma2612:true,
+  /* Marca que a SumUp salva com o padrão antigo 3,49% (faixa de R$ 3 mil
+     a R$ 20 mil) já foi revista uma vez. O padrão novo é 3,99%, da faixa
+     até R$ 3 mil por mês. Taxa editada pela pessoa não muda. */
+  seededSumup2612:true,
   prunedGenerics2512:true,
   resetPick2512:true,
   currency:"USD", amount:"", folga:0.5, /* valor sempre vazio ao abrir: quem digita é a pessoa */
@@ -981,6 +1130,70 @@ function seedBitget2512(s){
   s.seededBitget2512 = true;
   return s;
 }
+function seedSolid2612(s){
+  if(s.seededSolid2612) return s;
+  var has = (s.cards || []).some(function(c){ return c && (c.id === "solid" || /\bsolid\b/i.test(c.name || "")); });
+  if(!has){
+    var c = DEFAULT_STATE.cards.filter(function(x){ return x.id === "solid"; })[0];
+    if(c) s.cards.push(clone(c));
+  }
+  s.seededSolid2612 = true;
+  return s;
+}
+/* Auditoria de 26/12/2026 — Plasma One Premium.
+   Uma única vez, e só se o Plasma salvo ainda estiver igual ao padrão de
+   fábrica antigo (cashback 1 e sem nota). Se a pessoa mudou o cashback ou
+   escreveu uma nota, nada muda. Se ela excluiu o Plasma, ele não volta. */
+function isPlasmaCard(c){
+  return !!(c && (c.id === "plasma" || /plasma/i.test(c.name || "")));
+}
+function seedPlasma2612(s){
+  if(s.seededPlasma2612) return s;
+  (s.cards || []).forEach(function(c){
+    if(!isPlasmaCard(c)) return;
+    var semNota = c.note === undefined || c.note === null || String(c.note).trim() === "";
+    if(Number(c.cashback) === 1 && semNota){
+      c.cashback = 2;
+      c.note = PLASMA_NOTE;
+    }
+  });
+  s.seededPlasma2612 = true;
+  return s;
+}
+
+/* Versão unificada de 26/12/2026 — SumUp na faixa até R$ 3 mil por mês.
+   Uma única vez: se o Tap ou a física salvos ainda estiverem no padrão
+   antigo 3,49%, passam para 3,99%. Taxa editada pela pessoa fica.
+   O Link continua 5,99%. */
+function seedSumup2612(s){
+  if(s.seededSumup2612) return s;
+  (s.machines || []).forEach(function(m){
+    if(!m || m.id !== "sumup") return;
+    var f = m.fees || { tap:m.fee, fisica:m.fee, link:m.fee };
+    if(f.tap === 3.49) f.tap = 3.99;
+    if(f.fisica === 3.49) f.fisica = 3.99;
+    m.fees = f;
+    if(m.fee === 3.49) m.fee = 3.99;
+  });
+  s.seededSumup2612 = true;
+  return s;
+}
+/* Auditoria de 26/12/2026 — notas dos cartões Peanut e Binance.
+   Só troca a nota salva se ela ainda for exatamente o texto padrão antigo.
+   Nota editada pela pessoa fica como está. Os números não mudam. */
+var NOTE_UPDATES_2612 = [
+  { id:"peanut",  old:OLD_PEANUT_NOTE,  novo:PEANUT_NOTE },
+  { id:"binance", old:OLD_BINANCE_NOTE, novo:BINANCE_NOTE }
+];
+function updateNotes2612(cards){
+  (cards || []).forEach(function(c){
+    if(!c) return;
+    NOTE_UPDATES_2612.forEach(function(u){
+      if(c.id === u.id && c.note === u.old) c.note = u.novo;
+    });
+  });
+  return cards;
+}
 function pruneGenerics2512(s){
   if(s.prunedGenerics2512) return s;
   var dropIds = ["eua","cripto","br"];
@@ -1011,6 +1224,9 @@ function loadState(){
     var arqSeeded = s.seededArq2512 === true;
     var interPlanoSeeded = s.seededInterPlano2512 === true;
     var bitgetSeeded = s.seededBitget2512 === true;
+    var solidSeeded = s.seededSolid2612 === true;
+    var plasmaSeeded = s.seededPlasma2612 === true; /* antes de completar com o padrão */
+    var sumupSeeded = s.seededSumup2612 === true; /* antes de completar com o padrão */
     var genericsPruned = s.prunedGenerics2512 === true;
     var pickReset = s.resetPick2512 === true;
     var d = clone(DEFAULT_STATE);
@@ -1033,6 +1249,13 @@ function loadState(){
     seedInterPlano2512(s);
     s.seededBitget2512 = bitgetSeeded;
     seedBitget2512(s);
+    s.seededSolid2612 = solidSeeded;
+    seedSolid2612(s);
+    s.seededPlasma2612 = plasmaSeeded;
+    seedPlasma2612(s);
+    s.seededSumup2612 = sumupSeeded;
+    seedSumup2612(s);
+    updateNotes2612(s.cards);
     s.prunedGenerics2512 = genericsPruned;
     pruneGenerics2512(s);
     s.resetPick2512 = pickReset;
@@ -1125,6 +1348,9 @@ function parseNum(v){
   if(typeof v === "number") return v;
   if(!v) return NaN;
   var s = String(v).trim().replace(/\s/g,"").replace(/R\$|US\$/g,"");
+  /* Notação científica ("1e9") não é valor de dinheiro: rejeita,
+     em vez de virar um número enorme sem a pessoa perceber. */
+  if(/[eE]/.test(s)) return NaN;
   var sign = "";
   if(s.charAt(0) === "-" || s.charAt(0) === "+"){ sign = s.charAt(0) === "-" ? "-" : ""; s = s.slice(1); }
   var hasComma = s.indexOf(",") > -1, hasDot = s.indexOf(".") > -1;
@@ -1165,6 +1391,14 @@ function folgaMargin(base, folga, floorUnit){
   return Math.min(margin, base);
 }
 
+/* Câmbio final do cartão: quantos reais dá para digitar por dólar
+   de saldo. É a cotação dividida pelo custo (spread e IOF), porque
+   o custo é cobrado sobre o débito em dólar. Com custo 0, é a
+   própria cotação e nada muda. */
+function effRateOf(quote, spreadPct, iofPct){
+  return quote / ((1 + (spreadPct||0)/100) * (1 + (iofPct||0)/100));
+}
+
 /* ---------- cálculo principal ---------- */
 function calculate(){
   var amount = parseNum(state.amount);
@@ -1172,7 +1406,13 @@ function calculate(){
   var c = card(), m = machine();
   var out = { ok:false, amount:amount, quote:q, card:c, machine:m, folga:state.folga };
   if(!c || !m || !isFinite(amount) || amount <= 0 || !q || q <= 0) return out;
-  var effRate = q / ((1 + (c.spread||0)/100) * (1 + (c.iof||0)/100));
+  /* Direção da conta: o saldo é em dólar e a compra é em reais.
+     Spread e IOF são custo sobre o débito em dólar:
+     débito em dólar = (reais ÷ cotação) × (1 + spread) × (1 + IOF).
+     Por isso o câmbio final DIVIDE pela taxa. Quanto maior o custo,
+     MENOS reais dá para digitar com o mesmo saldo. Multiplicar
+     mandava digitar mais reais justamente no cartão mais caro. */
+  var effRate = effRateOf(q, c.spread, c.iof);
   out.effRate = effRate;
   var digite, sobraUsd, spendUsd;
   if(state.currency === "USD"){
@@ -1204,6 +1444,37 @@ function calculate(){
 /* ---------- tela principal ---------- */
 function $(id){ return document.getElementById(id); }
 var toastTimer = null;
+/* Confirmação dentro do app, no lugar da caixa nativa do navegador. */
+var confirmYes = null, confirmNo = null;
+function closeConfirm(){
+  var box = $("confirm-backdrop");
+  if(box) box.classList.remove("show");
+  confirmYes = confirmNo = null;
+}
+function askConfirm(msg, onYes, onNo){
+  $("confirm-msg").textContent = msg;
+  confirmYes = onYes || null;
+  confirmNo = onNo || null;
+  $("confirm-backdrop").classList.add("show");
+  $("confirm-cancel").focus();
+}
+function bindConfirm(){
+  $("confirm-ok").addEventListener("click", function(){
+    var f = confirmYes; closeConfirm(); if(f) f();
+  });
+  $("confirm-cancel").addEventListener("click", function(){
+    var f = confirmNo; closeConfirm(); if(f) f();
+  });
+  $("confirm-backdrop").addEventListener("click", function(e){
+    if(e.target === this){ var f = confirmNo; closeConfirm(); if(f) f(); }
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && $("confirm-backdrop").classList.contains("show")){
+      var f = confirmNo; closeConfirm(); if(f) f();
+    }
+  });
+}
+
 function toast(msg){
   var t = $("toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(toastTimer);
@@ -1213,43 +1484,6 @@ function esc(s){
   return String(s == null ? "" : s).replace(/[&<>"']/g, function(ch){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
   });
-}
-
-/* Modal interno de confirmação (substitui confirm/alert/prompt do navegador) */
-var confirmCloseBound = false;
-function askConfirm(opts, onConfirm){
-  var dlg = $("confirm-dialog");
-  if(!dlg || typeof dlg.showModal !== "function") return;
-  $("confirm-title").textContent = (opts && opts.title) || "Confirmar ação";
-  $("confirm-msg").textContent = (opts && opts.message) || "";
-  var okBtn = $("confirm-ok");
-  okBtn.textContent = (opts && opts.confirmLabel) || "Confirmar";
-  okBtn.classList.toggle("danger", !!(opts && opts.danger));
-  if(!confirmCloseBound){
-    confirmCloseBound = true;
-    if(!("closedBy" in HTMLDialogElement.prototype)){
-      var pressedOutside = false;
-      var isOutside = function(e){
-        var r = dlg.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      };
-      dlg.addEventListener("pointerdown", function(e){ pressedOutside = isOutside(e); });
-      dlg.addEventListener("pointerup", function(e){ if(pressedOutside && isOutside(e)) dlg.close("cancel"); });
-    }
-  }
-  dlg.returnValue = "";
-  var handleClose = function(){
-    var choice = dlg.returnValue;
-    dlg.returnValue = "";
-    if(choice === "ok"){
-      if(typeof onConfirm === "function") onConfirm();
-    }else if(opts && typeof opts.onCancel === "function"){
-      opts.onCancel();
-    }
-  };
-  dlg.addEventListener("close", handleClose, { once:true });
-  dlg.showModal();
-  $("confirm-cancel").focus();
 }
 
 function renderSelectors(){
@@ -1282,9 +1516,11 @@ function renderSelectors(){
 /* Notas curtas das maquininhas conferidas em 25/12/2026, uma por jeito de passar. */
 var MACHINE_NOTES = {
   sumup: {
-    tap: "SumUp Tap: 3,49% até R$ 20 mil por mês; acima disso, 3,19%. Recebe em até 1 hora ou no dia seguinte.",
-    fisica: "SumUp física: 3,49% até R$ 20 mil por mês. Sem aluguel.",
-    link: "Link SumUp: 5,99%, recebe em até 2 dias."
+    /* Auditoria de 26/12/2026: a tabela oficial de set/2026 separa até R$ 3 mil
+       (3,99%) de R$ 3 mil a R$ 20 mil (3,49%). O valor cadastrado agora é 3,99%, da faixa até R$ 3 mil por mês. */
+    tap: "SumUp Tap: 3,99% até R$ 3 mil por mês; 3,49% entre R$ 3 mil e R$ 20 mil; acima disso, 3,19%. O valor cadastrado é 3,99%, da faixa até R$ 3 mil por mês. Recebe em até 1 hora ou no dia seguinte. Conferido em 26/12/2026.",
+    fisica: "SumUp física: 3,99% até R$ 3 mil por mês; 3,49% entre R$ 3 mil e R$ 20 mil. O valor cadastrado é 3,99%, da faixa até R$ 3 mil por mês. Sem aluguel. Conferido em 26/12/2026.",
+    link: "Link SumUp: 5,99%, recebe em até 2 dias úteis. Conferido em 26/12/2026."
   },
   interpag: {
     tap: "Inter Pag Tap: sem tabela pública. Veja a sua taxa no app e ajuste em Configurações.",
@@ -1304,11 +1540,13 @@ var MACHINE_NOTES = {
   pagseguro: {
     tap: "PagBank Tap: 2,99% em promoção na Visa e Mastercard, até 28/02/2027.",
     fisica: "PagBank física: 3,37% na hora (até R$ 5 mil por mês). A clássica cobra 4,99% na hora.",
-    link: "PagBank Link: 4,10% para receber em 2 dias; 4,20% na hora; 3,19% em 30 dias."
+    /* 26/12/2026: "3,19% em 30 dias" saiu porque esse número é do simulador da
+       maquininha clássica e não ficou confirmado para o Link. Taxa segue 4,10%. */
+    link: "PagBank Link: 4,10% para receber em 2 dias; 4,20% na hora."
   },
   picpay: {
     tap: "PicPay Tap: sem tabela pública, a taxa só aparece no app. Ajuste em Configurações.",
-    fisica: "PicPay física: 3,14% até R$ 20 mil por mês, no dia seguinte. Só para CNPJ.",
+    fisica: "PicPay física: 3,14% até R$ 20 mil por mês, no dia seguinte. Só para CNPJ. Elo: 4,91% no crédito à vista, até R$ 20 mil.",
     link: "PicPay Link: 4,19% no dia seguinte; 3,49% em 31 dias. Só para CNPJ."
   },
   recargapay: {
@@ -1317,7 +1555,9 @@ var MACHINE_NOTES = {
     link: "RecargaPay Link: a partir de 3,99%, no dia seguinte."
   },
   jota: {
-    tap: "Jota Tap: 3,14% para receber agora; 3,12% no dia seguinte. Visa e Mastercard, até R$ 15 mil por mês.",
+    /* 26/12/2026: a página oficial confirma 3,14% no Receba Agora e Visa,
+       Mastercard e Elo. "3,12% no dia seguinte" e "até R$ 15 mil" não constam. */
+    tap: "Jota Tap: 3,14% para receber agora. Visa, Mastercard e Elo. No dia seguinte, a taxa varia com o volume e a bandeira; confira no app. Conferido em 26/12/2026.",
     fisica: "A Jota não tem maquininha física.",
     link: "Jota Link: sem taxa conferida. Se usar, ajuste em Configurações."
   },
@@ -1328,8 +1568,10 @@ var MACHINE_NOTES = {
   },
   cielo: {
     tap: "Cielo Tap: 3,48%, recebe em 1 dia. Sem mensalidade.",
-    fisica: "Cielo física: 4,30% sem aluguel, até R$ 15 mil por mês. Com aluguel, de 3,45% a 4,09%.",
-    link: "Cielo Link: 3,48%, recebe em 1 dia. Aceita cartão emitido fora do Brasil, à vista."
+    /* 26/12/2026: "Com aluguel, de 3,45% a 4,09%" saiu (o 4,09% não foi
+       confirmado). O 4,30% cadastrado fica. */
+    fisica: "Cielo física: 4,30% sem aluguel, até R$ 15 mil por mês.",
+    link: "Cielo Link: 3,48%, recebe em 1 dia. Aceita cartão emitido fora do Brasil, à vista. No Link, só quando a cobrança é sem frete."
   },
   azulzinha: {
     tap: "Azulzinha: taxa personalizada, sem tabela pública. Começa em 1,27%. Ajuste em Configurações.",
@@ -1378,7 +1620,8 @@ function renderSheet(){
       : state.modality === "fisica" ? "Maquininha Point: recebe na hora. A taxa padrão é da faixa até R$ 3 mil/mês; confira a sua faixa e promoção em Configurações."
       : "Link de pagamento: recebe na hora. Em 30 dias, a taxa cai para 3,99%.";
   }else if(m.id === "infinitepay"){
-    note = "Crédito à vista em 1 dia útil, faixa até R$ 20 mil/mês, Visa/Mastercard. Elo/Amex custam mais no presencial. Confira a sua faixa e ajuste em Configurações.";
+    /* 26/12/2026: incluído o aviso sobre cartão emitido fora do Brasil. Taxas iguais. */
+    note = "Crédito à vista em 1 dia útil, faixa até R$ 20 mil/mês, Visa/Mastercard. Elo/Amex custam mais no presencial. Confira a sua faixa e ajuste em Configurações. Cartão emitido fora do Brasil é aceito em venda feita no Brasil. O lojista recebe em reais, sem desconto de câmbio nem IOF. No link, cartão estrangeiro só no crédito à vista e pede CPF ou CNPJ brasileiro.";
   }else if(MACHINE_NOTES[m.id]){
     note = MACHINE_NOTES[m.id][state.modality] || MACHINE_NOTES[m.id].tap;
   }else{
@@ -1404,6 +1647,22 @@ function renderFolgas(){
   $("raspa-note").classList.toggle("show", state.folga > 0 && state.folga <= 0.2);
 }
 
+/* Data e hora da cotação em texto curto, ex.: " 24/12 09:30".
+   Usa a data informada pela fonte, não a hora em que o app buscou. */
+function quoteWhenShort(){
+  var q = state.quote;
+  if(!q || !q.at) return "";
+  var d = new Date(q.at);
+  if(isNaN(d)) return "";
+  return " · " + (q.cached ? "salva de " : "") + quoteWhenText(q, d);
+}
+/* Texto da data: com hora quando a fonte informa a hora; só o dia quando
+   a fonte informa apenas a data (para não inventar um horário). */
+function quoteWhenText(q, d){
+  var day = d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
+  if(q.dateOnly) return day;
+  return day + " " + d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+}
 function renderQuote(){
   var q = state.quote;
   $("quote-value").textContent = q.usd ? fmtBRL(q.usd) : "R$ —";
@@ -1412,10 +1671,24 @@ function renderQuote(){
   else if(q.at){
     var d = new Date(q.at);
     if(!isNaN(d)) when = (q.cached ? "cache " : "") +
-      d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}) + " " +
-      d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+      quoteWhenText(q, d);
   }
+  if(quoteStale(q)) when = (when ? when + " · " : "") + "cotação velha";
   $("quote-when").textContent = when;
+  var autoBtn = $("quote-auto"), manualNote = $("quote-manual-note");
+  if(autoBtn) autoBtn.hidden = !q.manual;
+  if(manualNote) manualNote.textContent = q.manual
+    ? "Usando a cotação manual que você digitou (" + fmtBRL(q.usd) + "). Ela fica até você voltar à automática ou tocar em atualizar no topo."
+    : "Se quiser, digite a cotação do seu cartão e toque em Usar. A manual vale até você voltar à automática.";
+  /* No celular a data fica escondida por falta de espaço na barra do topo.
+     Por isso ela também vai no rótulo de acessibilidade e na dica do botão,
+     e aparece em "Mais opções e detalhes" > Cotação usada. */
+  var pill = $("quote-value").parentNode;
+  if(pill && pill.setAttribute){
+    var label = "Cotação do dólar" + (q.usd ? ": " + fmtBRL(q.usd) : "") + (when ? ", " + when : "");
+    pill.setAttribute("aria-label", label);
+    pill.setAttribute("title", label);
+  }
   if(document.activeElement !== $("cal-quote") && q.usd)
     $("cal-quote").value = fmtNum(q.usd,4);
   renderSettingsSummaries();
@@ -1437,6 +1710,27 @@ function renderCalibNotice(c){
     : "";
 }
 
+/* Valor enorme não quebra o resultado em duas linhas: a fonte
+   encolhe conforme o tamanho do texto, sem rolagem lateral. */
+function fitResultFont(){
+  ["res-digite","res-net"].forEach(function(id){
+    var el = $(id);
+    if(!el) return;
+    var len = (el.textContent || "").length;
+    el.style.fontSize = len <= 11 ? ""
+      : Math.max(1.05, 2.55 * 11 / len) + "rem";
+  });
+}
+function quoteHelpText(q){
+  if(!q || !q.usd) return "";
+  if(quoteStale(q))
+    return "Cotação velha: o resultado é uma estimativa. Toque em atualizar no topo para buscar de novo.";
+  if(!q.manual && q.source === "Frankfurter")
+    return "Cotação de referência do Frankfurter, não ao vivo: o resultado é uma estimativa.";
+  if(!q.manual && q.source === "PTAX")
+    return "Cotação PTAX do Banco Central: o resultado é uma estimativa.";
+  return "";
+}
 function renderResult(){
   var r = calculate();
   $("question").textContent = state.currency === "USD"
@@ -1454,6 +1748,7 @@ function renderResult(){
     renderCalibNotice(null);
     $("detail-rows").innerHTML = "";
     $("rank-list").innerHTML = "";
+    fitResultFont();
     return;
   }
   $("res-digite").textContent = fmtBRL(r.digite);
@@ -1461,12 +1756,18 @@ function renderResult(){
   $("res-cashback").innerHTML = r.cashbackUsd > 0.004
     ? "Cashback à parte: <b>" + fmtUSD(r.cashbackUsd) + "</b> (uns " + fmtBRL(r.cashbackBrl) + "), sem somar no líquido."
     : "";
-  $("res-hint").textContent = "";
+  /* Sem taxa cadastrada (0), o líquido sai igual ao valor digitado.
+     Avisa para a pessoa não achar que a maquininha não cobra nada. */
+  var hints = [];
+  if(!(r.feePct > 0)) hints.push("Esta maquininha está sem taxa cadastrada neste jeito de passar, então o valor que cai na conta ainda não desconta a taxa. Ajuste em Configurações.");
+  var qHelp = quoteHelpText(state.quote);
+  if(qHelp) hints.push(qHelp);
+  $("res-hint").textContent = hints.join(" ");
   renderCalibNotice(r.card);
   var rows = [
     ["Cartão", r.card.name],
-    ["Maquininha", r.machine.name + " · " + modalityLabel(r.modality) + " · " + fmtPct(r.feePct||0)],
-    ["Cotação usada", fmtBRL(r.quote)],
+    ["Maquininha", r.machine.name + " · " + modalityLabel(r.modality) + " · " + (r.feePct > 0 ? fmtPct(r.feePct) : "ajustar")],
+    ["Cotação usada", fmtBRL(r.quote) + quoteWhenShort()],
     ["Taxa de câmbio do cartão", fmtPct(r.card.spread||0)],
     ["IOF", fmtPct(r.card.iof||0)],
     ["Câmbio final do cartão", fmtBRL(r.effRate) + " por dólar"],
@@ -1479,54 +1780,250 @@ function renderResult(){
     return '<div class="detail-row"><span>'+esc(row[0])+"</span><b>"+esc(row[1])+"</b></div>";
   }).join("");
   if($("rank-list").classList.contains("show")) renderRank(r);
+  fitResultFont();
 }
 
 function renderRank(r){
   r = r || calculate();
   if(!r.ok){ $("rank-list").innerHTML = ""; return; }
+  /* Taxa 0 neste app quer dizer "sem taxa cadastrada" (sem tabela pública
+     ou jeito que não existe), e não "taxa zero". Antes, essas maquininhas
+     apareciam com 0% e ficavam em 1º lugar como se fossem as melhores.
+     Agora elas vão para o fim da lista, mostram "ajustar" e nunca ganham
+     o destaque de melhor caminho. */
   var ranked = state.machines.map(function(m){
     var pct = feePctOf(m);
     var fee = machineFee(r.digite, pct);
-    return { name:m.name, fee:pct, net:Math.round((r.digite-fee)*100)/100 };
-  }).sort(function(a,b){ return b.net - a.net; });
+    return { name:m.name, fee:pct, known:pct > 0, net:Math.round((r.digite-fee)*100)/100 };
+  }).sort(function(a,b){
+    if(a.known !== b.known) return a.known ? -1 : 1;
+    return a.known ? b.net - a.net : 0;
+  });
+  var pos = 0;
   $("rank-list").innerHTML = ranked.map(function(m,i){
-    return '<div class="rank-row'+(i===0?" best":"")+'"><span class="pos">'+(i+1)+'</span>'
-      + '<span class="rname">'+esc(m.name)+' <span class="fold-sub">'+modalityLabel(state.modality)+" · "+fmtPct(m.fee)+"</span></span>"
-      + '<span class="rnet">'+fmtBRL(m.net)+"</span></div>";
+    if(m.known) pos++;
+    return '<div class="rank-row'+(i===0 && m.known ? " best":"")+'"><span class="pos">'+(m.known ? pos : "–")+'</span>'
+      + '<span class="rname">'+esc(m.name)+' <span class="fold-sub">'+modalityLabel(state.modality)+" · "+(m.known ? fmtPct(m.fee) : "ajustar")+"</span></span>"
+      + '<span class="rnet">'+(m.known ? fmtBRL(m.net) : "—")+"</span></div>";
   }).join("");
 }
 
 /* ---------- cotação ao vivo ---------- */
+/* Tempo limite (8 s) por fonte: se a rede travar, a busca desiste e o
+   botão de atualizar não fica girando para sempre. */
+var QUOTE_TIMEOUT_MS = 8000;
 function fetchJSON(url){
-  return fetch(url, { cache:"no-store" }).then(function(res){
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timer = null;
+  var opts = { cache:"no-store" };
+  if(ctrl) opts.signal = ctrl.signal;
+  var pedido = fetch(url, opts).then(function(res){
     if(!res.ok) throw new Error(res.status);
     return res.json();
+  });
+  var limite = new Promise(function(_, reject){
+    timer = setTimeout(function(){
+      if(ctrl) try{ ctrl.abort(); }catch(e){}
+      reject(new Error("tempo esgotado"));
+    }, QUOTE_TIMEOUT_MS);
+  });
+  return Promise.race([pedido, limite]).then(function(d){
+    clearTimeout(timer); return d;
+  }, function(err){
+    clearTimeout(timer); throw err;
+  });
+}
+/* Sanidade: só aceita cotação entre 1 e 20 reais por dólar. */
+function quoteSane(v){
+  var n = parseFloat(v);
+  return isFinite(n) && n >= 1 && n <= 20;
+}
+function validUsd(v){
+  return quoteSane(v) ? parseFloat(v) : null;
+}
+function quoteDate(q){
+  if(!q || !q.at) return null;
+  var d = new Date(q.at);
+  return isNaN(d) ? null : d;
+}
+/* Velha = mais de 30 minutos, ou de outro dia. Manual não é tratada
+   como velha só por isso: foi a pessoa que digitou. */
+function quoteStale(q, nowMs){
+  if(!q || q.manual) return false;
+  var d = quoteDate(q);
+  if(!d) return !!q.cached;
+  var now = nowMs ? new Date(nowMs) : new Date();
+  if(d.toDateString() !== now.toDateString()) return true;
+  return (now - d) > 30 * 60 * 1000;
+}
+/* AwesomeAPI: bid é a referência. Rejeita bid maior que ask,
+   diferença bid/ask acima de 1% e horário no futuro. */
+function parseAwesomeQuote(data, nowMs){
+  var u = data && data.USDBRL;
+  if(!u) return null;
+  var bid = parseFloat(u.bid), ask = parseFloat(u.ask);
+  var ts = parseInt(u.timestamp, 10);
+  if(!quoteSane(bid)) return null;
+  if(isFinite(ask) && ask > 0){
+    if(bid > ask) return null;
+    if((ask - bid) / bid > 0.01) return null;
+  }
+  var at = null;
+  if(isFinite(ts) && ts > 0){
+    var atMs = ts * 1000;
+    if(atMs > (nowMs || Date.now()) + 5 * 60 * 1000) return null;
+    at = new Date(atMs).toISOString();
+  }
+  return { usd:bid, at:at, source:"AwesomeAPI" };
+}
+function parseCurrencyApiQuote(data, sourceName){
+  if(!data || !data.usd) return null;
+  var rate = validUsd(data.usd.brl);
+  if(!rate) return null;
+  var ms = data.date ? Date.parse(data.date + "T12:00:00-03:00") : NaN;
+  return { usd:rate, at:isFinite(ms) ? new Date(ms).toISOString() : null, dateOnly:true, source:sourceName || "currency-api" };
+}
+function parseExchangeRateQuote(data, nowMs){
+  if(!data || data.result !== "success" || !data.rates) return null;
+  var rate = validUsd(data.rates.BRL);
+  if(!rate) return null;
+  var ts = parseInt(data.time_last_update_unix, 10);
+  var at = null;
+  if(isFinite(ts) && ts > 0){
+    var atMs = ts * 1000;
+    if(atMs > (nowMs || Date.now()) + 5 * 60 * 1000) return null;
+    at = new Date(atMs).toISOString();
+  }
+  return { usd:rate, at:at, source:"ExchangeRate-API" };
+}
+/* PTAX (Banco Central): cotacaoCompra do último boletim do dia.
+   Dia sem boletim volta vazio: recua um dia, até 7. */
+function parsePtaxQuote(data){
+  var v = data && data.value;
+  if(!Array.isArray(v) || !v.length) return null;
+  var last = v[v.length - 1];
+  var compra = parseFloat(last.cotacaoCompra);
+  var venda = parseFloat(last.cotacaoVenda);
+  if(!quoteSane(compra)) return null;
+  if(isFinite(venda) && venda > 0 && venda < compra) return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/.exec(String(last.dataHoraCotacao || ""));
+  if(!m) return null;
+  var d = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
+  if(isNaN(d)) return null;
+  return { usd:compra, at:d.toISOString(), source:"PTAX" };
+}
+function ptaxUrl(date){
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  var mmddyyyy = pad(date.getMonth() + 1) + "-" + pad(date.getDate()) + "-" + date.getFullYear();
+  return "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
+    + "CotacaoDolarDia(dataCotacao=@dataCotacao)?@dataCotacao='"
+    + mmddyyyy + "'&$format=json";
+}
+function fetchPtaxQuote(offset){
+  offset = offset || 0;
+  if(offset > 7) return Promise.reject(new Error("ptax sem boletim"));
+  var d = new Date();
+  d.setDate(d.getDate() - offset);
+  return fetchJSON(ptaxUrl(d)).then(function(data){
+    var q = parsePtaxQuote(data);
+    if(q) return q;
+    return fetchPtaxQuote(offset + 1);
+  });
+}
+/* Frankfurter: referência diária, não cotação ao vivo. */
+function parseFrankfurterQuote(data){
+  if(!data) return null;
+  var rate = validUsd(data.rate);
+  if(!rate) return null;
+  if(data.base && String(data.base).toUpperCase() !== "USD") return null;
+  if(data.quote && String(data.quote).toUpperCase() !== "BRL") return null;
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(data.date || ""));
+  if(!m) return null;
+  var d = new Date(+m[1], +m[2] - 1, +m[3], 12, 0, 0);
+  if(isNaN(d)) return null;
+  return { usd:rate, at:d.toISOString(), dateOnly:true, source:"Frankfurter" };
+}
+function fetchFrankfurterQuote(){
+  return fetchJSON("https://api.frankfurter.dev/v2/rate/usd/brl").then(function(d){
+    var q = parseFrankfurterQuote(d);
+    if(!q) throw new Error("frankfurter inválida");
+    return q;
+  });
+}
+/* Fontes ao vivo em paralelo. Se todas falharem, PTAX e depois Frankfurter. */
+var QUOTE_SOURCES = [
+  { name:"AwesomeAPI", url:"https://economia.awesomeapi.com.br/json/last/USD-BRL",
+    read:function(d){ return parseAwesomeQuote(d); } },
+  { name:"currency-api", url:"https://latest.currency-api.pages.dev/v1/currencies/usd.json",
+    read:function(d){ return parseCurrencyApiQuote(d, "currency-api"); } },
+  { name:"currency-api (reserva)", url:"https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json",
+    read:function(d){ return parseCurrencyApiQuote(d, "currency-api (reserva)"); } },
+  { name:"ExchangeRate-API", url:"https://open.er-api.com/v6/latest/USD",
+    read:function(d){ return parseExchangeRateQuote(d); } }
+];
+function pickFreshestQuote(list){
+  var best = null;
+  var now = Date.now() + 6*3600*1000;
+  list.forEach(function(q){
+    if(!q) return;
+    var atMs = q.at ? Date.parse(q.at) : NaN;
+    if(isFinite(atMs) && atMs > now) q.at = null;
+    if(!best){ best = q; return; }
+    var bestMs = best.at ? Date.parse(best.at) : NaN;
+    var thisMs = q.at ? Date.parse(q.at) : NaN;
+    if(isFinite(thisMs) && (!isFinite(bestMs) || thisMs > bestMs)) best = q;
+  });
+  return best;
+}
+function fetchQuoteChain(){
+  return Promise.all(QUOTE_SOURCES.map(function(src){
+    return fetchJSON(src.url).then(function(d){
+      var q = src.read(d);
+      if(q && !q.source) q.source = src.name;
+      return q;
+    }).catch(function(){ return null; });
+  })).then(function(list){
+    var best = pickFreshestQuote(list);
+    if(best) return best;
+    return fetchPtaxQuote(0).catch(function(){ return fetchFrankfurterQuote(); });
   });
 }
 var refreshing = false;
 function refreshQuote(silent){
   if(refreshing) return;
+  /* Cotação manual fica até a pessoa voltar à automática ou tocar em atualizar.
+     Abrir o app (silent) não troca a manual. */
+  if(silent && state.quote && state.quote.manual) return;
   refreshing = true;
   $("quote-refresh").classList.add("spinning");
-  /* só a cotação do dólar que aparece no topo; o bloco de dólar
-     oficial e cripto saiu, então nada mais é buscado */
-  fetchJSON("https://economia.awesomeapi.com.br/json/last/USD-BRL")
-    .then(function(d){ return parseFloat(d.USDBRL.bid); })
-    .catch(function(){ return null; })
-    .then(function(usd){
+  fetchQuoteChain().then(function(best){
     refreshing = false;
     $("quote-refresh").classList.remove("spinning");
-    var got = false;
-    if(usd){ state.quote.usd = usd; got = true; }
-    if(got){
-      state.quote.at = new Date().toISOString();
-      state.quote.manual = false;
-      state.quote.cached = false;
-      save(); renderQuote(); renderResult();
-      if(!silent) toast("Cotação atualizada.");
-    }else if(!silent){
-      toast("Sem internet agora. Usando a última cotação salva.");
+    if(!best || !quoteSane(best.usd)) throw new Error("sem cotação");
+    var cur = state.quote || {};
+    var curD = quoteDate(cur), newD = quoteDate(best);
+    if(!cur.manual && curD && newD && newD < curD && cur.usd){
+      renderQuote(); renderResult();
+      if(!silent) toast("A fonte reserva veio mais velha que a cotação guardada. Mantive a atual.");
+      return;
     }
+    state.quote.usd = best.usd;
+    /* A hora gravada é a da fonte, nunca a hora da busca. */
+    if(best.at) state.quote.at = best.at;
+    state.quote.source = best.source;
+    state.quote.dateOnly = !!best.dateOnly;
+    state.quote.manual = false;
+    state.quote.cached = false;
+    save(); renderQuote(); renderResult();
+    if(!silent) toast("Cotação atualizada.");
+  }).catch(function(){
+    refreshing = false;
+    $("quote-refresh").classList.remove("spinning");
+    if(state.quote && state.quote.usd){
+      state.quote.cached = true;
+      save(); renderQuote();
+    }
+    if(!silent) toast("Sem internet agora. Usando a última cotação salva.");
   });
 }
 
@@ -1551,15 +2048,10 @@ function renderCards(){
       var id = b.getAttribute("data-del-card");
       var alvo = state.cards.filter(function(c){ return c.id === id; })[0];
       if(!alvo) return;
-      askConfirm({
-        title:"Excluir cartão",
-        message:'Excluir o cartão "' + alvo.name + '"?',
-        confirmLabel:"Excluir",
-        danger:true
-      }, function(){
-        if(state.cards.length <= 1){ toast("Deixe pelo menos um cartão."); return; }
+      askConfirm("Excluir o cartão \"" + alvo.name + "\"?", function(){
         state.cards = state.cards.filter(function(c){ return c.id !== id; });
-        if(state.cardId === id) state.cardId = state.cards[0].id;
+        /* Excluiu o selecionado: volta para "Selecione", sem escolher outro pela pessoa. */
+        if(state.cardId === id) state.cardId = "";
         save(); renderAll(); toast("Cartão excluído.");
       });
     });
@@ -1598,15 +2090,10 @@ function renderMachines(){
       var id = b.getAttribute("data-del-machine");
       var alvo = state.machines.filter(function(m){ return m.id === id; })[0];
       if(!alvo) return;
-      askConfirm({
-        title:"Excluir maquininha",
-        message:'Excluir a maquininha "' + alvo.name + '"?',
-        confirmLabel:"Excluir",
-        danger:true
-      }, function(){
-        if(state.machines.length <= 1){ toast("Deixe pelo menos uma maquininha."); return; }
+      askConfirm("Excluir a maquininha \"" + alvo.name + "\"?", function(){
         state.machines = state.machines.filter(function(m){ return m.id !== id; });
-        if(state.machineId === id) state.machineId = state.machines[0].id;
+        /* Excluiu a selecionada: volta para "Selecione". */
+        if(state.machineId === id) state.machineId = "";
         save(); renderAll(); toast("Maquininha excluída.");
       });
     });
@@ -1772,20 +2259,31 @@ function importJSON(text){
   function nonNeg(v){ var n = parseNum(v); return isFinite(n) && n > 0 ? n : 0; }
   function cleanId(v){ return (typeof v === "string" && v) || (typeof v === "number" && isFinite(v)) ? String(v) : uid(); }
   function cleanCards(list){
+    var seen = {};
     return list.filter(function(c){ return isObj(c) && c.name; }).map(function(c){
       var out = { id:cleanId(c.id), name:String(c.name),
         spread:nonNeg(c.spread), cashback:nonNeg(c.cashback),
         teto:nonNeg(c.teto), iof:nonNeg(c.iof) };
       if(typeof c.note === "string") out.note = c.note;
       return out;
+    }).filter(function(c){
+      /* id duplicado no backup: fica o primeiro, o resto descarta */
+      if(seen[c.id]) return false;
+      seen[c.id] = true;
+      return true;
     });
   }
   function cleanMachines(list){
+    var seen = {};
     return list.filter(function(m){ return isObj(m) && m.name; }).map(function(m){
       var f = isObj(m.fees) ? m.fees : {};
       var out = { id:cleanId(m.id), name:String(m.name), fee:nonNeg(m.fee) };
       if(isObj(m.fees)) out.fees = { tap:nonNeg(f.tap), fisica:nonNeg(f.fisica), link:nonNeg(f.link) };
       return normalizeMachine(out); /* sem "fees": usa a taxa única, como antes */
+    }).filter(function(m){
+      if(seen[m.id]) return false;
+      seen[m.id] = true;
+      return true;
     });
   }
   function cleanHistory(list){
@@ -1831,58 +2329,55 @@ function importJSON(text){
     return;
   }
 
-  function applyImport(){
-    var changed = false;
-    if(cards.length){
-      if(full){
-        state.cards = cards; /* backup completo substitui */
-      }else{
-        cards.forEach(function(c){ /* JSON de um cartão: adiciona ou atualiza pelo nome */
-          var found = state.cards.filter(function(x){
-            return x.name.toLowerCase() === c.name.toLowerCase(); })[0];
-          if(found){
-            c.id = found.id;
-            if(c.note === undefined) c.note = found.note; /* JSON sem nota não apaga a nota da pessoa */
-            state.cards[state.cards.indexOf(found)] = c;
-          }
-          else state.cards.push(c);
-        });
-      }
-      ensureStartaleNote(state.cards);
-      ensureUnoNote(state.cards);
-      changed = true;
-    }
-    if(typeof data.seededUno === "boolean") state.seededUno = data.seededUno;
-    if(machines.length){ state.machines = machines; changed = true; }
-    if(hasHistory){ state.history = history; changed = true; }
-    if(folga !== null){ state.folga = folga; changed = true; } /* folga 0 também volta */
-    if(hasModality) state.modality = data.modality;
-    /* volta o cartão e a maquininha ativos do backup, se ainda existirem */
-    if(data.cardId != null && state.cards.some(function(c){ return c.id === String(data.cardId); }))
-      state.cardId = String(data.cardId);
-    if(data.machineId != null && state.machines.some(function(m){ return m.id === String(data.machineId); }))
-      state.machineId = String(data.machineId);
-    if(!state.cards.some(function(c){return c.id===state.cardId;})) state.cardId = state.cards[0].id;
-    if(!state.machines.some(function(m){return m.id===state.machineId;})) state.machineId = state.machines[0].id;
-    if(changed){ save(); renderAll(); toast("Importado. Confira os cartões e maquininhas."); }
-    else toast("Não achei cartões nem maquininhas nesse JSON.");
-  }
-
   if(changesData){
     var parts = [];
     if(cards.length) parts.push(full ? "seus cartões (serão substituídos)" : "seus cartões (adiciona ou atualiza pelo nome)");
     if(machines.length) parts.push("suas maquininhas (serão substituídas)");
     if(hasHistory) parts.push("seu histórico (será substituído)");
-    askConfirm({
-      title:"Importar backup",
-      message:"Importar vai trocar " + parts.join(", ") + ". Quer continuar?",
-      confirmLabel:"Continuar",
-      onCancel:function(){ toast("Importação cancelada. Nada mudou."); }
-    }, applyImport);
+    askConfirm("Importar vai trocar " + parts.join(", ") + ". Quer continuar?", applyImport, function(){
+      toast("Importação cancelada. Nada mudou.");
+    });
     return;
   }
-
   applyImport();
+
+  function applyImport(){
+  var changed = false;
+  if(cards.length){
+    if(full){
+      state.cards = cards; /* backup completo substitui */
+    }else{
+      cards.forEach(function(c){ /* JSON de um cartão: adiciona ou atualiza pelo nome */
+        var found = state.cards.filter(function(x){
+          return x.name.toLowerCase() === c.name.toLowerCase(); })[0];
+        if(found){
+          c.id = found.id;
+          if(c.note === undefined) c.note = found.note; /* JSON sem nota não apaga a nota da pessoa */
+          state.cards[state.cards.indexOf(found)] = c;
+        }
+        else state.cards.push(c);
+      });
+    }
+    ensureStartaleNote(state.cards);
+    ensureUnoNote(state.cards);
+    updateNotes2612(state.cards); /* backup com a nota padrão antiga recebe a nota nova */
+    changed = true;
+  }
+  if(typeof data.seededUno === "boolean") state.seededUno = data.seededUno;
+  if(machines.length){ state.machines = machines; changed = true; }
+  if(hasHistory){ state.history = history; changed = true; }
+  if(folga !== null){ state.folga = folga; changed = true; } /* folga 0 também volta */
+  if(hasModality) state.modality = data.modality;
+  /* volta o cartão e a maquininha ativos do backup, se ainda existirem */
+  if(data.cardId != null && state.cards.some(function(c){ return c.id === String(data.cardId); }))
+    state.cardId = String(data.cardId);
+  if(data.machineId != null && state.machines.some(function(m){ return m.id === String(data.machineId); }))
+    state.machineId = String(data.machineId);
+  if(!state.cards.some(function(c){return c.id===state.cardId;})) state.cardId = state.cards[0].id;
+  if(!state.machines.some(function(m){return m.id===state.machineId;})) state.machineId = state.machines[0].id;
+  if(changed){ save(); renderAll(); toast("Importado. Confira os cartões e maquininhas."); }
+  else toast("Não achei cartões nem maquininhas nesse JSON.");
+  }
 }
 
 /* ---------- calibrar ---------- */
@@ -1902,8 +2397,12 @@ function runCalibrate(){
     return;
   }
   var effRate = brl/usd;
-  var totalPct = (q / effRate - 1) * 100;
-  var spread = ((q / effRate) / (1 + (c.iof||0)/100) - 1) * 100;
+  /* Mesma direção do cálculo, ao contrário. Numa compra real,
+     taxaEfetiva = reais / dólar debitado. Como o custo é sobre o
+     débito em dólar, custo total = cotação / taxaEfetiva - 1, e
+     spread = cotação / (taxaEfetiva × (1 + IOF)) - 1. */
+  var totalPct = (q/effRate - 1) * 100;
+  var spread = (q / (effRate * (1 + (c.iof||0)/100)) - 1) * 100;
   calibrated = { cardId:c.id, spread:Math.round(spread*100)/100 };
   if(calibrated.spread < 0){
     calibrated = null;
@@ -1967,16 +2466,23 @@ function renderAll(){
 function showScreen(which){
   $("screen-card").classList.toggle("active", which === "card");
   $("screen-settings").classList.toggle("active", which === "settings");
-  if(which === "card") $("nav-card").setAttribute("aria-current","page");
-  else $("nav-card").removeAttribute("aria-current");
-  if(which === "settings") $("nav-settings").setAttribute("aria-current","page");
-  else $("nav-settings").removeAttribute("aria-current");
+  /* Opção A: sem nav-card; a engrenagem mostra se está em Configurações */
+  var gear = $("nav-settings");
+  gear.classList.toggle("is-settings", which === "settings");
+  if(which === "settings"){ gear.setAttribute("aria-label","Voltar para o cartão"); gear.setAttribute("title","Voltar para o cartão"); }
+  else { gear.setAttribute("aria-label","Configurações"); gear.setAttribute("title","Configurações"); }
   window.scrollTo(0,0);
 }
 
 function bind(){
-  $("nav-card").addEventListener("click", function(){ showScreen("card"); });
-  $("nav-settings").addEventListener("click", function(){ showScreen("settings"); });
+  bindConfirm();
+  /* Opção A: a engrenagem do topo alterna entre Cartão e Configurações */
+  $("nav-settings").addEventListener("click", function(){
+    var onSettings = $("screen-settings").classList.contains("active");
+    showScreen(onSettings ? "card" : "settings");
+  });
+
+  /* Opção A: os cliques da antiga barra inferior saíram; a engrenagem do topo cuida da navegação */
 
   $("amount").value = ""; /* abre sempre vazio, só o placeholder 0,00 */
   $("amount").addEventListener("input", function(){
@@ -2044,11 +2550,34 @@ function bind(){
 
   $("quote-refresh").addEventListener("click", function(){ refreshQuote(false); });
 
+  $("quote-manual-apply").addEventListener("click", function(){
+    var v = parseNum($("quote-manual").value);
+    if(!quoteSane(v)){
+      toast("Digite uma cotação válida, entre R$ 1 e R$ 20 por dólar. Ex.: 5,65");
+      return;
+    }
+    /* Manual tem prioridade: abrir o app não troca. Só voltar à
+       automática ou tocar em atualizar no topo busca de novo. */
+    state.quote.usd = v;
+    state.quote.at = new Date().toISOString();
+    state.quote.source = "manual";
+    state.quote.manual = true;
+    state.quote.cached = false;
+    state.quote.dateOnly = false;
+    save(); renderQuote(); renderResult();
+    toast("Cotação manual de " + fmtBRL(v) + " em uso.");
+  });
+  $("quote-auto").addEventListener("click", function(){
+    if(state.quote){ state.quote.manual = false; state.quote.cached = true; }
+    save(); renderQuote(); renderResult();
+    refreshQuote(false);
+  });
+
   $("theme-ball").addEventListener("click", function(){
     var order = ["dark","light","sepia"];
     state.theme = order[(order.indexOf(state.theme)+1) % order.length];
     save(); applyTheme();
-    toast(state.theme === "dark" ? "Tema escuro" : state.theme === "light" ? "Tema claro" : "Tema sépia");
+    /* sem aviso aqui: a mudança de cor da tela já mostra o tema escolhido */
   });
   $("size-minus").addEventListener("click", function(){
     state.scale = Math.max(80, state.scale - 10); save(); applyScale();
@@ -2118,12 +2647,7 @@ function bind(){
   });
   $("hist-clear").addEventListener("click", function(){
     if(!state.history.length){ toast("Histórico vazio."); return; }
-    askConfirm({
-      title:"Apagar histórico",
-      message:"Apagar todo o histórico (" + state.history.length + (state.history.length === 1 ? " operação salva" : " operações salvas") + ")?",
-      confirmLabel:"Apagar",
-      danger:true
-    }, function(){
+    askConfirm("Apagar todo o histórico (" + state.history.length + (state.history.length === 1 ? " operação salva" : " operações salvas") + ")?", function(){
       state.history = []; save(); renderHistory(); toast("Histórico apagado.");
     });
   });
@@ -2203,16 +2727,94 @@ function bind(){
   seedUnoCard(unoDeletedState);
   console.assert(unoDeletedState.cards.length === 1,
     "Uno excluído pela pessoa não pode voltar sozinho");
-  var tQ = 5.65, tSpread = 3, tIof = 3.5;
-  var tEff = tQ / ((1 + tSpread/100) * (1 + tIof/100));
-  var tTotalPct = (tQ / tEff - 1) * 100;
-  var tCalSpread = ((tQ / tEff) / (1 + tIof/100) - 1) * 100;
-  console.assert(Math.abs(tEff - 5.299939) < 0.001,
-    "Cálculo effRate deve dividir por (1+spread)*(1+iof)");
-  console.assert(Math.abs(tTotalPct - 6.605) < 0.01,
-    "Calibração totalPct deve usar (q/effRate - 1)*100");
-  console.assert(Math.abs(tCalSpread - 3) < 0.0001,
-    "Calibração deve recuperar spread exato de 3%");
+  var solidDefault = DEFAULT_STATE.cards.filter(function(c){ return c.id === "solid"; })[0];
+  console.assert(solidDefault && solidDefault.name === "Solid Card" && solidDefault.spread === 2
+    && solidDefault.cashback === 3 && solidDefault.teto === 0 && solidDefault.iof === 0
+    && solidDefault.note === SOLID_NOTE,
+    "Solid Card padrão: spread 2%, cashback 3%, sem teto, IOF 0");
+  console.assert(DEFAULT_STATE.cards[DEFAULT_STATE.cards.length - 1].id === "solid",
+    "Solid Card deve ficar no fim da lista padrão");
+  var solidSeededState = { cards:[{ id:"startale", name:"Startale Card" }], seededSolid2612:false };
+  seedSolid2612(solidSeededState);
+  console.assert(solidSeededState.cards.length === 2 && solidSeededState.cards[1].id === "solid"
+    && solidSeededState.seededSolid2612 === true,
+    "Dados antigos devem receber o Solid Card uma vez");
+  var solidEditedState = { cards:[{ id:"solid", name:"Solid Card", spread:1.5, cashback:1, teto:0, iof:0, note:"minha nota" }],
+    seededSolid2612:false };
+  seedSolid2612(solidEditedState);
+  console.assert(solidEditedState.cards.length === 1 && solidEditedState.cards[0].spread === 1.5
+    && solidEditedState.cards[0].cashback === 1 && solidEditedState.cards[0].note === "minha nota",
+    "Solid Card editado pela pessoa não pode ser sobrescrito");
+  var solidDeletedState = { cards:[{ id:"startale", name:"Startale Card" }], seededSolid2612:true };
+  seedSolid2612(solidDeletedState);
+  console.assert(solidDeletedState.cards.length === 1,
+    "Solid Card excluído pela pessoa não pode voltar sozinho");
+  /* Auditoria de 26/12/2026: Plasma One Premium e notas atualizadas */
+  var plasmaDefault = DEFAULT_STATE.cards.filter(isPlasmaCard)[0];
+  console.assert(plasmaDefault && plasmaDefault.spread === 0 && plasmaDefault.cashback === 2
+    && plasmaDefault.teto === 0 && plasmaDefault.iof === 0 && plasmaDefault.note === PLASMA_NOTE,
+    "Plasma padrão: câmbio 0%, cashback 2%, sem teto, IOF 0, com nota");
+  var plasmaOld = { cards:[{ id:"plasma", name:"Plasma One Premium", spread:0, cashback:1, teto:0, iof:0 }], seededPlasma2612:false };
+  seedPlasma2612(plasmaOld);
+  console.assert(plasmaOld.cards[0].cashback === 2 && plasmaOld.cards[0].note === PLASMA_NOTE
+    && plasmaOld.seededPlasma2612 === true,
+    "Plasma salvo com o padrão antigo (cashback 1, sem nota) deve virar cashback 2 com nota");
+  var plasmaEdited = { cards:[{ id:"plasma", name:"Plasma One Premium", spread:0, cashback:1.5, teto:0, iof:0 }], seededPlasma2612:false };
+  seedPlasma2612(plasmaEdited);
+  var plasmaNoted = { cards:[{ id:"plasma", name:"Plasma One Premium", spread:0, cashback:1, teto:0, iof:0, note:"minha nota" }], seededPlasma2612:false };
+  seedPlasma2612(plasmaNoted);
+  console.assert(plasmaEdited.cards[0].cashback === 1.5 && !plasmaEdited.cards[0].note
+    && plasmaNoted.cards[0].cashback === 1 && plasmaNoted.cards[0].note === "minha nota",
+    "Plasma editado pela pessoa não pode ser sobrescrito");
+  var plasmaDeleted = { cards:[{ id:"startale", name:"Startale Card" }], seededPlasma2612:true };
+  seedPlasma2612(plasmaDeleted);
+  console.assert(plasmaDeleted.cards.length === 1,
+    "Plasma excluído pela pessoa não pode voltar sozinho");
+  var notesOld = [{ id:"peanut", note:OLD_PEANUT_NOTE }, { id:"binance", note:OLD_BINANCE_NOTE },
+    { id:"outro", note:OLD_PEANUT_NOTE }, { id:"binance", note:"minha nota binance" }];
+  updateNotes2612(notesOld);
+  console.assert(notesOld[0].note === PEANUT_NOTE && notesOld[1].note === BINANCE_NOTE
+    && notesOld[2].note === OLD_PEANUT_NOTE && notesOld[3].note === "minha nota binance",
+    "Notas padrão antigas de Peanut e Binance devem virar as novas; nota editada fica");
+  var sumupDef = DEFAULT_STATE.machines.filter(function(m){ return m.id === "sumup"; })[0];
+  console.assert(sumupDef.fees.tap === 3.99 && sumupDef.fees.fisica === 3.99 && sumupDef.fees.link === 5.99,
+    "SumUp: Tap e física 3,99% (faixa até R$ 3 mil/mês) e Link 5,99%");
+  var sumupOld = { machines:[{ id:"sumup", name:"SumUp", fee:3.49, fees:{ tap:3.49, fisica:3.49, link:5.99 } }], seededSumup2612:false };
+  seedSumup2612(sumupOld);
+  console.assert(sumupOld.machines[0].fees.tap === 3.99 && sumupOld.machines[0].fees.fisica === 3.99
+    && sumupOld.machines[0].fees.link === 5.99 && sumupOld.seededSumup2612 === true,
+    "SumUp salva com o padrão antigo 3,49% deve virar 3,99% no Tap e na física");
+  var sumupEdited = { machines:[{ id:"sumup", name:"SumUp", fee:3.20, fees:{ tap:3.20, fisica:3.49, link:5.99 } }], seededSumup2612:false };
+  seedSumup2612(sumupEdited);
+  console.assert(sumupEdited.machines[0].fees.tap === 3.20 && sumupEdited.machines[0].fees.fisica === 3.99,
+    "SumUp editada no Tap fica como a pessoa deixou; física ainda no padrão antigo pode atualizar");
+  var sumupDone = { machines:[{ id:"sumup", name:"SumUp", fee:3.49, fees:{ tap:3.49, fisica:3.49, link:5.99 } }], seededSumup2612:true };
+  seedSumup2612(sumupDone);
+  console.assert(sumupDone.machines[0].fees.tap === 3.49,
+    "Depois da migração, SumUp 3,49% escolhida pela pessoa não volta a mudar");
+
+  /* Fórmula corrigida: spread é custo. US$ 250, cotação 5,6487, spread 2%. */
+  console.assert(floor2(250 * effRateOf(5.6487, 2, 0)) === 1384.48,
+    "Solid 2% sem folga: digite R$ 1.384,48");
+  console.assert(floor2(250 * 0.995 * effRateOf(5.6487, 2, 0)) === 1377.56,
+    "Solid 2% folga Justo 0,5%: digite R$ 1.377,56");
+  console.assert(floor2(250 * 0.995 * effRateOf(5.6487, 0, 0)) === 1405.11,
+    "Revolut 0% folga Justo: digite R$ 1.405,11");
+  console.assert(effRateOf(5.6487, 2, 0) < effRateOf(5.6487, 0, 0),
+    "Spread maior precisa render menos reais por dólar");
+  var calEff = 1000 / 180.57;
+  var calSpread = (5.6487 / calEff - 1) * 100;
+  console.assert(Math.round(calSpread * 100) / 100 === 2,
+    "Calibrar: compra de R$ 1.000 com débito de US$ 180,57 deve medir 2,00%");
+  console.assert(isNaN(parseNum("1e9")) && isNaN(parseNum("1E9")) && parseNum("5,6487") === 5.6487,
+    "parseNum rejeita 1e9 e mantém a vírgula decimal");
+  var kastDef = DEFAULT_STATE.cards.filter(function(c){ return c.id === "kast"; })[0];
+  var startaleDef = DEFAULT_STATE.cards.filter(function(c){ return c.id === "startale"; })[0];
+  var peanutDef = DEFAULT_STATE.cards.filter(function(c){ return c.id === "peanut"; })[0];
+  console.assert(kastDef.spread === 0 && startaleDef.spread === 0 && peanutDef.spread === 1,
+    "Kast 0%, Startale 0% e Peanut 1% continuam como na auditoria oficial");
+  var jotaDef = DEFAULT_STATE.machines.filter(function(m){ return m.id === "jota"; })[0];
+  console.assert(jotaDef.fees.link === 0, "Jota Link continua sem taxa cadastrada (ajustar)");
 })();
 
 bind();
