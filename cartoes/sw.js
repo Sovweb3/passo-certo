@@ -1,10 +1,17 @@
-const CACHE_NAME = 'passo-certo-cartoes-shell-v4';
+const CACHE_NAME = 'passo-certo-cartoes-shell-v5';
 const CACHE_PREFIX = 'passo-certo-cartoes-shell-';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './icon-maskable.svg',
+  './favicon.ico',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './icons/favicon-32.png'
 ];
 
 self.addEventListener('install', event => {

@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#050f24" id="meta-theme-color">
+<meta name="theme-color" content="#0F172A">
 <meta name="description" content="Passo Certo Cartões — quanto digitar na maquininha para zerar o saldo do cartão em dólar, recebendo em reais.">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<link rel="icon" href="../icons/icon-192.png" type="image/png">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <title>Passo Certo Cartões</title>
 <style>
 /* =====================================================================
@@ -110,9 +112,9 @@ html[data-theme="sepia"]{
   --shadow:0 14px 34px rgba(94,64,28,.16);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{font-size:16px;overflow-x:hidden;scroll-padding-bottom:calc(6.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+html{font-size:16px;scroll-padding-bottom:calc(6.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body{
-  margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);
+  margin:0;background:var(--bg);color:var(--ink);
   font-family:var(--font-sans);
   font-variant-numeric:tabular-nums;
   /* respiro no fim da página: a barra inferior fixa nunca cobre o último bloco,
@@ -496,6 +498,14 @@ html[data-theme="sepia"] .set-icon.green{color:#2e8b6e}
      e o texto inteiro fica acima da cápsula, sem ficar coberto */
   .settings-foot{font-size:.74rem;line-height:1.4;margin:.7rem .15rem .2rem}
 }
+/* Selo de versão: linha discreta e centralizada no fim de Configurações.
+   Usa o texto secundário (--muted) e tamanho pequeno, mas legível.
+   overflow-wrap evita quebrar feio; a linha inteira cabe mesmo no zoom 130%. */
+.app-version{
+  text-align:center;color:var(--muted);font-size:.72rem;font-weight:600;
+  letter-spacing:.01em;line-height:1.4;margin:.35rem .4rem .15rem;
+  overflow-wrap:anywhere;
+}
 /* dentro de Dados e privacidade: blocos discretos (Avançado e termos).
    Não usam a classe set-fold, então não entram no "um bloco aberto por vez" */
 .adv-fold{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--field);margin-top:.9rem;overflow:hidden}
@@ -605,125 +615,589 @@ html{scroll-padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))}
   margin-top:4px;border:0;background:transparent;color:var(--gold);font-weight:800;font-size:.78rem;
   padding:4px 0;min-height:32px;
 }
+/* Pílula pequena de auditoria, na linha das taxas. Não muda o layout oficial. */
+.audit-pill{
+  display:inline-block;margin-left:.35rem;padding:0 .4rem;border-radius:var(--radius-pill);
+  border:1px solid var(--line);font-size:.66rem;font-weight:800;line-height:1.5;vertical-align:middle;
+  white-space:nowrap;
+}
+.audit-pill.fechado{color:var(--mint);border-color:var(--mint)}
+.audit-pill.parcial{color:var(--gold);border-color:var(--gold)}
+.audit-pill.pendente{color:var(--muted)}
+.cashback-line{overflow-wrap:anywhere}
 
 /* =====================================================================
-   PRÉVIA VISUAL (cópia de teste) — acabamento fintech inspirado no Solid,
-   mantendo a identidade Passo Certo (azul-marinho + dourado + verde).
-   Nada aqui muda cálculo, IDs ou controles existentes.
+   MICROINTERAÇÕES E ACABAMENTO MOBILE (aprovados em 26/12/2026).
+   Tudo em CSS puro, sem biblioteca. Curva padrão: ease-out suave.
+   Quem pediu "menos movimento" no Android (prefers-reduced-motion)
+   não vê animação nenhuma: a regra global lá em cima já desliga tudo.
    ===================================================================== */
-:root{
-  /* Borda finíssima ("hairline"): separa superfícies sem linha dura */
-  --hairline:rgba(255,255,255,.06);
-  /* Divisória interna um pouco mais visível que a hairline, ainda discreta */
-  --hairline-strong:rgba(255,255,255,.09);
-  /* Raios generosos de fintech (só nesta prévia) */
-  --radius-card:22px;   /* blocos e grupos principais */
-  --radius-inner:16px;  /* campos e blocos internos */
-  /* Sombra mais leve: a profundidade vem do tom, não da sombra */
-  --shadow-soft:0 10px 28px rgba(0,0,0,.22);
-}
-html[data-theme="light"]{ --hairline:rgba(15,23,42,.06); --hairline-strong:rgba(15,23,42,.09); --shadow-soft:0 8px 24px rgba(10,30,66,.07); }
-html[data-theme="sepia"]{ --hairline:rgba(74,55,34,.08); --hairline-strong:rgba(74,55,34,.12); --shadow-soft:0 8px 24px rgba(94,64,28,.09); }
+:root{ --ease-out:cubic-bezier(0.22, 1, 0.36, 1); }
 
-/* 1) Profundidade por tom: superfícies com borda finíssima e cantos de 22px */
-.block, details.fold{
-  border:1px solid var(--hairline);border-radius:var(--radius-card);box-shadow:var(--shadow-soft);
+/* 1. Toque tátil: botões, chips e ícones dão uma leve pressionada (96%). */
+button, summary{
+  transition:transform 140ms var(--ease-out), background-color 160ms var(--ease-out),
+             border-color 160ms var(--ease-out), color 160ms var(--ease-out), opacity 160ms var(--ease-out);
 }
-.quote-pill,.icon-btn,.theme-ball{border-color:var(--hairline);box-shadow:none}
-.amount-field,.selector{border:1px solid var(--hairline-strong);border-radius:var(--radius-inner)}
-.amount-field:focus-within{border-color:var(--gold)}
-.swap-btn{border-color:var(--hairline);border-radius:var(--radius-inner)}
-.result{border:1px solid rgba(10,30,66,.05);border-radius:var(--radius-card);box-shadow:var(--shadow-soft)}
-html[data-theme="dark"] .result{box-shadow:0 14px 34px rgba(0,0,0,.28)}
-.card-item,.adv-fold{border-color:var(--hairline-strong);border-radius:var(--radius-inner)}
-.btn.ghost{border-width:1px;border-color:var(--hairline-strong)}
-.btn.ghost.hist-btn.danger,.card-pill.danger{border-color:rgba(247,168,184,.45)}
+button:active:not(:disabled), summary:active{ transform:scale(0.96); }
+/* o × de limpar já usa transform no fade; a pressionada dele fica logo abaixo */
 
-/* 2) Bloco bipartido do resultado */
-.split-metrics{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  background:rgba(10,30,66,.035);border:1px solid rgba(10,30,66,.06);
-  border-radius:var(--radius-inner);overflow:hidden;
-}
-.split-metrics.is-single{grid-template-columns:minmax(0,1fr)}
-/* O display:flex da coluna vencia o atributo hidden e mostrava "US$ —" no Revolut. */
-.split-col[hidden]{display:none!important}
-.split-col{min-width:0;padding:.7rem .8rem .75rem;display:flex;flex-direction:column;justify-content:center}
-.split-metrics .r-label{font-size:.7rem;letter-spacing:.06em;line-height:1.25}
-.split-col .r-net{
-  font-size:clamp(1.2rem,6.2vw,1.6rem);line-height:1.15;margin-top:.2rem;
-  white-space:nowrap;overflow:visible;
-}
-/* Sem cashback: o líquido volta ao tamanho de destaque de antes */
-.split-metrics.is-single .split-col .r-net{font-size:2.1rem}
-.split-cash{
-  position:relative;border-left:1px solid rgba(10,30,66,.09);
-  /* Brilho verde ambiente bem sutil no canto, sem atrapalhar a leitura */
-  background:radial-gradient(circle at 80% 0%, rgba(16,185,129,.12), transparent 70%);
-}
-.split-cash-usd{
-  font-weight:800;font-size:clamp(1.2rem,6.2vw,1.6rem);line-height:1.15;margin-top:.2rem;
-  color:#177a5b;white-space:nowrap;
-}
-.split-cash-brl{font-size:.8rem;font-weight:700;color:var(--mutedwhite);margin-top:.15rem;white-space:nowrap}
-/* Empilhado: só quando um número não cabe lado a lado */
-.split-metrics.is-stacked{grid-template-columns:minmax(0,1fr)}
-.split-metrics.is-stacked .split-cash{border-left:0;border-top:1px solid rgba(10,30,66,.09)}
-/* Texto só para leitor de tela */
-.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* 2a. Engrenagem: gira 60° ao tocar e 90° quando Configurações está aberto.
+   Ao voltar, a seta de "voltar" entra com um giro curto. */
+.gear-btn .g-gear, .gear-btn .g-back{ transition:transform 260ms var(--ease-out); }
+.gear-btn:active .g-gear{ transform:rotate(60deg); }
+.gear-btn.is-settings .g-gear{ transform:rotate(90deg); }
+/* enquanto gira, a engrenagem continua visível (mesmo já dourada) e só depois vira a seta */
+.gear-btn.gear-turn .g-gear{ display:grid; animation:gear-turn 320ms var(--ease-out) forwards; }
+.gear-btn.is-settings.gear-turn .g-back{ display:none; }
+.gear-btn.back-turn .g-back{ animation:back-turn 280ms var(--ease-out); }
+@keyframes gear-turn{ from{ transform:rotate(0deg); } to{ transform:rotate(90deg); } }
+@keyframes back-turn{ from{ transform:rotate(-90deg); opacity:.4; } to{ transform:rotate(0deg); opacity:1; } }
 
-/* 3) Configurações agrupadas */
-.set-group-label{
-  margin:1.1rem .35rem .45rem;font-size:.72rem;font-weight:800;letter-spacing:.09em;
-  text-transform:uppercase;color:var(--muted);
+/* 2b. Tema: o ícone novo entra com giro + escala (pop) a cada troca. */
+.theme-ball.theme-pop svg{ animation:theme-pop 320ms var(--ease-out); }
+@keyframes theme-pop{
+  from{ transform:rotate(-70deg) scale(.55); opacity:.2; }
+  to{ transform:rotate(0deg) scale(1); opacity:1; }
 }
-.set-group-label:first-of-type{margin-top:.2rem}
-.set-group{
-  background:var(--block);border:1px solid var(--hairline);border-radius:var(--radius-card);
-  box-shadow:var(--shadow-soft);overflow:hidden;margin-bottom:.25rem;
-}
-/* Linhas dentro do grupo: sem caixa própria, separadas por divisória interna recuada */
-.set-group .set-fold{
-  background:transparent;border:0;border-radius:0;box-shadow:none;margin:0;position:relative;
-}
-.set-group .set-fold + .set-fold::before{
-  content:"";position:absolute;top:0;left:4.6rem;right:0;height:1px;background:var(--hairline-strong);
-}
-.set-group .set-fold>summary{padding:.8rem 1rem;min-height:4.25rem;gap:.8rem}
-.set-group .set-icon{width:2.75rem;height:2.75rem}
-.set-group .set-icon svg{width:1.35rem;height:1.35rem}
-/* Com a pílula à direita sobra menos espaço: no texto grande (130%) o título
-   quebra em duas linhas em vez de virar "Cali..." ou "Dado...". */
-.set-group .set-title{font-size:1.05rem;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal}
-.set-group .set-sub{font-size:.82rem}
-.set-group .set-fold>summary .chev{color:var(--muted);opacity:.8}
-.set-group .set-fold[open]>summary .chev{transform:rotate(90deg);color:var(--gold);opacity:1}
-.set-group .set-body{padding:.1rem 1rem 1.05rem}
-/* Tamanho do texto dentro do grupo Aparência */
-.set-group .size-row{
-  background:transparent;border:0;border-radius:0;box-shadow:none;margin:0;
-  padding:.55rem .75rem .55rem 1rem;
-}
-.set-group .size-ctl{border-color:var(--hairline-strong)}
-/* Pílula de status à direita */
-.set-pill{
-  flex:none;display:inline-flex;align-items:center;justify-content:center;
-  min-height:1.6rem;padding:.15rem .6rem;border-radius:var(--radius-pill);
-  background:var(--block2);border:1px solid var(--hairline-strong);
-  color:var(--ink);font-size:.76rem;font-weight:800;white-space:nowrap;line-height:1.2;
-}
-html[data-theme="light"] .set-pill,html[data-theme="sepia"] .set-pill{background:var(--field)}
 
-/* 4) Hierarquia de botões e toque tátil */
-.btn{transition:transform .12s ease,filter .12s ease,background .16s ease}
-.btn.ghost{background:var(--block2)}
-html[data-theme="light"] .btn.ghost,html[data-theme="sepia"] .btn.ghost{background:var(--field)}
-button:active,summary:active,.selector:active{transform:scale(.985)}
-button,.set-fold>summary,details.fold>summary,.selector{transition:transform .12s ease,opacity .12s ease,background .16s ease}
-.set-fold>summary:active{opacity:.9;background:var(--hairline)}
-/* Quem pediu menos movimento não vê o "afundar" do toque */
-@media(prefers-reduced-motion:reduce){
-  button:active,summary:active,.selector:active{transform:none}
+/* 2c. Copiar: encolhe ao tocar, vira check verde com pop e brilho leve por 1,6s. */
+.copy-digite{ transition:transform 140ms var(--ease-out), color 180ms var(--ease-out), box-shadow 220ms var(--ease-out), background-color 180ms var(--ease-out); }
+.copy-digite:active:not(:disabled){ transform:scale(0.96); }
+.copy-digite.copied{
+  color:#177a5b; background:rgba(126,211,178,.22);
+  box-shadow:0 0 0 2px rgba(23,122,91,.55), 0 0 14px rgba(126,211,178,.55);
+}
+.copy-digite.copied .ico-check{ animation:copy-pop 360ms var(--ease-out); }
+@keyframes copy-pop{
+  0%{ transform:scale(.6); opacity:.3; }
+  60%{ transform:scale(1.14); opacity:1; }
+  100%{ transform:scale(1); opacity:1; }
+}
+
+/* 2d. Limpar (×): fade + escala ao aparecer/sumir e pressionada ao tocar. */
+.amount-clear{ transition:opacity 180ms var(--ease-out), transform 180ms var(--ease-out), color 160ms var(--ease-out); transform:scale(.7); }
+.amount-clear.show{ transform:scale(1); }
+.amount-clear:active{ transform:scale(0.9); color:var(--ink); }
+
+/* 4. Erro paciente: borda de alerta só depois de sair do campo com valor inválido. */
+.amount-field.is-invalid{ border-color:var(--pink); box-shadow:0 0 0 3px rgba(247,168,184,.18); }
+.amount-error{
+  margin:.5rem .25rem 0; font-size:.82rem; font-weight:700; line-height:1.35; color:var(--pink);
+  animation:soft-in 200ms var(--ease-out);
+}
+.amount-error[hidden]{ display:none; }
+html[data-theme="light"] .amount-error, html[data-theme="sepia"] .amount-error{ color:#b3264a; }
+html[data-theme="sepia"] .amount-field.is-invalid{ border-color:#b3264a; }
+
+/* 3. Desfazer: aviso no topo com botão "Desfazer" e barra de 5 segundos. */
+.undo-toast{
+  position:fixed; left:50%; top:calc(12px + env(safe-area-inset-top,0px));
+  transform:translate(-50%,-0.75rem);
+  display:flex; align-items:center; gap:.75rem; overflow:hidden;
+  width:max-content; max-width:min(92vw,26rem);
+  background:var(--block2); color:var(--ink); border:1px solid var(--line);
+  border-radius:var(--radius-md); padding:.35rem .4rem .35rem 1rem;
+  font-weight:700; font-size:.9rem; line-height:1.3;
+  opacity:0; pointer-events:none; transition:opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+  z-index:85; box-shadow:var(--shadow);
+}
+.undo-toast.show{ opacity:1; transform:translate(-50%,0); pointer-events:auto; }
+.undo-toast .undo-msg{ flex:1; min-width:0; }
+.undo-toast .undo-btn{
+  flex:none; min-height:44px; padding:.4rem .9rem; border-radius:var(--radius-pill);
+  border:1.5px solid var(--gold); background:transparent; color:var(--gold); font-weight:900; font-size:.9rem;
+}
+.undo-toast .undo-bar{
+  position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--gold);
+  transform-origin:left center; transform:scaleX(1);
+}
+.undo-toast.show .undo-bar{ animation:undo-countdown 5s linear forwards; }
+@keyframes undo-countdown{ from{ transform:scaleX(1); } to{ transform:scaleX(0); } }
+
+/* Botão discreto para excluir um item do histórico (histórico). */
+.hist-row .hist-del{
+  flex:none; width:44px; height:44px; min-width:44px; border:0; border-radius:50%;
+  background:transparent; color:var(--pink); display:grid; place-items:center; padding:0;
+}
+.hist-row .hist-del svg{ display:block; }
+
+/* 5. Tipografia equilibrada e alinhamento óptico dos SVGs. */
+h1, h2, h3, .question, .settings-title, .sec-title, .set-title, .sheet-head h2, .confirm-msg{ text-wrap:balance; }
+.sheet-head p, .sec-sub, .small-note{ text-wrap:pretty; }
+button svg, summary .chev svg{ display:block; }
+/* ícones de traço parecem "baixos" quando centralizados pela caixa; sobe meio pixel */
+.copy-digite .ico-copy, .gear-btn .g-gear svg, .theme-ball .ico-warm{ position:relative; top:-.5px; }
+.btn svg, .hist-btn svg{ position:relative; top:-.5px; }
+
+/* 6. Entrada suave (ease-out) do resultado, notas, painéis e telas. */
+@keyframes soft-in{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:none; } }
+@keyframes sheet-in{ from{ transform:translate(-50%, 24px); opacity:.6; } to{ transform:translate(-50%, 0); opacity:1; } }
+@keyframes confirm-in{ from{ transform:translateY(24px); opacity:.6; } to{ transform:translateY(0); opacity:1; } }
+.result.result-bump #res-digite, .result.result-bump #res-net{ animation:soft-in 220ms var(--ease-out); }
+details[open] > .fold-body, details[open] > .set-body, details[open] > .adv-body,
+.inote.open, .rank-list.show, .edit-form.show{ animation:soft-in 220ms var(--ease-out); }
+.sheet-backdrop.show .sheet{ animation:sheet-in 260ms var(--ease-out); }
+.confirm-backdrop.show .confirm-box{ animation:confirm-in 240ms var(--ease-out); }
+.screen.active{ animation:soft-in 220ms var(--ease-out); }
+
+/* Movimento reduzido: nenhuma animação ou transição das microinterações. */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation:none !important; transition:none !important; }
+  button:active:not(:disabled), summary:active, .amount-clear:active{ transform:none; }
+  .amount-clear{ transform:none; }
+}
+
+/* =====================================================================
+   v1.2 · 26/12/2026 — VISUAL TÁTIL ESCULPIDO (claro, escuro e sépia)
+   Inspirado no Soft Calendar / calculadora física: base fosca com
+   microtextura, superfícies em alto-relevo e campos em baixo-relevo.
+   A profundidade ficou um degrau mais marcante que a prévia do modo claro.
+
+   Tokens de profundidade (iguais nos 3 temas, só muda a cor da luz/sombra):
+   --tx-up     alto-relevo dos cartões: luz no topo-esquerda + sombra embaixo-direita
+   --tx-up-sm  alto-relevo menor, para botões e chips convexos
+   --tx-in     baixo-relevo (cavado) de campos, seletores e trilhos
+   --tx-in-sm  baixo-relevo suave de linhas internas (listas)
+   --tx-press  botão afundado enquanto o dedo está pressionando
+   --tx-convex gradiente do botão convexo (mais claro em cima, mais escuro embaixo)
+   Não altera layout, cálculos nem IDs: só acabamento.
+   ===================================================================== */
+
+/* ---------- MODO CLARO: porcelana fosca ---------- */
+html[data-theme="light"]{
+  --bg:#E6EAF0;
+  --block:#F3F5F9;
+  --block2:#F7F8FB;
+  --field:#E3E7EE;
+  --line:rgba(255,255,255,.8);
+  --ink:#111827;
+  --muted:#4B5563;
+  --gold:#9A6700;
+  --mint:#0F766E;
+  --pink:#B23A5B;
+  --mutedwhite:#4B5563;
+  --onwhite:#111827;
+  --active-bg:#FFFFFF;
+  --active-line:rgba(154,103,0,.5);
+  --active-ink:#111827;
+  --active-accent:#9A6700;
+  --shadow:none;
+  --tx-up:-6px -6px 14px rgba(255,255,255,.96), 10px 10px 22px rgba(138,152,174,.52), inset 0 1.5px 0 rgba(255,255,255,.98);
+  --tx-up-sm:-3px -3px 7px rgba(255,255,255,.98), 4px 4px 10px rgba(138,152,174,.55), inset 0 1px 0 rgba(255,255,255,.98);
+  --tx-in:inset 4px 4px 10px rgba(138,152,174,.44), inset -4px -4px 10px rgba(255,255,255,.96);
+  --tx-in-sm:inset 2px 2px 6px rgba(138,152,174,.36), inset -2px -2px 6px rgba(255,255,255,.95);
+  --tx-press:inset 4px 4px 9px rgba(138,152,174,.58), inset -3px -3px 8px rgba(255,255,255,.95);
+  --tx-convex:linear-gradient(145deg,#FCFDFE,#E4E8EF);
+  --tx-focus:0 0 0 3px rgba(154,103,0,.30);
+  --tx-puck:linear-gradient(145deg,#FFFFFF,#EEF1F6);
+  --tx-puck-shadow:-2px -2px 6px rgba(255,255,255,.98), 3px 4px 9px rgba(138,152,174,.58), inset 0 1px 0 #fff;
+  --tx-track:#DFE4EC;
+  --tx-row:#E9EDF3;
+  --tx-sheet:linear-gradient(180deg,#F7F9FC,#EEF1F6);
+  --tx-sheet-shadow:0 -12px 32px rgba(110,124,148,.42), inset 0 1.5px 0 #fff;
+}
+
+/* ---------- MODO ESCURO: ardósia fosca anodizada ---------- */
+html[data-theme="dark"]{
+  --bg:#0D1526;
+  --block:#131E34;
+  --block2:#1A2844;
+  --field:#0A1120;
+  --line:rgba(255,255,255,.07);
+  --ink:#F2F5FC;
+  --muted:#A9B8D8;
+  --shadow:none;
+  --tx-up:-5px -5px 14px rgba(148,180,240,.06), 10px 12px 26px rgba(2,6,16,.78), inset 0 1px 0 rgba(255,255,255,.10);
+  --tx-up-sm:-2px -2px 6px rgba(148,180,240,.07), 4px 5px 12px rgba(2,6,16,.72), inset 0 1px 0 rgba(255,255,255,.12);
+  --tx-in:inset 4px 4px 10px rgba(2,5,14,.78), inset -3px -3px 8px rgba(148,180,240,.06);
+  --tx-in-sm:inset 2px 2px 6px rgba(2,5,14,.62), inset -2px -2px 5px rgba(148,180,240,.05);
+  --tx-press:inset 4px 4px 10px rgba(1,4,12,.85), inset -2px -2px 6px rgba(148,180,240,.05);
+  --tx-convex:linear-gradient(145deg,#1C2B48,#111C31);
+  --tx-focus:0 0 0 3px rgba(242,183,5,.32);
+  --tx-puck:linear-gradient(145deg,#26385C,#182642);
+  --tx-puck-shadow:-2px -2px 6px rgba(148,180,240,.10), 3px 4px 10px rgba(1,4,12,.8), inset 0 1px 0 rgba(255,255,255,.16);
+  --tx-track:#0A1120;
+  --tx-row:#0E1729;
+  --tx-sheet:linear-gradient(180deg,#16223A,#0F192C);
+  --tx-sheet-shadow:0 -14px 34px rgba(1,4,12,.8), inset 0 1px 0 rgba(255,255,255,.10);
+}
+
+/* ---------- MODO SÉPIA: papel quente / pergaminho ---------- */
+html[data-theme="sepia"]{
+  --bg:#EFE2CB;
+  --block:#FBF4E6;
+  --block2:#FDF8EE;
+  --field:#EBDFC8;
+  --line:rgba(255,252,244,.85);
+  --ink:#3A2914;
+  --muted:#6E5838;
+  --gold:#8A5E02;
+  --mint:#1F6B52;
+  --pink:#A8455E;
+  --mutedwhite:#6E5838;
+  --onwhite:#3A2914;
+  --active-bg:#FFFBF2;
+  --active-line:rgba(138,94,2,.5);
+  --active-ink:#3A2914;
+  --active-accent:#8A5E02;
+  --shadow:none;
+  --tx-up:-6px -6px 14px rgba(255,252,242,.95), 10px 10px 22px rgba(150,118,72,.46), inset 0 1.5px 0 rgba(255,253,246,.98);
+  --tx-up-sm:-3px -3px 7px rgba(255,252,242,.98), 4px 4px 10px rgba(150,118,72,.48), inset 0 1px 0 rgba(255,253,246,.98);
+  --tx-in:inset 4px 4px 10px rgba(150,118,72,.40), inset -4px -4px 10px rgba(255,252,242,.95);
+  --tx-in-sm:inset 2px 2px 6px rgba(150,118,72,.32), inset -2px -2px 6px rgba(255,252,242,.95);
+  --tx-press:inset 4px 4px 9px rgba(150,118,72,.52), inset -3px -3px 8px rgba(255,252,242,.95);
+  --tx-convex:linear-gradient(145deg,#FFFCF4,#EFE3CC);
+  --tx-focus:0 0 0 3px rgba(138,94,2,.30);
+  --tx-puck:linear-gradient(145deg,#FFFDF7,#F6EDDB);
+  --tx-puck-shadow:-2px -2px 6px rgba(255,252,242,.98), 3px 4px 9px rgba(150,118,72,.5), inset 0 1px 0 #fff;
+  --tx-track:#E8DBC2;
+  --tx-row:#F1E7D3;
+  --tx-sheet:linear-gradient(180deg,#FDF8EE,#F4EAD6);
+  --tx-sheet-shadow:0 -12px 32px rgba(120,90,48,.38), inset 0 1.5px 0 #fffdf6;
+}
+
+/* 1. Base com microtextura fosca (SVG feTurbulence embutido, 100% offline) */
+html[data-theme] body{
+  background-color:var(--bg);
+  background-repeat:repeat;
+}
+html[data-theme="light"] body{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] body{
+  /* no escuro a textura é mais discreta: dá tato sem virar ruído */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+}
+html[data-theme="sepia"] body{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+/* 2. Cartões e superfícies em alto-relevo */
+html[data-theme] .block,
+html[data-theme] details.fold,
+html[data-theme] .set-fold,
+html[data-theme] .size-row{
+  border:1px solid var(--line);
+  box-shadow:var(--tx-up);
+}
+html[data-theme="light"] .block,
+html[data-theme="light"] details.fold,
+html[data-theme="light"] .set-fold,
+html[data-theme="light"] .size-row{ background:linear-gradient(145deg,#F7F9FC,#F0F3F8); }
+html[data-theme="dark"] .block,
+html[data-theme="dark"] details.fold,
+html[data-theme="dark"] .set-fold,
+html[data-theme="dark"] .size-row{ background:linear-gradient(145deg,#16223A,#101A2E); }
+html[data-theme="sepia"] .block,
+html[data-theme="sepia"] details.fold,
+html[data-theme="sepia"] .set-fold,
+html[data-theme="sepia"] .size-row{ background:linear-gradient(145deg,#FFFCF5,#F8F0DF); }
+
+/* Cartão de resultado: claro e legível nos 3 temas, com relevo externo mais profundo */
+html[data-theme] .result{
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:var(--tx-up);
+}
+html[data-theme="light"] .result{ background:linear-gradient(145deg,#FFFFFF,#F7F9FC); color:#111827; }
+html[data-theme="sepia"] .result{ background:linear-gradient(145deg,#FFFDF7,#FBF5E8); color:#3A2914; }
+html[data-theme="dark"] .result{
+  /* destaque claro elegante do Passo Certo, ancorado no fundo escuro */
+  background:linear-gradient(145deg,#F7F9FC,#E9EDF4);
+  color:#0A1E42;
+  border-color:rgba(255,255,255,.55);
+  box-shadow:-4px -4px 14px rgba(148,180,240,.10), 10px 14px 30px rgba(1,4,12,.82), inset 0 1.5px 0 #fff;
+}
+html[data-theme="light"] .result .r-label,
+html[data-theme="light"] .result .r-hint,
+html[data-theme="light"] .cashback-line,
+html[data-theme="sepia"] .result .r-label,
+html[data-theme="sepia"] .result .r-hint,
+html[data-theme="sepia"] .cashback-line{ color:var(--muted); }
+html[data-theme="light"] .result .r-big.gold{ color:#9A6700; }
+html[data-theme="sepia"] .result .r-big.gold{ color:#8A5E02; }
+html[data-theme="light"] .result .r-net,
+html[data-theme="light"] .cashback-line b{ color:#0F766E; }
+html[data-theme="sepia"] .result .r-net,
+html[data-theme="sepia"] .cashback-line b{ color:#1F6B52; }
+html[data-theme="light"] .result .r-sep{ background:rgba(138,152,174,.38); box-shadow:0 1px 0 rgba(255,255,255,.95); }
+html[data-theme="sepia"] .result .r-sep{ background:rgba(150,118,72,.32); box-shadow:0 1px 0 rgba(255,252,242,.95); }
+html[data-theme="dark"] .result .r-sep{ background:rgba(10,30,66,.12); box-shadow:0 1px 0 rgba(255,255,255,.9); }
+
+/* 3. Campos e seletores em baixo-relevo (cavados) */
+html[data-theme] .amount-field,
+html[data-theme] .selector,
+html[data-theme] .field input,
+html[data-theme] .field select,
+html[data-theme] .field textarea,
+html[data-theme] .custom-folga input,
+html[data-theme] .size-ctl{
+  background:var(--field);
+  border:1px solid var(--line);
+  box-shadow:var(--tx-in);
+}
+html[data-theme] .amount-field,
+html[data-theme] .selector{ transition:box-shadow 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+html[data-theme] .amount-field:focus-within,
+html[data-theme] .selector:focus-within,
+html[data-theme] .field input:focus,
+html[data-theme] .field select:focus,
+html[data-theme] .field textarea:focus,
+html[data-theme] .custom-folga input:focus{
+  border-color:var(--active-line);
+  box-shadow:var(--tx-in), var(--tx-focus);
+}
+html[data-theme] .amount-field.is-invalid{ border-color:var(--pink); box-shadow:var(--tx-in), 0 0 0 3px rgba(179,38,74,.18); }
+html[data-theme="light"] #amount{ color:#111827; }
+html[data-theme="light"] .cur-chip,
+html[data-theme="light"] .machine-name .chev{ color:#9A6700; }
+html[data-theme="sepia"] .cur-chip,
+html[data-theme="sepia"] .machine-name .chev{ color:#8A5E02; }
+
+/* Linhas internas: cartões, maquininhas, histórico, ranking — baixo-relevo suave */
+html[data-theme] .card-item,
+html[data-theme] .item-row,
+html[data-theme] .hist-row,
+html[data-theme] .rank-row,
+html[data-theme] .adv-fold,
+html[data-theme] .edit-form{
+  background:var(--tx-row);
+  border:1px solid var(--line);
+  box-shadow:var(--tx-in-sm);
+}
+html[data-theme] .edit-form{ border-style:dashed; }
+
+/* 4. Botões convexos táteis: saltam em repouso, afundam ao pressionar */
+html[data-theme] .quote-pill,
+html[data-theme] .theme-ball,
+html[data-theme] .gear-btn,
+html[data-theme] .icon-btn,
+html[data-theme] .swap-btn,
+html[data-theme] .copy-digite,
+html[data-theme] .mini-btn,
+html[data-theme] .card-pill,
+html[data-theme] .btn.ghost,
+html[data-theme] .hist-btn,
+html[data-theme] .folga-btn,
+html[data-theme] .brand-row,
+html[data-theme] .undo-toast .undo-btn{
+  background:var(--tx-convex);
+  border:1px solid var(--line);
+  box-shadow:var(--tx-up-sm);
+  transition:transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out),
+             background-color 160ms var(--ease-out), color 160ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+html[data-theme] .theme-ball{ border-color:rgba(242,183,5,.55); }
+html[data-theme="light"] .theme-ball{ border-color:rgba(154,103,0,.45); color:#9A6700; }
+html[data-theme="sepia"] .theme-ball{ border-color:rgba(138,94,2,.45); color:#8A5E02; }
+html[data-theme="light"] .swap-btn{ color:#C2410C; }
+html[data-theme] .copy-digite:disabled{ box-shadow:none; background:transparent; border-color:transparent; }
+html[data-theme] .mini-btn.danger,
+html[data-theme] .card-pill.danger,
+html[data-theme] .hist-btn.danger{ color:var(--pink); }
+
+/* Botões dourados primários: tecla física dourada (brilho em cima, sombra embaixo) */
+html[data-theme] .btn:not(.ghost){
+  background:linear-gradient(145deg,#F8C93F,#E3A804);
+  color:#231a00;
+  box-shadow:-2px -2px 6px rgba(255,255,255,.10), 4px 5px 12px rgba(2,6,16,.45), inset 0 1.5px 0 rgba(255,248,220,.45);
+  transition:transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+html[data-theme="light"] .btn:not(.ghost){
+  box-shadow:-2px -2px 6px rgba(255,255,255,.9), 4px 5px 11px rgba(138,152,174,.55), inset 0 1.5px 0 rgba(255,248,220,.7);
+}
+html[data-theme="sepia"] .btn:not(.ghost){
+  box-shadow:-2px -2px 6px rgba(255,252,242,.9), 4px 5px 11px rgba(150,118,72,.5), inset 0 1.5px 0 rgba(255,248,220,.7);
+}
+html[data-theme] .btn.mint{ background:linear-gradient(145deg,#9BE0C6,#6FC7A4); color:#07301f; }
+html[data-theme] .gear-btn.is-settings{
+  background:linear-gradient(145deg,#F8C93F,#E3A804); border-color:rgba(255,248,220,.5); color:#231a00;
+  box-shadow:var(--tx-up-sm), inset 0 1.5px 0 rgba(255,248,220,.5);
+}
+
+/* Pressionado: vira baixo-relevo (a escala 0.96 já vem das microinterações v1.1) */
+html[data-theme] .theme-ball:active,
+html[data-theme] .gear-btn:active,
+html[data-theme] .icon-btn:active,
+html[data-theme] .swap-btn:active,
+html[data-theme] .copy-digite:active:not(:disabled),
+html[data-theme] .mini-btn:active,
+html[data-theme] .card-pill:active,
+html[data-theme] .btn:active:not(:disabled),
+html[data-theme] .hist-btn:active,
+html[data-theme] .folga-btn:active,
+html[data-theme] .brand-row:active,
+html[data-theme] .undo-toast .undo-btn:active,
+html[data-theme] .quote-pill:active .icon-btn{
+  box-shadow:var(--tx-press);
+}
+html[data-theme] .btn:not(.ghost):active:not(:disabled){
+  box-shadow:inset 0 3px 7px rgba(90,60,0,.38), inset 0 -1px 0 rgba(255,248,220,.25);
+}
+html[data-theme] .copy-digite.copied{
+  color:#0F766E; background:rgba(126,211,178,.28);
+  box-shadow:var(--tx-in-sm), 0 0 0 2px rgba(15,118,110,.45);
+}
+html[data-theme="dark"] .copy-digite.copied{ color:#177a5b; }
+
+/* Chips de folga: o escolhido fica afundado com anel dourado */
+html[data-theme] .folga-btn[aria-pressed="true"]{
+  border-color:var(--active-line); box-shadow:var(--tx-press);
+}
+html[data-theme="light"] .folga-btn[aria-pressed="true"]{ background:#FBEFC9; color:#6B4700; }
+html[data-theme="sepia"] .folga-btn[aria-pressed="true"]{ background:#F6E7BE; color:#6B4700; }
+html[data-theme="dark"] .folga-btn[aria-pressed="true"]{ background:linear-gradient(145deg,#2A2410,#1C1A12); color:#F5D56D; }
+
+/* Marca escolhida na folha: afundada com contorno verde */
+html[data-theme] .brand-row[aria-checked="true"]{ box-shadow:var(--tx-press); border-color:var(--mint); }
+
+/* 5. Seletor Tap / Física / Link: trilho cavado + puck deslizante (3 temas) */
+html[data-theme] .segmented{
+  position:relative;
+  background:var(--tx-track);
+  border:1px solid var(--line);
+  box-shadow:var(--tx-in);
+}
+html[data-theme] .segmented::before{
+  content:""; position:absolute; z-index:0;
+  top:.3rem; bottom:.3rem; left:.3rem;
+  width:calc((100% - .6rem - .6rem) / 3);
+  border-radius:var(--radius-pill);
+  background:var(--tx-puck);
+  box-shadow:var(--tx-puck-shadow);
+  transition:transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme] .segmented:has(button:nth-child(2)[aria-pressed="true"])::before{ transform:translateX(calc(100% + .3rem)); }
+html[data-theme] .segmented:has(button:nth-child(3)[aria-pressed="true"])::before{ transform:translateX(calc(200% + .6rem)); }
+html[data-theme] .segmented button{ position:relative; z-index:1; background:transparent; }
+html[data-theme] .segmented button[aria-pressed="true"]{ background:transparent; color:var(--ink); }
+html[data-theme] .segmented button[aria-pressed="true"] small{ color:var(--gold); }
+html[data-theme="dark"] .segmented button[aria-pressed="true"]{ color:#FFF8E6; }
+html[data-theme="dark"] .segmented button[aria-pressed="true"] small{ color:#F5D56D; }
+
+/* 6. Folhas e confirmações: placas elevadas com topo iluminado */
+html[data-theme] .sheet,
+html[data-theme] .confirm-box{
+  background:var(--tx-sheet);
+  border-color:var(--line);
+  box-shadow:var(--tx-sheet-shadow);
+}
+html[data-theme="light"] .sheet-backdrop,
+html[data-theme="light"] .confirm-backdrop{ background:rgba(42,46,54,.38); }
+html[data-theme="sepia"] .sheet-backdrop,
+html[data-theme="sepia"] .confirm-backdrop{ background:rgba(58,41,20,.38); }
+
+/* 7. Ícones redondos de Configurações: pastilhas cavadas */
+html[data-theme] .set-icon{ box-shadow:var(--tx-in-sm); }
+html[data-theme="light"] .set-icon.gold{ color:#9A6700; }
+html[data-theme="light"] .set-icon.mint{ color:#0F766E; }
+html[data-theme="light"] .set-divider,
+html[data-theme="sepia"] .set-divider{ background:rgba(138,152,174,.32); box-shadow:0 1px 0 rgba(255,255,255,.9); }
+html[data-theme="dark"] .set-divider{ background:rgba(255,255,255,.06); box-shadow:0 1px 0 rgba(148,180,240,.05); }
+html[data-theme] details.fold>summary .chev{ color:var(--gold); }
+
+/* Pílulas de auditoria: contraste garantido no claro e no sépia */
+html[data-theme="light"] .audit-pill.fechado{ color:#0F766E; border-color:rgba(15,118,110,.55); }
+html[data-theme="light"] .audit-pill.parcial{ color:#9A6700; border-color:rgba(154,103,0,.55); }
+html[data-theme="light"] .audit-pill.pendente{ color:#4B5563; border-color:rgba(75,85,99,.4); }
+html[data-theme="sepia"] .audit-pill.fechado{ color:#1F6B52; border-color:rgba(31,107,82,.55); }
+html[data-theme="sepia"] .audit-pill.parcial{ color:#8A5E02; border-color:rgba(138,94,2,.55); }
+html[data-theme] .rank-row .pos{ color:var(--gold); }
+html[data-theme="light"] .rank-row .rnet{ color:#0F766E; }
+
+/* 8. Avisos flutuantes elevados */
+html[data-theme] .undo-toast{ background:var(--tx-sheet); border-color:var(--line); box-shadow:var(--tx-up); }
+html[data-theme] .toast{ box-shadow:0 8px 20px rgba(2,6,16,.35), inset 0 1.5px 0 rgba(255,248,220,.5); }
+
+/* Movimento reduzido: o puck troca de posição sem deslizar (o resto já é coberto acima) */
+@media (prefers-reduced-motion: reduce){
+  html[data-theme] .segmented::before{ transition:none; }
+}
+
+/* =====================================================================
+   v1.2.1 — Cartão de resultado acompanha o tema.
+   No modo escuro ele deixa de ser branco e vira ardósia esculpida;
+   no sépia vira pergaminho quente. O modo claro fica igual à v1.2.
+   ===================================================================== */
+
+/* ---------- MODO ESCURO: ardósia escura fosca esculpida ---------- */
+html[data-theme="dark"] .result{
+  background:linear-gradient(145deg,#18253F,#111B30);
+  color:#E2E8F0;
+  border:1px solid rgba(255,255,255,0.08);
+  /* luz especular sutil no topo-esquerda + sombra profunda embaixo-direita */
+  box-shadow:-5px -5px 14px rgba(148,180,240,.07), 10px 14px 30px rgba(1,4,12,.82), inset 0 1px 0 rgba(255,255,255,.10);
+}
+html[data-theme="dark"] .result .r-label{ color:#CBD5E1; }
+html[data-theme="dark"] .result .r-big.gold{ color:#F5C542; }
+html[data-theme="dark"] .result .r-net{ color:#34D399; }
+html[data-theme="dark"] .result .r-sep{
+  background:rgba(255,255,255,0.09);
+  box-shadow:0 1px 0 rgba(0,0,0,.35);
+}
+/* textos informativos: principal branco suave, secundário cinza-prata */
+html[data-theme="dark"] .result .cashback-line{ color:#E2E8F0; }
+html[data-theme="dark"] .result .cashback-line b{ color:#34D399; }
+html[data-theme="dark"] .result .r-hint{ color:#A8B5C8; }
+
+/* Botão Copiar no escuro: convexo tátil, borda clara e ícone branco suave */
+html[data-theme="dark"] .result .copy-digite:not(:disabled){
+  background:linear-gradient(145deg,#243658,#16233C);
+  border:1px solid rgba(226,232,240,0.22);
+  color:#F1F5F9;
+  box-shadow:-2px -2px 6px rgba(148,180,240,.10), 3px 4px 10px rgba(1,4,12,.75), inset 0 1px 0 rgba(255,255,255,.14);
+}
+html[data-theme="dark"] .result .copy-digite:active:not(:disabled){
+  box-shadow:inset 4px 4px 10px rgba(1,4,12,.85), inset -2px -2px 6px rgba(148,180,240,.05);
+}
+/* sem valor ainda: o botão fica discreto, mas o ícone continua visível */
+html[data-theme="dark"] .result .copy-digite:disabled{
+  background:transparent;
+  border:1px solid rgba(226,232,240,0.12);
+  color:#A8B5C8;
+  opacity:.7;
+  box-shadow:none;
+}
+html[data-theme="dark"] .result .copy-digite.copied{
+  color:#34D399;
+  background:linear-gradient(145deg,#1B3A3A,#122A2C);
+  border-color:rgba(52,211,153,.75);
+  box-shadow:var(--tx-in-sm), 0 0 0 2px rgba(52,211,153,.45), 0 0 14px rgba(52,211,153,.40);
+}
+
+/* ---------- MODO SÉPIA: pergaminho quente esculpido ---------- */
+html[data-theme="sepia"] .result{
+  background:linear-gradient(145deg,#FBF3E2,#F1E3C9);
+  color:#3A2914;
+  border:1px solid rgba(150,118,72,.28);
+  box-shadow:-6px -6px 14px rgba(255,252,242,.95), 10px 12px 24px rgba(150,118,72,.50), inset 0 1.5px 0 rgba(255,253,246,.98);
+}
+html[data-theme="sepia"] .result .r-label{ color:#5E4A2C; }
+html[data-theme="sepia"] .result .r-big.gold{ color:#7A5200; }
+html[data-theme="sepia"] .result .r-net,
+html[data-theme="sepia"] .result .cashback-line b{ color:#1B5E46; }
+html[data-theme="sepia"] .result .cashback-line{ color:#3A2914; }
+html[data-theme="sepia"] .result .r-hint{ color:#5E4A2C; }
+html[data-theme="sepia"] .result .r-sep{
+  background:rgba(150,118,72,.36);
+  box-shadow:0 1px 0 rgba(255,252,242,.9);
+}
+html[data-theme="sepia"] .result .copy-digite:not(:disabled){
+  background:linear-gradient(145deg,#FFF9EC,#EBDCC0);
+  border:1px solid rgba(110,88,56,.38);
+  color:#3A2914;
+  box-shadow:-3px -3px 7px rgba(255,252,242,.98), 4px 4px 10px rgba(150,118,72,.52), inset 0 1px 0 rgba(255,253,246,.98);
+}
+html[data-theme="sepia"] .result .copy-digite:disabled{
+  border:1px solid rgba(110,88,56,.22);
+  color:#6E5838;
+  opacity:.7;
+}
+html[data-theme="sepia"] .result .copy-digite.copied{
+  color:#1B5E46;
+  background:linear-gradient(145deg,#EAF3E4,#DCEBD4);
+  border-color:rgba(27,94,70,.6);
+  box-shadow:var(--tx-in-sm), 0 0 0 2px rgba(27,94,70,.40);
 }
 </style>
 </head>
@@ -766,6 +1240,7 @@ button,.set-fold>summary,details.fold>summary,.selector{transition:transform .12
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
         </button>
       </div>
+      <p class="amount-error" id="amount-error" role="alert" hidden>Valor inválido. Use só números, com vírgula ou ponto. Ex.: 1.250,50</p>
       <div class="selectors">
         <label class="selector">
           <span class="sel-label">Cartão</span>
@@ -788,20 +1263,9 @@ button,.set-fold>summary,details.fold>summary,.selector{transition:transform .12
       </div>
       <div class="r-big gold" id="res-digite">R$ —</div>
       <div class="r-sep"></div>
-      <!-- Prévia: bloco bipartido. Sem cashback, só a coluna "Cai na sua conta" em largura total. -->
-      <div class="split-metrics is-single" id="split-metrics">
-        <div class="split-col split-net">
-          <div class="r-label">Cai na sua conta</div>
-          <div class="r-big r-net" id="res-net">R$ —</div>
-        </div>
-        <div class="split-col split-cash" id="split-cash" hidden>
-          <div class="r-label">Cashback à parte</div>
-          <div class="split-cash-usd" id="split-cash-usd">US$ —</div>
-          <div class="split-cash-brl" id="split-cash-brl"></div>
-          <!-- Texto completo original, guardado para leitores de tela (não aparece na tela). -->
-          <div class="cashback-line sr-only" id="res-cashback"></div>
-        </div>
-      </div>
+      <div class="r-label">Cai na sua conta</div>
+      <div class="r-big r-net" id="res-net">R$ —</div>
+      <div class="cashback-line" id="res-cashback"></div>
       <div class="r-hint" id="res-calib" hidden></div>
       <div class="r-hint" id="res-hint"></div>
     </div>
@@ -846,9 +1310,6 @@ button,.set-fold>summary,details.fold>summary,.selector{transition:transform .12
   <section id="screen-settings" class="screen" aria-label="Configurações">
     <h2 class="settings-title">Configurações</h2>
 
-    <!-- Prévia: grupo 1 — APARÊNCIA -->
-    <h3 class="set-group-label" id="grp-aparencia">Aparência</h3>
-    <div class="set-group" role="group" aria-labelledby="grp-aparencia">
     <div class="size-row">
       <span class="size-row-label" id="size-row-label">Tamanho do texto</span>
       <div class="size-ctl" role="group" aria-labelledby="size-row-label">
@@ -857,14 +1318,9 @@ button,.set-fold>summary,details.fold>summary,.selector{transition:transform .12
         <button type="button" id="size-plus" aria-label="Aumentar tamanho">+</button>
       </div>
     </div>
-    </div>
-
-    <!-- Prévia: grupo 2 — CARTÕES E TAXAS -->
-    <h3 class="set-group-label" id="grp-cartoes">Cartões e taxas</h3>
-    <div class="set-group" role="group" aria-labelledby="grp-cartoes">
 
     <details class="set-fold" id="set-cards">
-      <summary><span class="set-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg></span><span class="set-text"><span class="set-title">Cartões</span><span class="set-sub" id="sum-cards">Cartões · ativo</span></span><span class="set-pill" id="pill-cards" aria-hidden="true"></span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></summary>
+      <summary><span class="set-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg></span><span class="set-text"><span class="set-title">Cartões</span><span class="set-sub" id="sum-cards">Cartões · ativo</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <p class="sec-sub">Confira a taxa de câmbio, o cashback e o IOF de cada cartão. Toque em Editar para ajustar do seu jeito.</p>
         <div id="cards-list"></div>
@@ -894,7 +1350,7 @@ button,.set-fold>summary,details.fold>summary,.selector{transition:transform .12
     </details>
 
     <details class="set-fold" id="set-machines">
-      <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg></span><span class="set-text"><span class="set-title">Maquininhas</span><span class="set-sub" id="sum-machines">Maquininhas · em uso</span></span><span class="set-pill" id="pill-machines" aria-hidden="true"></span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></summary>
+      <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg></span><span class="set-text"><span class="set-title">Maquininhas</span><span class="set-sub" id="sum-machines">Maquininhas · em uso</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <p class="sec-sub">Aqui fica a taxa de cada maquininha no Tap, na Física e no Link. A taxa pode mudar conforme quanto você vende no mês, então confira a sua e ajuste aqui.</p>
         <div id="machines-list"></div>
@@ -915,7 +1371,7 @@ button,.set-fold>summary,details.fold>summary,.selector{transition:transform .12
     </details>
 
     <details class="set-fold" id="set-calibrate">
-      <summary><span class="set-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="set-text"><span class="set-title">Calibrar</span><span class="set-sub">Taxa real de uma compra</span></span><span class="set-pill" id="pill-calibrate" aria-hidden="true">Taxa real</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></summary>
+      <summary><span class="set-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="set-text"><span class="set-title">Calibrar</span><span class="set-sub">Descubra a taxa real de uma compra</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <p class="sec-sub">Fez uma compra real? Informe quanto foi em reais e quanto debitou em dólar. O app descobre a taxa real do cartão a partir dela.</p>
         <div class="field"><label for="cal-card">Cartão da compra</label><select id="cal-card"></select></div>
@@ -929,13 +1385,8 @@ button,.set-fold>summary,details.fold>summary,.selector{transition:transform .12
       </div>
     </details>
 
-    </div>
-
-    <!-- Prévia: grupo 3 — SEUS DADOS -->
-    <h3 class="set-group-label" id="grp-dados">Seus dados</h3>
-    <div class="set-group" role="group" aria-labelledby="grp-dados">
     <details class="set-fold" id="set-history">
-      <summary><span class="set-icon pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="set-text"><span class="set-title">Histórico</span><span class="set-sub" id="sum-history">Nenhuma operação salva ainda</span></span><span class="set-pill" id="pill-history" aria-hidden="true"></span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></summary>
+      <summary><span class="set-icon pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="set-text"><span class="set-title">Histórico</span><span class="set-sub" id="sum-history">Nenhuma operação salva ainda</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <p class="sec-sub">Operações que você salvou na tela do cartão.</p>
         <div id="history-list"></div>
@@ -957,7 +1408,7 @@ button,.set-fold>summary,details.fold>summary,.selector{transition:transform .12
     </details>
 
     <details class="set-fold" id="set-data">
-      <summary><span class="set-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="set-text"><span class="set-title">Dados e privacidade</span><span class="set-sub">Cópia de segurança</span></span><span class="set-pill" id="pill-data" aria-hidden="true">Backup</span><span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></summary>
+      <summary><span class="set-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="set-text"><span class="set-title">Dados e privacidade</span><span class="set-sub">Cópia de segurança e termos</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <h3 class="set-subhead" style="margin-top:.2rem">Cópia de segurança</h3>
         <p class="sec-sub">Seus cartões, maquininhas e preferências ficam salvos só neste aparelho. Guarde uma cópia para levar para outro celular.</p>
@@ -1017,9 +1468,9 @@ button,.set-fold>summary,details.fold>summary,.selector{transition:transform .12
       </div>
     </details>
 
-    </div>
-
     <p class="settings-foot">Taxas padrão conferidas em dez/2026 no seu Passo Certo.<br>Confira sempre a taxa atual no app do cartão e da maquininha.</p>
+    <!-- Selo discreto de versão: o texto é preenchido pelo JS a partir de APP_VERSION. -->
+    <p class="app-version" id="app-version"></p>
   </section>
 </main>
 
@@ -1050,6 +1501,12 @@ button,.set-fold>summary,details.fold>summary,.selector{transition:transform .12
 
 <!-- Opção A: barra inferior flutuante removida -->
 <div class="toast" id="toast" role="status"></div>
+<!-- Aviso com "Desfazer" no lugar da janela "Tem certeza?" do histórico -->
+<div class="undo-toast" id="undo-toast" role="status" aria-live="polite" hidden>
+  <span class="undo-msg" id="undo-msg"></span>
+  <button class="undo-btn" id="undo-btn" type="button">Desfazer</button>
+  <span class="undo-bar" id="undo-bar" aria-hidden="true"></span>
+</div>
 <div class="confirm-backdrop" id="confirm-backdrop">
   <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirm-msg">
     <p class="confirm-msg" id="confirm-msg"></p>
@@ -1068,18 +1525,25 @@ button,.set-fold>summary,details.fold>summary,.selector{transition:transform .12
    ============================================================ */
 var STORE_KEY = "passoCertoCartoes.v1";
 
+/* Versão mostrada no rodapé de Configurações.
+   A cada atualização, troque só este texto (número da versão e data),
+   por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
+var APP_VERSION = 'v1.2.1 · 26/12/2026';
+
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
    conferir no extrato. Spread e IOF seguem editáveis, sem número inventado.
    Por isso o spread padrão começa em 0 e a tela lembra de calibrar depois de
    uma compra real (Configurações > Calibrar). */
-var STARTALE_NOTE = "Cashback de 1% em USDSC. A empresa não publica IOF nem spread — confira no extrato. Conferido em 25/12/2026.";
+var OLD_STARTALE_NOTE = "Cashback de 1% em USDSC. A empresa não publica IOF nem spread — confira no extrato. Conferido em 25/12/2026.";
+var STARTALE_NOTE = "Cashback padrão publicado de 1% em USDSC, podendo variar por região e por tier (Core, Silver, Gold). Teto, spread e IOF não estão publicados — confira no extrato. O spread 0 e o IOF 0 do app não são 0% confirmados; o teto 0 não significa teto inexistente confirmado. Aguardando suporte. Conferido em 26/12/2026.";
 
 /* Uno, conferido em 25/12/2026: cashback base de 5% (teto de US$ 20 por
    semana e US$ 60 por mês, por isso o teto mensal cadastrado é 60) e taxa
    FX de 1% em compra em reais, cadastrada como custo no campo de taxa de
    câmbio. Percentual e teto podem variar no aplicativo. */
-var UNO_NOTE = "Visa, virtual e físico. Em compra em reais, tarifa de 1%. Cashback base de 5% em compra elegível de US$ 1 ou mais, teto de US$ 20/semana e US$ 60/mês. O contrato internacional ainda prevê até 3% de câmbio e até 3% transfronteiriça; para o Brasil vale o 1% da ajuda. IOF não publicado. Conferido em 25/12/2026.";
+var PREV_UNO_NOTE = "Visa, virtual e físico. Em compra em reais, tarifa de 1%. Cashback base de 5% em compra elegível de US$ 1 ou mais, teto de US$ 20/semana e US$ 60/mês. O contrato internacional ainda prevê até 3% de câmbio e até 3% transfronteiriça; para o Brasil vale o 1% da ajuda. IOF não publicado. Conferido em 25/12/2026.";
+var UNO_NOTE = "Cashback base de 5% em USD, em compra elegível de US$ 1 ou mais, teto de US$ 20 por semana e US$ 60 por mês; o suporte disse que pode subir até 10% por 30 dias após cada amigo indicado que verificar a identidade. Sem anuidade, mensalidade ou inatividade, segundo o suporte em 26/12/2026. Saque do saldo via Pix sem tarifa da Uno, mas com a taxa de câmbio do app. Para compra em reais, manter 1% da ajuda Brasil: o suporte falou em compra sem taxas, e o contrato vigente ainda prevê até 3% de câmbio e até 3% transfronteiriça. IOF não publicado. Auditoria fechada em 26/12/2026.";
 
 /* Peanut Card, conferido em 25/12/2026: Visa virtual emitido fora do Brasil,
    saldo em USDC. IOF 0% cobrado pela Peanut. Em compra em reais, taxa de 1%
@@ -1089,7 +1553,8 @@ var UNO_NOTE = "Visa, virtual e físico. Em compra em reais, tarifa de 1%. Cashb
    cartão. Por isso a nota agora diz que o IOF do cartão não foi publicado.
    O número iof continua 0 (sem confirmação oficial para mudar). */
 var OLD_PEANUT_NOTE = "IOF 0%. Em compra em reais, taxa de câmbio de 1% no câmbio da Visa; o contrato prevê até 2%. Sem cashback. Conferido em 25/12/2026.";
-var PEANUT_NOTE = "Em compra em reais, taxa de câmbio de 1% no câmbio da Visa; o contrato prevê até 2%. Sem cashback. IOF do cartão não publicado. Conferido em 26/12/2026.";
+var PREV_PEANUT_NOTE = "Em compra em reais, taxa de câmbio de 1% no câmbio da Visa; o contrato prevê até 2%. Sem cashback. IOF do cartão não publicado. Conferido em 26/12/2026.";
+var PEANUT_NOTE = "Cartão virtual sem mensalidade. Compra em reais: câmbio Visa + 1%; os termos do cartão permitem até 2% (câmbio até 1% + transfronteiriça até 1%), e não há recibo em reais que feche isso. Não tem cashback por compra; os Rewards são só da campanha de indicação, não podem ser sacados e expiram em 3 meses. Pix pela Avenia cobra R$ 0,75 por operação, mais o spread da cotação. IOF do cartão não publicado. Auditoria fechada em 26/12/2026.";
 
 /* Binance Card Brasil, conferido em 25/12/2026: Mastercard emitido no Brasil,
    em reais. Conversão de cripto de 0,9%, mais o spread mostrado no app.
@@ -1102,26 +1567,34 @@ var PEANUT_NOTE = "Em compra em reais, taxa de câmbio de 1% no câmbio da Visa;
    + spread do app, sem IOF. A nota ganha a mudança de 18/12/2026 (compra em
    moeda estrangeira) e a taxa de inatividade. */
 var OLD_BINANCE_NOTE = "Em compra em reais: conversão de cripto de 0,9%, mais o spread do app, sem IOF. Cashback de 1,5% a 3%, teto de R$ 500 por mês. Conferido em 25/12/2026.";
-var BINANCE_NOTE = "Em compra em reais: conversão de cripto de 0,9%, mais o spread do app, sem IOF. Cashback de 1,5% a 3%, teto de R$ 500 por mês. Desde 18/12/2026, compra em moeda estrangeira tem câmbio de 3% a 4%, e há taxa de inatividade de R$ 10 após 6 meses sem uso. Conferido em 26/12/2026.";
+var PREV_BINANCE_NOTE = "Em compra em reais: conversão de cripto de 0,9%, mais o spread do app, sem IOF. Cashback de 1,5% a 3%, teto de R$ 500 por mês. Desde 18/12/2026, compra em moeda estrangeira tem câmbio de 3% a 4%, e há taxa de inatividade de R$ 10 após 6 meses sem uso. Conferido em 26/12/2026.";
+var BINANCE_NOTE = "Cartão Mastercard emitido no Brasil, sem anuidade. Compra em reais paga com cripto custa 0,9% de conversão, e a cotação pode ter spread além disso, sem percentual publicado. Cashback de 1,5% a 3% conforme o gasto do mês, sem mínimo por compra, teto de R$ 500, pago em reais na Conta Spot até o dia 10 do mês seguinte. Sacar esse saldo via Pix custa R$ 3,50 fixos por saque. Compra nacional em reais não tem IOF, segundo o suporte. Compra em moeda estrangeira tem câmbio de 3% a 4% desde 18/12/2026, além do IOF. Auditoria fechada em 26/12/2026.";
 
 /* Plasma One Premium, auditoria de 26/12/2026: a página oficial de planos
    ("As of November 2026") traz cashback de até 2% em XPL no Premium; 1% é do
    Standard. Câmbio 0% só nos primeiros US$ 3.000/mês fora do dólar, depois 1,5%. */
-var PLASMA_NOTE = "Plano Premium, US$ 600 por ano. Em compra fora do dólar, câmbio 0% nos primeiros US$ 3.000 por mês; depois, 1,5%. Compra em dólar sem essa taxa. Cashback de até 2%, pago em XPL. IOF não publicado. Conferido em 26/12/2026.";
+var PREV_PLASMA_NOTE = "Plano Premium, US$ 600 por ano. Em compra fora do dólar, câmbio 0% nos primeiros US$ 3.000 por mês; depois, 1,5%. Compra em dólar sem essa taxa. Cashback de até 2%, pago em XPL. IOF não publicado. Conferido em 26/12/2026.";
+var PLASMA_NOTE = "Standard é grátis, mas compra em reais custa cerca de 2% de câmbio (1% da Plasma + cerca de 1% da Visa). O cashback é pago em XPL, token volátil, e cai por faixa: no Standard, 1% só até US$ 500 por mês e 0,1% acima. O Premium (US$ 55/mês ou US$ 600/ano) zera o câmbio até US$ 3.000/mês, mas o 'até 2%' não vale para todo o gasto e só compensa com gasto mensal alto. IOF não publicado. Aguardando suporte. Conferido em 26/12/2026.";
 
 /* Revolut Brasil, conferido em 25/12/2026: plano Standard em dia útil,
    dentro da cota de R$ 1.000/mês, converter dólar para real no app não tem
    taxa extra e tem IOF zero publicado. O cartão local em compra em reais
    NÃO converte saldo em dólar (recusa sem reais). Depois da cota, dólar
    para real custa 1%. Sem cashback em dinheiro (RevPoints só viram milhas). */
-var REVOLUT_NOTE = "Plano Standard, dia útil, até R$ 1.000/mês: converter dólar para real no app sem taxa extra e IOF zero. O cartão local em compra em reais NÃO converte saldo em dólar (recusa sem reais). Após a cota: 1%. Sem cashback em dinheiro (RevPoints viram milhas). Conferido em 25/12/2026.";
+var PREV_REVOLUT_NOTE = "Plano Standard, dia útil, até R$ 1.000/mês: converter dólar para real no app sem taxa extra e IOF zero. O cartão local em compra em reais NÃO converte saldo em dólar (recusa sem reais). Após a cota: 1%. Sem cashback em dinheiro (RevPoints viram milhas). Conferido em 25/12/2026.";
+var REVOLUT_NOTE = "Conta e cartão com plano Standard grátis. Compra em reais no débito não tem tarifa publicada. Para gastar em dólar, converter reais dentro de R$ 1.000 por mês sai sem tarifa de conversão no Standard; acima disso, 1,4%. Essa conversão não tem IOF, segundo o time humano de câmbio. Acima da cota, 1,4% só sobre o excedente. Compra em reais no débito não tem IOF. Crédito usado no exterior custa 2,99% mais IOF de 3,5% no Standard, cerca de 6,59% no total. RevPoints são pontos, não dinheiro, e não saem por Pix. Pix é grátis. Auditoria fechada em 26/12/2026.";
 
 /* Kast, conferido em 25/12/2026: plano Standard, compra em reais elegível
    com 0% de taxa de câmbio da Kast por promoção (01/07/2026 a 31/12/2027);
    fora da promoção, 0,5% a 1,75%. Compra fora do dólar abaixo de US$ 25
    soma US$ 0,10. Cashback de 1,5% em dólar até US$ 2.000/mês de gasto
    (teto US$ 30/mês), só para abater a próxima compra no cartão. */
-var KAST_NOTE = "Plano Standard: 0% de câmbio da Kast em reais por promoção até 31/12/2027 (fora dela: 0,5% a 1,75%). Compra em reais abaixo de US$ 25 soma US$ 0,10. Cashback de 1,5% (teto US$ 30/mês), só para abater próxima compra. IOF do cartão não publicado. Conferido em 25/12/2026.";
+var PREV_KAST_NOTE = "Plano Standard: 0% de câmbio da Kast em reais por promoção até 31/12/2027 (fora dela: 0,5% a 1,75%). Compra em reais abaixo de US$ 25 soma US$ 0,10. Cashback de 1,5% (teto US$ 30/mês), só para abater próxima compra. IOF do cartão não publicado. Conferido em 25/12/2026.";
+/* Nota da KAST enquanto aguardava o suporte (auditoria dos 7 cartões, 26/12/2026).
+   Guardada para a migração reconhecer quem ainda tem esse texto padrão. */
+var PREV_KAST_NOTE_SUPORTE = "Plano Standard grátis. Compra em reais tem 0% da taxa de câmbio da KAST até 31/12/2027, se for elegível e paga em real. Compra fora de dólar abaixo de US$ 25 paga US$ 0,10. Cashback Standard é 1,5% até US$ 2.000 por mês, mas não pode ser sacado: só abate a próxima compra. Pix tem custo embutido na cotação, sem percentual publicado. IOF na compra com cartão: não tenho confirmação oficial. Aguardando suporte. Conferido em 26/12/2026.";
+/* KAST fechada com o suporte humano em 26/12/2026, 20:06 (horário de Brasília). */
+var KAST_NOTE = "Plano Standard grátis. No Brasil, até 2 cartões virtuais grátis; cada virtual adicional custa US$ 2. Entrega do cartão físico: US$ 50. Compra em reais tem 0% da taxa de câmbio da KAST até 31/12/2027 (promoção do Brasil). Outras moedas fora do dólar: 1,75%. Compra abaixo de US$ 25 (cerca de R$ 141,95) paga taxa fixa de US$ 0,10 (cerca de R$ 0,57), mesmo com o 0%; abaixo de cerca de R$ 37,85, essa taxa sozinha já passa de 1,5%. Cashback Standard é 1,5% até US$ 2.000 de gasto por mês (teto de US$ 30), fica bloqueado 14 dias antes do resgate e não pode ser sacado por Pix: só abate a próxima compra, sem somar ao valor que cai na conta. Não gera cashback: caixa eletrônico, adiantamento, transferências e quasi-cash, taxas, reembolso, estorno, chargeback e compras canceladas (lista de 31/08/2026). Spread embutido do Pix e IOF separado na compra com cartão: sem confirmação oficial. Auditado com o suporte em 26/12/2026.";
 /* ARQ (antigo DolarApp): relatório oficial de 25/12/2026 (arqfinance.com).
    Plano Standard: converter USDs para BRL custa 0,5% (Cartão Local em BRL: 0%).
    Sem cashback no Standard; sem IOF publicado nos cartões BR e em USDs. */
@@ -1141,16 +1614,18 @@ var SOLID_NOTE = "Visa virtual, tier Core. Em compra em reais, FX de 2% desde 22
 
 var DEFAULT_STATE = {
   cards: [
-    { id:"startale", name:"Startale Card",        spread:0,   cashback:1, teto:0,  iof:0, note:STARTALE_NOTE },
-    { id:"uno",      name:"Cartão Uno",           spread:1,   cashback:5, teto:60, iof:0, note:UNO_NOTE },
-    { id:"plasma",   name:"Plasma One Premium",   spread:0,   cashback:2, teto:0, iof:0, note:PLASMA_NOTE },
-    { id:"peanut",   name:"Peanut Card",         spread:1,   cashback:0,   teto:0, iof:0, note:PEANUT_NOTE },
-    { id:"binance",  name:"Binance Card Brasil", spread:0.9, cashback:1.5, teto:0, iof:0, note:BINANCE_NOTE },
-    { id:"revolut",  name:"Revolut",              spread:0,   cashback:0,   teto:0, iof:0, note:REVOLUT_NOTE },
-    { id:"kast",     name:"Kast",                 spread:0,   cashback:1.5, teto:30, iof:0, note:KAST_NOTE },
-    { id:"arq",           name:"ARQ",                  spread:0.5, cashback:0,   teto:0,  iof:0, note:ARQ_NOTE },
-    { id:"bitget-wallet", name:"Bitget Wallet",        spread:1.7, cashback:2,   teto:0,  iof:0, note:BITGET_NOTE },
-    { id:"solid", name:"Solid Card", spread:2, cashback:3, teto:0, iof:0, note:SOLID_NOTE }
+    /* plan, cbAsset e auditStatus: ficha honesta do cashback e da auditoria.
+       Não entram no cálculo do líquido. Cartão criado pela pessoa pode não ter esses campos. */
+    { id:"startale", name:"Startale Card",        spread:0,   cashback:1, teto:0,  iof:0, note:STARTALE_NOTE, plan:"Sem plano pago publicado", cbAsset:"USDSC", auditStatus:"parcial" },
+    { id:"uno",      name:"Cartão Uno",           spread:1,   cashback:5, teto:60, iof:0, note:UNO_NOTE, plan:"Sem plano pago publicado", cbAsset:"USD (saldo principal)", auditStatus:"fechado" },
+    { id:"plasma",   name:"Plasma One Premium",   spread:0,   cashback:2, teto:0, iof:0, note:PLASMA_NOTE, plan:"Premium", cbAsset:"XPL (token volátil)", auditStatus:"parcial" },
+    { id:"peanut",   name:"Peanut Card",         spread:1,   cashback:0,   teto:0, iof:0, note:PEANUT_NOTE, plan:"Plano único", cbAsset:"Sem cashback", auditStatus:"fechado" },
+    { id:"binance",  name:"Binance Card Brasil", spread:0.9, cashback:1.5, teto:0, iof:0, note:BINANCE_NOTE, plan:"Plano único", cbAsset:"BRL (conta Spot)", auditStatus:"fechado" },
+    { id:"revolut",  name:"Revolut",              spread:0,   cashback:0,   teto:0, iof:0, note:REVOLUT_NOTE, plan:"Standard", cbAsset:"RevPoints (pontos)", auditStatus:"fechado" },
+    { id:"kast",     name:"Kast",                 spread:0,   cashback:1.5, teto:30, iof:0, note:KAST_NOTE, plan:"Standard", cbAsset:"Crédito USD (só próx. compra)", auditStatus:"fechado" },
+    { id:"arq",           name:"ARQ",                  spread:0.5, cashback:0,   teto:0,  iof:0, note:ARQ_NOTE, plan:"Standard", cbAsset:"Sem cashback", auditStatus:"pendente" },
+    { id:"bitget-wallet", name:"Bitget Wallet",        spread:1.7, cashback:2,   teto:0,  iof:0, note:BITGET_NOTE, plan:"Não informado", cbAsset:"Assetback (auditoria pendente)", auditStatus:"pendente" },
+    { id:"solid", name:"Solid Card", spread:2, cashback:3, teto:0, iof:0, note:SOLID_NOTE, plan:"Core", cbAsset:"FUSE ou 90% em USD/EUR/BTC", auditStatus:"pendente" }
   ],
   /* Taxas do crédito à vista por modalidade. Ton: relatório oficial de
      25/12/2026 (TapTon 3,08% na hora; Link 3,19% em 30 dias; Física 3,36%
@@ -1207,6 +1682,12 @@ var DEFAULT_STATE = {
      a R$ 20 mil) já foi revista uma vez. O padrão novo é 3,99%, da faixa
      até R$ 3 mil por mês. Taxa editada pela pessoa não muda. */
   seededSumup2612:true,
+  /* Marca que a auditoria dos 7 cartões de 26/12/2026 já passou uma vez
+     pelos dados salvos (notas e metadados). Não volta a rodar depois. */
+  seededAuditoria7Cartoes2612:true,
+  /* Marca que a KAST fechada com o suporte (26/12/2026, 20:06) já passou
+     uma vez pelos dados salvos. Não volta a rodar depois. */
+  seededAuditoriaKastFechado2612:true,
   prunedGenerics2512:true,
   resetPick2512:true,
   currency:"USD", amount:"", folga:0.5, /* valor sempre vazio ao abrir: quem digita é a pessoa */
@@ -1439,6 +1920,106 @@ function resetPick2512(s){
   s.resetPick2512 = true;
   return s;
 }
+
+/* Auditoria de 26/12/2026 — 7 fichas (Uno, Peanut, Binance, Revolut,
+   Startale, Plasma e KAST) e metadados dos 3 que ainda faltam.
+   Uma única vez. Nota só muda se ainda for um texto padrão antigo.
+   Números só mudam se ainda forem o padrão de fábrica. Cartão criado
+   pela pessoa, histórico, maquininhas, tema e tamanho do texto ficam. */
+var AUDIT_META = {
+  startale: { plan:"Sem plano pago publicado", cbAsset:"USDSC", auditStatus:"parcial" },
+  uno: { plan:"Sem plano pago publicado", cbAsset:"USD (saldo principal)", auditStatus:"fechado" },
+  plasma: { plan:"Premium", cbAsset:"XPL (token volátil)", auditStatus:"parcial" },
+  peanut: { plan:"Plano único", cbAsset:"Sem cashback", auditStatus:"fechado" },
+  binance: { plan:"Plano único", cbAsset:"BRL (conta Spot)", auditStatus:"fechado" },
+  revolut: { plan:"Standard", cbAsset:"RevPoints (pontos)", auditStatus:"fechado" },
+  kast: { plan:"Standard", cbAsset:"Crédito USD (só próx. compra)", auditStatus:"fechado" },
+  arq: { plan:"Standard", cbAsset:"Sem cashback", auditStatus:"pendente" },
+  "bitget-wallet": { plan:"Não informado", cbAsset:"Assetback (auditoria pendente)", auditStatus:"pendente" },
+  solid: { plan:"Core", cbAsset:"FUSE ou 90% em USD/EUR/BTC", auditStatus:"pendente" }
+};
+var AUDIT_NOTE_OLDS = {
+  startale: [OLD_STARTALE_NOTE],
+  uno: [OLD_UNO_NOTE, PREV_UNO_NOTE],
+  plasma: [PREV_PLASMA_NOTE],
+  peanut: [OLD_PEANUT_NOTE, PREV_PEANUT_NOTE],
+  binance: [OLD_BINANCE_NOTE, PREV_BINANCE_NOTE],
+  revolut: [PREV_REVOLUT_NOTE],
+  kast: [PREV_KAST_NOTE]
+};
+var AUDIT_NOTE_NEW = {
+  startale: function(){ return STARTALE_NOTE; },
+  uno: function(){ return UNO_NOTE; },
+  plasma: function(){ return PLASMA_NOTE; },
+  peanut: function(){ return PEANUT_NOTE; },
+  binance: function(){ return BINANCE_NOTE; },
+  revolut: function(){ return REVOLUT_NOTE; },
+  kast: function(){ return KAST_NOTE; }
+};
+/* Padrão numérico que estava no app antes desta auditoria. */
+var AUDIT_PREV_RATES = {
+  startale: { spread:0, cashback:1, teto:0, iof:0 },
+  uno: { spread:1, cashback:5, teto:60, iof:0 },
+  plasma: { spread:0, cashback:2, teto:0, iof:0 },
+  peanut: { spread:1, cashback:0, teto:0, iof:0 },
+  binance: { spread:0.9, cashback:1.5, teto:0, iof:0 },
+  revolut: { spread:0, cashback:0, teto:0, iof:0 },
+  kast: { spread:0, cashback:1.5, teto:30, iof:0 }
+};
+function fillAuditMeta(c){
+  if(!c || !AUDIT_META[c.id]) return;
+  var m = AUDIT_META[c.id];
+  if(typeof c.plan !== "string" || !c.plan) c.plan = m.plan;
+  if(typeof c.cbAsset !== "string" || !c.cbAsset) c.cbAsset = m.cbAsset;
+  if(c.auditStatus !== "fechado" && c.auditStatus !== "parcial" && c.auditStatus !== "pendente")
+    c.auditStatus = m.auditStatus;
+}
+function seedAuditoria7Cartoes2612(s){
+  if(s.seededAuditoria7Cartoes2612) return s;
+  (s.cards || []).forEach(function(c){
+    if(!c || !c.id) return;
+    fillAuditMeta(c);
+    var olds = AUDIT_NOTE_OLDS[c.id];
+    if(!olds) return; /* ARQ, Bitget e Solid: só metadados, nota e taxas intactas */
+    var note = c.note;
+    var notePadrao = note === undefined || note === null || String(note).trim() === ""
+      || olds.indexOf(note) >= 0;
+    if(notePadrao) c.note = AUDIT_NOTE_NEW[c.id]();
+    var prev = AUDIT_PREV_RATES[c.id];
+    var def = DEFAULT_STATE.cards.filter(function(d){ return d.id === c.id; })[0];
+    if(prev && def
+        && Number(c.spread) === prev.spread
+        && Number(c.cashback) === prev.cashback
+        && Number(c.teto) === prev.teto
+        && Number(c.iof) === prev.iof){
+      c.spread = def.spread;
+      c.cashback = def.cashback;
+      c.teto = def.teto;
+      c.iof = def.iof;
+    }
+  });
+  s.seededAuditoria7Cartoes2612 = true;
+  return s;
+}
+/* KAST fechada com o suporte humano em 26/12/2026, 20:06.
+   Para quem já rodou a auditoria dos 7 cartões: marca a KAST como auditada
+   e troca a nota só se ela ainda for um texto padrão antigo ou estiver vazia.
+   Nota escrita pela pessoa, taxas, histórico, maquininhas, preferências e
+   cartões personalizados ficam como estão. Roda uma única vez. */
+function seedAuditoriaKastFechado2612(s){
+  if(s.seededAuditoriaKastFechado2612) return s;
+  var antigas = [PREV_KAST_NOTE, PREV_KAST_NOTE_SUPORTE];
+  (s.cards || []).forEach(function(c){
+    if(!c || c.id !== "kast") return;
+    c.auditStatus = "fechado";
+    var note = c.note;
+    var padrao = note === undefined || note === null || String(note).trim() === ""
+      || antigas.indexOf(note) >= 0 || note === KAST_NOTE;
+    if(padrao) c.note = KAST_NOTE;
+  });
+  s.seededAuditoriaKastFechado2612 = true;
+  return s;
+}
 function loadState(){
   try{
     var raw = localStorage.getItem(STORE_KEY);
@@ -1454,6 +2035,8 @@ function loadState(){
     var solidSeeded = s.seededSolid2612 === true;
     var plasmaSeeded = s.seededPlasma2612 === true; /* antes de completar com o padrão */
     var sumupSeeded = s.seededSumup2612 === true; /* antes de completar com o padrão */
+    var auditoria7Seeded = s.seededAuditoria7Cartoes2612 === true; /* antes de completar com o padrão */
+    var kastFechadoSeeded = s.seededAuditoriaKastFechado2612 === true; /* antes de completar com o padrão */
     var genericsPruned = s.prunedGenerics2512 === true;
     var pickReset = s.resetPick2512 === true;
     var d = clone(DEFAULT_STATE);
@@ -1483,6 +2066,11 @@ function loadState(){
     s.seededSumup2612 = sumupSeeded;
     seedSumup2612(s);
     updateNotes2612(s.cards);
+    s.seededAuditoria7Cartoes2612 = auditoria7Seeded;
+    seedAuditoria7Cartoes2612(s);
+    (s.cards || []).forEach(fillAuditMeta);
+    s.seededAuditoriaKastFechado2612 = kastFechadoSeeded;
+    seedAuditoriaKastFechado2612(s);
     s.prunedGenerics2512 = genericsPruned;
     pruneGenerics2512(s);
     s.resetPick2512 = pickReset;
@@ -1947,7 +2535,6 @@ function fitResultFont(){
     el.style.fontSize = len <= 11 ? ""
       : Math.max(1.05, 2.55 * 11 / len) + "rem";
   });
-  if(typeof fitSplitMetrics === "function") fitSplitMetrics();
 }
 function quoteHelpText(q, nowMs){
   if(!q || !q.usd) return "";
@@ -1971,35 +2558,64 @@ function quoteHelpText(q, nowMs){
     return "Cotação PTAX do Banco Central: o resultado é uma estimativa.";
   return "";
 }
-/* Prévia: mostra a coluna "Cashback à parte" só quando há cálculo válido e cashback > 0.
-   Usa exatamente os valores já calculados (r.cashbackUsd / r.cashbackBrl); nada é recalculado. */
-function syncSplitCashback(r){
-  var box = $("split-metrics"), col = $("split-cash");
-  if(!box || !col) return;
-  var tem = !!(r && r.ok && r.cashbackUsd > 0.004);
-  col.hidden = !tem;
-  box.classList.toggle("is-single", !tem);
-  box.classList.remove("is-stacked");
-  $("split-cash-usd").textContent = tem ? fmtUSD(r.cashbackUsd) : "US$ —";
-  $("split-cash-brl").textContent = tem ? "≈ " + fmtBRL(r.cashbackBrl) : "";
-  if(tem) fitSplitMetrics();
-}
-/* Se algum número não couber na sua coluna (tela estreita + texto grande),
-   o bloco empilha em duas linhas em vez de cortar ou vazar para o lado. */
-function fitSplitMetrics(){
-  var box = $("split-metrics");
-  if(!box || box.classList.contains("is-single")) return;
-  box.classList.remove("is-stacked");
-  var estourou = ["res-net","split-cash-usd","split-cash-brl"].some(function(id){
-    var el = $(id);
-    return el && el.scrollWidth > el.clientWidth + 1;
-  });
-  if(estourou) box.classList.add("is-stacked");
-}
-window.addEventListener("resize", function(){ fitSplitMetrics(); });
 
+/* Linha discreta do benefício: diz o ativo real e nunca soma no líquido.
+   Cartão sem cbAsset (criado pela pessoa) continua com o texto antigo. */
+function cashbackKind(c){
+  var a = c && typeof c.cbAsset === "string" ? c.cbAsset : "";
+  if(!a) return "";
+  if(/sem cashback/i.test(a)) return "none";
+  if(/revpoints|pontos/i.test(a)) return "points";
+  if(/próx|prox/i.test(a)) return "credit";
+  if(/xpl|fuse/i.test(a)) return "volatile";
+  if(/brl/i.test(a)) return "brl";
+  if(/usdc|usdc|usdsc|usd/i.test(a)) return "usd";
+  return "other";
+}
+function cashbackLineHtml(r){
+  var c = r.card;
+  var kind = cashbackKind(c);
+  var pct = fmtPct((c && c.cashback) || 0);
+  if(!kind){
+    return r.cashbackUsd > 0.004
+      ? "Cashback à parte: <b>" + fmtUSD(r.cashbackUsd) + "</b> (uns " + fmtBRL(r.cashbackBrl) + "), sem somar no líquido."
+      : "";
+  }
+  if(kind === "none") return "Sem cashback por compra — nada somado ao líquido.";
+  if(kind === "points") return "Sem cashback em dinheiro. RevPoints são pontos, não somados ao líquido.";
+  if(kind === "volatile"){
+    var nome = /xpl/i.test(c.cbAsset) ? "XPL" : "FUSE";
+    if(/fuse/i.test(c.cbAsset) && /usd/i.test(c.cbAsset))
+      return "Benefício à parte: " + pct + " em FUSE ou 90% em USD/EUR/BTC — não somado ao líquido.";
+    return "Benefício à parte: até " + pct + " em " + nome + " (token volátil — não somado ao líquido).";
+  }
+  if(kind === "credit"){
+    var cred = r.cashbackUsd > 0.004 ? " Estimativa: <b>" + fmtUSD(r.cashbackUsd) + "</b>." : "";
+    return "Crédito de " + pct + " só para próxima compra — sem saque." + cred + " Não somado ao líquido.";
+  }
+  if(kind === "brl"){
+    if(!(r.cashbackBrl > 0.004)) return "";
+    return "Cashback à parte: <b>" + fmtBRL(r.cashbackBrl) + "</b> em BRL (conta Spot), estimativa pela faixa de " + pct + " (à parte, sem somar no líquido). Teto R$ 500/mês.";
+  }
+  if(kind === "usd"){
+    if(!(r.cashbackUsd > 0.004)) return "";
+    var unidade = /usdsc/i.test(c.cbAsset) ? "USDSC" : "USD";
+    var extra = "";
+    if(c.id === "uno") extra = " Teto US$ 20 por semana e US$ 60 por mês.";
+    if(/usdsc/i.test(c.cbAsset)) extra = " Teto não publicado.";
+    return "Cashback à parte: <b>" + fmtNum(r.cashbackUsd, 2) + " " + unidade + "</b> (uns " + fmtBRL(r.cashbackBrl) + "), sem somar no líquido." + extra;
+  }
+  if(!(r.cashbackUsd > 0.004)) return "Benefício à parte: " + esc(c.cbAsset) + " — não somado ao líquido.";
+  return "Benefício à parte: " + pct + " em " + esc(c.cbAsset) + " — não somado ao líquido.";
+}
+function cashbackDetailText(r){
+  var html = cashbackLineHtml(r);
+  if(!html) return "—";
+  return html.replace(/<[^>]+>/g, "");
+}
 function renderResult(){
   var r = calculate();
+  setTimeout(microBumpResult, 0);
   $("question").textContent = state.currency === "USD"
     ? "Quanto você tem em dólar?" : "Quanto você tem em reais?";
   $("cur-chip").textContent = state.currency === "USD" ? "US$" : "R$";
@@ -2009,7 +2625,6 @@ function renderResult(){
     syncAmountClear();
     syncCopyDigite();
     $("res-cashback").textContent = "";
-    syncSplitCashback(null);
     $("res-hint").textContent = !r.card && !r.machine
       ? "Selecione o cartão, a maquininha e digite um valor para calcular."
       : !r.card ? "Selecione o cartão para calcular."
@@ -2023,10 +2638,7 @@ function renderResult(){
   }
   $("res-digite").textContent = fmtBRL(r.digite);
   $("res-net").textContent = fmtBRL(r.net);
-  $("res-cashback").innerHTML = r.cashbackUsd > 0.004
-    ? "Cashback à parte: <b>" + fmtUSD(r.cashbackUsd) + "</b> (uns " + fmtBRL(r.cashbackBrl) + "), sem somar no líquido."
-    : "";
-  syncSplitCashback(r);
+  $("res-cashback").innerHTML = cashbackLineHtml(r);
   /* Sem taxa cadastrada (0), o líquido sai igual ao valor digitado.
      Avisa para a pessoa não achar que a maquininha não cobra nada. */
   var hints = [];
@@ -2045,7 +2657,7 @@ function renderResult(){
     ["Folga", fmtPct(state.folga)],
     ["Sobra estimada", fmtUSD(Math.max(r.sobraUsd,0))],
     ["Taxa da maquininha", fmtBRL(r.fee)],
-    ["Cashback à parte", r.cashbackUsd > 0.004 ? fmtUSD(r.cashbackUsd) : "—"]
+    ["Benefício à parte", cashbackDetailText(r)]
   ];
   $("detail-rows").innerHTML = rows.map(function(row){
     return '<div class="detail-row"><span>'+esc(row[0])+"</span><b>"+esc(row[1])+"</b></div>";
@@ -2338,6 +2950,12 @@ function refreshNoteToggles(){
     btn.hidden = !(note.scrollHeight > note.clientHeight + 1);
   });
 }
+function auditPillHtml(c){
+  var st = c && c.auditStatus;
+  var label = st === "fechado" ? "Auditado" : st === "parcial" ? "Aguardando suporte" : st === "pendente" ? "Auditoria pendente" : "";
+  if(!label) return "";
+  return ' <span class="audit-pill '+st+'">'+label+'</span>';
+}
 function renderCards(){
   $("cards-list").innerHTML = state.cards.map(function(c){
     var note = c.note && String(c.note).trim() ? String(c.note).trim() : "";
@@ -2346,7 +2964,8 @@ function renderCards(){
       + '<button class="card-pill" type="button" data-edit-card="'+esc(c.id)+'">Editar</button>'
       + '<button class="card-pill danger" type="button" data-del-card="'+esc(c.id)+'" aria-label="Excluir '+esc(c.name)+'">Excluir</button></div>'
       + '<span class="imeta">câmbio '+fmtPct(c.spread||0)+" · cashback "+fmtPct(c.cashback||0)
-      + (c.teto>0 ? " (teto "+fmtUSD(c.teto)+")" : "")+" · IOF "+fmtPct(c.iof||0)+"</span>"
+      + (c.teto>0 ? " (teto "+fmtUSD(c.teto)+")" : "")+" · IOF "+fmtPct(c.iof||0)
+      + auditPillHtml(c) + "</span>"
       + (note ? '<span class="inote">'+esc(note)+'</span><button class="note-toggle" type="button" data-note-toggle hidden>Ver nota completa</button>' : "")
       + '</div>';
   }).join("");
@@ -2441,15 +3060,22 @@ function renderHistory(){
     box.innerHTML = '<p class="empty">Nada salvo ainda. Na tela do cartão, abra Mais opções e detalhes e toque em Salvar no histórico.</p>';
     return;
   }
-  box.innerHTML = state.history.slice().reverse().map(function(h){
+  box.innerHTML = state.history.slice().reverse().map(function(h, idx){
     var d = new Date(h.at);
     var when = isNaN(d) ? "" : d.toLocaleDateString("pt-BR") + " " +
       d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
     return '<div class="hist-row"><div class="hmain"><b>'+fmtBRL(h.digite)+" → "+fmtBRL(h.net)+"</b>"
       + "<span>"+esc(when)+" · "+esc(h.card)+" · "+esc(h.machine)+(h.modality ? " · "+esc(h.modality) : "")
       + " · tinha "+(h.currency==="USD"?fmtUSD(h.amount):fmtBRL(h.amount))
-      + " · sobra "+fmtUSD(h.sobraUsd||0)+"</span></div></div>";
+      + " · sobra "+fmtUSD(h.sobraUsd||0)+"</span></div>"
+      /* excluir item individual, com Desfazer (índice real = posição original) */
+      + '<button class="hist-del" type="button" data-hist-index="'+(state.history.length-1-idx)+'" aria-label="Excluir este item do histórico">'
+      + '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>'
+      + "</div>";
   }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-hist-index]"), function(btn){
+    btn.addEventListener("click", function(){ deleteHistoryItem(Number(btn.getAttribute("data-hist-index"))); });
+  });
 }
 function download(name, content, type){
   var blob = content instanceof Blob ? content : new Blob([content], { type:type });
@@ -2524,18 +3150,13 @@ function historyPDF(){
 /* ---------- ajustes: resumos dos blocos recolhidos ---------- */
 function renderSettingsSummaries(){
   var sc = $("sum-cards"), sm = $("sum-machines"), sh = $("sum-history");
-  /* Prévia: a contagem vai para a pílula à direita; o subtítulo fica curto. */
-  if(sc) sc.textContent = card() ? "Ativo: " + card().name : "Taxas, cashback e IOF";
-  if(sm) sm.textContent = machine()
-    ? "Em uso: " + machine().name + " · " + (MODALITIES.filter(function(m){ return m.id === state.modality; })[0] || {label:""}).label
-    : "Taxas por Tap, Física e Link";
+  if(sc) sc.textContent = state.cards.length + (state.cards.length === 1 ? " cartão" : " cartões")
+    + (card() ? " · ativo: " + card().name : "");
+  if(sm) sm.textContent = state.machines.length + (state.machines.length === 1 ? " maquininha" : " maquininhas")
+    + (machine() ? " · em uso: " + machine().name : "");
   if(sh) sh.textContent = state.history.length
     ? state.history.length + (state.history.length === 1 ? " operação salva" : " operações salvas")
     : "Nenhuma operação salva ainda";
-  var pc = $("pill-cards"), pm = $("pill-machines"), ph = $("pill-history");
-  if(pc) pc.textContent = String(state.cards.length);
-  if(pm) pm.textContent = String(state.machines.length);
-  if(ph) ph.textContent = String(state.history.length);
 }
 
 /* ---------- backup, prompt e importação ---------- */
@@ -2591,6 +3212,10 @@ function importJSON(text){
         spread:nonNeg(c.spread), cashback:nonNeg(c.cashback),
         teto:nonNeg(c.teto), iof:nonNeg(c.iof) };
       if(typeof c.note === "string") out.note = c.note;
+      if(typeof c.plan === "string") out.plan = c.plan;
+      if(typeof c.cbAsset === "string") out.cbAsset = c.cbAsset;
+      if(c.auditStatus === "fechado" || c.auditStatus === "parcial" || c.auditStatus === "pendente")
+        out.auditStatus = c.auditStatus;
       return out;
     }).filter(function(c){
       /* id duplicado no backup: fica o primeiro, o resto descarta */
@@ -2687,6 +3312,7 @@ function importJSON(text){
     ensureStartaleNote(state.cards);
     ensureUnoNote(state.cards);
     updateNotes2612(state.cards); /* backup com a nota padrão antiga recebe a nota nova */
+    state.cards.forEach(fillAuditMeta); /* backup antigo sem metadados ganha a ficha, sem mudar nota editada */
     changed = true;
   }
   if(typeof data.seededUno === "boolean") state.seededUno = data.seededUno;
@@ -2760,10 +3386,6 @@ function runCalibrate(){
 /* ---------- tema e tamanho ---------- */
 function applyTheme(){
   document.documentElement.setAttribute("data-theme", state.theme);
-  var metaTheme = $("meta-theme-color");
-  if(metaTheme){
-    metaTheme.setAttribute("content", state.theme === "light" ? "#eef2fb" : state.theme === "sepia" ? "#f3e9d7" : "#050f24");
-  }
   var themeBtn = $("theme-ball");
   if(themeBtn){
     var themeLabel = state.theme === "light"
@@ -2835,7 +3457,7 @@ function copyDigiteValue(){
       btn.classList.remove("copied");
       btn.querySelector(".ico-copy").hidden = false;
       btn.querySelector(".ico-check").hidden = true;
-    }, 1500);
+    }, 1600); /* feedback verde por 1,6s */
   }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(clean).then(done).catch(function(){ fallbackCopy(clean); done(); });
@@ -2850,6 +3472,94 @@ function renderAll(){
   renderCards(); renderMachines(); renderHistory();
 }
 
+
+/* =====================================================================
+   MICROINTERAÇÕES E ACABAMENTO MOBILE — lógica (sem biblioteca)
+   ===================================================================== */
+function microReducedMotion(){
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+/* Reinicia uma animação CSS tirando e recolocando a classe. */
+function microReplay(el, cls){
+  if(!el) return;
+  el.classList.remove(cls);
+  void el.offsetWidth; /* força o navegador a reiniciar a animação */
+  el.classList.add(cls);
+}
+
+/* 4. Entrada tolerante: tira "R$", "US$", espaços e letras, mantendo
+   números, ponto e vírgula (o parseNum já entende 1.250,50 e 1,250.50). */
+function cleanAmountText(v){
+  return String(v == null ? "" : v)
+    .replace(/\u00a0/g, " ")
+    .replace(/R\$|US\$/gi, "")
+    .replace(/[^0-9.,]/g, "");
+}
+/* Valor inválido = tem texto, mas não vira um número maior que zero. */
+function amountIsInvalid(v){
+  var raw = String(v == null ? "" : v).trim();
+  if(!raw) return false; /* vazio não é erro */
+  var n = parseNum(raw);
+  return !isFinite(n) || n <= 0;
+}
+function setAmountError(on){
+  var field = $("amount").closest(".amount-field");
+  var msg = $("amount-error");
+  if(field) field.classList.toggle("is-invalid", !!on);
+  if(msg) msg.hidden = !on;
+  $("amount").setAttribute("aria-invalid", on ? "true" : "false");
+}
+
+/* 3. Desfazer no histórico: guarda o estado anterior e oferece "Desfazer" por 5s. */
+var undoSnapshot = null, undoTimer = null;
+function hideUndoToast(){
+  var t = $("undo-toast");
+  clearTimeout(undoTimer); undoTimer = null;
+  if(!t) return;
+  t.classList.remove("show");
+  setTimeout(function(){ if(!t.classList.contains("show")) t.hidden = true; }, microReducedMotion() ? 0 : 240);
+}
+function showUndoToast(msg, snapshot){
+  var t = $("undo-toast");
+  undoSnapshot = snapshot;
+  $("undo-msg").textContent = msg;
+  t.hidden = false;
+  /* reinicia a barra de 5 segundos */
+  var bar = $("undo-bar");
+  t.classList.remove("show"); void t.offsetWidth;
+  t.classList.add("show");
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(function(){ undoSnapshot = null; hideUndoToast(); }, 5000);
+}
+function undoHistoryDelete(){
+  if(!undoSnapshot) return;
+  state.history = undoSnapshot.slice();
+  undoSnapshot = null;
+  save(); renderHistory(); hideUndoToast();
+  toast("Histórico restaurado.");
+}
+function deleteHistoryItem(index){
+  if(index < 0 || index >= state.history.length) return;
+  var before = state.history.slice();
+  state.history.splice(index, 1);
+  save(); renderHistory();
+  showUndoToast("Item removido do histórico", before);
+}
+function clearHistoryWithUndo(){
+  if(!state.history.length){ toast("Histórico vazio."); return; }
+  var before = state.history.slice();
+  state.history = [];
+  save(); renderHistory();
+  showUndoToast("Histórico apagado", before);
+}
+
+/* 6. Resultado: entrada suave só quando o número principal muda. */
+var microLastDigite = null;
+function microBumpResult(){
+  var now = String($("res-digite").textContent || "");
+  if(microLastDigite !== null && now !== microLastDigite) microReplay(document.querySelector(".result"), "result-bump");
+  microLastDigite = now;
+}
 /* ---------- eventos ---------- */
 function showScreen(which){
   $("screen-card").classList.toggle("active", which === "card");
@@ -2864,18 +3574,48 @@ function showScreen(which){
 
 function bind(){
   bindConfirm();
+  $("undo-btn").addEventListener("click", undoHistoryDelete);
   /* Opção A: a engrenagem do topo alterna entre Cartão e Configurações */
   $("nav-settings").addEventListener("click", function(){
     var onSettings = $("screen-settings").classList.contains("active");
     showScreen(onSettings ? "card" : "settings");
+    /* giro suave da engrenagem (90°) ao abrir; a seta entra girando ao voltar */
+    microReplay(this, onSettings ? "back-turn" : "gear-turn");
+    var gearBtn = this;
+    clearTimeout(gearBtn._microTimer);
+    gearBtn._microTimer = setTimeout(function(){ gearBtn.classList.remove("gear-turn", "back-turn"); }, 340);
   });
 
   /* Opção A: os cliques da antiga barra inferior saíram; a engrenagem do topo cuida da navegação */
 
   $("amount").value = ""; /* abre sempre vazio, só o placeholder 0,00 */
   $("amount").addEventListener("input", function(){
+    /* se veio "R$", espaço ou letra (colar pelo teclado), limpa na hora */
+    var cleaned = cleanAmountText(this.value);
+    if(cleaned !== this.value){
+      var pos = this.selectionStart;
+      var diff = this.value.length - cleaned.length;
+      this.value = cleaned;
+      try{ this.setSelectionRange(Math.max(0, pos - diff), Math.max(0, pos - diff)); }catch(e){}
+    }
     state.amount = $("amount").value; renderResult(); /* sem salvar: próxima abertura, vazio de novo */
     syncAmountClear();
+    setAmountError(false); /* erro paciente: enquanto digita, não acusa nada */
+  });
+  /* colar "R$ 1.250,50" vira "1.250,50" */
+  $("amount").addEventListener("paste", function(e){
+    var data = (e.clipboardData || window.clipboardData);
+    if(!data) return;
+    e.preventDefault();
+    var clean = cleanAmountText(data.getData("text"));
+    var a = this.selectionStart || 0, b = this.selectionEnd || 0;
+    this.value = this.value.slice(0, a) + clean + this.value.slice(b);
+    try{ this.setSelectionRange(a + clean.length, a + clean.length); }catch(err){}
+    this.dispatchEvent(new Event("input", { bubbles:true }));
+  });
+  /* só ao sair do campo, e só se o valor for inválido */
+  $("amount").addEventListener("blur", function(){
+    setAmountError(amountIsInvalid(this.value));
   });
   $("amount-clear").addEventListener("click", function(e){
     e.preventDefault();
@@ -2883,6 +3623,7 @@ function bind(){
     state.amount = "";
     renderResult();
     syncAmountClear();
+    setAmountError(false);
     $("amount").focus();
   });
   $("copy-digite").addEventListener("click", function(){ copyDigiteValue(); });
@@ -2975,6 +3716,7 @@ function bind(){
     var order = ["dark","light","sepia"];
     state.theme = order[(order.indexOf(state.theme)+1) % order.length];
     save(); applyTheme();
+    microReplay(this, "theme-pop"); /* ícone novo entra com giro + escala */
     /* sem aviso aqui: a mudança de cor da tela já mostra o tema escolhido */
   });
   $("size-minus").addEventListener("click", function(){
@@ -3049,9 +3791,8 @@ function bind(){
   });
   $("hist-clear").addEventListener("click", function(){
     if(!state.history.length){ toast("Histórico vazio."); return; }
-    askConfirm("Apagar todo o histórico (" + state.history.length + (state.history.length === 1 ? " operação salva" : " operações salvas") + ")?", function(){
-      state.history = []; save(); renderHistory(); toast("Histórico apagado.");
-    });
+    /* apaga direto e oferece Desfazer por 5s, sem janela de confirmação */
+    clearHistoryWithUndo();
   });
 
   $("backup-copy").addEventListener("click", function(){
@@ -3218,6 +3959,110 @@ function bind(){
     "Kast 0%, Startale 0% e Peanut 1% continuam como na auditoria oficial");
   var jotaDef = DEFAULT_STATE.machines.filter(function(m){ return m.id === "jota"; })[0];
   console.assert(jotaDef.fees.link === 0, "Jota Link continua sem taxa cadastrada (ajustar)");
+
+  /* Auditoria dos 7 cartões em 26/12/2026: números de fábrica e honestidade do cashback. */
+  function defCard(id){ return DEFAULT_STATE.cards.filter(function(c){ return c.id === id; })[0]; }
+  var binDef = defCard("binance"), revDef = defCard("revolut");
+  console.assert(defCard("uno").spread === 1 && defCard("uno").cashback === 5 && defCard("uno").teto === 60
+    && defCard("uno").cbAsset === "USD (saldo principal)" && defCard("uno").auditStatus === "fechado",
+    "Uno: 1%, cashback 5% em USD, teto 60, auditado");
+  console.assert(peanutDef.cashback === 0 && peanutDef.spread === 1 && peanutDef.cbAsset === "Sem cashback"
+    && peanutDef.auditStatus === "fechado", "Peanut sem cashback, auditado");
+  console.assert(binDef.spread === 0.9 && binDef.cashback === 1.5 && binDef.teto === 0 && binDef.iof === 0
+    && binDef.cbAsset === "BRL (conta Spot)" && binDef.auditStatus === "fechado", "Binance BRL Spot");
+  console.assert(revDef.cashback === 0 && revDef.spread === 0 && revDef.cbAsset === "RevPoints (pontos)"
+    && revDef.auditStatus === "fechado", "Revolut RevPoints");
+  console.assert(startaleDef.cashback === 1 && startaleDef.spread === 0 && startaleDef.cbAsset === "USDSC"
+    && startaleDef.auditStatus === "parcial", "Startale USDSC parcial");
+  console.assert(plasmaDefault.cashback === 2 && plasmaDefault.cbAsset === "XPL (token volátil)"
+    && plasmaDefault.plan === "Premium" && plasmaDefault.auditStatus === "parcial", "Plasma XPL parcial");
+  console.assert(kastDef.cashback === 1.5 && kastDef.teto === 30 && kastDef.cbAsset === "Crédito USD (só próx. compra)"
+    && kastDef.auditStatus === "fechado", "Kast crédito auditado");
+  console.assert(defCard("arq").spread === 0.5 && defCard("arq").note === ARQ_NOTE && defCard("arq").auditStatus === "pendente"
+    && defCard("bitget-wallet").spread === 1.7 && defCard("bitget-wallet").cashback === 2 && defCard("bitget-wallet").note === BITGET_NOTE
+    && defCard("bitget-wallet").auditStatus === "pendente"
+    && solidDefault.spread === 2 && solidDefault.note === SOLID_NOTE && solidDefault.auditStatus === "pendente",
+    "ARQ, Bitget e Solid mantêm taxas e notas, com auditoria pendente");
+
+  var mig = { seededAuditoria7Cartoes2612:false, theme:"light", scale:120, history:[{ digite:10 }],
+    cards:[
+      { id:"uno", name:"Cartão Uno", spread:1, cashback:5, teto:60, iof:0, note:PREV_UNO_NOTE },
+      { id:"peanut", name:"Peanut Card", spread:1, cashback:0, teto:0, iof:0, note:PREV_PEANUT_NOTE },
+      { id:"binance", name:"Binance Card Brasil", spread:0.9, cashback:1.5, teto:0, iof:0, note:PREV_BINANCE_NOTE },
+      { id:"revolut", name:"Revolut", spread:0, cashback:0, teto:0, iof:0, note:PREV_REVOLUT_NOTE },
+      { id:"startale", name:"Startale Card", spread:0, cashback:1, teto:0, iof:0, note:OLD_STARTALE_NOTE },
+      { id:"plasma", name:"Plasma One Premium", spread:0, cashback:2, teto:0, iof:0, note:PREV_PLASMA_NOTE },
+      { id:"kast", name:"Kast", spread:0, cashback:1.5, teto:30, iof:0, note:PREV_KAST_NOTE },
+      { id:"arq", name:"ARQ", spread:0.5, cashback:0, teto:0, iof:0, note:ARQ_NOTE },
+      { id:"solid", name:"Solid Card", spread:2, cashback:3, teto:0, iof:0, note:SOLID_NOTE },
+      { id:"meu", name:"Meu cartão", spread:1.2, cashback:4, teto:0, iof:0, note:"nota minha" },
+      { id:"kast", name:"Kast editado", spread:0.8, cashback:9, teto:10, iof:1, note:"nota kast minha" }
+    ]};
+  seedAuditoria7Cartoes2612(mig);
+  console.assert(mig.cards[0].note === UNO_NOTE && mig.cards[0].auditStatus === "fechado" && mig.cards[0].cbAsset === "USD (saldo principal)",
+    "Migração atualiza nota padrão do Uno e grava metadados");
+  console.assert(mig.cards[4].note === STARTALE_NOTE && mig.cards[5].note === PLASMA_NOTE && mig.cards[6].note === KAST_NOTE,
+    "Migração atualiza notas padrão de Startale, Plasma e KAST");
+  console.assert(mig.cards[7].note === ARQ_NOTE && mig.cards[7].spread === 0.5 && mig.cards[7].auditStatus === "pendente"
+    && mig.cards[8].note === SOLID_NOTE && mig.cards[8].spread === 2,
+    "Migração não mexe em nota nem taxa de ARQ e Solid");
+  console.assert(mig.cards[9].note === "nota minha" && mig.cards[9].spread === 1.2 && mig.cards[9].cbAsset === undefined,
+    "Cartão criado pela pessoa fica intacto");
+  console.assert(mig.cards[10].note === "nota kast minha" && mig.cards[10].spread === 0.8 && mig.cards[10].cashback === 9,
+    "Kast editado pela pessoa mantém nota e taxas");
+  console.assert(mig.theme === "light" && mig.scale === 120 && mig.history.length === 1 && mig.seededAuditoria7Cartoes2612 === true,
+    "Migração preserva tema, tamanho do texto e histórico");
+  var mig2 = { seededAuditoria7Cartoes2612:true, cards:[{ id:"uno", name:"Cartão Uno", spread:1, cashback:5, teto:60, iof:0, note:PREV_UNO_NOTE }] };
+  seedAuditoria7Cartoes2612(mig2);
+  console.assert(mig2.cards[0].note === PREV_UNO_NOTE, "Depois de migrar, não roda de novo");
+
+  /* KAST fechada: quem já tinha a auditoria dos 7 cartões */
+  var mk = { seededAuditoria7Cartoes2612:true, seededAuditoriaKastFechado2612:false, theme:"light", scale:120,
+    history:[{ digite:10 }], machines:[{ id:"ton", fee:3.08 }],
+    cards:[
+      { id:"kast", name:"Kast", spread:0, cashback:1.5, teto:30, iof:0, note:PREV_KAST_NOTE_SUPORTE, plan:"Standard", cbAsset:"Crédito USD (só próx. compra)", auditStatus:"parcial" },
+      { id:"kast", name:"Kast editado", spread:0.8, cashback:9, teto:10, iof:1, note:"nota kast minha", auditStatus:"parcial" },
+      { id:"kast", name:"Kast vazia", spread:0, cashback:1.5, teto:30, iof:0, note:"", auditStatus:"parcial" },
+      { id:"kast", name:"Kast antiga", spread:0, cashback:1.5, teto:30, iof:0, note:PREV_KAST_NOTE, auditStatus:"parcial" },
+      { id:"plasma", name:"Plasma One Premium", spread:0, cashback:2, teto:0, iof:0, note:PLASMA_NOTE, auditStatus:"parcial" },
+      { id:"meu", name:"Meu cartão", spread:1.2, cashback:4, teto:0, iof:0, note:"nota minha" }
+    ]};
+  seedAuditoriaKastFechado2612(mk);
+  console.assert(mk.cards[0].auditStatus === "fechado" && mk.cards[0].note === KAST_NOTE,
+    "KAST fechada: nota padrão de aguardando suporte vira a nota auditada");
+  console.assert(mk.cards[1].note === "nota kast minha" && mk.cards[1].spread === 0.8 && mk.cards[1].cashback === 9
+    && mk.cards[1].auditStatus === "fechado",
+    "KAST fechada: nota editada pela pessoa fica, status vira auditado");
+  console.assert(mk.cards[2].note === KAST_NOTE && mk.cards[3].note === KAST_NOTE,
+    "KAST fechada: nota vazia ou padrão antigo recebe a nota auditada");
+  console.assert(mk.cards[4].auditStatus === "parcial" && mk.cards[4].note === PLASMA_NOTE
+    && mk.cards[5].note === "nota minha" && mk.cards[5].auditStatus === undefined,
+    "KAST fechada: outros cartões ficam intactos");
+  console.assert(mk.theme === "light" && mk.scale === 120 && mk.history.length === 1 && mk.machines.length === 1
+    && mk.seededAuditoriaKastFechado2612 === true,
+    "KAST fechada: preserva tema, tamanho do texto, histórico e maquininhas");
+  mk.cards[0].note = "depois";
+  seedAuditoriaKastFechado2612(mk);
+  console.assert(mk.cards[0].note === "depois", "KAST fechada: migração não roda de novo");
+
+  var plasmaLine = cashbackLineHtml({ card:plasmaDefault, cashbackUsd:5, cashbackBrl:28 });
+  console.assert(plasmaLine.indexOf("XPL") >= 0 && plasmaLine.indexOf("token volátil") >= 0 && plasmaLine.indexOf("US$") < 0,
+    "Plasma mostra XPL volátil, sem tratar como dólar");
+  var binLine = cashbackLineHtml({ card:binDef, cashbackUsd:3, cashbackBrl:16.95 });
+  console.assert(binLine.indexOf("BRL (conta Spot)") >= 0 && binLine.indexOf("R$") >= 0 && binLine.indexOf("US$") < 0,
+    "Binance mostra cashback em BRL na conta Spot");
+  var revLine = cashbackLineHtml({ card:revDef, cashbackUsd:0, cashbackBrl:0 });
+  console.assert(revLine.indexOf("RevPoints") >= 0 && revLine.indexOf("não somados ao líquido") >= 0,
+    "Revolut mostra RevPoints, não cashback em dinheiro");
+  var kastLine = cashbackLineHtml({ card:kastDef, cashbackUsd:3, cashbackBrl:16 });
+  console.assert(kastLine.indexOf("próxima compra") >= 0 && kastLine.indexOf("sem saque") >= 0,
+    "Kast avisa que o crédito só abate a próxima compra");
+  var customLine = cashbackLineHtml({ card:{ id:"meu", cashback:2 }, cashbackUsd:2, cashbackBrl:11 });
+  console.assert(customLine.indexOf("Cashback à parte") >= 0, "Cartão da pessoa sem cbAsset mantém o texto antigo");
+  console.assert(auditPillHtml(defCard("uno")).indexOf("Auditado") >= 0
+    && auditPillHtml(plasmaDefault).indexOf("Aguardando suporte") >= 0
+    && auditPillHtml(defCard("solid")).indexOf("Auditoria pendente") >= 0,
+    "Pílulas de auditoria");
   console.assert(clampScale(91) === 91 && clampScale(10) === 70 && clampScale(200) === 130 && clampScale(70) === 70 && clampScale(130) === 130,
     "Tamanho do texto deve ficar entre 70% e 130%");
 
@@ -3261,9 +4106,25 @@ function bind(){
     "AwesomeAPI com menos de 30 minutos em dia útil não é velha");
 })();
 
+/* Autoteste das microinterações (só funções puras). */
+(function microSelfTest(){
+  console.assert(cleanAmountText("R$ 1.250,50") === "1.250,50", "micro: colar R$ 1.250,50 deve virar 1.250,50");
+  console.assert(cleanAmountText("US$ 12,5") === "12,5", "micro: colar US$ 12,5 deve virar 12,5");
+  console.assert(parseNum(cleanAmountText("R$ 1.250,50")) === 1250.5, "micro: 1.250,50 limpo deve valer 1250,5");
+  console.assert(amountIsInvalid("") === false && amountIsInvalid("12,5") === false, "micro: vazio e 12,5 não são erro");
+  console.assert(amountIsInvalid("0") === true && amountIsInvalid(",") === true, "micro: 0 e vírgula sozinha são inválidos");
+})();
+
 bind();
 renderAll();
 refreshQuote(true);
+
+/* Preenche o selo de versão no rodapé de Configurações. */
+(function showAppVersion(){
+  var el = document.getElementById("app-version");
+  if(el) el.textContent = "Passo Certo Cartões · " + APP_VERSION;
+})();
+
 if("serviceWorker" in navigator){
   navigator.serviceWorker.register("./sw.js").catch(function(){});
 }
