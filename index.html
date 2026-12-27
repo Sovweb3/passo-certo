@@ -1956,7 +1956,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.3.1 · 27/12/2026';
+var APP_VERSION = 'v1.3.2 · 27/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -2010,7 +2010,8 @@ var PREV_PLASMA_NOTE_SUPORTE = "Standard é grátis, mas compra em reais custa c
    nem Platinum. IOF sem confirmação: o número iof continua 0 só para o
    cálculo não inventar alíquota, e a tela mostra "sem confirmação". */
 var PREV_PLASMA_NOTE_PIX_USD = "Plano Premium. Compra fora do dólar: câmbio 0% até US$ 3.000 por mês; acima disso, 0,5% da Plasma + cerca de 1% da Visa. Depósito por Pix: US$ 0,40 por depósito. Saque por Pix: 0,25% + US$ 1. Caixa eletrônico: US$ 1 + 0,65%. 2 cartões virtuais grátis. Não há tarifa separada de fim de semana. O cartão é emitido por um parceiro internacional, não por um banco brasileiro. Cashback pago em XPL, token volátil que pode cair de preço, às quintas-feiras: cai por faixas e conforme a categoria do lojista (no Premium, 2% até US$ 1.000 por mês, 1% de US$ 1.000 a US$ 2.000 e 0,25% acima de US$ 2.000). O cashback fica à parte e não entra no valor que cai na sua conta. IOF, spread da cotação do Pix e custo de venda do XPL seguem sem confirmação oficial. Estes dados são do Premium; Standard e Platinum têm regras próprias. Auditado com o suporte em 27/12/2026.";
-var PLASMA_NOTE = "Plano Premium. Compra fora do dólar: câmbio 0% até US$ 3.000 por mês; acima disso, 0,5% da Plasma + cerca de 1% da Visa. Depósito por Pix: R$ 0,40 por depósito (mínimo de R$ 10). Saque por Pix: 0,25% + US$ 1. Caixa eletrônico: US$ 1 + 0,65%. 2 cartões virtuais grátis. Não há tarifa separada de fim de semana. O cartão é emitido por um parceiro internacional, não por um banco brasileiro. Cashback pago em XPL, token volátil que pode cair de preço, às quintas-feiras: cai por faixas e conforme a categoria do lojista (no Premium, 2% até US$ 1.000 por mês, 1% de US$ 1.000 a US$ 2.000 e 0,25% acima de US$ 2.000). O cashback fica à parte e não entra no valor que cai na sua conta. A cotação do Pix pode ter spread do parceiro, sem percentual fixo publicado. IOF e custo de venda do XPL seguem sem confirmação oficial. Estes dados são do Premium; Standard e Platinum têm regras próprias. Auditado com o suporte em 27/12/2026.";
+var PREV_PLASMA_NOTE_MINIMO = "Plano Premium. Compra fora do dólar: câmbio 0% até US$ 3.000 por mês; acima disso, 0,5% da Plasma + cerca de 1% da Visa. Depósito por Pix: R$ 0,40 por depósito (mínimo de R$ 10). Saque por Pix: 0,25% + US$ 1. Caixa eletrônico: US$ 1 + 0,65%. 2 cartões virtuais grátis. Não há tarifa separada de fim de semana. O cartão é emitido por um parceiro internacional, não por um banco brasileiro. Cashback pago em XPL, token volátil que pode cair de preço, às quintas-feiras: cai por faixas e conforme a categoria do lojista (no Premium, 2% até US$ 1.000 por mês, 1% de US$ 1.000 a US$ 2.000 e 0,25% acima de US$ 2.000). O cashback fica à parte e não entra no valor que cai na sua conta. A cotação do Pix pode ter spread do parceiro, sem percentual fixo publicado. IOF e custo de venda do XPL seguem sem confirmação oficial. Estes dados são do Premium; Standard e Platinum têm regras próprias. Auditado com o suporte em 27/12/2026.";
+var PLASMA_NOTE = "Plano Premium. Compra fora do dólar: câmbio 0% até US$ 3.000 por mês; acima disso, 0,5% da Plasma + cerca de 1% da Visa. Depósito por Pix: R$ 0,40 por depósito. Saque por Pix: 0,25% + US$ 1. Caixa eletrônico: US$ 1 + 0,65%. 2 cartões virtuais grátis. Não há tarifa separada de fim de semana. O cartão é emitido por um parceiro internacional, não por um banco brasileiro. Cashback pago em XPL, token volátil que pode cair de preço, às quintas-feiras: cai por faixas e conforme a categoria do lojista (no Premium, 2% até US$ 1.000 por mês, 1% de US$ 1.000 a US$ 2.000 e 0,25% acima de US$ 2.000). O cashback fica à parte e não entra no valor que cai na sua conta. A cotação do Pix pode ter spread do parceiro, sem percentual fixo publicado. IOF e custo de venda do XPL seguem sem confirmação oficial. Estes dados são do Premium; Standard e Platinum têm regras próprias. Auditado com o suporte em 27/12/2026.";
 
 /* Revolut Brasil, conferido em 25/12/2026: plano Standard em dia útil,
    dentro da cota de R$ 1.000/mês, converter dólar para real no app não tem
@@ -2131,6 +2132,9 @@ var DEFAULT_STATE = {
   /* Marca que a correção da taxa do Pix da Plasma One (R$ 0,40, mínimo R$ 10)
      já passou uma vez pelos dados salvos. Não volta a rodar depois. */
   seededPlasmaPixReais2712:true,
+  /* Marca que a remoção do "(mínimo de R$ 10)" da nota da Plasma One já passou
+     uma vez pelos dados salvos. Não volta a rodar depois. */
+  seededPlasmaSemMinimo2712:true,
   /* Marca que o Jota Link fechado em 27/12/2026 (3,99%) já passou uma vez
      pelos dados salvos. Não volta a rodar depois. */
   seededJotaLink2712:true,
@@ -2499,6 +2503,18 @@ function seedPlasmaPixReais2712(s){
   s.seededPlasmaPixReais2712 = true;
   return s;
 }
+/* Ajuste da nota da Plasma One Premium em 27/12/2026: remove "(mínimo de R$ 10)".
+   Só troca a nota do cartão plasma quando o texto salvo for exatamente
+   PREV_PLASMA_NOTE_MINIMO; não altera notas editadas nem números. */
+function seedPlasmaSemMinimo2712(s){
+  if(s.seededPlasmaSemMinimo2712) return s;
+  (s.cards || []).forEach(function(c){
+    if(!c || c.id !== "plasma") return;
+    if(c.note === PREV_PLASMA_NOTE_MINIMO) c.note = PLASMA_NOTE;
+  });
+  s.seededPlasmaSemMinimo2712 = true;
+  return s;
+}
 /* Jota Link fechado em 27/12/2026: 3,99% no crédito à vista, recebe no
    próximo dia útil. Uma única vez: se o link salvo da Jota ainda for 0
    (sem taxa cadastrada), passa para 3,99%. Qualquer outro valor foi
@@ -2533,6 +2549,7 @@ function loadState(){
     var kastFechadoSeeded = s.seededAuditoriaKastFechado2612 === true; /* antes de completar com o padrão */
     var plasmaFechadoSeeded = s.seededAuditoriaPlasmaFechado2712 === true; /* antes de completar com o padrão */
     var plasmaPixReaisSeeded = s.seededPlasmaPixReais2712 === true; /* antes de completar com o padrão */
+    var plasmaSemMinimoSeeded = s.seededPlasmaSemMinimo2712 === true; /* antes de completar com o padrão */
     var jotaLinkSeeded = s.seededJotaLink2712 === true; /* antes de completar com o padrão */
     var genericsPruned = s.prunedGenerics2512 === true;
     var pickReset = s.resetPick2512 === true;
@@ -2572,6 +2589,8 @@ function loadState(){
     seedAuditoriaPlasmaFechado2712(s);
     s.seededPlasmaPixReais2712 = plasmaPixReaisSeeded;
     seedPlasmaPixReais2712(s);
+    s.seededPlasmaSemMinimo2712 = plasmaSemMinimoSeeded;
+    seedPlasmaSemMinimo2712(s);
     s.seededJotaLink2712 = jotaLinkSeeded;
     seedJotaLink2712(s);
     s.prunedGenerics2512 = genericsPruned;
@@ -4718,9 +4737,10 @@ function bind(){
   console.assert(PLASMA_NOTE.indexOf("Aguardando suporte") < 0 && PLASMA_NOTE.indexOf("US$ 0,40") < 0
     && PLASMA_NOTE.indexOf("R$ 0,40") >= 0 && PLASMA_NOTE.indexOf("IOF 0%") < 0,
     "Plasma fechada: nota sem 'Aguardando suporte', sem US$ 0,40, com R$ 0,40 e sem IOF 0%");
-  console.assert(PLASMA_NOTE.indexOf("Depósito por Pix: R$ 0,40 por depósito (mínimo de R$ 10).") >= 0
+  console.assert(PLASMA_NOTE.indexOf("Depósito por Pix: R$ 0,40 por depósito.") >= 0
+    && PLASMA_NOTE.indexOf("mínimo de R$ 10") < 0
     && PLASMA_NOTE.indexOf("A cotação do Pix pode ter spread do parceiro, sem percentual fixo publicado. IOF e custo de venda do XPL seguem sem confirmação oficial.") >= 0,
-    "Plasma Pix em reais: frases atualizadas corretamente");
+    "Plasma Pix em reais: frases atualizadas sem mínimo de R$ 10");
   console.assert(iofListaTexto(mp.cards[0]) === "IOF sem confirmação" && iofListaTexto(mp.cards[1]) === "IOF 1,1%"
     && iofListaTexto({ id:"kast", iof:0 }) === "IOF 0%",
     "Plasma: IOF 0 salvo aparece como sem confirmação; IOF editado e outros cartões seguem iguais");
@@ -4749,6 +4769,28 @@ function bind(){
   mpix.cards[0].note = "editei depois";
   seedPlasmaPixReais2712(mpix);
   console.assert(mpix.cards[0].note === "editei depois", "Plasma Pix reais: migração não roda de novo");
+
+  /* Remoção do '(mínimo de R$ 10)' da Plasma One (27/12/2026) */
+  var mmin = { seededPlasmaSemMinimo2712:false,
+    cards:[
+      { id:"plasma", name:"Plasma One Premium", spread:0, cashback:2, teto:0, iof:0, note:PREV_PLASMA_NOTE_MINIMO, auditStatus:"fechado" },
+      { id:"plasma", name:"Plasma editada", spread:0.4, cashback:1.5, teto:10, iof:1.1, note:"minha nota editada", auditStatus:"fechado" },
+      { id:"plasma", name:"Plasma vazia", spread:0, cashback:2, teto:0, iof:0, note:"", auditStatus:"fechado" },
+      { id:"kast", name:"Kast", spread:0, cashback:1.5, teto:30, iof:0, note:PREV_PLASMA_NOTE_MINIMO, auditStatus:"fechado" }
+    ]};
+  seedPlasmaSemMinimo2712(mmin);
+  console.assert(mmin.cards[0].note === PLASMA_NOTE && mmin.cards[0].spread === 0
+    && mmin.cards[0].cashback === 2 && mmin.cards[0].teto === 0 && mmin.cards[0].iof === 0,
+    "Plasma sem mínimo: troca exatamente PREV_PLASMA_NOTE_MINIMO sem alterar números");
+  console.assert(mmin.cards[1].note === "minha nota editada" && mmin.cards[1].spread === 0.4
+    && mmin.cards[1].cashback === 1.5 && mmin.cards[1].teto === 10 && mmin.cards[1].iof === 1.1,
+    "Plasma sem mínimo: nota editada e números do usuário ficam intactos");
+  console.assert(mmin.cards[2].note === "", "Plasma sem mínimo: nota vazia não é alterada");
+  console.assert(mmin.cards[3].note === PREV_PLASMA_NOTE_MINIMO, "Plasma sem mínimo: outro cartão não é alterado");
+  console.assert(mmin.seededPlasmaSemMinimo2712 === true, "Plasma sem mínimo: marca migração como executada");
+  mmin.cards[0].note = "editei depois";
+  seedPlasmaSemMinimo2712(mmin);
+  console.assert(mmin.cards[0].note === "editei depois", "Plasma sem mínimo: migração não roda de novo");
 
   var plasmaLine = cashbackLineHtml({ card:plasmaDefault, cashbackUsd:5, cashbackBrl:28 });
   console.assert(plasmaLine.indexOf("XPL") >= 0 && plasmaLine.indexOf("token volátil") >= 0 && plasmaLine.indexOf("US$") < 0,
