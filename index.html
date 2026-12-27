@@ -1109,6 +1109,11 @@ html[data-theme] .segmented::before{
 }
 html[data-theme] .segmented:has(button:nth-child(2)[aria-pressed="true"])::before{ transform:translateX(calc(100% + .3rem)); }
 html[data-theme] .segmented:has(button:nth-child(3)[aria-pressed="true"])::before{ transform:translateX(calc(200% + .6rem)); }
+html[data-theme] .segmented.seg-2::before{ width:calc((100% - .6rem - .3rem) / 2); }
+html[data-theme] .segmented.seg-2:has(button:nth-child(2)[aria-pressed="true"])::before{ transform:translateX(calc(100% + .3rem)); }
+.interpag-controls[hidden], #standard-mod-wrap[hidden]{ display:none !important; }
+.interpag-controls .sheet-label{ margin-top:.55rem; margin-bottom:.4rem; }
+.interpag-controls .segmented.seg-2{ margin-bottom:.15rem; }
 html[data-theme] .segmented button{ position:relative; z-index:1; background:transparent; }
 html[data-theme] .segmented button[aria-pressed="true"]{ background:transparent; color:var(--ink); }
 html[data-theme] .segmented button[aria-pressed="true"] small{ color:var(--gold); }
@@ -1995,11 +2000,26 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
     </div>
     <div class="brand-list" id="brand-list" role="radiogroup" aria-label="Marca da maquininha"></div>
     <div class="sheet-foot">
-    <p class="sheet-label">Jeito de passar</p>
-    <div class="segmented" id="modality-seg" role="group" aria-label="Jeito de passar">
-      <button type="button" data-modality="tap" aria-pressed="true">Tap<small id="fee-tap"></small></button>
-      <button type="button" data-modality="fisica" aria-pressed="false">Física<small id="fee-fisica"></small></button>
-      <button type="button" data-modality="link" aria-pressed="false">Link<small id="fee-link"></small></button>
+    <div id="standard-mod-wrap">
+      <p class="sheet-label">Jeito de passar</p>
+      <div class="segmented" id="modality-seg" role="group" aria-label="Jeito de passar">
+        <button type="button" data-modality="tap" aria-pressed="true">Tap<small id="fee-tap"></small></button>
+        <button type="button" data-modality="fisica" aria-pressed="false">Física<small id="fee-fisica"></small></button>
+        <button type="button" data-modality="link" aria-pressed="false">Link<small id="fee-link"></small></button>
+      </div>
+    </div>
+    <div class="interpag-controls" id="interpag-tap-controls" hidden>
+      <p class="sheet-label">Tap no celular · Bandeira</p>
+      <div class="segmented seg-2" id="inter-brand-seg" role="group" aria-label="Bandeira na Inter Pag">
+        <button type="button" data-inter-brand="master" aria-pressed="true">Mastercard</button>
+        <button type="button" data-inter-brand="visa" aria-pressed="false">Visa</button>
+      </div>
+      <p class="sheet-label">Modalidade (Tap)</p>
+      <div class="segmented" id="inter-mode-seg" role="group" aria-label="Modalidade no Tap da Inter Pag">
+        <button type="button" data-inter-mode="debito" aria-pressed="false">Débito<small id="fee-inter-deb"></small></button>
+        <button type="button" data-inter-mode="credito30" aria-pressed="true">Créd. 30d<small id="fee-inter-c30"></small></button>
+        <button type="button" data-inter-mode="creditoD1" aria-pressed="false">Créd. D+1<small id="fee-inter-cd1"></small></button>
+      </div>
     </div>
     <p class="sheet-note" id="modality-note"></p>
     <button class="btn block-btn" id="machine-sheet-done" type="button">Pronto</button>
@@ -2157,9 +2177,8 @@ var DEFAULT_STATE = {
   machines: [
     { id:"ton",          name:"Ton",          fee:3.08, fees:{ tap:3.08, fisica:3.36, link:3.19 } },
     { id:"infinitepay",  name:"InfinitePay",  fee:3.15, fees:{ tap:3.15, fisica:3.15, link:4.20 } },
-    { id:"interpag",        name:"Inter Pag",              fee:0,    fees:{ tap:0,    fisica:4.25, link:0 } },
-    { id:"interpag-master", name:"Inter Pag (Master 30d)", fee:0,    fees:{ tap:0,    fisica:2.24, link:0 } },
-    { id:"interpag-visa",   name:"Inter Pag (Visa 30d)",   fee:0,    fees:{ tap:0,    fisica:2.54, link:0 } },
+    { id:"interpag", name:"Inter Pag", fee:2.24, fees:{ tap:2.24, fisica:0, link:0 }, tapOnly:true,
+      tapRates:{ master:{ debito:1.10, credito30:2.24, creditoD1:4.84 }, visa:{ debito:3.58, credito30:2.54, creditoD1:5.14 } } },
     { id:"sumup",        name:"SumUp",        fee:3.99, fees:{ tap:3.99, fisica:3.99, link:5.99 } },
     { id:"mercadopago",  name:"Mercado Pago", fee:3.09, fees:{ tap:3.09, fisica:3.86, link:4.98 } },
     { id:"pagseguro",    name:"PagSeguro",    fee:2.99, fees:{ tap:2.99, fisica:3.37, link:4.10 } },
@@ -2177,7 +2196,7 @@ var DEFAULT_STATE = {
     { id:"cielo",        name:"Cielo",        fee:3.48, fees:{ tap:3.48, fisica:4.30, link:3.48 } },
     { id:"azulzinha",    name:"Azulzinha da Caixa", fee:1.27, fees:{ tap:1.27, fisica:1.27, link:1.27 } }
   ],
-  cardId:"", machineId:"", modality:"tap",
+  cardId:"", machineId:"", modality:"tap", interBrand:"master", interMode:"credito30", unifiedInterPag2712:true,
   /* seededUno ("Uno já semeado"): marca que o Uno já entrou uma vez.
      Quem já tinha dados salvos recebe o Uno uma única vez; se a pessoa
      excluir o Uno depois, ele não volta sozinho. */
@@ -2342,20 +2361,27 @@ function seedArq2512(s){
   return s;
 }
 function seedInterPlano2512(s){
-  if(s.seededInterPlano2512) return s;
-  ["interpag-master","interpag-visa"].forEach(function(id){
-    var exists = (s.machines || []).some(function(m){ return m && m.id === id; });
-    if(!exists){
-      var dm = DEFAULT_STATE.machines.filter(function(m){ return m.id === id; })[0];
-      if(dm){
-        var pos = -1;
-        s.machines.forEach(function(m, i){ if(m && (m.id === "interpag" || m.id === "interpag-master")) pos = i; });
-        if(pos >= 0) s.machines.splice(pos + 1, 0, clone(dm));
-        else s.machines.push(clone(dm));
-      }
+  s.seededInterPlano2512 = true;
+  return s;
+}
+function unifyInterPag2712(s){
+  if(s.unifiedInterPag2712) return s;
+  var defIp = DEFAULT_STATE.machines.filter(function(m){ return m.id === "interpag"; })[0];
+  if(s.machineId === "interpag-master"){ s.machineId = "interpag"; s.interBrand = "master"; s.interMode = "credito30"; }
+  if(s.machineId === "interpag-visa"){ s.machineId = "interpag"; s.interBrand = "visa"; s.interMode = "credito30"; }
+  s.machines = (s.machines || []).filter(function(m){ return !(m && (m.id === "interpag-master" || m.id === "interpag-visa")); });
+  var hasIp = false;
+  s.machines.forEach(function(m){
+    if(m && m.id === "interpag"){
+      hasIp = true;
+      m.tapOnly = true;
+      m.tapRates = clone(defIp.tapRates);
+      m.fees = clone(defIp.fees);
+      m.fee = defIp.fee;
     }
   });
-  s.seededInterPlano2512 = true;
+  if(!hasIp && defIp) s.machines.splice(2, 0, clone(defIp));
+  s.unifiedInterPag2712 = true;
   return s;
 }
 function seedBitget2512(s){
@@ -2633,6 +2659,7 @@ function loadState(){
     var jotaLinkSeeded = s.seededJotaLink2712 === true; /* antes de completar com o padrão */
     var genericsPruned = s.prunedGenerics2512 === true;
     var pickReset = s.resetPick2512 === true;
+    var interUnified = s.unifiedInterPag2712 === true;
     var d = clone(DEFAULT_STATE);
     for(var k in d){ if(s[k] === undefined) s[k] = d[k]; }
     if(!s.cards.length) s.cards = d.cards;
@@ -2677,8 +2704,12 @@ function loadState(){
     pruneGenerics2512(s);
     s.resetPick2512 = pickReset;
     resetPick2512(s);
+    s.unifiedInterPag2712 = interUnified;
+    unifyInterPag2712(s);
     s.machines = s.machines.map(normalizeMachine);
     if(["tap","fisica","link"].indexOf(s.modality) < 0) s.modality = "tap";
+    if(["master","visa"].indexOf(s.interBrand) < 0) s.interBrand = "master";
+    if(["debito","credito30","creditoD1"].indexOf(s.interMode) < 0) s.interMode = "credito30";
     s.amount = ""; /* nunca restaurar valor: abre vazio, a pessoa digita */
     return s;
   }catch(e){ return clone(DEFAULT_STATE); }
@@ -2747,7 +2778,27 @@ function normalizeMachine(m){
   if(typeof m.fee !== "number") m.fee = m.fees.tap;
   return m;
 }
-function feePctOf(m){ return normalizeMachine(m).fees[state.modality] || 0; }
+function isInterTap(m){ return !!(m && m.id === "interpag" && m.tapRates); }
+function interTapRatesOf(m){
+  var def = DEFAULT_STATE.machines.filter(function(x){ return x.id === "interpag"; })[0];
+  var rates = (m && m.tapRates) || (def && def.tapRates);
+  return rates[state.interBrand === "visa" ? "visa" : "master"];
+}
+function machineModLabel(m){
+  if(isInterTap(m)){
+    var b = state.interBrand === "visa" ? "Visa" : "Master";
+    var md = state.interMode === "debito" ? "Déb." : state.interMode === "creditoD1" ? "Créd. D+1" : "Créd. 30d";
+    return "Tap " + b + " " + md;
+  }
+  return modalityLabel(state.modality);
+}
+function feePctOf(m){
+  if(isInterTap(m)){
+    var r = interTapRatesOf(m);
+    return r[state.interMode] || 0;
+  }
+  return normalizeMachine(m).fees[state.modality] || 0;
+}
 function uid(){ return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 
 /* ---------- números ---------- */
@@ -2922,7 +2973,7 @@ function renderSelectors(){
   if(m){
     mn.textContent = m.name;
     mn.classList.remove("is-placeholder");
-    mm.textContent = "· " + modalityLabel(state.modality);
+    mm.textContent = "· " + machineModLabel(m);
   }else{
     mn.textContent = "Selecione";
     mn.classList.add("is-placeholder");
@@ -3020,6 +3071,30 @@ function renderSheet(){
   Array.prototype.forEach.call(document.querySelectorAll("[data-modality]"), function(b){
     b.setAttribute("aria-pressed", String(b.getAttribute("data-modality") === state.modality));
   });
+  var isIp = isInterTap(m);
+  $("standard-mod-wrap").hidden = isIp;
+  $("interpag-tap-controls").hidden = !isIp;
+  if(isIp){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-inter-brand]"), function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-inter-brand") === state.interBrand));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-inter-mode]"), function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-inter-mode") === state.interMode));
+    });
+    var rIp = interTapRatesOf(m);
+    $("fee-inter-deb").textContent = fmtPct(rIp.debito);
+    $("fee-inter-c30").textContent = fmtPct(rIp.credito30);
+    $("fee-inter-cd1").textContent = fmtPct(rIp.creditoD1);
+    var bNome = state.interBrand === "visa" ? "Visa" : "Mastercard";
+    $("modality-note").textContent = state.interMode === "debito"
+      ? "Inter Pag PF (só Tap no celular): " + bNome + " Débito " + fmtPct(rIp.debito) + " (recebe em 1 dia útil). Sem maquininha física e sem link."
+      : state.interMode === "credito30"
+      ? "Inter Pag PF (só Tap no celular): " + bNome + " Crédito à vista em 30 dias " + fmtPct(rIp.credito30) + " (sem antecipação)."
+      : state.interBrand === "visa"
+      ? "Inter Pag PF (só Tap no celular): Visa Crédito com antecipação (2,69% a.m.) = 5,14% confirmado no simulador (R$ 30,84 em R$ 600)."
+      : "Inter Pag PF (só Tap no celular): Mastercard Crédito com antecipação (2,69% a.m.) ≈ 4,84% estimado (base 2,24% + antecipação; confira no simulador).";
+    return;
+  }
   if(!m){
     $("fee-tap").textContent = "—";
     $("fee-fisica").textContent = "—";
@@ -3299,7 +3374,7 @@ function renderResult(){
   renderIofNotice(r.card);
   var rows = [
     ["Cartão", r.card.name],
-    ["Maquininha", r.machine.name + " · " + modalityLabel(r.modality) + " · " + (r.feePct > 0 ? fmtPct(r.feePct) : "ajustar")],
+    ["Maquininha", r.machine.name + " · " + machineModLabel(r.machine) + " · " + (r.feePct > 0 ? fmtPct(r.feePct) : "ajustar")],
     ["Cotação", fmtBRL(r.quote) + quoteWhenShort()],
     ["Taxa do cartão", fmtPct(r.card.spread||0)],
     ["IOF", iofSemConfirmacao(r.card) ? "não informado pela empresa" : fmtPct(r.card.iof||0)],
@@ -3334,7 +3409,7 @@ function renderRank(r){
   var ranked = state.machines.map(function(m){
     var pct = feePctOf(m);
     var fee = machineFee(r.digite, pct);
-    return { name:m.name, fee:pct, known:pct > 0, net:Math.round((r.digite-fee)*100)/100 };
+    return { name:m.name, mod:machineModLabel(m), fee:pct, known:pct > 0, net:Math.round((r.digite-fee)*100)/100 };
   }).sort(function(a,b){
     if(a.known !== b.known) return a.known ? -1 : 1;
     return a.known ? b.net - a.net : 0;
@@ -3343,7 +3418,7 @@ function renderRank(r){
   $("rank-list").innerHTML = ranked.map(function(m,i){
     if(m.known) pos++;
     return '<div class="rank-row'+(i===0 && m.known ? " best":"")+'"><span class="pos">'+(m.known ? pos : "–")+'</span>'
-      + '<span class="rname">'+esc(m.name)+' <span class="fold-sub">'+modalityLabel(state.modality)+" · "+(m.known ? fmtPct(m.fee) : "ajustar")+"</span></span>"
+      + '<span class="rname">'+esc(m.name)+' <span class="fold-sub">'+esc(m.mod)+" · "+(m.known ? fmtPct(m.fee) : "ajustar")+"</span></span>"
       + '<span class="rnet">'+(m.known ? fmtBRL(m.net) : "—")+"</span></div>";
   }).join("");
 }
@@ -3696,8 +3771,12 @@ function listFee(v){ return v > 0 ? fmtPct(v) : "ajustar"; }
 function renderMachines(){
   $("machines-list").innerHTML = state.machines.map(function(m){
     var f = normalizeMachine(m).fees;
+    var meta = isInterTap(m)
+      ? "Só Tap · Master: Déb. " + fmtPct(m.tapRates.master.debito) + " / Créd. " + fmtPct(m.tapRates.master.credito30)
+        + " · Visa: Déb. " + fmtPct(m.tapRates.visa.debito) + " / Créd. " + fmtPct(m.tapRates.visa.credito30)
+      : "Tap "+listFee(f.tap)+" · Física "+listFee(f.fisica)+" · Link "+listFee(f.link);
     return '<div class="item-row"><div class="iname">'+esc(m.name)
-      + '<span class="imeta">Tap '+listFee(f.tap)+" · Física "+listFee(f.fisica)+" · Link "+listFee(f.link)+"</span></div>"
+      + '<span class="imeta">'+meta+"</span></div>"
       + '<button class="mini-btn" type="button" data-edit-machine="'+esc(m.id)+'">Editar</button>'
       + '<button class="mini-btn danger" type="button" data-del-machine="'+esc(m.id)+'" aria-label="Excluir '+esc(m.name)+'">Excluir</button></div>';
   }).join("");
@@ -4399,6 +4478,18 @@ function bind(){
       save(); renderSelectors(); renderResult();
     });
   });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-inter-brand]"), function(b){
+    b.addEventListener("click", function(){
+      state.interBrand = b.getAttribute("data-inter-brand");
+      save(); renderSelectors(); renderResult();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-inter-mode]"), function(b){
+    b.addEventListener("click", function(){
+      state.interMode = b.getAttribute("data-inter-mode");
+      save(); renderSelectors(); renderResult();
+    });
+  });
   $("folga-custom-apply").addEventListener("click", function(){
     var v = parseNum($("folga-custom").value);
     if(isFinite(v) && v < 0){ toast("A folga não pode ser negativa. Use 0 ou mais."); return; }
@@ -4417,7 +4508,7 @@ function bind(){
     if(!r.ok){ toast(!r.card || !r.machine ? "Selecione o cartão e a maquininha primeiro." : "Digite um valor primeiro."); return; }
     state.history.push({
       at:new Date().toISOString(), card:r.card.name, machine:r.machine.name,
-      modality:modalityLabel(r.modality),
+      modality:machineModLabel(r.machine),
       amount:r.amount, currency:state.currency, digite:r.digite, net:r.net, fee:r.fee,
       sobraUsd:Math.round(r.sobraUsd*100)/100,
       cashbackUsd:Math.round(r.cashbackUsd*100)/100,
