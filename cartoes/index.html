@@ -7758,9 +7758,10 @@ body{
   font-family:var(--font-sans);
   font-variant-numeric:tabular-nums;
   min-height:100dvh;
+  overflow-x:hidden;
   padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));
 }
-h1,h2,h3,.question,.settings-title{
+h1,h2,h3,.page-title{
   font-family:var(--font-sans);
   text-wrap:balance;
 }
@@ -7785,22 +7786,19 @@ button svg,summary .chev svg{display:block}
   flex-direction:column;
 }
 @media(min-width:760px){
-  .wrap{max-width:38rem;padding-top:1.6rem}
+  .wrap{max-width:38rem;padding-top:var(--space-6)}
 }
 @media(max-width:430px){
-  .wrap{padding-top:.75rem}
+  .wrap{padding-top:var(--space-3)}
 }
 
 /* ==================== TOPBAR (idêntico ao Cartões v1.3) ==================== */
 .topbar{
   display:flex;
   align-items:center;
-  gap:.5rem;
-  margin-bottom:.9rem;
+  gap:var(--space-2);
+  margin-bottom:var(--space-3);
   max-width:100%;
-}
-@media(max-width:430px){
-  .topbar{margin-bottom:.75rem;gap:8px}
 }
 
 .quote-pill{
@@ -7817,7 +7815,8 @@ button svg,summary .chev svg{display:block}
   background:var(--mn-soft);
   border:1px solid var(--mn-line);
   border-radius:var(--radius-pill);
-  padding:0 0 0 .9rem;
+  padding:5px 5px 5px .9rem;
+  cursor:pointer;
 }
 .quote-pill .q-label{
   flex:none;
@@ -7861,22 +7860,23 @@ button svg,summary .chev svg{display:block}
   padding:0;
 }
 .quote-pill .icon-btn{
-  align-self:stretch;
-  height:auto;
+  align-self:center;
+  width:32px;
+  height:32px;
+  min-width:32px;
   min-height:0;
-  width:auto;
   aspect-ratio:1 / 1;
+  flex:none;
   border-color:transparent;
 }
 .icon-btn svg{width:18px;height:18px}
-.quote-pill .icon-btn svg{width:17px;height:17px}
+.quote-pill .icon-btn svg{width:15px;height:15px}
 #quote-refresh svg{transform-origin:50% 50%}
 #quote-refresh.spinning svg{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 @media(max-width:430px){
   .quote-pill{padding-left:12px;gap:6px}
-  .quote-pill .q-label{display:none}
   .quote-pill .q-value{font-size:13px}
 }
 
@@ -7933,162 +7933,174 @@ html[data-theme="light"] #theme-ball.theme-switch .ico-sun{display:block}
   to{transform:rotate(0deg) scale(1);opacity:1}
 }
 
-/* Engrenagem de Configurações — idêntica ao Cartões v1.3 */
-.gear-btn{
+/* Botão de voltar no topo (mantido idêntico ao Cartões v1.3) */
+.pc3-back{
   flex:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   width:44px;
   height:44px;
   min-height:44px;
-  border-radius:50%;
-  border:1px solid var(--mn-line);
-  background:var(--mn-soft);
-  color:var(--muted);
-  display:grid;
-  place-items:center;
   padding:0;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--block);
+  color:var(--ink);
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  transition:transform 140ms cubic-bezier(.22,1,.36,1);
 }
-.gear-btn span{display:grid;place-items:center}
-.gear-btn svg{width:21px;height:21px}
-.gear-btn .g-back{display:none}
-.gear-btn.is-settings{
-  background:linear-gradient(145deg,#F8C93F,#E3A804);
-  border-color:rgba(255,248,220,.5);
-  color:#231a00;
-}
-.gear-btn.is-settings .g-gear{display:none}
-.gear-btn.is-settings .g-back{display:grid}
-.gear-btn .g-gear,.gear-btn .g-back{transition:transform 260ms var(--ease-out)}
-.gear-btn:active .g-gear{transform:rotate(60deg)}
-.gear-btn.gear-turn .g-gear{display:grid;animation:gear-turn 320ms var(--ease-out) forwards}
-.gear-btn.is-settings.gear-turn .g-back{display:none}
-.gear-btn.back-turn .g-back{animation:back-turn 280ms var(--ease-out)}
-@keyframes gear-turn{from{transform:rotate(0deg)}to{transform:rotate(90deg)}}
-@keyframes back-turn{from{transform:rotate(-90deg);opacity:.4}to{transform:rotate(0deg);opacity:1}}
+.pc3-back svg{display:block;width:22px;height:22px}
+.pc3-back .pc3-back-txt{display:none}
+.pc3-back:active{transform:scale(.96)}
+.pc3-back:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.topbar .brand-pill, .topbar .quote-pill{margin-right:auto}
 
 /* ==================== TELAS ==================== */
 .screen{display:none}
 .screen.active{display:flex;flex-direction:column;flex:1;animation:soft-in 220ms var(--ease-out)}
 @keyframes soft-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-/* ==================== BLOCOS E CAMPOS ==================== */
-.block{
-  background:var(--mn-soft);
-  border:1px solid var(--mn-line);
-  border-radius:1.25rem;
-  padding:1rem;
-  margin-bottom:.75rem;
+/* ==================== 1. TÍTULO ==================== */
+.page-title{
+  margin:var(--space-1) 0 var(--space-3);
+  font-size:1.75rem;
+  font-weight:800;
+  line-height:1.12;
+  letter-spacing:-.02em;
+  color:var(--ink);
+  text-align:left;
 }
-.block-head{
+
+/* ==================== 2. ÁREA DE CONVERSÃO ==================== */
+.conv-block{
+  background:var(--block);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:var(--space-3) var(--space-4);
+  margin-bottom:var(--space-3);
+  box-shadow:var(--result-shadow);
+}
+
+.cur-row{
   display:flex;
-  align-items:center;
+  align-items:flex-start;
   justify-content:space-between;
-  gap:.5rem;
-  margin-bottom:.75rem;
-}
-.question{
-  font-weight:700;
-  font-size:1.28rem;
-  line-height:1.2;
-  margin:0;
-}
-.text-action{
-  border:0;
-  background:transparent;
-  color:var(--muted);
-  font-weight:700;
-  font-size:.88rem;
-  padding:.3rem .55rem;
-  min-height:36px;
-  border-radius:var(--radius-pill);
-}
-.text-action:hover{color:var(--ink);background:var(--mn-soft2)}
-.text-action.accent{color:var(--gold)}
-.text-action[hidden]{display:none}
-
-.cur-stack{display:flex;flex-direction:column;gap:.25rem}
-
-.cur-box{
-  background:var(--mn-soft2);
-  border:1.5px solid transparent;
+  gap:var(--space-2);
+  padding:var(--space-2);
+  margin:0 calc(-1 * var(--space-2));
   border-radius:var(--radius-md);
-  padding:.8rem .9rem .7rem;
-  transition:border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  transition:background-color 160ms var(--ease-out);
 }
-.cur-box:focus-within{
-  border-color:var(--active-line);
-  box-shadow:0 0 0 3px rgba(242,183,5,.18);
+.cur-row:focus-within{
+  background:var(--block2);
 }
-.cur-box-top{
+
+.cur-left{
+  flex:none;
   display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:.6rem;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:var(--space-1);
+  min-width:0;
+  max-width:48%;
 }
+
 .cur-pick{
   flex:none;
   display:inline-flex;
   align-items:center;
-  gap:.4rem;
-  background:var(--mn-soft);
-  border:1px solid var(--mn-line);
+  gap:6px;
+  background:var(--block2);
+  border:1px solid var(--line);
   border-radius:var(--radius-pill);
-  padding:.38rem .75rem .38rem .6rem;
+  padding:0 var(--space-3) 0 10px;
   font-weight:800;
-  font-size:.98rem;
+  font-size:.9375rem;
   min-height:44px;
+  color:var(--ink);
 }
-.cur-pick:hover{border-color:var(--active-line)}
-.cur-pick .cur-flag{font-size:1.18rem;line-height:1}
-.cur-pick .cur-code{letter-spacing:.02em}
-.cur-pick .chev{color:var(--gold);display:grid;place-items:center;margin-left:1px}
+.cur-row:focus-within .cur-pick{
+  background:var(--block);
+}
+.cur-pick:hover{border-color:var(--gold)}
+.cur-pick .cur-flag{font-size:1.2rem;line-height:1;flex:none}
+.cur-pick .cur-code{letter-spacing:.02em;line-height:1}
+.cur-pick .chev{color:var(--gold);display:grid;place-items:center;flex:none}
 .cur-pick .chev svg{width:14px;height:14px}
 
+.cur-name{
+  font-size:.75rem;
+  font-weight:600;
+  line-height:1.25;
+  color:var(--muted);
+  padding-left:var(--space-1);
+  max-width:100%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
 .cur-input{
-  flex:1;
+  flex:1 1 auto;
   min-width:0;
   width:100%;
+  min-height:44px;
   border:0;
+  border-radius:var(--radius-md);
   background:transparent;
   outline:none;
   text-align:right;
   font-weight:800;
-  font-size:min(2.15rem, 8.2vw);
-  line-height:1.15;
-  letter-spacing:-.015em;
-  padding:.2rem 0;
+  font-size:2rem;
+  line-height:1.2;
+  letter-spacing:-.02em;
+  padding:var(--space-1) 0;
+  color:var(--ink);
   font-variant-numeric:tabular-nums;
+  overflow:hidden;
 }
-.cur-input::placeholder{color:var(--muted);opacity:.5}
+.cur-input:focus-visible{outline:none}
+.cur-input::placeholder{color:var(--muted);opacity:.48}
 .cur-input.is-target{color:var(--mint)}
 
-.cur-name{
-  font-size:.82rem;
-  font-weight:600;
-  color:var(--muted);
-  margin-top:.2rem;
-  padding-left:.15rem;
-}
-
-/* Botão de inverter moedas (centralizado entre origem e destino) */
-.swap-wrap{
+/* Linha divisória fina com botão redondo dourado de inverter à direita */
+.swap-divider{
   display:flex;
-  justify-content:center;
-  margin:-14px 0;
-  position:relative;
-  z-index:2;
+  align-items:center;
+  gap:var(--space-2);
+  margin:var(--space-1) 0;
+  min-height:44px;
+}
+.swap-divider::before{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--line);
+}
+.swap-divider::after{
+  content:"";
+  flex:none;
+  width:8px;
+  height:1px;
+  background:var(--line);
 }
 .swap-btn{
-  width:46px;
-  height:46px;
-  min-height:46px;
+  flex:none;
+  width:44px;
+  height:44px;
+  min-height:44px;
   border-radius:50%;
-  border:3px solid var(--mn-soft);
-  background:linear-gradient(145deg,#F8C93F,#E3A804);
-  color:#231a00;
+  border:1px solid var(--line);
+  background:var(--gold);
+  color:var(--field);
   display:grid;
   place-items:center;
   padding:0;
-  box-shadow:0 2px 8px rgba(2,6,16,.28);
+}
+html[data-theme="light"] .swap-btn{
+  color:var(--block);
 }
 .swap-btn svg{width:20px;height:20px;transform-origin:50% 50%}
 .swap-btn.swap-spin svg{animation:swap-spin 360ms var(--ease-out)}
@@ -8098,354 +8110,407 @@ html[data-theme="light"] #theme-ball.theme-switch .ico-sun{display:block}
   to{transform:rotate(180deg) scale(1)}
 }
 
-/* ==================== CARTÃO DE RESULTADO / TAXA ==================== */
-.result{
-  background:var(--result-bg);
-  color:var(--result-ink);
-  border:1px solid var(--result-line);
-  border-radius:1.25rem;
-  padding:1rem;
-  margin-bottom:.75rem;
-  box-shadow:var(--result-shadow);
-}
-.r-label-row{
+/* ==================== 3. VALORES RÁPIDOS ==================== */
+.quick-row{
   display:flex;
+  flex-wrap:wrap;
   align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  min-height:36px;
+  gap:var(--space-1);
+  margin-bottom:var(--space-3);
 }
-.r-label{
-  font-size:.78rem;
-  font-weight:900;
-  letter-spacing:.05em;
-  text-transform:uppercase;
-  color:var(--result-muted);
+.quick-btn{
+  flex:1 0 auto;
+  min-height:44px;
+  padding:0 var(--space-3);
+  border-radius:var(--radius-pill);
+  border:1px solid var(--line);
+  background:var(--block);
+  color:var(--ink);
+  font-size:.875rem;
+  font-weight:700;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
 }
-.copy-icon-btn{
-  flex:none;
-  width:40px;
-  height:40px;
-  min-height:40px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  padding:0;
-  border:1px solid var(--mn-line);
-  background:var(--mn-soft2);
-  color:var(--result-ink);
+.quick-btn:hover{border-color:var(--gold)}
+.quick-btn.is-active{
+  background:var(--block2);
+  border-color:var(--gold);
+  color:var(--gold);
+  font-weight:800;
 }
-html[data-theme="dark"] .copy-icon-btn:not(:disabled){
-  background:#22314F;
-  border-color:rgba(226,232,240,.22);
-  color:#F1F5F9;
+.quick-clear{
+  flex:1 0 auto;
+  min-height:44px;
+  padding:0 var(--space-3);
+  border-radius:var(--radius-pill);
+  border:1px solid var(--line);
+  background:var(--block);
+  color:var(--ink);
+  font-size:.875rem;
+  font-weight:700;
+  white-space:nowrap;
 }
-html[data-theme="light"] .copy-icon-btn:not(:disabled){
-  background:#F1F3F7;
-  border-color:rgba(10,30,66,.12);
-  color:#1F2937;
+.quick-clear:hover:not(:disabled){
+  border-color:var(--muted);
 }
-.copy-icon-btn:disabled{opacity:.42;cursor:default}
-.copy-icon-btn.copied{
-  color:#0F766E;
-  background:rgba(126,211,178,.28);
-  border-color:rgba(15,118,110,.55);
-  box-shadow:0 0 0 2px rgba(15,118,110,.28);
-}
-html[data-theme="dark"] .copy-icon-btn.copied{
-  color:#34D399;
-  background:#16302F;
-  border-color:rgba(52,211,153,.6);
-  box-shadow:0 0 0 2px rgba(52,211,153,.35);
-}
-.copy-icon-btn .ico-check{display:none}
-.copy-icon-btn.copied .ico-copy{display:none}
-.copy-icon-btn.copied .ico-check{display:block;animation:copy-pop 360ms var(--ease-out)}
-@keyframes copy-pop{
-  0%{transform:scale(.6);opacity:.3}
-  60%{transform:scale(1.14);opacity:1}
-  100%{transform:scale(1);opacity:1}
+.quick-clear:disabled{
+  background:transparent;
+  color:var(--muted);
+  opacity:.48;
+  cursor:default;
 }
 
-.rate-main{
-  font-weight:800;
-  font-size:1.25rem;
-  line-height:1.25;
-  color:var(--gold-strong);
-  margin-top:.15rem;
+/* ==================== 4. COTAÇÃO ==================== */
+.rate-card{
+  background:var(--block);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  margin-bottom:var(--space-3);
 }
-.rate-inv{
-  font-size:.86rem;
+.rate-row{
+  display:flex;
+  align-items:center;
+  gap:var(--space-2);
+  min-height:44px;
+}
+.rate-info{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:var(--space-2);
+  color:var(--gold);
+}
+.rate-ico{
+  flex:none;
+  width:18px;
+  height:18px;
+  color:var(--gold);
+}
+.rate-main{
+  flex:1 1 auto;
+  min-width:0;
+  font-weight:800;
+  font-size:.9375rem;
+  line-height:1.25;
+  color:var(--gold);
+  white-space:nowrap;
+  overflow:hidden;
+}
+.rate-note{
+  margin:var(--space-1) 0 0;
+  font-size:.75rem;
   font-weight:600;
-  color:var(--result-hint);
-  margin-top:.2rem;
+  line-height:1.3;
+  color:var(--muted);
 }
 .r-alert{
-  margin:.7rem 0 0;
-  padding:.5rem .7rem;
-  border-radius:.75rem;
-  font-size:.82rem;
+  margin:var(--space-2) 0 0;
+  padding:var(--space-2) var(--space-3);
+  border-radius:var(--radius-sm);
+  font-size:.8125rem;
   font-weight:700;
   line-height:1.35;
-  background:rgba(247,168,184,.14);
-  color:#B23A5B;
-}
-html[data-theme="dark"] .r-alert{
-  background:rgba(247,168,184,.12);
-  color:#F7A8B8;
+  background:var(--block2);
+  border:1px solid var(--line);
+  color:var(--pink);
 }
 .r-alert[hidden]{display:none}
 
-.btn{
-  border:0;
+.pc3-copy{
+  flex:none;
+  width:auto;
+  min-height:44px;
+  margin:0;
+  padding:0 var(--space-3);
   border-radius:var(--radius-pill);
-  padding:.75rem 1.15rem;
-  font-weight:900;
-  font-size:.98rem;
-  background:linear-gradient(145deg,#F8C93F,#E3A804);
-  color:#231a00;
+  border:1px solid var(--line);
+  background:var(--block2);
+  color:var(--ink);
+  font-size:.875rem;
+  font-weight:800;
   display:inline-flex;
   align-items:center;
-  gap:.5rem;
   justify-content:center;
-  box-shadow:0 1px 2px rgba(2,6,16,.18), 0 4px 10px rgba(2,6,16,.14);
+  gap:var(--space-2);
+  white-space:nowrap;
 }
-html[data-theme="light"] .btn{
-  box-shadow:0 1px 2px rgba(10,30,66,.08), 0 4px 10px rgba(154,103,0,.16);
+.pc3-copy svg{width:16px;height:16px;flex:none}
+.pc3-copy.copied-state{
+  border-color:var(--mint);
+  color:var(--mint);
 }
-.btn:active:not(:disabled){box-shadow:none}
-.btn.block-btn{width:100%;margin-top:.85rem}
-.btn.ghost{
-  background:var(--mn-soft2);
-  color:var(--ink);
-  border:1px solid var(--mn-line);
-  box-shadow:none;
+.pc3-copy.pc3-so-icone{
+  width:44px;
+  min-width:44px;
+  padding:0;
+  border-radius:50%;
 }
-.btn svg{width:18px;height:18px;flex:none}
-.btn.copied-state{
-  background:linear-gradient(145deg,#9BE0C6,#6FC7A4);
-  color:#07301f;
-}
+.pc3-copy.pc3-so-icone #copy-conv-label{display:none}
 
-/* ==================== MOEDAS RÁPIDAS ==================== */
-.fav-head{
+/* ==================== 5. GRÁFICO DA COTAÇÃO ==================== */
+.chart-card{
+  background:var(--block);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:var(--space-4);
+  margin-bottom:var(--space-3);
+}
+.chart-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  margin-bottom:.65rem;
+  gap:var(--space-2);
+  margin-bottom:var(--space-3);
+  min-height:24px;
 }
-.sec-label{
-  font-size:.82rem;
+.chart-title{
+  margin:0;
+  font-size:1rem;
   font-weight:800;
-  letter-spacing:.03em;
-  text-transform:uppercase;
-  color:var(--muted);
-}
-.chips-wrap{
-  display:flex;
-  flex-wrap:wrap;
-  gap:.5rem;
-}
-.chip{
-  background:var(--mn-soft2);
-  border:1.5px solid transparent;
-  color:var(--ink);
-  border-radius:var(--radius-pill);
-  padding:.48rem .85rem;
-  font-size:.9rem;
-  font-weight:700;
-  display:inline-flex;
-  align-items:center;
-  gap:.38rem;
-  min-height:42px;
-}
-.chip:hover{border-color:var(--mn-line)}
-.chip.active{
-  background:var(--active-bg);
-  border-color:var(--active-line);
-  color:var(--active-accent);
-  font-weight:800;
-}
-
-/* ==================== RODAPÉ ==================== */
-.app-footer{
-  margin-top:auto;
-  padding:.6rem 0 .15rem;
-  text-align:center;
-}
-.wa-link{
-  color:var(--muted);
-  text-decoration:none;
-  font-size:.8rem;
-  font-weight:600;
-  display:inline-flex;
-  align-items:center;
-  gap:.35rem;
-  padding:.35rem .6rem;
-  border-radius:var(--radius-pill);
-}
-.wa-link b{color:var(--mint)}
-
-/* ==================== TELA CONFIGURAÇÕES ==================== */
-.settings-title{
-  font-weight:800;
-  font-size:1.85rem;
-  line-height:1.1;
-  margin:.25rem 0 .9rem;
-  letter-spacing:-.01em;
-}
-.size-row{
-  display:flex;
-  align-items:center;
-  gap:.75rem;
-  background:var(--mn-soft);
-  border:1px solid var(--mn-line);
-  border-radius:1.25rem;
-  padding:.5rem .55rem .5rem 1rem;
-  margin-bottom:.75rem;
-}
-.size-row-label{
-  flex:1;
-  min-width:0;
-  font-weight:700;
-  font-size:1.02rem;
-}
-.size-ctl{
-  flex:none;
-  height:46px;
-  display:flex;
-  align-items:center;
-  background:var(--mn-soft2);
-  border:1px solid transparent;
-  border-radius:var(--radius-pill);
-  padding:2px;
-}
-.size-ctl button{
-  flex:none;
-  width:42px;
-  height:42px;
-  min-height:42px;
-  border:0;
-  border-radius:50%;
-  background:transparent;
-  font-weight:900;
-  font-size:1.2rem;
-  line-height:1;
-  color:var(--gold);
-  padding:0;
-}
-.size-pct-wrap{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:1px;
-  min-width:3.4rem;
-}
-#size-pct{
-  width:2.5rem;
-  border:0;
-  background:transparent;
-  color:inherit;
-  text-align:right;
-  font-weight:800;
-  font-size:.92rem;
-  padding:0;
-  min-height:40px;
-}
-.pct-suffix{font-weight:800;font-size:.92rem}
-
-.set-fold{
-  background:var(--mn-soft);
-  border:1px solid var(--mn-line);
-  border-radius:1.25rem;
-  margin-bottom:.75rem;
-  overflow:hidden;
-  contain:layout style;
-}
-.set-fold>summary{
-  list-style:none;
-  display:flex;
-  align-items:center;
-  gap:.9rem;
-  cursor:pointer;
-  padding:.85rem 1rem;
-  min-height:4.4rem;
-}
-.set-fold>summary::-webkit-details-marker{display:none}
-.set-icon{
-  flex:none;
-  width:2.9rem;
-  height:2.9rem;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-}
-.set-icon svg{width:1.4rem;height:1.4rem}
-.set-icon.gold{color:var(--gold);background:rgba(242,183,5,.16)}
-.set-icon.mint{color:var(--mint);background:rgba(52,211,153,.15)}
-.set-icon.slate{color:var(--muted);background:rgba(169,184,216,.16)}
-.set-text{flex:1;min-width:0;display:block}
-.set-title{
-  display:block;
-  font-weight:700;
-  font-size:1.08rem;
   line-height:1.25;
-}
-.set-sub{
-  display:block;
-  font-size:.85rem;
-  color:var(--muted);
-  font-weight:600;
-  line-height:1.3;
-  margin-top:.12rem;
-}
-.set-fold>summary .chev{
-  flex:none;
-  color:var(--muted);
-  display:grid;
-  place-items:center;
-  transition:transform 180ms var(--ease-out);
-}
-.set-fold[open]>summary .chev{transform:rotate(180deg)}
-.set-body{
-  padding:.1rem 1rem 1rem;
-}
-details[open] > .set-body{animation:fold-fade 120ms ease-out}
-@keyframes fold-fade{from{opacity:0}to{opacity:1}}
-
-.detail-rows{display:grid;gap:.5rem;margin:.3rem 0 .2rem}
-.detail-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  gap:1rem;
-  font-size:.9rem;
-}
-.detail-row span{color:var(--muted);font-weight:600}
-.detail-row b{font-weight:800;text-align:right;overflow-wrap:anywhere}
-
-.legal{font-size:.9rem;line-height:1.55;color:var(--muted);font-weight:500}
-.legal h3{
-  font-size:.98rem;
-  font-weight:800;
   color:var(--ink);
-  margin:1.2rem 0 .3rem;
 }
-.legal h3:first-child{margin-top:.2rem}
-.legal p{margin:0 0 .5rem}
-.legal .legal-date{font-size:.8rem;margin-top:.85rem}
+.chart-delta{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-1);
+  font-size:.875rem;
+  font-weight:800;
+  line-height:1.2;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.chart-delta svg{width:16px;height:16px;flex:none}
+.chart-delta.is-up{color:var(--mint)}
+.chart-delta.is-down{color:var(--pink)}
+.chart-delta.is-flat{color:var(--muted)}
+.chart-delta[hidden]{display:none}
 
-.app-version{
+.chart-stage{
+  position:relative;
+  height:148px;
   display:flex;
   flex-direction:column;
+  justify-content:center;
+}
+.chart-loading-box{
+  display:none;
+  width:100%;
+  height:100%;
+  border-radius:var(--radius-md);
+  background:var(--block2);
+  opacity:.55;
+  animation:chart-pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes chart-pulse{
+  from{opacity:.35}
+  to{opacity:.7}
+}
+.chart-empty{
+  display:none;
   align-items:center;
-  gap:2px;
-  margin:1rem .4rem .2rem;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  border-radius:var(--radius-md);
+  border:1px solid var(--line);
+  background:var(--field);
+  color:var(--muted);
+  font-size:.875rem;
+  font-weight:600;
   text-align:center;
+  padding:0 var(--space-4);
+}
+.chart-plot{
+  display:none;
+  flex-direction:column;
+  justify-content:space-between;
+  width:100%;
+  height:100%;
+}
+.chart-bound{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:var(--space-2);
+  font-size:.75rem;
+  font-weight:600;
+  color:var(--muted);
+  line-height:1.2;
+  font-variant-numeric:tabular-nums;
+}
+.chart-bound b{
+  font-weight:800;
+  color:var(--ink);
+}
+.chart-svg-wrap{
+  flex:1 1 auto;
+  min-height:0;
+  width:100%;
+  display:flex;
+  align-items:center;
+  margin:var(--space-1) 0;
+}
+.chart-svg{
+  display:block;
+  width:100%;
+  height:96px;
+  overflow:visible;
+}
+
+.chart-card[data-chart-state="loading"] .chart-loading-box{display:block}
+.chart-card[data-chart-state="error"] .chart-empty{display:flex}
+.chart-card[data-chart-state="ready"] .chart-plot{display:flex}
+
+.chart-periods{
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--space-2);
+  margin-top:var(--space-3);
+}
+.period-btn{
+  flex:1 0 auto;
+  min-height:44px;
+  padding:0 var(--space-3);
+  border-radius:var(--radius-pill);
+  border:1px solid var(--line);
+  background:var(--block2);
+  color:var(--muted);
+  font-size:.8125rem;
+  font-weight:700;
+  white-space:nowrap;
+}
+.period-btn:hover{color:var(--ink)}
+.period-btn.is-active{
+  background:var(--field);
+  border-color:var(--gold);
+  color:var(--gold);
+  font-weight:800;
+}
+html[data-theme="light"] .period-btn.is-active{
+  background:var(--block);
+}
+
+/* ==================== 6. OUTRAS MOEDAS ==================== */
+.others-card{
+  background:var(--block);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:var(--space-4) var(--space-4) var(--space-2);
+  margin-bottom:var(--space-3);
+}
+.others-card[hidden]{display:none}
+.others-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:var(--space-1) var(--space-2);
+  margin-bottom:var(--space-2);
+}
+.others-title{
+  margin:0;
+  font-size:1rem;
+  font-weight:800;
+  line-height:1.25;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.others-base{
+  font-size:.75rem;
+  font-weight:600;
+  color:var(--muted);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.others-list{
+  display:flex;
+  flex-direction:column;
+}
+.other-row{
+  width:calc(100% + var(--space-4));
+  margin:0 calc(-1 * var(--space-2));
+  padding:var(--space-2);
+  min-height:52px;
+  border:0;
+  border-top:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--space-3);
+  text-align:left;
+}
+.other-row:first-child{border-top:0}
+.other-row:hover{
+  background:var(--block2);
+  border-radius:var(--radius-sm);
+  border-top-color:transparent;
+}
+.other-row:hover + .other-row{
+  border-top-color:transparent;
+}
+.other-left{
+  display:flex;
+  align-items:center;
+  gap:var(--space-3);
+  min-width:0;
+  flex:1 1 auto;
+}
+.other-flag{
+  font-size:1.3rem;
+  line-height:1;
+  flex:none;
+}
+.other-meta{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+.other-code{
+  font-size:.9375rem;
+  font-weight:800;
+  line-height:1.2;
+  color:var(--ink);
+}
+.other-name{
+  font-size:.75rem;
+  font-weight:600;
+  line-height:1.25;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.other-val{
+  flex:none;
+  font-size:.9375rem;
+  font-weight:800;
+  line-height:1.2;
+  color:var(--ink);
+  text-align:right;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ==================== 7. CRÉDITO ==================== */
+.fx-credit{
+  margin:var(--space-1) 0 var(--space-2);
+  text-align:center;
+  font-size:.6875rem;
+  font-weight:600;
   color:var(--muted);
 }
-.app-version .av-name{font-weight:800;font-size:.82rem;letter-spacing:.02em}
-.app-version .av-num{font-size:.72rem;font-weight:600;opacity:.85}
+.fx-credit[hidden]{display:none}
+.fx-credit a{
+  color:var(--muted);
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+.fx-credit a:hover{color:var(--ink)}
 
 /* ==================== NATIVE <dialog> BOTTOM SHEETS ==================== */
 dialog.sheet-dialog{
@@ -8462,9 +8527,7 @@ dialog.sheet-dialog{
 @media(min-width:600px){
   dialog.sheet-dialog{margin:auto}
 }
-dialog.sheet-dialog:modal{
-  overscroll-behavior:contain;
-}
+dialog.sheet-dialog:modal{overscroll-behavior:contain}
 dialog.sheet-dialog::backdrop{
   background:var(--backdrop);
   overflow:hidden;
@@ -8482,11 +8545,11 @@ dialog.sheet-dialog[open] .sheet{
   border:1px solid var(--mn-line);
   border-radius:var(--radius-lg) var(--radius-lg) 0 0;
   box-shadow:var(--sheet-shadow);
-  padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));
+  padding:var(--space-4) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom,0px));
   max-height:88dvh;
   display:flex;
   flex-direction:column;
-  gap:.75rem;
+  gap:var(--space-3);
 }
 @media(min-width:600px){
   .sheet{border-radius:var(--radius-lg)}
@@ -8495,26 +8558,26 @@ dialog.sheet-dialog[open] .sheet{
   display:flex;
   align-items:flex-start;
   justify-content:space-between;
-  gap:.75rem;
+  gap:var(--space-3);
 }
 .sheet-head h2{
-  font-size:1.15rem;
+  font-size:1.125rem;
   font-weight:800;
   margin:0;
 }
 .sheet-head p{
-  font-size:.85rem;
+  font-size:.875rem;
   font-weight:600;
   color:var(--muted);
-  margin:.15rem 0 0;
+  margin:var(--space-1) 0 0;
 }
 .search-input{
   width:100%;
   background:var(--field);
   border:1.5px solid var(--mn-line);
   border-radius:var(--radius-md);
-  padding:.65rem .9rem;
-  font-size:.96rem;
+  padding:var(--space-2) var(--space-4);
+  font-size:.9375rem;
   font-weight:600;
   outline:none;
 }
@@ -8526,8 +8589,8 @@ dialog.sheet-dialog[open] .sheet{
   overflow-y:auto;
   overscroll-behavior:contain;
   display:grid;
-  gap:.45rem;
-  padding:2px 2px 4px;
+  gap:var(--space-2);
+  padding:2px 2px var(--space-1);
 }
 .currency-row{
   width:100%;
@@ -8535,11 +8598,11 @@ dialog.sheet-dialog[open] .sheet{
   background:var(--mn-soft2);
   border:1.5px solid transparent;
   border-radius:var(--radius-md);
-  padding:.65rem .85rem;
+  padding:var(--space-2) var(--space-3);
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:.65rem;
+  gap:var(--space-2);
 }
 .currency-row:hover{border-color:var(--mn-line)}
 .currency-row.is-current{
@@ -8549,14 +8612,14 @@ dialog.sheet-dialog[open] .sheet{
 .currency-row-left{
   display:flex;
   align-items:center;
-  gap:.7rem;
+  gap:var(--space-3);
   min-width:0;
 }
 .currency-row-flag{font-size:1.35rem;line-height:1;flex:none}
 .currency-row-meta{min-width:0}
-.currency-row-code{font-weight:800;font-size:.98rem;line-height:1.2}
+.currency-row-code{font-weight:800;font-size:.9375rem;line-height:1.2}
 .currency-row-name{
-  font-size:.8rem;
+  font-size:.8125rem;
   font-weight:600;
   color:var(--muted);
   white-space:nowrap;
@@ -8564,7 +8627,7 @@ dialog.sheet-dialog[open] .sheet{
   text-overflow:ellipsis;
 }
 .currency-row-badge{
-  font-size:.72rem;
+  font-size:.75rem;
   font-weight:800;
   color:var(--active-accent);
   white-space:nowrap;
@@ -8572,18 +8635,10 @@ dialog.sheet-dialog[open] .sheet{
 }
 .currency-empty{
   text-align:center;
-  padding:1.2rem .5rem;
+  padding:var(--space-5) var(--space-2);
   color:var(--muted);
-  font-size:.9rem;
+  font-size:.875rem;
   font-weight:600;
-}
-.fav-manager-grid{
-  display:flex;
-  flex-wrap:wrap;
-  gap:.48rem;
-  overflow-y:auto;
-  overscroll-behavior:contain;
-  padding:.2rem 0;
 }
 
 /* ==================== TOAST ==================== */
@@ -8593,11 +8648,11 @@ dialog.sheet-dialog[open] .sheet{
   top:calc(12px + env(safe-area-inset-top,0px));
   transform:translate(-50%,-0.75rem);
   background:var(--gold);
-  color:#231a00;
+  color:var(--field);
   font-weight:800;
   font-size:.875rem;
   line-height:1.35;
-  padding:.5rem 1rem;
+  padding:var(--space-2) var(--space-4);
   border-radius:var(--radius-pill);
   opacity:0;
   pointer-events:none;
@@ -8611,49 +8666,32 @@ dialog.sheet-dialog[open] .sheet{
   opacity:1;
   transform:translate(-50%,0);
 }
+html[data-theme="light"] .toast{
+  color:var(--block);
+}
+
+/* Bloco oculto preservado para integração com o Passo Certo Cartões */
+.pc3-oculto{display:none !important}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
   button:active:not(:disabled){transform:none}
+  .pc3-back:active{transform:none}
 }
 
-/* ===== v2: Conversor mínimo ===== */
-.pc3-oculto{ display:none !important; }
-.block-head{ justify-content:flex-end; min-height:0; margin-bottom:.35rem; }
-.block-head:not(:has(#clear-conv-btn:not([hidden]))){ display:none; }
-/* Linha da cotação: discreta, com um "Copiar" pequeno à direita. */
-.result{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.25rem .6rem; padding:.45rem .6rem .45rem .9rem; }
-.result .r-label-row:empty{ display:none; }
-.r-label-row{ flex:none; margin:0; }
-.r-label-row .r-label{ white-space:nowrap; }
-.rate-main{ min-width:0; font-size:1.02rem; overflow-wrap:anywhere; }
-#fx-alert{ grid-column:1 / -1; margin:.25rem 0 0; }
-.btn.block-btn.pc3-copy{ flex:none; width:auto; min-height:44px; margin:0; padding:0 .9rem;
-  background:transparent; border:1px solid var(--line); color:var(--ink); box-shadow:none; font-size:.88rem; }
-.btn.block-btn.pc3-copy svg{ width:16px; height:16px; }
-.quote-pill{ cursor:pointer; }
-
-/* ===== v3: botão de atualizar menor e concêntrico com a ponta da pílula ===== */
-.quote-pill{ padding-top:5px; padding-bottom:5px; padding-right:5px; }
-.quote-pill .icon-btn{ align-self:center; width:32px; height:32px; min-width:32px; min-height:0; aspect-ratio:1 / 1; flex:none; }
-.quote-pill .icon-btn svg{ width:15px; height:15px; }
-/* ===== v3: linha da taxa numa linha só ===== */
-.rate-main{ white-space:nowrap; overflow-wrap:normal; }
-.btn.block-btn.pc3-copy.pc3-so-icone{ width:44px; min-width:44px; padding:0; border-radius:50%; justify-content:center; }
-.btn.block-btn.pc3-copy.pc3-so-icone #copy-conv-label{ display:none; }
-
-/* v2: o botão de voltar fica na própria linha do topo, no lugar da engrenagem.
-   Redondo de 44px, só com a seta (o nome vai no aria-label). */
-.pc3-back{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;
-  border-radius:50%;border:1px solid var(--line);background:var(--block);color:var(--ink);
-  box-shadow:var(--shadow);cursor:pointer;transition:transform 140ms cubic-bezier(.22,1,.36,1)}
-.pc3-back svg{display:block;width:22px;height:22px}
-.pc3-back .pc3-back-txt{display:none} /* só a seta; o nome fica no aria-label */
-.pc3-back:active{transform:scale(.96)}
-.pc3-back:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media (prefers-reduced-motion: reduce){ .pc3-back{transition:none} .pc3-back:active{transform:none} }
-/* A pílula do nome/cotação fica à esquerda, logo depois do voltar; tema vai para a direita. */
-.topbar .brand-pill, .topbar .quote-pill{ margin-right:auto; }
+/* ===== v4: pílula com a cotação do dólar em real (mesmo formato do Cartões) ===== */
+.quote-pill .q-label[hidden], .quote-pill .q-state[hidden]{display:none}
+/* A palavra "Dólar" só aparece quando cabe; o ajuste é feito pelo JavaScript. */
+html.pc3-hide-dollar .quote-pill .q-label{display:none}
+.quote-pill .q-state{
+  flex:none;
+  font-size:11px;
+  font-weight:800;
+  line-height:1;
+  white-space:nowrap;
+  color:var(--pink);
+}
+.quote-pill .q-state.is-ref{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -8661,10 +8699,14 @@ dialog.sheet-dialog[open] .sheet{
   <!-- ======== TOPO COMPARTILHADO (padrão Cartões v1.3) ======== -->
   <header class="topbar">
     <button type="button" class="pc3-back" id="pc3-back" aria-label="Voltar ao Passo Certo Cartões" title="Voltar ao Passo Certo Cartões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="pc3-back-txt">Voltar ao Cartões</span></button>
-    
+
     <div class="quote-pill" role="status" aria-live="polite" aria-label="Status das cotações">
       <span class="q-dot" id="fx-status-dot" aria-hidden="true"></span>
+      <!-- v4: a pílula mostra a cotação do dólar em real, como no Cartões (antes mostrava data e hora) -->
+      <span class="q-label" id="fx-dollar-label" hidden>Dólar</span>
       <span class="q-value" id="fx-status-text">Buscando…</span>
+      <!-- v4: aviso curto quando a cotação salva não está atualizada (Offline / Antiga) -->
+      <span class="q-state" id="fx-status-state" hidden></span>
       <button class="icon-btn" id="quote-refresh" type="button" aria-label="Atualizar cotações" title="Atualizar cotações">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
       </button>
@@ -8676,68 +8718,114 @@ dialog.sheet-dialog[open] .sheet{
         <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
       </span>
     </button>
-
   </header>
 
   <!-- ======== TELA CONVERSOR ======== -->
   <section id="screen-converter" class="screen active" aria-label="Conversor de moedas">
-    <div class="block">
-      <div class="block-head">
-        <button id="clear-conv-btn" type="button" class="text-action" hidden>Limpar</button>
-      </div>
+    <!-- 1. Título -->
+    <h1 class="page-title">Conversor</h1>
 
-      <div class="cur-stack">
-        <!-- Moeda de origem -->
-        <div class="cur-box">
-          <div class="cur-box-top">
-            <button id="pick-from-btn" type="button" class="cur-pick" aria-haspopup="dialog" aria-label="Escolher moeda de origem">
-              <span class="cur-flag" id="from-flag" aria-hidden="true">🇺🇸</span>
-              <span class="cur-code" id="from-code">USD</span>
-              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
-            </button>
-            <input id="from-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" class="cur-input" aria-label="Valor de origem">
-          </div>
+    <!-- 2. Área de conversão -->
+    <div class="conv-block">
+      <!-- Moeda de origem -->
+      <div class="cur-row">
+        <div class="cur-left">
+          <button id="pick-from-btn" type="button" class="cur-pick" aria-haspopup="dialog" aria-label="Escolher moeda de origem">
+            <span class="cur-flag" id="from-flag" aria-hidden="true">🇺🇸</span>
+            <span class="cur-code" id="from-code">USD</span>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
           <div id="from-name" class="cur-name">Dólar americano</div>
         </div>
+        <input id="from-input" type="text" inputmode="decimal" autocomplete="off" placeholder="—" class="cur-input" aria-label="Valor de origem">
+      </div>
 
-        <!-- Inverter moedas -->
-        <div class="swap-wrap">
-          <button id="swap-btn" type="button" class="swap-btn" title="Inverter moedas" aria-label="Inverter moedas">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+      <!-- Linha fina + botão redondo dourado de inverter à direita -->
+      <div class="swap-divider">
+        <button id="swap-btn" type="button" class="swap-btn" title="Inverter moedas" aria-label="Inverter moedas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+        </button>
+      </div>
+
+      <!-- Moeda de destino -->
+      <div class="cur-row">
+        <div class="cur-left">
+          <button id="pick-to-btn" type="button" class="cur-pick" aria-haspopup="dialog" aria-label="Escolher moeda de destino">
+            <span class="cur-flag" id="to-flag" aria-hidden="true">🇧🇷</span>
+            <span class="cur-code" id="to-code">BRL</span>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
           </button>
-        </div>
-
-        <!-- Moeda de destino -->
-        <div class="cur-box">
-          <div class="cur-box-top">
-            <button id="pick-to-btn" type="button" class="cur-pick" aria-haspopup="dialog" aria-label="Escolher moeda de destino">
-              <span class="cur-flag" id="to-flag" aria-hidden="true">🇧🇷</span>
-              <span class="cur-code" id="to-code">BRL</span>
-              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
-            </button>
-            <input id="to-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" class="cur-input is-target" aria-label="Valor convertido">
-          </div>
           <div id="to-name" class="cur-name">Real brasileiro</div>
         </div>
+        <input id="to-input" type="text" inputmode="decimal" autocomplete="off" placeholder="—" class="cur-input is-target" aria-label="Valor convertido">
       </div>
     </div>
 
-    <!-- Resumo da taxa + copiar -->
-    <div class="result" aria-live="polite">
-      <div id="unit-rate-line" class="rate-main">1 USD = 5,6525 BRL</div>
-      <p id="fx-alert" class="r-alert" role="status" hidden></p>
-      <button id="copy-conv-btn" type="button" class="btn block-btn pc3-copy">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-        <span id="copy-conv-label">Copiar</span>
-      </button>
+    <!-- 3. Valores rápidos + Limpar -->
+    <div id="quick-amounts" class="quick-row" role="group" aria-label="Valores rápidos">
+      <button type="button" class="quick-btn" data-quick-slot="0">50</button>
+      <button type="button" class="quick-btn" data-quick-slot="1">100</button>
+      <button type="button" class="quick-btn" data-quick-slot="2">250</button>
+      <button type="button" class="quick-btn" data-quick-slot="3">500</button>
+      <button id="clear-conv-btn" type="button" class="quick-clear" disabled>Limpar</button>
     </div>
 
+    <!-- 4. Cotação de referência + copiar -->
+    <div class="rate-card" aria-live="polite">
+      <div class="rate-row">
+        <div class="rate-info">
+          <svg class="rate-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+          <div id="unit-rate-line" class="rate-main">Sem cotação</div>
+        </div>
+        <button id="copy-conv-btn" type="button" class="pc3-copy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span id="copy-conv-label">Copiar</span>
+        </button>
+      </div>
+      <p class="rate-note">Cotação de referência, sem taxas.</p>
+      <p id="fx-alert" class="r-alert" role="status" hidden></p>
+    </div>
 
+    <!-- 5. Gráfico da cotação -->
+    <section id="fx-chart-card" class="chart-card" data-chart-state="loading" aria-label="Gráfico histórico da cotação">
+      <div class="chart-head">
+        <h2 id="chart-pair-title" class="chart-title">USD para BRL</h2>
+        <span id="chart-delta" class="chart-delta" hidden></span>
+      </div>
+
+      <div id="chart-stage" class="chart-stage">
+        <div class="chart-loading-box" aria-hidden="true"></div>
+        <div id="chart-empty" class="chart-empty">Gráfico indisponível agora</div>
+        <div id="chart-plot" class="chart-plot">
+          <div class="chart-bound"><span>Máx</span><b id="chart-max-val">—</b></div>
+          <div id="chart-svg-wrap" class="chart-svg-wrap"></div>
+          <div class="chart-bound"><span>Mín</span><b id="chart-min-val">—</b></div>
+        </div>
+      </div>
+
+      <div class="chart-periods" role="group" aria-label="Período do gráfico">
+        <button type="button" class="period-btn" data-period="1w" aria-pressed="false">1 semana</button>
+        <button type="button" class="period-btn is-active" data-period="1m" aria-pressed="true">1 mês</button>
+        <button type="button" class="period-btn" data-period="1y" aria-pressed="false">1 ano</button>
+      </div>
+    </section>
+
+    <!-- 6. Outras moedas -->
+    <section id="other-currencies-card" class="others-card" aria-label="Conversão em outras moedas" hidden>
+      <div class="others-head">
+        <h2 class="others-title">Em outras moedas</h2>
+        <span id="others-base-label" class="others-base">Para 1 USD</span>
+      </div>
+      <div id="others-list" class="others-list"></div>
+    </section>
+
+    <!-- 7. Crédito (exibido somente quando a fonte for a ExchangeRate-API) -->
+    <p id="fx-credit" class="fx-credit" hidden>
+      <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API</a>
+    </p>
   </section>
-
 </main>
 <div class="pc3-oculto" hidden aria-hidden="true"><button id="nav-settings" type="button" tabindex="-1"></button><section id="screen-settings"></section><button id="size-minus" type="button" tabindex="-1"></button><button id="size-plus" type="button" tabindex="-1"></button><input id="size-pct" type="text" tabindex="-1" value="100"><button id="settings-refresh-btn" type="button" tabindex="-1"></button><button id="settings-edit-favs-btn" type="button" tabindex="-1"></button><span id="sum-favs"></span><span id="det-status"></span><span id="det-source"></span><span id="sum-rates"></span><p id="app-version"></p><div id="fav-chips-wrap"></div><button id="open-fav-btn" type="button" tabindex="-1"></button><dialog id="fav-dialog"><div id="fav-manager-grid"></div><button id="close-fav-btn" type="button" tabindex="-1"></button><button id="done-fav-btn" type="button" tabindex="-1"></button></dialog><button id="copy-icon-btn" type="button" tabindex="-1"></button></div>
-
 
 <!-- ======== DIALOG: ESCOLHER MOEDA ======== -->
 <dialog id="currency-dialog" class="sheet-dialog" closedby="any" aria-labelledby="currency-dialog-title">
@@ -8756,17 +8844,18 @@ dialog.sheet-dialog[open] .sheet{
   </div>
 </dialog>
 
-
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
 (() => {
-  const APP_VERSION = 'v1.0 · 27/12/2026';
+  const APP_VERSION = 'v1.1 · 27/12/2026';
   const STORAGE_KEY = 'passo_certo_converter_v2';
   const LEGACY_STORAGE_KEY = 'passo_certo_converter_v1';
   const FX_CACHE_KEY = 'passo_certo_fx_rates_v1';
+  const CHART_CACHE_KEY = 'passo_certo_fx_chart_v1';
   const SPIN_MIN_MS = 600;
+  const CHART_TIMEOUT_MS = 8000;
 
   const CURRENCIES = [
     { code: 'USD', flag: '🇺🇸', name: 'Dólar americano' },
@@ -8797,13 +8886,15 @@ dialog.sheet-dialog[open] .sheet{
   ];
 
   const ZERO_DEC = new Set(['JPY', 'KRW', 'PYG', 'IDR', 'CLP', 'COP']);
-
-  const FALLBACK_RATES = {
-    USD: 1, BRL: 5.6525, EUR: 0.92, GBP: 0.79, ARS: 1030, IDR: 16200,
-    JPY: 156, CAD: 1.43, AUD: 1.59, CHF: 0.89, CNY: 7.29, MXN: 20.2,
-    CLP: 990, COP: 4380, PEN: 3.74, UYU: 43.8, PYG: 7850, AED: 3.6725,
-    TRY: 35.1, INR: 85.1, KRW: 1450, SGD: 1.35, HKD: 7.77, SEK: 11.0, DKK: 6.87
-  };
+  /* Moedas de valor unitário muito baixo: atalhos rápidos multiplicados por 100 */
+  const LOW_UNIT = new Set(['JPY', 'KRW', 'PYG', 'IDR', 'CLP', 'COP', 'ARS']);
+  /* Moedas sem suporte na Frankfurter: gráfico usa direto a currency-api */
+  const CHART_NO_FRANKFURTER = new Set(['ARS', 'CLP', 'COP', 'PEN', 'UYU', 'PYG', 'AED']);
+  const QUICK_BASE = [50, 100, 250, 500];
+  const OTHER_PREF = ['EUR', 'GBP', 'ARS', 'JPY'];
+  const OTHER_FALLBACK = ['USD', 'BRL', 'CAD', 'CHF', 'MXN'];
+  const CHART_DAYS = { '1w': 7, '1m': 30, '1y': 365 };
+  const CHART_PERIOD_LABEL = { '1w': '1 semana', '1m': '1 mês', '1y': '1 ano' };
 
   const state = {
     theme: 'dark',
@@ -8814,20 +8905,24 @@ dialog.sheet-dialog[open] .sheet{
     toVal: '',
     lastEdited: 'from',
     favs: ['USD', 'BRL', 'EUR', 'GBP', 'ARS', 'IDR'],
-    rates: null,            /* v2: sem cotação fixa; null = ainda sem cotação */
+    rates: null,            /* sem cotação fixa; null = ainda sem cotação */
     updatedLabel: '',
-    quoteAt: null,          /* v2: data/hora da própria cotação (ms) */
-    quoteDayOnly: false,    /* v2: a fonte só informou o dia */
+    quoteAt: null,          /* data/hora da própria cotação (ms) */
+    quoteDayOnly: false,    /* a fonte só informou o dia */
     sourceName: '',
     isRef: true,
     isOffline: typeof navigator !== 'undefined' && navigator.onLine === false,
     pickingSlot: null,
-    settingsOpen: false
+    settingsOpen: false,
+    chartPeriod: '1m',      /* período inicial: 1 mês */
+    chartPairKey: '',       /* último par renderizado no gráfico */
+    chartPoints: null       /* pontos atuais para redesenho no resize */
   };
 
   let toastTimer = null;
   let copyTimer = null;
   let refreshing = false;
+  let chartReqSeq = 0;
 
   const $ = (id) => document.getElementById(id);
 
@@ -8879,11 +8974,27 @@ dialog.sheet-dialog[open] .sheet{
   }
 
   function getRate(from, to) {
-    if (!state.rates) return 0; /* v2: sem cotação, não calcula */
+    if (!state.rates) return 0; /* sem cotação, não calcula */
     const rFrom = state.rates[from] || 0;
     const rTo = state.rates[to] || 0;
     if (!(rFrom > 0) || !(rTo > 0)) return 0;
     return rTo / rFrom;
+  }
+
+  function getQuickAmounts(code) {
+    const mult = LOW_UNIT.has(code) ? 100 : 1;
+    return QUICK_BASE.map(v => v * mult);
+  }
+
+  function getOtherCurrencies(from, to) {
+    const out = [];
+    const pool = OTHER_PREF.concat(OTHER_FALLBACK);
+    for (let i = 0; i < pool.length && out.length < 4; i++) {
+      const code = pool[i];
+      if (code === from || code === to || out.includes(code)) continue;
+      out.push(code);
+    }
+    return out;
   }
 
   function fmtAmount(n, code) {
@@ -8903,6 +9014,33 @@ dialog.sheet-dialog[open] .sheet{
       return rate.toLocaleString('pt-BR', { minimumFractionDigits: 6, maximumFractionDigits: 6 });
     }
     return rate.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  }
+
+  function todayIso(dateObj) {
+    const d = dateObj || new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function shiftDateIso(baseDate, daysOffset) {
+    const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+    d.setDate(d.getDate() + daysOffset);
+    return todayIso(d);
+  }
+
+  /* Gera até maxCount datas únicas espalhadas entre startOffset e 0 (hoje) */
+  function sampleDates(daysBack, maxCount) {
+    const now = new Date();
+    const count = Math.min(Math.max(2, maxCount), daysBack + 1);
+    const out = [];
+    for (let i = 0; i < count; i++) {
+      const offset = -Math.round(daysBack * (1 - i / (count - 1)));
+      const iso = shiftDateIso(now, offset);
+      if (out[out.length - 1] !== iso) out.push(iso);
+    }
+    return out;
   }
 
   function showToast(msg) {
@@ -8997,7 +9135,6 @@ dialog.sheet-dialog[open] .sheet{
       if (cached && cached.rates && Number(cached.rates.BRL) > 0) {
         state.rates = { ...cached.rates, USD: 1 };
         state.updatedLabel = cached.updatedLabel || 'salvo';
-        /* v2: guarda quando a cotação é. Cache antigo não tinha a data: fica sem data. */
         state.quoteAt = Number(cached.quoteAt) > 0 ? Number(cached.quoteAt) : null;
         state.quoteDayOnly = !!cached.quoteDayOnly;
         state.sourceName = cached.sourceName || 'Cache salvo';
@@ -9015,6 +9152,38 @@ dialog.sheet-dialog[open] .sheet{
         quoteDayOnly: state.quoteDayOnly,
         sourceName: state.sourceName
       }));
+    } catch (e) {}
+  }
+
+  function readChartCache(key) {
+    try {
+      const raw = localStorage.getItem(CHART_CACHE_KEY);
+      if (!raw) return null;
+      const map = JSON.parse(raw);
+      const entry = map && map[key];
+      if (!entry || entry.day !== todayIso() || !Array.isArray(entry.points) || entry.points.length < 2) {
+        return null;
+      }
+      return entry;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeChartCache(key, points) {
+    try {
+      const today = todayIso();
+      let map = {};
+      try {
+        const parsed = JSON.parse(localStorage.getItem(CHART_CACHE_KEY) || '{}');
+        if (parsed && typeof parsed === 'object') {
+          Object.keys(parsed).forEach(k => {
+            if (parsed[k] && parsed[k].day === today) map[k] = parsed[k];
+          });
+        }
+      } catch (e) {}
+      map[key] = { day: today, points };
+      localStorage.setItem(CHART_CACHE_KEY, JSON.stringify(map));
     } catch (e) {}
   }
 
@@ -9054,9 +9223,11 @@ dialog.sheet-dialog[open] .sheet{
     inp.value = String(state.scale);
     saveState();
     applyScale();
+    pc3AjustarFonte();
+    pc3AjustarTaxa();
   }
 
-  /* v2: texto curto com a data da cotação. Ex.: "27/12 21:00" ou "27/12". */
+  /* Texto curto com a data da cotação. Ex.: "27/12 21:00" ou "27/12". */
   function pc3Quando() {
     if (!(Number(state.quoteAt) > 0)) return '';
     const d = new Date(state.quoteAt);
@@ -9069,14 +9240,14 @@ dialog.sheet-dialog[open] .sheet{
     return Number(state.quoteAt) > 0 && (Date.now() - state.quoteAt) > 48 * 3600 * 1000;
   }
 
-  /* v2: se o número não cabe no campo, diminui a fonte aos poucos (até 55%). */
+  /* Se o número não cabe no campo, diminui a fonte aos poucos sem cortar */
   function pc3AjustarFonte() {
     ['from-input', 'to-input'].forEach(function (id) {
       const el = $(id);
       if (!el) return;
       el.style.fontSize = '';
       let tam = parseFloat(getComputedStyle(el).fontSize);
-      const minimo = Math.min(tam * 0.55, 11); /* desce ate 11px se o numero for muito longo */
+      const minimo = Math.min(tam * 0.5, 11);
       let voltas = 0;
       while (el.scrollWidth > el.clientWidth + 1 && tam > minimo && voltas < 60) {
         tam -= 1;
@@ -9086,70 +9257,161 @@ dialog.sheet-dialog[open] .sheet{
     });
   }
 
-
-  /* v3: mantém "1 USD = 5,6500 BRL" numa linha só. */
+  /* Mantém "1 USD = 5,6500 BRL" numa linha só; se apertar, Copiar vira só ícone */
   function pc3AjustarTaxa() {
     const linha = $('unit-rate-line');
     const btn = $('copy-conv-btn');
     if (!linha || !btn) return;
+    /* v4: com o quadro escondido (Conversor fechado no 3 em 1) a largura é 0 e a medida sai errada.
+       Não mexe agora; o ResizeObserver abaixo refaz o ajuste quando o quadro voltar a aparecer. */
+    if (linha.clientWidth === 0) return;
     const naoCabe = () => linha.scrollWidth > linha.clientWidth + 1;
     linha.style.fontSize = '';
     btn.classList.remove('pc3-so-icone');
     btn.removeAttribute('aria-label');
     if (naoCabe()) {
-      /* Espaço apertado: "Copiar" vira só o ícone, com o nome para o leitor de tela. */
       btn.classList.add('pc3-so-icone');
       btn.setAttribute('aria-label', 'Copiar');
+      btn.setAttribute('title', 'Copiar');
+    } else {
+      btn.removeAttribute('title');
     }
     let tam = parseFloat(getComputedStyle(linha).fontSize);
-    const minimo = tam * 0.8;
+    const minimo = Math.max(11, tam * 0.78);
     let voltas = 0;
-    while (naoCabe() && tam > minimo && voltas < 20) {
+    while (naoCabe() && tam > minimo && voltas < 24) {
       tam -= 0.5;
       linha.style.fontSize = tam + 'px';
       voltas++;
     }
   }
-  window.addEventListener('resize', pc3AjustarTaxa);
-  /* Tamanho do texto ou tema mudados no Cartões: confere de novo. */
-  new MutationObserver(pc3AjustarTaxa).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class', 'data-theme'] });
+
+  let resizeRaf = 0;
+  window.addEventListener('resize', () => {
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => {
+      pc3AjustarFonte();
+      pc3AjustarTaxa();
+      pc3AjustarPilula();
+      if (state.chartPoints) drawChartSvg(state.chartPoints);
+    });
+  });
+  /* Tamanho do texto ou tema mudados no Cartões: reajusta campos e taxa */
+  new MutationObserver(() => {
+    pc3AjustarFonte();
+    pc3AjustarTaxa();
+    pc3AjustarPilula();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class', 'data-theme'] });
+
+  /* v4: quando o Conversor volta a ficar visível (ou muda de largura), refaz os ajustes de
+     tamanho dos campos, da linha da cotação e da palavra "Dólar" na pílula. */
+  if (typeof ResizeObserver !== 'undefined') {
+    let ultimaLargura = -1;
+    let visRaf = 0;
+    new ResizeObserver((entradas) => {
+      const largura = Math.round(entradas[0].contentRect.width);
+      if (largura === ultimaLargura) return;
+      ultimaLargura = largura;
+      if (largura === 0) return;
+      if (visRaf) cancelAnimationFrame(visRaf);
+      visRaf = requestAnimationFrame(() => {
+        pc3AjustarFonte();
+        pc3AjustarTaxa();
+        pc3AjustarPilula();
+      });
+    }).observe(document.documentElement);
+  }
+
+  /* v4: cotação do dólar em real, lida das cotações carregadas pelo próprio Conversor.
+     Sempre USD -> BRL, mesmo que outro par esteja selecionado. Sem valor, não inventa nada. */
+  function pc3DolarBRL() {
+    const brl = state.rates ? Number(state.rates.BRL) : 0;
+    if (!(brl > 0)) return '';
+    return 'R$ ' + brl.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  /* v4: mostra a palavra "Dólar" só quando a pílula e o topo cabem; senão esconde só essa palavra. */
+  function pc3AjustarPilula() {
+    const root = document.documentElement;
+    const pill = document.querySelector('.quote-pill');
+    const label = $('fx-dollar-label');
+    if (!pill || !label || label.hidden) return;
+    if (pill.clientWidth === 0) return; /* quadro escondido: mede de novo quando voltar a aparecer */
+    root.classList.remove('pc3-hide-dollar');
+    const bar = document.querySelector('.topbar');
+    const naoCabe = () => {
+      const cortado = Array.prototype.some.call(pill.querySelectorAll('.q-label, .q-value, .q-state'), (e) =>
+        getComputedStyle(e).display !== 'none' && e.scrollWidth > e.clientWidth + 1);
+      return cortado || pill.scrollWidth > pill.clientWidth + 1 ||
+        (bar && bar.scrollWidth > bar.clientWidth + 1) || root.scrollWidth > root.clientWidth + 1;
+    };
+    if (naoCabe()) root.classList.add('pc3-hide-dollar');
+  }
 
   function renderStatus() {
     const dot = $('fx-status-dot');
     const txt = $('fx-status-text');
     const alertEl = $('fx-alert');
+    const creditEl = $('fx-credit');
+    const labelEl = $('fx-dollar-label');
+    const stateEl = $('fx-status-state');
     const quando = pc3Quando();
+    const dolar = pc3DolarBRL();
     let label = '';
     let alertMsg = '';
     let titulo = '';
+    let aviso = '';      /* v4: texto curto ao lado do valor (Offline / Antiga) */
+    let avisoAntigo = false;
     dot.classList.remove('is-offline', 'is-ref');
 
-    if (!state.rates) {
+    if (!state.rates || !dolar) {
+      /* Sem cotação: mantém "Sem cotação" (ou "Buscando…" enquanto procura) */
       dot.classList.add('is-offline');
       label = state.isOffline ? 'Sem cotação' : 'Buscando…';
       alertMsg = state.isOffline ? 'Sem internet e sem cotação salva. Toque em atualizar quando conectar.' : '';
-      titulo = 'Sem cotação';
+      titulo = label;
     } else if (state.isOffline) {
+      /* Offline: mostra o valor salvo, pontinho rosa e o aviso "Offline" */
       dot.classList.add('is-offline');
-      label = quando ? 'Offline · ' + quando : 'Offline';
+      label = dolar;
+      aviso = 'Offline';
       titulo = 'Sem internet: usando a última cotação salva' + (quando ? ' (' + quando + ')' : '');
+      alertMsg = 'Sem internet · usando a última cotação salva' + (quando ? ' de ' + quando : '') + '.';
     } else if (pc3Antiga()) {
+      /* Antiga (mais de 48 h): mostra o valor salvo, pontinho dourado e o aviso "Antiga" */
       dot.classList.add('is-ref');
-      label = 'Antiga · ' + quando;
-      titulo = 'Cotação antiga. Toque em atualizar.';
+      label = dolar;
+      aviso = 'Antiga';
+      avisoAntigo = true;
+      titulo = 'Cotação antiga' + (quando ? ' de ' + quando : '') + '. Toque em atualizar.';
+      alertMsg = 'Cotação antiga' + (quando ? ' de ' + quando : '') + '. Toque em atualizar.';
     } else {
-      label = quando || 'Atualizada';
-      titulo = 'Cotação de ' + (quando || 'agora');
+      label = dolar;
+      titulo = 'Cotação do dólar: ' + dolar + (quando ? ', de ' + quando : '');
     }
 
     txt.textContent = label;
-    txt.parentElement.setAttribute('title', titulo);
+    if (labelEl) labelEl.hidden = !(dolar && label === dolar);
+    if (stateEl) {
+      stateEl.textContent = aviso;
+      stateEl.hidden = !aviso;
+      stateEl.classList.toggle('is-ref', avisoAntigo);
+    }
+    const pill = txt.parentElement;
+    pill.setAttribute('title', titulo);
+    pill.setAttribute('aria-label', titulo);
+    pc3AjustarPilula();
 
     if (alertMsg) {
       alertEl.textContent = alertMsg;
       alertEl.hidden = false;
     } else {
       alertEl.hidden = true;
+    }
+
+    /* Crédito obrigatório apenas quando a fonte for a ExchangeRate-API */
+    if (creditEl) {
+      creditEl.hidden = !(state.rates && state.sourceName === 'ExchangeRate-API');
     }
   }
 
@@ -9160,6 +9422,19 @@ dialog.sheet-dialog[open] .sheet{
       $('quote-refresh').removeAttribute('aria-busy');
       refreshing = false;
     }, wait);
+  }
+
+  async function fetchJsonWithTimeout(url, opts) {
+    const hasAbort = typeof AbortController !== 'undefined';
+    const ctrl = hasAbort ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), CHART_TIMEOUT_MS) : null;
+    try {
+      const res = await fetch(url, Object.assign({}, opts || {}, ctrl ? { signal: ctrl.signal } : {}));
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
   }
 
   async function fetchRatesPrimary() {
@@ -9182,7 +9457,6 @@ dialog.sheet-dialog[open] .sheet{
       const val = Number(map[c.code.toLowerCase()]);
       if (Number.isFinite(val) && val > 0) out[c.code] = val;
     });
-    /* A currency-api só informa o dia (AAAA-MM-DD). */
     const d = /^\d{4}-\d{2}-\d{2}$/.test(data.date || '') ? Date.parse(data.date + 'T12:00:00-03:00') : NaN;
     return { rates: out, source: 'currency-api', at: Number.isFinite(d) ? d : null, dayOnly: true };
   }
@@ -9204,7 +9478,6 @@ dialog.sheet-dialog[open] .sheet{
       state.isOffline = false;
       state.isRef = false;
       state.sourceName = result.source;
-      /* v2: mostra a data da própria cotação, não a hora da busca. */
       state.quoteAt = result.at;
       state.quoteDayOnly = result.dayOnly;
       state.updatedLabel = '';
@@ -9221,6 +9494,367 @@ dialog.sheet-dialog[open] .sheet{
     }
   }
 
+  /* ==================== GRÁFICO HISTÓRICO (fonte própria) ==================== */
+  function createTrendSvg(direction) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2.5');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    const p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    if (direction === 'up') {
+      p1.setAttribute('d', 'm5 12 7-7 7 7');
+      const p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p2.setAttribute('d', 'M12 19V5');
+      svg.appendChild(p1);
+      svg.appendChild(p2);
+    } else if (direction === 'down') {
+      p1.setAttribute('d', 'm19 12-7 7-7-7');
+      const p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p2.setAttribute('d', 'M12 5v14');
+      svg.appendChild(p1);
+      svg.appendChild(p2);
+    } else {
+      p1.setAttribute('d', 'M5 12h14');
+      svg.appendChild(p1);
+    }
+    return svg;
+  }
+
+  function computeChartMetrics(points) {
+    let min = Infinity;
+    let max = -Infinity;
+    for (let i = 0; i < points.length; i++) {
+      const r = points[i].rate;
+      if (r < min) min = r;
+      if (r > max) max = r;
+    }
+    const first = points[0].rate;
+    const last = points[points.length - 1].rate;
+    const pct = first > 0 ? ((last - first) / first) * 100 : 0;
+    return { min, max, first, last, pct };
+  }
+
+  function drawChartSvg(points) {
+    const wrap = $('chart-svg-wrap');
+    if (!wrap || !points || points.length < 2) return;
+    const metrics = computeChartMetrics(points);
+    const w = Math.max(220, Math.round(wrap.clientWidth || 296));
+    const h = 96;
+    const padX = 6;
+    const padY = 8;
+    const plotW = w - padX * 2;
+    const plotH = h - padY * 2;
+    const span = metrics.max - metrics.min;
+
+    const coords = points.map((pt, i) => {
+      const x = padX + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
+      const y = span > 0
+        ? padY + (1 - (pt.rate - metrics.min) / span) * plotH
+        : padY + plotH / 2;
+      return [Number(x.toFixed(2)), Number(y.toFixed(2))];
+    });
+
+    const lineD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c[0]},${c[1]}`).join(' ');
+    const areaD = `${lineD} L${coords[coords.length - 1][0]},${h} L${coords[0][0]},${h} Z`;
+    const last = coords[coords.length - 1];
+
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'chart-svg');
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.setAttribute('width', String(w));
+    svg.setAttribute('height', String(h));
+    svg.setAttribute('role', 'img');
+    svg.setAttribute(
+      'aria-label',
+      `Gráfico de ${state.from} para ${state.to} em ${CHART_PERIOD_LABEL[state.chartPeriod]}. Mínimo ${fmtRate(metrics.min)} ${state.to}, máximo ${fmtRate(metrics.max)} ${state.to}.`
+    );
+
+    const defs = document.createElementNS(ns, 'defs');
+    const grad = document.createElementNS(ns, 'linearGradient');
+    grad.setAttribute('id', 'pc-chart-grad');
+    grad.setAttribute('x1', '0');
+    grad.setAttribute('y1', '0');
+    grad.setAttribute('x2', '0');
+    grad.setAttribute('y2', '1');
+    const s1 = document.createElementNS(ns, 'stop');
+    s1.setAttribute('offset', '0%');
+    s1.setAttribute('stop-color', 'var(--gold)');
+    s1.setAttribute('stop-opacity', '0.18');
+    const s2 = document.createElementNS(ns, 'stop');
+    s2.setAttribute('offset', '100%');
+    s2.setAttribute('stop-color', 'var(--gold)');
+    s2.setAttribute('stop-opacity', '0');
+    grad.appendChild(s1);
+    grad.appendChild(s2);
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    const area = document.createElementNS(ns, 'path');
+    area.setAttribute('d', areaD);
+    area.setAttribute('fill', 'url(#pc-chart-grad)');
+    svg.appendChild(area);
+
+    const line = document.createElementNS(ns, 'path');
+    line.setAttribute('d', lineD);
+    line.setAttribute('fill', 'none');
+    line.setAttribute('stroke', 'var(--gold)');
+    line.setAttribute('stroke-width', '2.25');
+    line.setAttribute('stroke-linecap', 'round');
+    line.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(line);
+
+    const dot = document.createElementNS(ns, 'circle');
+    dot.setAttribute('cx', String(last[0]));
+    dot.setAttribute('cy', String(last[1]));
+    dot.setAttribute('r', '3.5');
+    dot.setAttribute('fill', 'var(--gold)');
+    svg.appendChild(dot);
+
+    wrap.textContent = '';
+    wrap.appendChild(svg);
+  }
+
+  function setChartUiState(mode, points) {
+    const card = $('fx-chart-card');
+    const delta = $('chart-delta');
+    const maxEl = $('chart-max-val');
+    const minEl = $('chart-min-val');
+    if (!card) return;
+    card.setAttribute('data-chart-state', mode);
+    $('chart-pair-title').textContent = `${state.from} para ${state.to}`;
+
+    document.querySelectorAll('.period-btn').forEach(btn => {
+      const active = btn.getAttribute('data-period') === state.chartPeriod;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    if (mode !== 'ready' || !points || points.length < 2) {
+      state.chartPoints = null;
+      delta.hidden = true;
+      delta.textContent = '';
+      delta.className = 'chart-delta';
+      return;
+    }
+
+    state.chartPoints = points;
+    const metrics = computeChartMetrics(points);
+    let maxTxt = fmtRate(metrics.max);
+    let minTxt = fmtRate(metrics.min);
+    if (metrics.max > metrics.min && maxTxt === minTxt) {
+      for (let d = 7; d <= 10; d++) {
+        const a = metrics.max.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+        const b = metrics.min.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+        if (a !== b) { maxTxt = a; minTxt = b; break; }
+      }
+    }
+    maxEl.textContent = `${maxTxt} ${state.to}`;
+    minEl.textContent = `${minTxt} ${state.to}`;
+
+    const rounded = Math.round(metrics.pct * 100) / 100;
+    const dir = rounded > 0 ? 'up' : rounded < 0 ? 'down' : 'flat';
+    delta.className = `chart-delta is-${dir}`;
+    delta.textContent = '';
+    delta.appendChild(createTrendSvg(dir));
+    const pctText = Math.abs(rounded).toLocaleString('pt-BR', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+    const span = document.createElement('span');
+    span.textContent = `${rounded > 0 ? '+' : rounded < 0 ? '-' : ''}${pctText}%`;
+    delta.appendChild(span);
+    delta.hidden = false;
+
+    drawChartSvg(points);
+  }
+
+  async function fetchChartFrankfurter(from, to, daysBack) {
+    const now = new Date();
+    const start = shiftDateIso(now, -daysBack);
+    const end = todayIso(now);
+    const url = `https://api.frankfurter.dev/v1/${start}..${end}?base=${encodeURIComponent(from)}&symbols=${encodeURIComponent(to)}`;
+    const data = await fetchJsonWithTimeout(url, { cache: 'no-store' });
+    const ratesMap = data && data.rates;
+    if (!ratesMap || typeof ratesMap !== 'object') throw new Error('invalid');
+    const dates = Object.keys(ratesMap).sort();
+    const points = [];
+    for (let i = 0; i < dates.length; i++) {
+      const dt = dates[i];
+      const val = Number(ratesMap[dt] && ratesMap[dt][to]);
+      if (Number.isFinite(val) && val > 0) points.push({ date: dt, rate: val });
+    }
+    if (points.length < 2) throw new Error('insufficient');
+    return points;
+  }
+
+  async function fetchCurrencyApiDate(dateIso) {
+    const urls = [
+      `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${dateIso}/v1/currencies/usd.json`,
+      `https://${dateIso}.currency-api.pages.dev/v1/currencies/usd.json`
+    ];
+    for (let i = 0; i < urls.length; i++) {
+      try {
+        const data = await fetchJsonWithTimeout(urls[i]);
+        if (data && data.usd) return data.usd;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  async function fetchChartCurrencyApi(from, to, daysBack) {
+    /* Máximo de 8 datas espalhadas pelo período */
+    const dates = sampleDates(daysBack, 8);
+    const fromKey = from.toLowerCase();
+    const toKey = to.toLowerCase();
+    const results = await Promise.all(dates.map(async (dt) => {
+      const map = await fetchCurrencyApiDate(dt);
+      if (!map) return null;
+      const rFrom = fromKey === 'usd' ? 1 : Number(map[fromKey]);
+      const rTo = toKey === 'usd' ? 1 : Number(map[toKey]);
+      if (!(rFrom > 0) || !(rTo > 0)) return null;
+      return { date: dt, rate: rTo / rFrom };
+    }));
+    const points = results.filter(Boolean);
+    if (points.length < 2) throw new Error('insufficient');
+    return points;
+  }
+
+  async function loadChartData() {
+    const from = state.from;
+    const to = state.to;
+    const period = state.chartPeriod;
+    const pairKey = `${from}_${to}_${period}`;
+    state.chartPairKey = pairKey;
+    const reqId = ++chartReqSeq;
+
+    const cached = readChartCache(pairKey);
+    if (cached) {
+      setChartUiState('ready', cached.points);
+      return;
+    }
+
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setChartUiState('error', null);
+      return;
+    }
+
+    setChartUiState('loading', null);
+    const daysBack = CHART_DAYS[period] || 30;
+    const skipFrankfurter = CHART_NO_FRANKFURTER.has(from) || CHART_NO_FRANKFURTER.has(to);
+
+    try {
+      let points;
+      if (skipFrankfurter) {
+        points = await fetchChartCurrencyApi(from, to, daysBack);
+      } else {
+        try {
+          points = await fetchChartFrankfurter(from, to, daysBack);
+        } catch (err) {
+          points = await fetchChartCurrencyApi(from, to, daysBack);
+        }
+      }
+      if (reqId !== chartReqSeq) return;
+      writeChartCache(pairKey, points);
+      setChartUiState('ready', points);
+    } catch (e) {
+      if (reqId !== chartReqSeq) return;
+      setChartUiState('error', null);
+    }
+  }
+
+  /* ==================== ATALHOS RÁPIDOS E OUTRAS MOEDAS ==================== */
+  function renderQuickAmounts() {
+    const amounts = getQuickAmounts(state.from);
+    const hasFrom = String(state.fromVal).trim() !== '';
+    const currentFromNum = hasFrom ? parseNum(state.fromVal) : -1;
+    const btns = document.querySelectorAll('#quick-amounts .quick-btn');
+    btns.forEach((btn, idx) => {
+      const val = amounts[idx];
+      if (!val) return;
+      btn.setAttribute('data-value', String(val));
+      btn.textContent = val.toLocaleString('pt-BR');
+      const isMatch = hasFrom && Math.abs(currentFromNum - val) < 1e-9;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+  }
+
+  function renderOtherCurrencies() {
+    const card = $('other-currencies-card');
+    const list = $('others-list');
+    const baseLabel = $('others-base-label');
+    if (!card || !list) return;
+
+    if (!state.rates || !(state.rates[state.from] > 0)) {
+      card.hidden = true;
+      list.textContent = '';
+      return;
+    }
+
+    const hasFrom = String(state.fromVal).trim() !== '';
+    const baseAmount = hasFrom ? parseNum(state.fromVal) : 1;
+    if (baseLabel) {
+      baseLabel.textContent = `Para ${fmtAmount(baseAmount, state.from)} ${state.from}`;
+    }
+
+    const targets = getOtherCurrencies(state.from, state.to);
+    list.textContent = '';
+    targets.forEach(code => {
+      const r = getRate(state.from, code);
+      if (!(r > 0)) return;
+      const c = getCur(code);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'other-row';
+      btn.setAttribute('aria-label', `Definir ${c.name} (${c.code}) como moeda de destino`);
+
+      const left = document.createElement('span');
+      left.className = 'other-left';
+
+      const flag = document.createElement('span');
+      flag.className = 'other-flag';
+      flag.setAttribute('aria-hidden', 'true');
+      flag.textContent = c.flag;
+
+      const meta = document.createElement('span');
+      meta.className = 'other-meta';
+
+      const codeEl = document.createElement('span');
+      codeEl.className = 'other-code';
+      codeEl.textContent = c.code;
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'other-name';
+      nameEl.textContent = c.name;
+
+      meta.appendChild(codeEl);
+      meta.appendChild(nameEl);
+      left.appendChild(flag);
+      left.appendChild(meta);
+
+      const valEl = document.createElement('span');
+      valEl.className = 'other-val';
+      valEl.textContent = fmtAmount(baseAmount * r, c.code);
+
+      btn.appendChild(left);
+      btn.appendChild(valEl);
+      btn.addEventListener('click', () => {
+        state.to = c.code;
+        state.lastEdited = 'from';
+        saveState();
+        recalcAndRender();
+      });
+      list.appendChild(btn);
+    });
+
+    card.hidden = list.children.length === 0;
+  }
+
   function recalcAndRender() {
     const fromC = getCur(state.from);
     const toC = getCur(state.to);
@@ -9234,10 +9868,9 @@ dialog.sheet-dialog[open] .sheet{
     $('to-name').textContent = toC.name;
 
     const rate = getRate(state.from, state.to);
-    const inv = rate > 0 ? (1 / rate) : 0;
     const semCotacao = !(rate > 0);
     $('unit-rate-line').textContent = semCotacao ? 'Sem cotação' : `1 ${state.from} = ${fmtRate(rate)} ${state.to}`;
-    /* v2: sem cotacao, o campo vazio mostra um traco em vez de 0,00, para nao parecer resultado. */
+    /* Sem cotação, placeholder vira traço para não parecer resultado */
     $('from-input').placeholder = semCotacao ? '—' : '0,00';
     $('to-input').placeholder = semCotacao ? '—' : '0,00';
 
@@ -9265,70 +9898,23 @@ dialog.sheet-dialog[open] .sheet{
     }
 
     const hasAny = Boolean(String(state.fromVal).trim() || String(state.toVal).trim());
-    $('clear-conv-btn').hidden = !hasAny;
-    $('copy-icon-btn').disabled = !hasAny;
+    $('clear-conv-btn').disabled = !hasAny;
+    const copyIconHidden = $('copy-icon-btn');
+    if (copyIconHidden) copyIconHidden.disabled = !hasAny;
 
-    renderFavChips();
+    renderQuickAmounts();
+    renderOtherCurrencies();
+    renderStatus();
+
+    const pairKey = `${state.from}_${state.to}_${state.chartPeriod}`;
+    if (state.chartPairKey !== pairKey) {
+      loadChartData();
+    } else {
+      $('chart-pair-title').textContent = `${state.from} para ${state.to}`;
+    }
+
     pc3AjustarFonte();
-    pc3AjustarTaxa(); /* v3 */
-    const sumFavs = $('sum-favs');
-    if (sumFavs) sumFavs.textContent = `${state.favs.length} moedas nos atalhos`;
-  }
-
-  function renderFavChips() {
-    const wrap = $('fav-chips-wrap');
-    wrap.textContent = '';
-    state.favs.forEach(code => {
-      const c = getCur(code);
-      const isActive = code === state.from || code === state.to;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `chip${isActive ? ' active' : ''}`;
-      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-      btn.textContent = `${c.flag} ${c.code}`;
-      btn.addEventListener('click', () => {
-        if (code === state.to) return;
-        if (code === state.from) {
-          const tmp = state.from;
-          state.from = state.to;
-          state.to = tmp;
-          spinSwapIcon();
-        } else {
-          state.to = code;
-        }
-        state.lastEdited = 'from';
-        saveState();
-        recalcAndRender();
-      });
-      wrap.appendChild(btn);
-    });
-  }
-
-  function renderFavManager() {
-    const grid = $('fav-manager-grid');
-    grid.textContent = '';
-    CURRENCIES.forEach(c => {
-      const selected = state.favs.includes(c.code);
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `chip${selected ? ' active' : ''}`;
-      btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
-      btn.textContent = `${c.flag} ${c.code}`;
-      btn.addEventListener('click', () => {
-        if (selected) {
-          if (state.favs.length <= 2) return showToast('Mantenha pelo menos 2 moedas');
-          state.favs = state.favs.filter(x => x !== c.code);
-        } else {
-          state.favs.push(c.code);
-        }
-        saveState();
-        renderFavManager();
-        renderFavChips();
-        const sumFavs = $('sum-favs');
-        if (sumFavs) sumFavs.textContent = `${state.favs.length} moedas nos atalhos`;
-      });
-      grid.appendChild(btn);
-    });
+    pc3AjustarTaxa();
   }
 
   function renderCurrencyList(filter) {
@@ -9406,39 +9992,16 @@ dialog.sheet-dialog[open] .sheet{
     btn.classList.add('swap-spin');
   }
 
-  function toggleSettings(force) {
-    state.settingsOpen = typeof force === 'boolean' ? force : !state.settingsOpen;
-    const gear = $('nav-settings');
-    $('screen-converter').classList.toggle('active', !state.settingsOpen);
-    $('screen-settings').classList.toggle('active', state.settingsOpen);
-
-    gear.classList.remove('gear-turn', 'back-turn');
-    void gear.offsetWidth;
-    if (state.settingsOpen) {
-      gear.classList.add('is-settings', 'gear-turn');
-      gear.setAttribute('aria-label', 'Voltar ao conversor');
-      gear.setAttribute('title', 'Voltar ao conversor');
-      setTimeout(() => gear.classList.remove('gear-turn'), 340);
-    } else {
-      gear.classList.remove('is-settings');
-      gear.classList.add('back-turn');
-      gear.setAttribute('aria-label', 'Configurações');
-      gear.setAttribute('title', 'Configurações');
-      setTimeout(() => gear.classList.remove('back-turn'), 300);
-    }
-    window.scrollTo({ top: 0 });
-  }
-
   function flashCopied() {
     const iconBtn = $('copy-icon-btn');
     const mainBtn = $('copy-conv-btn');
     const label = $('copy-conv-label');
-    iconBtn.classList.add('copied');
+    if (iconBtn) iconBtn.classList.add('copied');
     mainBtn.classList.add('copied-state');
     label.textContent = 'Copiado!';
     clearTimeout(copyTimer);
     copyTimer = setTimeout(() => {
-      iconBtn.classList.remove('copied');
+      if (iconBtn) iconBtn.classList.remove('copied');
       mainBtn.classList.remove('copied-state');
       label.textContent = 'Copiar';
     }, 1600);
@@ -9480,11 +10043,6 @@ dialog.sheet-dialog[open] .sheet{
     $('currency-dialog').showModal();
   }
 
-  function openFavDialog() {
-    renderFavManager();
-    $('fav-dialog').showModal();
-  }
-
   function bindEvents() {
     $('theme-ball').addEventListener('click', () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -9492,12 +10050,12 @@ dialog.sheet-dialog[open] .sheet{
       saveState();
     });
 
-    $('nav-settings').addEventListener('click', () => toggleSettings());
     $('quote-refresh').addEventListener('click', () => fetchLiveRates(false));
-    /* v2: tocar em qualquer parte da pílula também atualiza. */
-    document.querySelector('.quote-pill').addEventListener('click', (e) => { if (!e.target.closest('#quote-refresh')) fetchLiveRates(false); });
-    $('settings-refresh-btn').addEventListener('click', () => fetchLiveRates(false));
+    document.querySelector('.quote-pill').addEventListener('click', (e) => {
+      if (!e.target.closest('#quote-refresh')) fetchLiveRates(false);
+    });
 
+    /* Controles ocultos mantidos para integração com o Passo Certo Cartões */
     $('size-minus').addEventListener('click', () => {
       state.scale = clampScale(state.scale - 5);
       saveState();
@@ -9525,11 +10083,24 @@ dialog.sheet-dialog[open] .sheet{
       recalcAndRender();
     });
 
+    document.querySelectorAll('#quick-amounts .quick-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = Number(btn.getAttribute('data-value'));
+        if (!(val > 0)) return;
+        const formatted = val.toLocaleString('pt-BR');
+        state.fromVal = formatted;
+        fromInp.value = formatted;
+        state.lastEdited = 'from';
+        recalcAndRender();
+      });
+    });
+
     $('clear-conv-btn').addEventListener('click', () => {
       state.fromVal = '';
       state.toVal = '';
       fromInp.value = '';
       toInp.value = '';
+      state.lastEdited = 'from';
       recalcAndRender();
       fromInp.focus();
     });
@@ -9552,10 +10123,14 @@ dialog.sheet-dialog[open] .sheet{
     $('close-currency-btn').addEventListener('click', () => $('currency-dialog').close());
     $('currency-search').addEventListener('input', (e) => renderCurrencyList(e.target.value));
 
-    $('open-fav-btn').addEventListener('click', openFavDialog);
-    $('settings-edit-favs-btn').addEventListener('click', openFavDialog);
-    $('close-fav-btn').addEventListener('click', () => $('fav-dialog').close());
-    $('done-fav-btn').addEventListener('click', () => $('fav-dialog').close());
+    document.querySelectorAll('.period-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const period = btn.getAttribute('data-period');
+        if (!CHART_DAYS[period] || period === state.chartPeriod) return;
+        state.chartPeriod = period;
+        loadChartData();
+      });
+    });
 
     bindDialogLightDismissFallback();
 
@@ -9563,6 +10138,9 @@ dialog.sheet-dialog[open] .sheet{
       state.isOffline = false;
       renderStatus();
       fetchLiveRates(true);
+      if ($('fx-chart-card').getAttribute('data-chart-state') !== 'ready') {
+        loadChartData();
+      }
     });
     window.addEventListener('offline', () => {
       state.isOffline = true;
@@ -9578,9 +10156,12 @@ dialog.sheet-dialog[open] .sheet{
     console.assert(parseNum('1e9') === 0, 'parseNum rejeita notação científica');
     console.assert(normalizeText('Dólar suíço') === 'dolar suico', 'normalizeText remove acentos');
     console.assert(clampScale(150) === 130 && clampScale(50) === 70, 'clampScale 70..130');
+    console.assert(getQuickAmounts('USD')[0] === 50 && getQuickAmounts('JPY')[0] === 5000, 'getQuickAmounts');
+    console.assert(getOtherCurrencies('USD', 'BRL').join(',') === 'EUR,GBP,ARS,JPY', 'getOtherCurrencies padrao');
+    console.assert(getOtherCurrencies('EUR', 'BRL').join(',') === 'GBP,ARS,JPY,USD', 'getOtherCurrencies substitui EUR');
   })();
 
-  /* Selo de versão no rodapé de Configurações */
+  /* Selo interno de versão no bloco oculto */
   (function showAppVersion() {
     const el = $('app-version');
     if (!el) return;
@@ -9603,7 +10184,7 @@ dialog.sheet-dialog[open] .sheet{
   bindEvents();
   recalcAndRender();
   fetchLiveRates(true);
-  pc3AjustarFonte(); /* v2: valores longos sem corte */
+  pc3AjustarFonte();
 })();
 <pc3-fim-script>
 <script>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'passo-certo-conversor-shell-v1';
+const CACHE_NAME = 'passo-certo-conversor-shell-v2';
 const CACHE_PREFIX = 'passo-certo-conversor-shell-';
 const APP_SHELL = [
   './',
