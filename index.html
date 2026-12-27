@@ -237,10 +237,12 @@ html[data-theme="sepia"] .theme-ball .ico-warm{display:block}
   background-repeat:no-repeat;background-position:right center;
 }
 .selector select option{color:#0A1E42}
-.machine-selector{width:100%;text-align:left}
-.machine-name{margin-left:auto;display:flex;align-items:center;gap:.35rem;font-weight:800;font-size:1.02rem;min-width:0}
-.machine-name .mod-signal{color:var(--muted);font-size:.82rem;font-weight:700;white-space:nowrap}
-.machine-name .chev{color:var(--gold);display:grid;place-items:center;flex:none}
+.machine-selector{width:100%;text-align:left;gap:.45rem}
+.machine-name{position:relative;margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;column-gap:.35rem;row-gap:.05rem;padding-right:1.5rem;font-weight:800;font-size:1.02rem;line-height:1.15;text-align:right;min-width:0;max-width:100%}
+.machine-name #machine-name{max-width:100%;overflow-wrap:anywhere}
+.machine-name .mod-signal{color:var(--muted);font-size:.75rem;letter-spacing:-.01em;font-weight:700;max-width:100%}
+.machine-name .mod-signal:empty{display:none}
+.machine-name .chev{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--gold);display:grid;place-items:center;flex:none}
 .is-placeholder{color:var(--muted) !important;opacity:.82;font-weight:500 !important}
 
 /* bottom sheet da maquininha: marca + modalidade (progressive disclosure) */
