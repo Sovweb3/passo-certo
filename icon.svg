@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Passo Certo Cartões">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#142038"/>
+      <stop offset="65%" stop-color="#0D1526"/>
+      <stop offset="100%" stop-color="#090F1C"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="120" y1="156" x2="392" y2="356" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFCA28"/>
+      <stop offset="55%" stop-color="#F2B705"/>
+      <stop offset="100%" stop-color="#E0A100"/>
+    </linearGradient>
+    <linearGradient id="checkGrad" x1="296" y1="348" x2="404" y2="274" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2CD496"/>
+      <stop offset="100%" stop-color="#45E2A9"/>
+    </linearGradient>
+    <mask id="cardCut" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#FFFFFF"/>
+      <polygon points="292,374 378,256 420,256 420,374" fill="#000000"/>
+      <path d="M 302 315 L 332 346 L 398 278"
+            fill="none" stroke="#000000" stroke-width="40"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+
+  <!-- Minimalist matte midnight navy squircle -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow)"/>
+
+  <!-- Gold minimalist card silhouette + magnetic stripe -->
+  <g mask="url(#cardCut)">
+    <rect x="120" y="164" width="272" height="184" rx="34"
+          fill="none" stroke="url(#goldGrad)" stroke-width="22"
+          stroke-linejoin="round"/>
+    <line x1="124" y1="220" x2="388" y2="220"
+          stroke="url(#goldGrad)" stroke-width="21"/>
+  </g>
+
+  <!-- Crisp emerald checkmark ("passo certo") -->
+  <path d="M 302 315 L 332 346 L 398 278"
+        fill="none" stroke="url(#checkGrad)" stroke-width="24"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
