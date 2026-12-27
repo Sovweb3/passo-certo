@@ -1,4 +1,4 @@
-const CACHE_NAME = 'passo-certo-root-shell-v1';
+const CACHE_NAME = 'passo-certo-root-shell-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -25,7 +25,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(keys
-        .filter(key => key !== CACHE_NAME && !key.startsWith('passo-certo-cartoes-shell-'))
+        .filter(key => key !== CACHE_NAME && !key.startsWith('passo-certo-cartoes-shell-') && !key.startsWith('passo-certo-conversor-shell-'))
         .map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
@@ -38,6 +38,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes('/cartoes/')) return;
+  if (url.pathname.includes('/conversor/')) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(

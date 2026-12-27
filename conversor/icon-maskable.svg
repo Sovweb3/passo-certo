@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Passo Certo Conversor">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="40%" r="72%">
+      <stop offset="0%" stop-color="#142038"/>
+      <stop offset="68%" stop-color="#0D1526"/>
+      <stop offset="100%" stop-color="#090F1C"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="120" y1="150" x2="392" y2="262" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFCA28"/>
+      <stop offset="55%" stop-color="#F2B705"/>
+      <stop offset="100%" stop-color="#E0A100"/>
+    </linearGradient>
+    <linearGradient id="mintGrad" x1="120" y1="362" x2="392" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2CD496"/>
+      <stop offset="100%" stop-color="#45E2A9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed opaque midnight navy canvas for Android adaptive masks -->
+  <rect width="512" height="512" fill="url(#bgGlow)"/>
+
+  <!-- Scaled to 82% centered so arrows sit cleanly inside Android 20% safe zone -->
+  <g transform="translate(256 256) scale(0.82) translate(-256 -256)">
+    <circle cx="256" cy="256" r="154"
+            fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="5"/>
+    <g fill="none" stroke="url(#goldGrad)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 138 206 L 368 206"/>
+      <path d="M 314 152 L 372 206 L 314 260"/>
+    </g>
+    <g fill="none" stroke="url(#mintGrad)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 374 306 L 144 306"/>
+      <path d="M 198 252 L 140 306 L 198 360"/>
+    </g>
+  </g>
+</svg>
