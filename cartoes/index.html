@@ -1566,6 +1566,30 @@ html[data-theme="dark"] .result .copy-digite.copied{ color:#34D399; background:#
 .result .r-cur{ font-size:.58em; font-weight:700; margin-right:.18em; opacity:.9; }
 .result .r-cents{ font-size:.56em; font-weight:700; letter-spacing:0; opacity:.85; }
 
+/* v1.4: linha discreta abaixo de "Cai na sua conta" */
+.r-estimate{ margin:.35rem 0 0; font-size:.8rem; font-weight:600; line-height:1.35; color:var(--mutedwhite); }
+html[data-theme="light"] .result .r-estimate,
+html[data-theme="sepia"] .result .r-estimate{ color:var(--muted); }
+html[data-theme="dark"] .result .r-estimate{ color:#A8B5C8; }
+/* v1.4: observações que foram para dentro de "Ver detalhes" */
+.fee-details .detail-notes:empty{ display:none; }
+.fee-details .detail-note{ margin:.5rem 0 0; font-size:.82rem; line-height:1.4; color:var(--mutedwhite); }
+html[data-theme="light"] .fee-details .detail-note,
+html[data-theme="sepia"] .fee-details .detail-note{ color:var(--muted); }
+html[data-theme="dark"] .fee-details .detail-note{ color:#A8B5C8; }
+/* A linha de cashback e o aviso de IOF continuam no DOM (IDs preservados),
+   mas ficam ocultos: as linhas "Cashback" e "IOF" da tabela já dizem o mesmo,
+   e repetir deixaria os detalhes confusos. */
+.fee-details #res-cashback,
+.fee-details #res-iof{ display:none !important; }
+.fee-details .cashback-line{ margin-top:.6rem; }
+.fee-details .r-hint{ margin-top:.5rem; }
+/* O aviso de IOF dentro dos detalhes deixa de ser vermelho: é só uma informação. */
+.fee-details .r-alert{ background:transparent; padding:.5rem 0 0; margin:0; font-weight:600; color:var(--mutedwhite); }
+html[data-theme="light"] .fee-details .r-alert,
+html[data-theme="sepia"] .fee-details .r-alert{ background:transparent; color:var(--muted); }
+html[data-theme="dark"] .fee-details .r-alert{ background:transparent; color:#A8B5C8; }
+
 /* 6. Detalhes das taxas recolhidos dentro do resultado */
 .fee-details{ margin-top:.85rem; border-top:1px solid var(--mn-line); }
 .fee-details > summary{
@@ -1620,6 +1644,43 @@ html[data-theme="light"] .legal{ color:#56616F; font-weight:500; }
 html[data-theme="dark"] .legal{ color:#9FB0D0; font-weight:500; }
 html[data-theme="light"] .legal .legal-date{ color:#66717F; }
 html[data-theme="dark"] .legal .legal-date{ color:#8FA0C2; }
+
+/* PRÉVIA: atalho do conversor no topo */
+.conv-btn{ text-decoration:none; }
+.conv-btn svg{ display:block; width:1.28rem; height:1.28rem; }
+/* Botão de atualizar circular e menor, com a mesma folga (5px) em cima, embaixo e à direita.
+   A pílula inteira continua atualizando a cotação, então a área de toque não diminui. */
+.quote-pill{ padding-top:5px; padding-bottom:5px; padding-right:5px; }
+.quote-pill .icon-btn{ align-self:stretch; width:auto; height:auto; min-height:0; aspect-ratio:1 / 1; flex:none; }
+/* A pílula inteira atualiza a cotação. */
+.quote-pill{ cursor:pointer; }
+/* Texto grande: esconde a palavra "Dólar" para caber tudo. */
+html.conv-hide-label .quote-pill .q-label{ display:none; }
+/* Se ainda não couber, o atalho sai do topo e vai para "Mais opções". */
+.conv-more{ display:none; }
+html.conv-in-more #conv-shortcut, html.conv-in-more #cb-shortcut{ display:none; }
+html.conv-in-more .conv-more{ display:flex; }
+
+/* ===== 3 EM 1: Cashback e Conversor dentro do Cartões ===== */
+html[data-theme] .app-btn{ border-width:1px; border-color:var(--line); background:var(--block); color:var(--muted); }
+.app-btn svg{ display:block; }
+.app-btn svg{ display:block; width:1.28rem; height:1.28rem; }
+/* Topo compacto para caber os dois atalhos com botões redondos de 44px:
+   espaço de 4px entre os itens, pílula com menos respiro à esquerda e o topo
+   avança 8px para cada lado (a margem da tela é 16px, então sobram 8px). */
+.topbar{ gap:4px; }
+@media(max-width:430px){
+  .topbar{ gap:4px; margin-left:-8px; margin-right:-8px; max-width:none; }
+  .quote-pill{ padding-left:8px; gap:4px; }
+  /* Botão de atualizar com tamanho fixo (não cresce com o texto), sempre redondo e centralizado. */
+  .quote-pill .icon-btn{ align-self:center; width:32px; height:32px; aspect-ratio:1 / 1; }
+  .quote-pill{ padding-top:5px; padding-bottom:5px; padding-right:6px; }
+}
+/* Camada que cobre a tela com o app aberto (iframe isolado: CSS e JS não se misturam). */
+.pc3-layer{ position:fixed; inset:0; z-index:1000; background:var(--bg); }
+.pc3-layer[hidden]{ display:none; }
+.pc3-layer iframe{ display:block; width:100%; height:100%; border:0; background:var(--bg); }
+html.pc3-open, html.pc3-open body{ overflow:hidden; }
 </style>
 </head>
 <body>
@@ -1635,6 +1696,11 @@ html[data-theme="dark"] .legal .legal-date{ color:#8FA0C2; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
         </button>
       </div>
+      <!-- PRÉVIA (não publicada): atalho para o Passo Certo Conversor.
+           Botão redondo no mesmo estilo da engrenagem, com o ícone Lucide "coins". -->
+      <button type="button" class="theme-ball conv-btn app-btn" id="conv-shortcut" aria-label="Abrir o conversor de moedas" title="Conversor de moedas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg></button>
+      <!-- 3 EM 1: atalho do Passo Certo Cashback (com Porcentagem), ícone Lucide "percent". -->
+      <button type="button" class="theme-ball conv-btn app-btn" id="cb-shortcut" aria-label="Abrir o Passo Certo Cashback" title="Cashback e porcentagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></button>
       <button class="theme-ball theme-switch" id="theme-ball" type="button" role="switch" aria-checked="false" aria-label="Tema escuro. Toque para ligar o tema claro" title="Tema escuro. Toque para ligar o tema claro">
         <!-- Chavinha: a bolinha (.ts-knob) desliza e leva o ícone atual (lua no escuro, sol no claro). O ícone do sépia fica sem uso. -->
         <span class="ts-knob" aria-hidden="true"><!-- Ícones Lucide: moon (escuro), sun (claro), sunrise (sépia) -->
@@ -1687,15 +1753,20 @@ html[data-theme="dark"] .legal .legal-date{ color:#8FA0C2; }
       <div class="r-sep"></div>
       <div class="r-label">Cai na sua conta</div>
       <div class="r-big r-net" id="res-net">R$ —</div>
-      <div class="cashback-line" id="res-cashback"></div>
-      <div class="r-hint" id="res-calib" hidden></div>
+      <!-- v1.4: linha discreta. O app mostra uma estimativa, não um valor garantido. -->
+      <p class="r-estimate" id="res-estimate" hidden>Valor estimado. Confira no app do seu cartão.</p>
+      <!-- v1.4: na frente ficam só os avisos que podem fazer a pessoa errar na hora. -->
       <div class="r-hint" id="res-hint"></div>
-      <!-- Prévia minimalista: aviso importante que fica sempre visível (IOF sem confirmação). -->
-      <p class="r-alert" id="res-iof" hidden></p>
-      <!-- Detalhes das taxas recolhidos: só aparecem quando a pessoa toca. -->
+      <!-- v1.4: "Ver detalhes" guarda o que é técnico: cashback, observações do
+           cartão (Startale e Uno), IOF sem confirmação e avisos da cotação. -->
       <details class="fee-details" id="fee-details">
-        <summary><span>Detalhes das taxas</span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <summary><span>Ver detalhes</span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
         <div class="detail-rows" id="detail-rows"></div>
+        <!-- IDs preservados: antes ficavam na frente do resultado. -->
+        <div class="detail-notes" id="detail-notes"></div>
+        <div class="cashback-line" id="res-cashback"></div>
+        <div class="r-hint" id="res-calib" hidden></div>
+        <p class="r-alert" id="res-iof" hidden></p>
       </details>
     </div>
 
@@ -1720,6 +1791,9 @@ html[data-theme="dark"] .legal .legal-date{ color:#8FA0C2; }
           <button class="mini-btn" id="quote-auto" type="button" hidden>Voltar à automática</button>
         </div>
         <p class="sec-sub" id="quote-manual-note" style="margin:.2rem 0 .4rem"></p>
+        <!-- 3 EM 1: atalhos quando não cabem no topo -->
+        <button class="btn ghost block-btn conv-more" id="conv-shortcut-more" type="button">Conversor de moedas</button>
+        <button class="btn ghost block-btn conv-more" id="cb-shortcut-more" type="button">Cashback e porcentagem</button>
         <button class="btn ghost block-btn" id="best-path" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
           Melhor caminho
@@ -1871,14 +1945,20 @@ html[data-theme="dark"] .legal .legal-date{ color:#8FA0C2; }
           <p>Ele não é banco, não é maquininha, não movimenta dinheiro e não faz nenhuma operação por você.</p>
 
           <h3>Taxas e cotações são só referência</h3>
-          <p>As taxas de cartão e de maquininha que já vêm preenchidas são valores de referência. As taxas padrão de cartões e maquininhas foram conferidas em fontes oficiais em 25 de dezembro de 2026. As empresas podem mudar essas taxas a qualquer momento, sem avisar aqui.</p>
+          <p>As taxas de cartão e de maquininha que já vêm preenchidas são valores de referência. As taxas padrão foram conferidas em dezembro de 2026. As empresas podem mudar essas taxas a qualquer momento, sem avisar aqui.</p>
           <p>A cotação do dólar também muda o tempo todo, e a cotação que o seu cartão usa na hora da compra pode ser outra.</p>
           <p>Por isso, antes de passar o cartão, confira sempre a taxa e as condições no aplicativo ou no site oficial da empresa. Se o valor daqui for diferente do valor de lá, vale o de lá.</p>
           <p>Você pode corrigir qualquer taxa em Configurações, do seu jeito.</p>
 
+          <h3>Cada caso é um caso</h3>
+          <p>IOF, câmbio e outras cobranças podem mudar conforme o cartão, o país, o plano e a situação de cada pessoa. Algumas empresas não informam todos esses custos. Quando faltar uma informação, o app avisa em Ver detalhes e não inventa um valor.</p>
+          <p>O cashback depende das regras de cada empresa e pode ser pago em pontos, créditos ou criptoativos. Por isso, ele não entra no valor que cai na sua conta.</p>
+          <p>Este app não é consultoria financeira, jurídica ou de impostos. Se tiver dúvida sobre o seu caso, fale com a empresa do cartão ou com um profissional.</p>
+
           <h3>Sem promessa de ganho</h3>
           <p>Este app não promete ganho, lucro nem resultado. O número que ele mostra é uma estimativa feita com as taxas e a cotação daquele momento.</p>
           <p>A decisão de passar o cartão, e de quanto passar, é sempre sua.</p>
+          <p>O Cashback, a Porcentagem e o Conversor de moedas que abrem dentro deste app também mostram apenas estimativas. Os mesmos avisos destes termos valem para eles.</p>
 
           <h3>Sua privacidade</h3>
           <p>Não tem conta, não tem cadastro e não tem rastreamento. Ninguém pede seu nome, seu e-mail ou seus dados de cartão.</p>
@@ -1890,7 +1970,7 @@ html[data-theme="dark"] .legal .legal-date{ color:#8FA0C2; }
           <p>Ton, Mercado Pago, InfinitePay, SumUp, PagSeguro, Inter Pag, PicPay, RecargaPay, Jota, Nubank, Cielo, Azulzinha da Caixa e os nomes dos cartões citados aqui pertencem aos seus respectivos donos.</p>
           <p>Este app não tem vínculo, parceria nem patrocínio com nenhuma dessas empresas. Os nomes aparecem só para você identificar de qual taxa está falando.</p>
 
-          <p class="legal-date">Texto atualizado em 25 de dezembro de 2026.</p>
+          <p class="legal-date">Texto atualizado em 27 de dezembro de 2026.</p>
           </div>
         </details>
       </div>
@@ -1956,7 +2036,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.3.2 · 27/12/2026';
+var APP_VERSION = 'v1.4 · 27/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -3071,21 +3151,33 @@ function quoteHelpText(q, nowMs){
   var now = nowMs ? new Date(nowMs) : new Date();
   /* Sem internet: a última cotação salva continua valendo como estimativa. */
   if(q.cached)
-    return "Sem internet: usando a última cotação salva (estimativa).";
+    return "Sem internet. Usando a última cotação salva.";
   if(isWeekendDay(now)){
     var d = quoteDate(q);
     if(d && quoteCalendarAgeDays(d, now) > 5)
-      return "Cotação desatualizada: toque em atualizar no topo para buscar de novo.";
+      return "Cotação desatualizada. Toque em atualizar.";
     /* Fim de semana com fechamento recente: não pedir para atualizar à toa. */
     return "Mercado fechado no fim de semana: usando o último fechamento (estimativa).";
   }
   if(quoteStale(q, nowMs))
-    return "Cotação desatualizada: toque em atualizar no topo para buscar de novo.";
+    return "Cotação desatualizada. Toque em atualizar.";
   if(q.source === "Frankfurter")
     return "Cotação de referência do Frankfurter, não ao vivo: o resultado é uma estimativa.";
   if(q.source === "PTAX")
     return "Cotação PTAX do Banco Central: o resultado é uma estimativa.";
   return "";
+}
+/* v1.4: separa o aviso da cotação em dois lugares.
+   Na frente só fica o que pode fazer a pessoa errar agora (sem internet
+   ou cotação desatualizada). Fim de semana, PTAX e Frankfurter são
+   informação técnica e vão para dentro de "Ver detalhes". */
+function quoteFrontText(q, nowMs){
+  var t = quoteHelpText(q, nowMs);
+  return (t.indexOf("Sem internet.") === 0 || t.indexOf("Cotação desatualizada.") === 0) ? t : "";
+}
+function quoteDetailText(q, nowMs){
+  var t = quoteHelpText(q, nowMs);
+  return quoteFrontText(q, nowMs) ? "" : t;
 }
 
 /* Linha discreta do benefício: diz o ativo real e nunca soma no líquido.
@@ -3153,16 +3245,18 @@ function destacarCentavos(el){
   if(!m) return;
   el.innerHTML = '<span class="r-cur">' + m[1] + '</span><span class="r-int">' + m[2] + '</span><span class="r-cents">' + m[3] + '</span>';
 }
-/* Aviso de IOF sem confirmação oficial: fica visível sem abrir os detalhes. */
+/* Aviso de IOF sem confirmação oficial. v1.4: fica dentro de "Ver detalhes". */
 function renderIofNotice(c){
   var el = $("res-iof");
   if(!el) return;
   var show = !!(c && iofSemConfirmacao(c));
   el.hidden = !show;
-  el.textContent = show ? "IOF sem confirmação oficial para este cartão. Confira no app do cartão." : "";
+  el.textContent = show ? "IOF: não informado pela empresa." : "";
 }
 function renderResult(){
   var r = calculate();
+  /* v1.4: a linha "Valor estimado" só aparece quando há resultado. */
+  $("res-estimate").hidden = !r.ok;
   setTimeout(microBumpResult, 0);
   $("question").textContent = state.currency === "USD"
     ? "Quanto você tem em dólar?" : "Quanto você tem em reais?";
@@ -3173,6 +3267,8 @@ function renderResult(){
     syncAmountClear();
     syncCopyDigite();
     $("res-cashback").textContent = "";
+    $("res-hint").hidden = false;
+    $("detail-notes").innerHTML = "";
     $("res-hint").textContent = !r.card && !r.machine
       ? "Selecione o cartão, a maquininha e digite um valor para calcular."
       : !r.card ? "Selecione o cartão para calcular."
@@ -3193,29 +3289,34 @@ function renderResult(){
   /* Sem taxa cadastrada (0), o líquido sai igual ao valor digitado.
      Avisa para a pessoa não achar que a maquininha não cobra nada. */
   var hints = [];
-  if(!(r.feePct > 0)) hints.push("Esta maquininha está sem taxa cadastrada neste jeito de passar, então o valor que cai na conta ainda não desconta a taxa. Ajuste em Configurações.");
-  var qHelp = quoteHelpText(state.quote);
-  if(qHelp) hints.push(qHelp);
+  /* v1.4: texto curto e simples. */
+  if(!(r.feePct > 0)) hints.push("Esta maquininha está sem taxa. Ajuste em Configurações.");
+  var qFront = quoteFrontText(state.quote);
+  if(qFront) hints.push(qFront);
+  $("res-hint").hidden = hints.length === 0;
   $("res-hint").textContent = hints.join(" ");
   renderCalibNotice(r.card);
   renderIofNotice(r.card);
   var rows = [
     ["Cartão", r.card.name],
     ["Maquininha", r.machine.name + " · " + modalityLabel(r.modality) + " · " + (r.feePct > 0 ? fmtPct(r.feePct) : "ajustar")],
-    ["Cotação usada", fmtBRL(r.quote) + quoteWhenShort()],
-    ["Taxa de câmbio do cartão", fmtPct(r.card.spread||0)],
-    ["IOF", iofSemConfirmacao(r.card) ? "sem confirmação" : fmtPct(r.card.iof||0)],
+    ["Cotação", fmtBRL(r.quote) + quoteWhenShort()],
+    ["Taxa do cartão", fmtPct(r.card.spread||0)],
+    ["IOF", iofSemConfirmacao(r.card) ? "não informado pela empresa" : fmtPct(r.card.iof||0)],
     ["Câmbio final do cartão", fmtBRL(r.effRate) + " por dólar"],
     ["Folga", fmtPct(state.folga)],
-    ["Sobra estimada", fmtUSD(Math.max(r.sobraUsd,0))],
+    ["Sobra no cartão", fmtUSD(Math.max(r.sobraUsd,0))],
     ["Taxa da maquininha", fmtBRL(r.fee)],
     /* v1.3: o rótulo já diz "Benefício à parte"/"Cashback à parte"; tira o mesmo
        começo do valor para não repetir. O conteúdo do benefício não muda. */
-    ["Benefício à parte", cashbackDetailText(r).replace(/^(Benefício|Cashback) à parte:\s*/, "")]
+    ["Cashback", cashbackDetailText(r).replace(/^(Benefício|Cashback) à parte:\s*/, "")]
   ];
   $("detail-rows").innerHTML = rows.map(function(row){
     return '<div class="detail-row"><span>'+esc(row[0])+"</span><b>"+esc(row[1])+"</b></div>";
   }).join("");
+  /* v1.4: avisos técnicos da cotação ficam dentro de "Ver detalhes". */
+  var qDetail = quoteDetailText(state.quote);
+  $("detail-notes").innerHTML = qDetail ? '<p class="detail-note">' + esc(qDetail) + '</p>' : "";
   if($("rank-list").classList.contains("show")) renderRank(r);
   fitResultFont();
   syncAmountClear();
@@ -3527,7 +3628,7 @@ function iofSemConfirmacao(c){
   return !!(c && c.id === "plasma" && !(Number(c.iof) > 0));
 }
 function iofListaTexto(c){
-  return iofSemConfirmacao(c) ? "IOF sem confirmação" : "IOF "+fmtPct(c.iof||0);
+  return iofSemConfirmacao(c) ? "IOF não informado pela empresa" : "IOF "+fmtPct(c.iof||0);
 }
 function auditPillHtml(c){
   var st = c && c.auditStatus;
@@ -3990,6 +4091,7 @@ function applyScale(){
   var input = $("size-pct");
   if(input && document.activeElement !== input) input.value = String(state.scale);
   renderSettingsSummaries();
+  if(typeof previewFitTopbar === "function") previewFitTopbar(); /* PRÉVIA */
 }
 function applyTypedScale(){
   var raw = String($("size-pct").value || "").replace(/[^0-9]/g, "");
@@ -4741,7 +4843,7 @@ function bind(){
     && PLASMA_NOTE.indexOf("mínimo de R$ 10") < 0
     && PLASMA_NOTE.indexOf("A cotação do Pix pode ter spread do parceiro, sem percentual fixo publicado. IOF e custo de venda do XPL seguem sem confirmação oficial.") >= 0,
     "Plasma Pix em reais: frases atualizadas sem mínimo de R$ 10");
-  console.assert(iofListaTexto(mp.cards[0]) === "IOF sem confirmação" && iofListaTexto(mp.cards[1]) === "IOF 1,1%"
+  console.assert(iofListaTexto(mp.cards[0]) === "IOF não informado pela empresa" && iofListaTexto(mp.cards[1]) === "IOF 1,1%"
     && iofListaTexto({ id:"kast", iof:0 }) === "IOF 0%",
     "Plasma: IOF 0 salvo aparece como sem confirmação; IOF editado e outros cartões seguem iguais");
   mp.cards[0].note = "depois";
@@ -4821,13 +4923,20 @@ function bind(){
     "Cotação manual não pode aparecer como velha");
   var cacheQ = { usd:5.6487, manual:false, cached:true, at:"2026-12-24T09:30:30" };
   console.assert(quoteStale(cacheQ, sabado) === false
-    && quoteHelpText(cacheQ, sabado) === "Sem internet: usando a última cotação salva (estimativa).",
+    && quoteHelpText(cacheQ, sabado) === "Sem internet. Usando a última cotação salva."
+    && quoteFrontText(cacheQ, sabado) === "Sem internet. Usando a última cotação salva.",
     "Cache offline deve avisar que está usando a última cotação salva");
   var fdsRecente = { usd:5.6487, manual:false, cached:false, source:"currency-api", dateOnly:true,
     at:"2026-12-24T12:00:00-03:00" };
   console.assert(quoteStale(fdsRecente, sabado) === false
     && quoteHelpText(fdsRecente, sabado) === "Mercado fechado no fim de semana: usando o último fechamento (estimativa).",
     "Sábado com fechamento de 24/12 não pode dizer cotação velha");
+  /* v1.4: fim de semana vai para os detalhes, não para a frente. */
+  console.assert(quoteFrontText(fdsRecente, sabado) === ""
+    && quoteDetailText(fdsRecente, sabado) === "Mercado fechado no fim de semana: usando o último fechamento (estimativa).",
+    "v1.4: aviso de fim de semana fica só em Ver detalhes");
+  console.assert(quoteDetailText(cacheQ, sabado) === "",
+    "v1.4: aviso de sem internet não se repete nos detalhes");
   var fdsVelha = { usd:5.6487, manual:false, cached:false, source:"currency-api", dateOnly:true,
     at:"2026-12-18T12:00:00-03:00" };
   console.assert(quoteStale(fdsVelha, sabado) === true
@@ -4851,6 +4960,26 @@ function bind(){
     at:"2026-12-28T14:45:00-03:00" };
   console.assert(quoteStale(awesomeNova, segunda) === false,
     "AwesomeAPI com menos de 30 minutos em dia útil não é velha");
+  /* v1.4: tela simples. */
+  console.assert(document.querySelector("#fee-details > summary span").textContent === "Ver detalhes",
+    "v1.4: o bloco de detalhes se chama Ver detalhes");
+  console.assert(document.getElementById("res-estimate").textContent === "Valor estimado. Confira no app do seu cartão.",
+    "v1.4: linha de valor estimado");
+  console.assert(document.getElementById("res-estimate").hidden === !calculate().ok,
+    "v1.4: linha de valor estimado só aparece com resultado");
+  ["res-cashback", "res-calib", "res-iof", "detail-notes"].forEach(function(id){
+    var el = document.getElementById(id);
+    console.assert(!!el && document.getElementById("fee-details").contains(el),
+      "v1.4: " + id + " deve ficar dentro de Ver detalhes");
+  });
+  var legal = document.querySelector("#fold-terms .legal").textContent;
+  console.assert(legal.indexOf("Cada caso é um caso") >= 0
+    && legal.indexOf("Este app não é consultoria financeira, jurídica ou de impostos.") >= 0
+    && legal.indexOf("As taxas padrão foram conferidas em dezembro de 2026.") >= 0
+    && legal.indexOf("Texto atualizado em 27 de dezembro de 2026.") >= 0
+    && legal.indexOf("25 de dezembro de 2026") < 0,
+    "v1.4: termos atualizados");
+  console.assert(APP_VERSION === "v1.4 · 27/12/2026", "v1.4: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
@@ -4878,9 +5007,4779 @@ refreshQuote(true);
   }
 })();
 
-if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("./sw.js").catch(function(){});
+
+/* PRÉVIA: a pílula inteira do dólar atualiza a cotação (o botão continua funcionando). */
+(function previewPillRefresh(){
+  var pill = document.querySelector(".quote-pill");
+  if(!pill) return;
+  pill.addEventListener("click", function(e){
+    if(e.target.closest("#quote-refresh")) return; /* o botão já tem o próprio clique */
+    refreshQuote(false);
+  });
+})();
+/* 3 EM 1: confere se o topo cabe. Primeiro esconde "Dólar"; se ainda não
+   couber, leva os dois atalhos para "Mais opções". */
+function previewFitTopbar(){
+  var root = document.documentElement;
+  var bar = document.querySelector(".topbar");
+  root.classList.remove("conv-hide-label", "conv-in-more");
+  function cabe(){
+    var kids = Array.prototype.filter.call(bar.children, function(k){ return getComputedStyle(k).display !== "none"; });
+    var soma = kids.reduce(function(a,k){ return a + k.getBoundingClientRect().width; }, 0);
+    var gap = parseFloat(getComputedStyle(bar).columnGap) || 0;
+    return soma + gap * (kids.length - 1) <= bar.clientWidth + 0.5 && root.scrollWidth <= root.clientWidth;
+  }
+  /* O valor da cotação cortado ("R$ ...") também conta como não caber. */
+  var val = document.getElementById("quote-value");
+  function cortado(){ return !!(val && val.scrollWidth > val.clientWidth + 1); }
+  if(cabe() && !cortado()) return;
+  root.classList.add("conv-hide-label");
+  if(cabe() && !cortado()) return;
+  root.classList.add("conv-in-more");
 }
+window.addEventListener("resize", previewFitTopbar);
+window.addEventListener("load", function(){ setTimeout(previewFitTopbar, 300); });
+setTimeout(previewFitTopbar, 50);
 </script>
+
+<!-- 3 EM 1: código dos apps embutidos (texto, não executa aqui) -->
+<script type="text/plain" id="pc3-src-cashback"><!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0F172A">
+<meta name="description" content="Passo Certo Cashback — calculadora simples de cashback e porcentagem direto no celular.">
+<title>Passo Certo Cashback</title>
+<style>
+/* Ícones: SVG inline da família Lucide (https://lucide.dev), licença ISC.
+   Copyright (c) 2026 Lucide Icons and Contributors. Tudo embutido neste HTML:
+   nada é baixado de servidor externo quando o aplicativo abre. */
+
+/* =====================================================================
+   REGRA OBRIGATÓRIA [hidden]
+   Garante que elementos marcados com hidden fiquem escondidos mesmo
+   quando outra regra de CSS define display:flex ou display:grid.
+   ===================================================================== */
+[hidden]{display:none!important}
+
+/* =====================================================================
+   TOKENS DE DESIGN — família Passo Certo (Cartões v1.3 minimalista)
+   Apenas dois temas: escuro (padrão) e claro.
+   Fundo liso e superfícies lisas separadas por tom e bordas sutis;
+   relevo leve somente no cartão de resultado e no botão principal.
+   ===================================================================== */
+:root{
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Raios de borda */
+  --radius-sm:12px;
+  --radius-md:16px;
+  --radius-lg:20px;
+  --radius-pill:999px;
+  --radius:1.25rem;
+
+  /* Espaçamento (grade de 4px) */
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+
+  /* Área mínima de toque */
+  --tap-min:44px;
+
+  /* Tema escuro (padrão) */
+  --bg:#0D1526;
+  --block:#131E34;
+  --block2:#1A2844;
+  --field:#0A1120;
+  --line:rgba(255,255,255,.08);
+  --mn-line:rgba(255,255,255,.08);
+  --mn-soft:#18243D;
+  --mn-soft2:#1E2C4A;
+  --ink:#F2F5FC;
+  --muted:#A9B8D8;
+  --gold:#F2B705;
+  --mint:#7ED3B2;
+  --pink:#F7A8B8;
+  --active-bg:#153060;
+  --active-line:rgba(242,183,5,.48);
+  --active-ink:#f6f8ff;
+  --active-accent:#f5d56d;
+  --tx-track:#0A1120;
+  --tx-puck:linear-gradient(145deg,#26385C,#182642);
+  --tx-sheet:linear-gradient(180deg,#16223A,#0F192C);
+  --tx-sheet-shadow:0 -14px 34px rgba(1,4,12,.75), inset 0 1px 0 rgba(255,255,255,.08);
+  --shadow:0 10px 24px rgba(1,4,12,.35);
+}
+
+html[data-theme="light"]{
+  --bg:#E6EAF0;
+  --block:#F3F5F9;
+  --block2:#F7F8FB;
+  --field:#E3E7EE;
+  --line:rgba(10,30,66,.09);
+  --mn-line:rgba(10,30,66,.09);
+  --mn-soft:#FFFFFF;
+  --mn-soft2:#EEF1F6;
+  --ink:#111827;
+  --muted:#4B5563;
+  --gold:#9A6700;
+  --mint:#0F766E;
+  --pink:#B23A5B;
+  --active-bg:#FFFFFF;
+  --active-line:rgba(154,103,0,.5);
+  --active-ink:#111827;
+  --active-accent:#9A6700;
+  --tx-track:#DFE4EC;
+  --tx-puck:linear-gradient(145deg,#FFFFFF,#EEF1F6);
+  --tx-sheet:linear-gradient(180deg,#F7F9FC,#EEF1F6);
+  --tx-sheet-shadow:0 -12px 32px rgba(110,124,148,.35), inset 0 1px 0 #fff;
+  --shadow:0 8px 22px rgba(10,30,66,.08);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{
+  font-size:16px;
+  scroll-padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));
+}
+body{
+  margin:0;
+  min-height:100dvh;
+  background-color:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-variant-numeric:tabular-nums;
+  overflow-x:hidden;
+  /* Sem barra inferior flutuante: apenas o respiro normal + área segura */
+  padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));
+}
+h1,h2,h3,.display{font-family:var(--font-sans)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button,input,summary{min-height:var(--tap-min)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.wrap{
+  position:relative;
+  z-index:1;
+  max-width:34rem;
+  margin:0 auto;
+  padding:var(--space-3) var(--space-4) var(--space-4);
+}
+@media(min-width:760px){
+  .wrap{max-width:38rem;padding-top:1.5rem}
+}
+
+/* =====================================================================
+   TOPO (igual à opção A do Cartões v1.3)
+   Esquerda: pílula compacta "Passo Certo Cashback" (no lugar da cotação)
+   Direita: chavinha de tema + engrenagem (vira seta de voltar em Config.)
+   Medidas do topo em px para nunca quebrar nem cortar em 360px a 130%.
+   ===================================================================== */
+.topbar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+  width:100%;
+  max-width:100%;
+}
+.brand-pill{
+  flex:0 1 auto;
+  width:max-content;
+  min-width:0;
+  max-width:100%;
+  height:44px;
+  margin-right:auto;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:0 14px;
+  border-radius:var(--radius-pill);
+  background:var(--mn-soft);
+  border:1px solid var(--mn-line);
+  overflow:hidden;
+  white-space:nowrap;
+}
+.brand-pill .bp-name{
+  font-size:13.5px;
+  font-weight:800;
+  letter-spacing:-.01em;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.brand-pill .bp-accent{color:var(--gold)}
+
+/* Chavinha de tema: exatamente o desenho do Cartões v1.3 */
+#theme-ball.theme-switch{
+  position:relative;
+  flex:none;
+  width:68px;
+  height:44px;
+  min-height:44px;
+  padding:0;
+  border-radius:var(--radius-pill);
+  display:block;
+  background:#3B4A6B;
+  border:1px solid #5C6E96;
+  box-shadow:inset 0 1px 2px rgba(1,4,12,.35);
+  transition:background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), transform 140ms var(--ease-out);
+}
+html[data-theme="light"] #theme-ball.theme-switch{
+  background:#0E9F6E;
+  border-color:#0B7F58;
+  box-shadow:inset 0 1px 2px rgba(4,60,40,.22);
+}
+#theme-ball .ts-knob{
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(150deg,#6B7DA3 0%,#55668C 55%,#46567A 100%);
+  color:#F5C542;
+  box-shadow:0 2px 5px rgba(1,4,12,.65), 0 1px 1px rgba(1,4,12,.45),
+             inset 0 1.5px 0 rgba(214,226,255,.30), inset 0 -2px 3px rgba(8,14,30,.45);
+  transform:translateX(0);
+  transition:transform 220ms var(--ease-out), color 220ms var(--ease-out);
+}
+html[data-theme="light"] #theme-ball .ts-knob{
+  transform:translateX(24px);
+  color:#0B7F58;
+  background:linear-gradient(145deg,#FFFFFF,#E6F6EF);
+  box-shadow:0 2px 5px rgba(4,60,40,.40), 0 1px 1px rgba(4,60,40,.25),
+             inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -2px 3px rgba(11,127,88,.14);
+}
+#theme-ball.theme-switch svg{width:19px;height:19px;display:none}
+html[data-theme="dark"] #theme-ball.theme-switch .ico-moon,
+html[data-theme="light"] #theme-ball.theme-switch .ico-sun{display:block}
+#theme-ball.theme-pop .ts-knob svg{animation:ts-icon-in 260ms var(--ease-out)}
+@keyframes ts-icon-in{
+  from{transform:rotate(-60deg) scale(.6);opacity:.25}
+  to{transform:rotate(0deg) scale(1);opacity:1}
+}
+#theme-ball.theme-switch:active{transform:none}
+
+/* Engrenagem / seta de voltar (44x44px) */
+.gear-btn{
+  flex:none;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+  border-radius:50%;
+  border:1px solid var(--mn-line);
+  background:var(--mn-soft);
+  color:var(--muted);
+  display:grid;
+  place-items:center;
+  padding:0;
+}
+.gear-btn span{display:grid;place-items:center}
+.gear-btn svg{display:block;width:21px;height:21px}
+.gear-btn .g-back{display:none}
+.gear-btn.is-settings{
+  background:linear-gradient(145deg,#F8C93F,#E3A804);
+  border-color:rgba(255,248,220,.45);
+  color:#231a00;
+}
+.gear-btn.is-settings .g-gear{display:none}
+.gear-btn.is-settings .g-back{display:grid}
+.gear-btn .g-gear, .gear-btn .g-back{transition:transform 260ms var(--ease-out)}
+.gear-btn:active .g-gear{transform:rotate(60deg)}
+.gear-btn.is-settings .g-gear{transform:rotate(90deg)}
+.gear-btn.gear-turn .g-gear{display:grid;animation:gear-turn 320ms var(--ease-out) forwards}
+.gear-btn.is-settings.gear-turn .g-back{display:none}
+.gear-btn.back-turn .g-back{animation:back-turn 280ms var(--ease-out)}
+@keyframes gear-turn{from{transform:rotate(0deg)}to{transform:rotate(90deg)}}
+@keyframes back-turn{from{transform:rotate(-90deg);opacity:.4}to{transform:rotate(0deg);opacity:1}}
+
+/* =====================================================================
+   TELAS (Calculadora / Configurações)
+   ===================================================================== */
+.screen{display:none}
+.screen.active{display:block;animation:soft-in 220ms var(--ease-out)}
+
+/* =====================================================================
+   SELETOR PRINCIPAL: Cashback / Porcentagem (trilho cavado + puck deslizante)
+   Adaptado de 3 para 2 colunas, preservando a física visual do Cartões v1.3.
+   ===================================================================== */
+.segmented{
+  position:relative;
+  display:flex;
+  gap:.3rem;
+  background:var(--tx-track);
+  border:1px solid var(--mn-line);
+  border-radius:var(--radius-pill);
+  padding:.3rem;
+  margin-bottom:12px;
+}
+.segmented::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:.3rem;
+  bottom:.3rem;
+  left:.3rem;
+  width:calc((100% - .6rem - .3rem) / 2);
+  border-radius:var(--radius-pill);
+  background:var(--tx-puck);
+  border:1px solid var(--mn-line);
+  transition:transform 320ms var(--ease-out);
+}
+.segmented:has(button:nth-child(2)[aria-pressed="true"])::before{
+  transform:translateX(calc(100% + .3rem));
+}
+.segmented button{
+  position:relative;
+  z-index:1;
+  flex:1;
+  min-width:0;
+  min-height:44px;
+  border:0;
+  border-radius:var(--radius-pill);
+  background:transparent;
+  color:var(--muted);
+  padding:.4rem .5rem;
+  font-weight:800;
+  font-size:.96rem;
+  line-height:1.15;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.segmented button[aria-pressed="true"]{color:var(--ink)}
+html[data-theme="dark"] .segmented button[aria-pressed="true"]{color:#FFF8E6}
+
+/* =====================================================================
+   MODOS DE PORCENTAGEM (grade 2x2)
+   ===================================================================== */
+.mode-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:12px;
+}
+.mode-btn{
+  min-height:44px;
+  padding:6px 10px;
+  border:1px solid var(--mn-line);
+  border-radius:var(--radius-md);
+  background:var(--mn-soft);
+  color:var(--muted);
+  font-weight:800;
+  font-size:.88rem;
+  line-height:1.2;
+  text-align:center;
+}
+.mode-btn[aria-pressed="true"]{
+  border-color:var(--active-line);
+  background:var(--active-bg);
+  color:var(--active-ink);
+}
+html[data-theme="dark"] .mode-btn[aria-pressed="true"]{
+  background:linear-gradient(145deg,#2A2410,#1C1A12);
+  color:#F5D56D;
+}
+html[data-theme="light"] .mode-btn[aria-pressed="true"]{
+  background:#FBEFC9;
+  color:#6B4700;
+}
+
+/* =====================================================================
+   BLOCO DE ENTRADA (superfície lisa igual ao Cartões v1.3)
+   ===================================================================== */
+.block{
+  background:var(--mn-soft);
+  border:1px solid var(--mn-line);
+  border-radius:var(--radius);
+  padding:1rem;
+  margin-bottom:12px;
+}
+.question{
+  font-weight:700;
+  font-size:1.2rem;
+  line-height:1.2;
+  margin:0 0 .7rem;
+  text-wrap:balance;
+}
+
+/* Alternador compacto de unidade na Porcentagem (R$ | US$ | #) */
+.unit-row{
+  display:flex;
+  gap:6px;
+  margin-bottom:10px;
+}
+.unit-btn{
+  flex:1;
+  min-width:0;
+  min-height:44px;
+  border:1px solid transparent;
+  border-radius:var(--radius-sm);
+  background:var(--mn-soft2);
+  color:var(--muted);
+  font-weight:800;
+  font-size:.88rem;
+  white-space:nowrap;
+}
+.unit-btn[aria-pressed="true"]{
+  border-color:var(--active-line);
+  color:var(--active-ink);
+}
+html[data-theme="dark"] .unit-btn[aria-pressed="true"]{
+  background:linear-gradient(145deg,#2A2410,#1C1A12);
+  color:#F5D56D;
+}
+html[data-theme="light"] .unit-btn[aria-pressed="true"]{
+  background:#FBEFC9;
+  color:#6B4700;
+}
+
+/* Linha do campo principal (igual ao Cartões v1.3) */
+.amount-row{
+  display:flex;
+  align-items:stretch;
+  gap:8px;
+}
+.amount-field{
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  background:var(--mn-soft2);
+  border:1px solid transparent;
+  border-radius:var(--radius-md);
+  padding:.35rem .3rem .35rem .9rem;
+  min-height:4.1rem;
+  transition:border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.amount-field:focus-within{
+  border-color:var(--active-line);
+  box-shadow:0 0 0 3px rgba(242,183,5,.18);
+}
+.cur-chip{
+  flex:none;
+  font-weight:800;
+  font-size:1.05rem;
+  color:var(--gold);
+  letter-spacing:.03em;
+}
+.big-amount{
+  flex:1;
+  min-width:0;
+  width:100%;
+  border:0;
+  background:transparent;
+  outline:none;
+  font-weight:700;
+  /* Grande, mas limitado pela largura da tela (vw não cresce com o zoom do texto) */
+  font-size:min(2.6rem, 9.5vw);
+  line-height:1.15;
+  letter-spacing:-.01em;
+  padding:.3rem 0;
+  color:var(--ink);
+}
+.big-amount::placeholder{color:var(--muted);opacity:.55}
+
+/* Botão limpar (x): fade + escala igual ao Cartões v1.3 */
+.amount-clear{
+  flex:none;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:var(--muted);
+  display:grid;
+  place-items:center;
+  padding:0;
+  opacity:0;
+  transform:scale(.75);
+  pointer-events:none;
+  transition:opacity 180ms var(--ease-out), transform 180ms var(--ease-out), color 160ms var(--ease-out);
+}
+.amount-clear.show{opacity:1;transform:scale(1);pointer-events:auto}
+.amount-clear:active{transform:scale(0.9);color:var(--ink)}
+
+/* Botão de inverter R$/US$ animado (igual ao Cartões v1.3) */
+.swap-btn{
+  flex:none;
+  width:3.4rem;
+  min-width:44px;
+  min-height:44px;
+  border-radius:var(--radius-md);
+  border:1px solid transparent;
+  background:var(--mn-soft2);
+  color:var(--pink);
+  display:grid;
+  place-items:center;
+  padding:0;
+}
+html[data-theme="light"] .swap-btn{color:#C2410C}
+.swap-btn svg{width:1.45rem;height:1.45rem;transform-origin:50% 50%}
+.swap-btn.swap-spin svg{animation:swap-spin 360ms var(--ease-out)}
+@keyframes swap-spin{
+  from{transform:rotate(0deg) scale(.92)}
+  60%{transform:rotate(200deg) scale(1.06)}
+  to{transform:rotate(180deg) scale(1)}
+}
+
+/* Seletores internos (Porcentagem / Parte / Teto) */
+.selectors{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+  margin-top:12px;
+}
+.selector{
+  min-width:0;
+  max-width:100%;
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  background:var(--mn-soft2);
+  border:1px solid transparent;
+  border-radius:var(--radius-md);
+  padding:0 .85rem;
+  min-height:48px;
+  transition:border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.selector:focus-within{
+  border-color:var(--active-line);
+  box-shadow:0 0 0 3px rgba(242,183,5,.18);
+}
+.sel-label{
+  flex:none;
+  font-size:.76rem;
+  font-weight:900;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.sel-input{
+  flex:1;
+  min-width:0;
+  width:100%;
+  border:0;
+  background:transparent;
+  outline:none;
+  font-weight:800;
+  font-size:1.12rem;
+  text-align:right;
+  padding:.3rem 0;
+  color:var(--ink);
+}
+.sel-input::placeholder{color:var(--muted);opacity:.55}
+.sel-unit{
+  flex:none;
+  font-weight:800;
+  font-size:.95rem;
+  color:var(--gold);
+}
+
+/* Chips / atalhos de porcentagem (estilo .folga-btn do Cartões v1.3) */
+.folga-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;
+  margin-top:8px;
+}
+.folga-btn{
+  border:1px solid transparent;
+  background:var(--mn-soft2);
+  color:var(--ink);
+  border-radius:var(--radius-pill);
+  width:100%;
+  min-width:0;
+  padding:.4rem .15rem;
+  font-weight:800;
+  font-size:.88rem;
+  min-height:44px;
+  white-space:nowrap;
+}
+.folga-btn[aria-pressed="true"]{
+  border-color:var(--active-line);
+}
+html[data-theme="light"] .folga-btn[aria-pressed="true"]{background:#FBEFC9;color:#6B4700}
+html[data-theme="dark"] .folga-btn[aria-pressed="true"]{
+  background:linear-gradient(145deg,#2A2410,#1C1A12);
+  color:#F5D56D;
+}
+
+/* Teto máximo opcional recolhido dentro do bloco de entrada */
+.inline-fold{
+  margin-top:12px;
+  padding-top:4px;
+  border-top:1px solid var(--mn-line);
+  contain:layout style;
+}
+.inline-fold>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  cursor:pointer;
+  font-size:.9rem;
+  font-weight:700;
+  color:var(--muted);
+}
+.inline-fold>summary::-webkit-details-marker{display:none}
+.inline-fold>summary>span:first-child{flex:1;min-width:0}
+.inline-fold[open]>summary{color:var(--ink)}
+.inline-fold>summary .chev{
+  flex:none;
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  transition:transform 180ms var(--ease-out);
+}
+.inline-fold[open]>summary .chev{transform:rotate(180deg)}
+.inline-fold .fold-meta{
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.inline-fold .fold-meta.accent{color:var(--mint)}
+.inline-fold-body{padding:4px 0 2px}
+.inline-fold[open]>.inline-fold-body{animation:fold-fade 120ms ease-out}
+
+.small-note{
+  font-size:.8rem;
+  color:var(--muted);
+  font-weight:600;
+  line-height:1.4;
+  margin:8px 0 0;
+}
+
+/* =====================================================================
+   CARTÃO DE RESULTADO (acompanha o tema — relevo leve igual Cartões v1.3)
+   Escuro no escuro (#15213A), claro no claro (#FFFFFF).
+   ===================================================================== */
+.result{
+  border-radius:var(--radius);
+  padding:1rem;
+  margin-bottom:12px;
+}
+html[data-theme="light"] .result{
+  background:#FFFFFF;
+  color:#111827;
+  border:1px solid rgba(10,30,66,.07);
+  box-shadow:0 1px 2px rgba(10,30,66,.05), 0 8px 22px rgba(10,30,66,.07);
+}
+html[data-theme="dark"] .result{
+  background:#15213A;
+  color:#E2E8F0;
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow:0 1px 2px rgba(1,4,12,.35), 0 10px 24px rgba(1,4,12,.35);
+}
+
+.r-label-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:44px;
+}
+.result .r-label{
+  font-size:.78rem;
+  font-weight:900;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+html[data-theme="light"] .result .r-label{color:var(--muted)}
+html[data-theme="dark"] .result .r-label{color:#CBD5E1}
+
+/* Botão Copiar ao lado do rótulo (44x44px, ícone sempre visível) */
+.copy-digite{
+  flex:none;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  padding:0;
+  transition:transform 140ms var(--ease-out), color 180ms var(--ease-out),
+             box-shadow 220ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+html[data-theme="dark"] .result .copy-digite:not(:disabled){
+  background:#22314F;
+  border:1px solid rgba(226,232,240,.22);
+  color:#F1F5F9;
+}
+html[data-theme="dark"] .result .copy-digite:active:not(:disabled){background:#2A3B5E}
+html[data-theme="dark"] .result .copy-digite:disabled{
+  background:transparent;
+  border:1px solid rgba(226,232,240,.12);
+  color:#A8B5C8;
+  opacity:.7;
+}
+html[data-theme="light"] .result .copy-digite:not(:disabled){
+  background:#F1F3F7;
+  border:1px solid rgba(10,30,66,.12);
+  color:#1F2937;
+}
+html[data-theme="light"] .result .copy-digite:disabled{
+  background:transparent;
+  border:1px solid rgba(10,30,66,.10);
+  color:#6B7280;
+  opacity:.6;
+}
+.copy-digite svg{display:block}
+.copy-digite .ico-check{display:none}
+.copy-digite.copied .ico-copy{display:none}
+.copy-digite.copied .ico-check{display:block;animation:copy-pop 360ms var(--ease-out)}
+html[data-theme="light"] .result .copy-digite.copied{
+  color:#0F766E;
+  background:rgba(126,211,178,.28);
+  border-color:rgba(15,118,110,.55);
+  box-shadow:0 0 0 2px rgba(15,118,110,.30);
+}
+html[data-theme="dark"] .result .copy-digite.copied{
+  color:#34D399;
+  background:#16302F;
+  border-color:rgba(52,211,153,.6);
+  box-shadow:0 0 0 2px rgba(52,211,153,.35);
+}
+@keyframes copy-pop{
+  0%{transform:scale(.6);opacity:.3}
+  60%{transform:scale(1.14);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+
+/* Valores principais grandes com moeda e centavos menores */
+.result .r-big{
+  font-weight:800;
+  font-size:min(2.9rem, 11.2vw);
+  line-height:1.08;
+  letter-spacing:-.02em;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+.result .r-net{
+  font-size:min(2.35rem, 9.6vw);
+  margin-top:2px;
+}
+.result .r-cur{font-size:.58em;font-weight:700;margin-right:.18em;opacity:.9}
+.result .r-cents{font-size:.56em;font-weight:700;letter-spacing:0;opacity:.85}
+html[data-theme="dark"] .result .r-big.gold{color:#F5C542}
+html[data-theme="light"] .result .r-big.gold{color:#9A6700}
+html[data-theme="dark"] .result .r-net{color:#34D399}
+html[data-theme="light"] .result .r-net{color:#0F766E}
+
+.result .r-sep{height:1px;margin:.75rem 0}
+html[data-theme="light"] .result .r-sep{background:rgba(10,30,66,.08)}
+html[data-theme="dark"] .result .r-sep{background:rgba(255,255,255,.08)}
+
+.result .r-diff{
+  margin-top:.55rem;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:.82rem;
+  font-weight:700;
+  padding:5px 10px;
+  border-radius:var(--radius-pill);
+  background:rgba(15,118,110,.12);
+  color:#0F766E;
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+html[data-theme="dark"] .result .r-diff{
+  background:rgba(52,211,153,.14);
+  color:#34D399;
+}
+.result .r-diff.inc{background:rgba(178,58,91,.12);color:#9F1239}
+html[data-theme="dark"] .result .r-diff.inc{background:rgba(247,168,184,.14);color:#F7A8B8}
+.result .r-diff.neutral{background:rgba(10,30,66,.07);color:#111827}
+html[data-theme="dark"] .result .r-diff.neutral{background:rgba(255,255,255,.09);color:#E2E8F0}
+
+.result .r-hint{font-size:.82rem;margin-top:.4rem;font-weight:600;line-height:1.35}
+html[data-theme="light"] .result .r-hint{color:var(--muted)}
+html[data-theme="dark"] .result .r-hint{color:#A8B5C8}
+
+/* Aviso de teto sempre visível fora da Conta detalhada */
+.r-alert{
+  margin:.65rem 0 0;
+  padding:.5rem .7rem;
+  border-radius:.75rem;
+  font-size:.82rem;
+  font-weight:700;
+  line-height:1.35;
+  background:rgba(247,168,184,.14);
+  color:#B23A5B;
+}
+html[data-theme="dark"] .r-alert{
+  background:rgba(247,168,184,.12);
+  color:#F7A8B8;
+}
+
+/* Conta detalhada recolhida dentro do cartão de resultado */
+.fee-details{
+  margin-top:.85rem;
+  border-top:1px solid var(--mn-line);
+  contain:layout style;
+}
+.fee-details>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+  min-height:44px;
+  padding:.25rem 0 0;
+  cursor:pointer;
+  font-weight:700;
+  font-size:.9rem;
+  color:var(--muted);
+}
+html[data-theme="dark"] .fee-details>summary{color:#CBD5E1}
+.fee-details>summary::-webkit-details-marker{display:none}
+.fee-details>summary .chev{
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  transition:transform 180ms var(--ease-out);
+}
+.fee-details[open]>summary .chev{transform:rotate(180deg)}
+.fee-details .detail-rows{padding:.25rem 0 .15rem;display:grid;gap:.45rem}
+.fee-details[open] .detail-rows,
+.fee-details[open] .plain-note{animation:fold-fade 140ms ease-out}
+.fee-details .detail-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:.75rem;
+  font-size:.9rem;
+}
+.fee-details .detail-row span{flex:none;white-space:nowrap;color:var(--muted);font-weight:600}
+html[data-theme="dark"] .fee-details .detail-row span{color:#A8B5C8}
+.fee-details .detail-row b{flex:1 1 auto;min-width:0;font-weight:800;text-align:right;overflow-wrap:anywhere}
+.fee-details .detail-row b.mint{color:#0F766E}
+html[data-theme="dark"] .fee-details .detail-row b.mint{color:#34D399}
+
+.plain-note{
+  margin-top:10px;
+  padding:9px 12px;
+  border-radius:var(--radius-sm);
+  background:var(--mn-soft2);
+  border:1px solid var(--mn-line);
+  font-size:.82rem;
+  line-height:1.45;
+  color:var(--muted);
+  font-weight:500;
+}
+html[data-theme="dark"] .plain-note{background:rgba(10,17,32,.6);color:#CBD5E1}
+.plain-note b{color:var(--ink)}
+
+/* =====================================================================
+   BLOCO RECOLHIDO "MAIS OPÇÕES" (abaixo do resultado)
+   ===================================================================== */
+details.fold{
+  background:var(--mn-soft);
+  border:1px solid var(--mn-line);
+  border-radius:var(--radius);
+  margin-bottom:12px;
+  overflow:hidden;
+  contain:layout style;
+}
+details.fold>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.75rem 1rem;
+  min-height:48px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:1rem;
+}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .chev{
+  margin-left:auto;
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  transition:transform 180ms var(--ease-out);
+}
+details.fold[open]>summary .chev{transform:rotate(180deg)}
+details.fold .fold-body{padding:0 1rem 1rem}
+details[open]>.fold-body,
+details[open]>.set-body{animation:fold-fade 120ms ease-out}
+
+/* Botões principais (relevo leve só no botão primário) */
+.btn{
+  border:0;
+  border-radius:var(--radius-pill);
+  padding:.7rem 1.15rem;
+  min-height:46px;
+  font-weight:800;
+  font-size:.96rem;
+  background:linear-gradient(145deg,#F8C93F,#E3A804);
+  color:#231a00;
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  justify-content:center;
+  box-shadow:0 1px 2px rgba(2,6,16,.18), 0 4px 10px rgba(2,6,16,.14);
+}
+html[data-theme="light"] .btn:not(.ghost){
+  box-shadow:0 1px 2px rgba(10,30,66,.08), 0 4px 10px rgba(154,103,0,.16);
+}
+.btn svg{width:1.1rem;height:1.1rem;flex:none;position:relative;top:-.5px}
+.btn.mint{background:linear-gradient(145deg,#9BE0C6,#6FC7A4);color:#07301f}
+.btn.ghost{
+  background:var(--mn-soft);
+  border:1px solid var(--mn-line);
+  color:var(--ink);
+  box-shadow:none;
+}
+.btn.danger{
+  background:var(--pink);
+  color:#3d0a17;
+}
+html[data-theme="light"] .btn.danger{
+  background:#B23A5B;
+  color:#FFFFFF;
+}
+.btn.block-btn{width:100%}
+.btn:disabled{opacity:.48;cursor:default;box-shadow:none}
+.btn:not(.ghost):active:not(:disabled){box-shadow:none}
+
+/* Toque tátil nos botões */
+button{
+  transition:transform 140ms var(--ease-out), background-color 160ms var(--ease-out),
+             border-color 160ms var(--ease-out), color 160ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+button:active:not(:disabled){transform:scale(0.96)}
+
+/* =====================================================================
+   TELA CONFIGURAÇÕES (espelho do Cartões v1.3)
+   ===================================================================== */
+.settings-title{
+  font-weight:800;
+  font-size:1.75rem;
+  line-height:1.12;
+  margin:.2rem 0 .85rem;
+  letter-spacing:-.01em;
+}
+.size-row{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  background:var(--mn-soft);
+  border:1px solid var(--mn-line);
+  border-radius:var(--radius);
+  padding:.45rem .55rem .45rem 1rem;
+  margin:0 0 .7rem;
+}
+.size-row-label{
+  flex:1;
+  min-width:0;
+  font-weight:700;
+  font-size:1rem;
+  line-height:1.25;
+}
+.size-ctl{
+  flex:none;
+  height:48px;
+  display:flex;
+  align-items:center;
+  background:var(--mn-soft2);
+  border:1px solid transparent;
+  border-radius:var(--radius-pill);
+  padding:2px;
+}
+.size-ctl button{
+  flex:none;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  font-weight:900;
+  font-size:1.2rem;
+  line-height:1;
+  color:var(--gold);
+  padding:0;
+}
+.size-pct-wrap{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  min-width:3.2rem;
+}
+#size-pct{
+  width:2.3rem;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  text-align:right;
+  font-weight:800;
+  font-size:.9rem;
+  padding:0;
+  min-height:44px;
+  outline:none;
+}
+.pct-suffix{font-weight:800;font-size:.9rem}
+
+/* Acordeões grandes (.set-fold) */
+.set-fold{
+  scroll-margin-top:.8rem;
+  background:var(--mn-soft);
+  border:1px solid var(--mn-line);
+  border-radius:var(--radius);
+  margin-bottom:.65rem;
+  overflow:hidden;
+  contain:layout style;
+}
+.set-fold>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:.85rem;
+  cursor:pointer;
+  padding:.85rem 1rem;
+  min-height:4.5rem;
+}
+.set-fold>summary::-webkit-details-marker{display:none}
+.set-fold>summary:active{opacity:.88}
+.set-icon{
+  flex:none;
+  width:2.95rem;
+  height:2.95rem;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+}
+.set-icon svg{width:1.45rem;height:1.45rem}
+.set-icon.pink{color:var(--pink);background:rgba(247,168,184,.16)}
+.set-icon.slate{color:var(--muted);background:rgba(169,184,216,.16)}
+.set-text{flex:1;min-width:0;display:block}
+.set-title{
+  display:block;
+  font-weight:700;
+  font-size:1.08rem;
+  line-height:1.25;
+  overflow-wrap:break-word;
+}
+.set-sub{
+  display:block;
+  font-size:.85rem;
+  color:var(--muted);
+  font-weight:600;
+  line-height:1.35;
+  margin-top:.12rem;
+  overflow-wrap:break-word;
+}
+.set-fold>summary .chev{
+  flex:none;
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  transition:transform 180ms var(--ease-out);
+}
+.set-fold[open]>summary .chev{transform:rotate(180deg)}
+.set-body{padding:.1rem 1rem 1.05rem}
+.sec-sub{font-size:.88rem;color:var(--muted);font-weight:600;line-height:1.45;margin:0 0 .8rem}
+
+/* Histórico dentro de Configurações */
+.hist-list{display:grid;gap:8px}
+.hist-row{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  background:var(--mn-soft2);
+  border:1px solid transparent;
+  border-radius:var(--radius-md);
+  padding:.65rem .75rem;
+}
+.hist-main{flex:1;min-width:0}
+.hist-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.hist-tag{
+  font-size:.66rem;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  padding:2px 7px;
+  border-radius:var(--radius-pill);
+  background:rgba(242,183,5,.15);
+  color:#F5D56D;
+}
+html[data-theme="light"] .hist-tag{background:rgba(154,103,0,.12);color:#7A5200}
+.hist-tag.pct{background:rgba(126,211,178,.15);color:var(--mint)}
+html[data-theme="light"] .hist-tag.pct{background:rgba(15,118,110,.11);color:#0F766E}
+.hist-time{font-size:.74rem;font-weight:600;color:var(--muted)}
+.hist-res{font-size:.94rem;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.hist-sub{font-size:.8rem;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.35;overflow-wrap:anywhere}
+.hist-row-actions{flex:none;display:flex;flex-direction:column;gap:6px}
+.mini-btn{
+  flex:none;
+  min-width:44px;
+  min-height:44px;
+  padding:0 12px;
+  border:1px solid var(--mn-line);
+  border-radius:var(--radius-pill);
+  background:var(--mn-soft);
+  color:var(--ink);
+  font-weight:800;
+  font-size:.8rem;
+  white-space:nowrap;
+}
+.mini-btn.danger{color:var(--pink);border-color:rgba(247,168,184,.4)}
+html[data-theme="light"] .mini-btn.danger{color:#B23A5B;border-color:rgba(178,58,91,.35)}
+.hist-clear-wrap{margin-top:10px}
+.empty{font-size:.88rem;color:var(--muted);font-weight:600;padding:.2rem 0;margin:0;line-height:1.4}
+
+/* Resposta visual ao toque em Configurações (.is-pressed via JS) */
+#screen-settings button.is-pressed,
+#screen-settings button:active:not(:disabled){
+  transform:translateY(1px) scale(0.97);
+}
+html[data-theme] #screen-settings .mini-btn.is-pressed,
+html[data-theme] #screen-settings .btn.ghost.is-pressed{
+  border-color:var(--active-line);
+}
+html[data-theme="dark"] #screen-settings .mini-btn.is-pressed,
+html[data-theme="dark"] #screen-settings .btn.ghost.is-pressed{background:#26375C}
+html[data-theme="light"] #screen-settings .mini-btn.is-pressed,
+html[data-theme="light"] #screen-settings .btn.ghost.is-pressed{background:#E1E6EF}
+
+/* Termos e privacidade (destaque dos títulos v1.3) */
+.legal{font-size:.9rem;line-height:1.55}
+.legal h3{
+  font-weight:800;
+  font-size:1rem;
+  letter-spacing:-.005em;
+  margin:1.4rem 0 .35rem;
+}
+.legal h3:first-child{margin-top:.3rem}
+.legal p{margin:0 0 .55rem}
+.legal .legal-date{font-size:.8rem;margin-top:1rem}
+html[data-theme="light"] .legal h3{color:#05080F}
+html[data-theme="dark"] .legal h3{color:#FFFFFF}
+html[data-theme="light"] .legal{color:#56616F;font-weight:500}
+html[data-theme="dark"] .legal{color:#9FB0D0;font-weight:500}
+html[data-theme="light"] .legal .legal-date{color:#66717F}
+html[data-theme="dark"] .legal .legal-date{color:#8FA0C2}
+
+/* Rodapé de Configurações */
+.settings-foot{
+  text-align:center;
+  font-size:.78rem;
+  color:var(--muted);
+  font-weight:600;
+  line-height:1.45;
+  letter-spacing:.005em;
+  margin:.9rem .4rem .25rem;
+  text-wrap:balance;
+}
+.app-version{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  margin:.75rem .4rem .2rem;
+  text-align:center;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.app-version .av-name{font-weight:800;font-size:.8rem;letter-spacing:.02em}
+.app-version .av-num{font-size:.72rem;font-weight:600;opacity:.85}
+
+/* =====================================================================
+   TOAST E CONFIRMAÇÃO INTERNA (sem confirm() nativo)
+   ===================================================================== */
+.toast{
+  position:fixed;
+  left:50%;
+  top:calc(12px + env(safe-area-inset-top,0px));
+  transform:translate(-50%,-0.75rem);
+  background:#F2B705;
+  color:#231a00;
+  font-weight:800;
+  font-size:.875rem;
+  line-height:1.35;
+  padding:.5rem 1rem;
+  border-radius:var(--radius-pill);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+  z-index:80;
+  box-shadow:0 8px 20px rgba(2,6,16,.35);
+  max-width:min(92vw,26rem);
+  text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.confirm-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(2,8,20,.62);
+  z-index:80;
+  display:none;
+  place-items:end center;
+}
+html[data-theme="light"] .confirm-backdrop{background:rgba(42,46,54,.38)}
+.confirm-backdrop.show{display:grid}
+.confirm-box{
+  width:min(34rem,100%);
+  max-width:100%;
+  background:var(--tx-sheet);
+  color:var(--ink);
+  border:1px solid var(--mn-line);
+  border-bottom:0;
+  border-radius:1.4rem 1.4rem 0 0;
+  padding:1.15rem 1rem calc(1.1rem + env(safe-area-inset-bottom,0px));
+  box-shadow:var(--tx-sheet-shadow);
+}
+.confirm-backdrop.show .confirm-box{animation:confirm-in 240ms var(--ease-out)}
+.confirm-msg{font-weight:700;font-size:1.02rem;line-height:1.45;margin:0 0 1rem;overflow-wrap:anywhere}
+.confirm-actions{display:flex;gap:8px;flex-wrap:wrap}
+.confirm-actions .btn{flex:1;min-width:7rem}
+
+/* Animações curtas só em transform e opacity */
+@keyframes soft-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes fold-fade{from{opacity:0}to{opacity:1}}
+@keyframes confirm-in{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+
+/* Movimento reduzido */
+@media(prefers-reduced-motion:reduce){
+  *, *::before, *::after{animation:none!important;transition:none!important}
+  button:active:not(:disabled), .amount-clear:active,
+  #screen-settings button.is-pressed, #screen-settings button:active:not(:disabled){transform:none}
+  .amount-clear{transform:none}
+}
+
+.pc3-oculto{ display:none !important; }
+
+/* v2: o botão de voltar fica na própria linha do topo, no lugar da engrenagem.
+   Redondo de 44px, só com a seta (o nome vai no aria-label). */
+.pc3-back{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;
+  border-radius:50%;border:1px solid var(--line);background:var(--block);color:var(--ink);
+  box-shadow:var(--shadow);cursor:pointer;transition:transform 140ms cubic-bezier(.22,1,.36,1)}
+.pc3-back svg{display:block;width:22px;height:22px}
+.pc3-back .pc3-back-txt{display:none} /* só a seta; o nome fica no aria-label */
+.pc3-back:active{transform:scale(.96)}
+.pc3-back:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){ .pc3-back{transition:none} .pc3-back:active{transform:none} }
+/* A pílula do nome/cotação fica à esquerda, logo depois do voltar; tema vai para a direita. */
+.topbar .brand-pill, .topbar .quote-pill{ margin-right:auto; }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ======== TOPO COMPARTILHADO (pílula do nome + chavinha de tema + engrenagem/voltar) ======== -->
+  <header class="topbar">
+    <button type="button" class="pc3-back" id="pc3-back" aria-label="Voltar ao Passo Certo Cartões" title="Voltar ao Passo Certo Cartões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="pc3-back-txt">Voltar ao Cartões</span></button>
+    
+    <div class="brand-pill" aria-label="Passo Certo Cashback">
+      <span class="bp-name">Passo Certo <span class="bp-accent">Cashback</span></span>
+    </div>
+
+    <button class="theme-switch" id="theme-ball" type="button" role="switch" aria-checked="false" aria-label="Tema escuro. Toque para ligar o tema claro" title="Tema escuro. Toque para ligar o tema claro">
+      <span class="ts-knob" aria-hidden="true">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </span>
+    </button>
+
+  </header>
+
+  <!-- ======== TELA PRINCIPAL (CALCULADORA) ======== -->
+  <section id="screen-calc" class="screen active" aria-label="Calculadora">
+
+    <!-- Seletor Cashback / Porcentagem logo abaixo do topo -->
+    <div class="segmented" role="group" aria-label="Modo da calculadora">
+      <button type="button" id="tab-cashback" aria-pressed="true">Cashback</button>
+      <button type="button" id="tab-percent" aria-pressed="false">Porcentagem</button>
+    </div>
+
+    <!-- ===== MODO 1: CASHBACK ===== -->
+    <div id="panel-cashback" role="region" aria-label="Cashback">
+      <div class="block">
+        <h1 class="question">Quanto é a compra?</h1>
+        <div class="amount-row">
+          <label class="amount-field" aria-label="Valor da compra">
+            <span class="cur-chip" id="cb-cur-chip">R$</span>
+            <input id="cb-amount" class="big-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Valor da compra">
+            <button class="amount-clear" id="cb-clear" type="button" aria-label="Limpar valor da compra" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </label>
+          <button class="swap-btn" id="cb-swap" type="button" aria-label="Inverter entre reais e dólares" title="Inverter R$/US$">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+          </button>
+        </div>
+
+        <div class="selectors">
+          <label class="selector">
+            <span class="sel-label">Cashback</span>
+            <input id="cb-pct" class="sel-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Porcentagem de cashback">
+            <span class="sel-unit">%</span>
+          </label>
+        </div>
+
+        <div class="folga-grid" id="cb-presets" role="group" aria-label="Atalhos de cashback">
+          <button type="button" class="folga-btn cb-preset" data-pct="1" aria-pressed="false">1%</button>
+          <button type="button" class="folga-btn cb-preset" data-pct="2" aria-pressed="false">2%</button>
+          <button type="button" class="folga-btn cb-preset" data-pct="5" aria-pressed="false">5%</button>
+          <button type="button" class="folga-btn cb-preset" data-pct="10" aria-pressed="false">10%</button>
+        </div>
+
+        <details class="inline-fold" id="fold-cb-cap">
+          <summary>
+            <span>Teto máximo (opcional)</span>
+            <span class="fold-meta" id="cb-cap-meta">sem teto</span>
+            <span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </summary>
+          <div class="inline-fold-body">
+            <label class="selector">
+              <span class="sel-label" id="cb-cap-prefix">R$</span>
+              <input id="cb-cap" class="sel-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Teto máximo de cashback">
+              <button class="amount-clear" id="cb-cap-clear" type="button" aria-label="Limpar teto máximo" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </label>
+            <p class="small-note">Deixe vazio ou 0 para calcular sem limite máximo.</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Cartão de resultado (acompanha o tema) -->
+      <div class="result" aria-live="polite">
+        <div class="r-label-row">
+          <div class="r-label">Você recebe de volta</div>
+          <button class="copy-digite" id="cb-copy" type="button" aria-label="Copiar resultado do cashback" disabled>
+            <svg class="ico-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <svg class="ico-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+        </div>
+        <div class="r-big gold" id="cb-res-back">R$ —</div>
+        <div class="r-sep"></div>
+        <div class="r-label">Preço final</div>
+        <div class="r-big r-net" id="cb-res-final">R$ —</div>
+        <div class="r-hint" id="cb-res-hint">Digite o valor da compra para calcular.</div>
+        <!-- Aviso de teto sempre visível fora da Conta detalhada -->
+        <p class="r-alert" id="cb-cap-notice" hidden></p>
+
+        <details class="fee-details" id="fold-cb-detail">
+          <summary>
+            <span>Conta detalhada</span>
+            <span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </summary>
+          <div class="detail-rows" id="cb-detail-rows"></div>
+          <div class="plain-note" id="cb-detail-note" hidden></div>
+        </details>
+      </div>
+
+    </div>
+
+    <!-- ===== MODO 2: PORCENTAGEM ===== -->
+    <div id="panel-percent" role="region" aria-label="Porcentagem" hidden>
+      <div class="mode-grid" role="group" aria-label="Tipo de conta de porcentagem">
+        <button type="button" class="mode-btn pct-mode" data-mode="discount" aria-pressed="true">Desconto</button>
+        <button type="button" class="mode-btn pct-mode" data-mode="increase" aria-pressed="false">Acréscimo</button>
+        <button type="button" class="mode-btn pct-mode" data-mode="of" aria-pressed="false" aria-label="Quanto é X por cento de um valor">X% de um valor</button>
+        <button type="button" class="mode-btn pct-mode" data-mode="ratio" aria-pressed="false" aria-label="Qual é a porcentagem de uma parte no total">Qual é a %</button>
+      </div>
+
+      <div class="block">
+        <h2 class="question" id="pct-question">Qual é o valor?</h2>
+
+        <!-- As três opções de unidade (R$, US$ e #) com área de toque de 44px -->
+        <div class="unit-row" role="group" aria-label="Unidade do valor">
+          <button type="button" class="unit-btn pct-unit-btn" data-unit="BRL" aria-pressed="true">R$</button>
+          <button type="button" class="unit-btn pct-unit-btn" data-unit="USD" aria-pressed="false">US$</button>
+          <button type="button" class="unit-btn pct-unit-btn" data-unit="NUM" aria-pressed="false" aria-label="Sem moeda">#</button>
+        </div>
+
+        <label class="amount-field" aria-label="Valor principal">
+          <span class="cur-chip" id="pct-cur-chip">R$</span>
+          <input id="pct-base" class="big-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Valor principal">
+          <button class="amount-clear" id="pct-base-clear" type="button" aria-label="Limpar valor" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </label>
+
+        <!-- Porcentagem + atalhos (ocultos no modo "Qual é a %") -->
+        <div class="selectors" id="pct-rate-wrap">
+          <label class="selector">
+            <span class="sel-label">Porcentagem</span>
+            <input id="pct-rate" class="sel-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Porcentagem">
+            <span class="sel-unit">%</span>
+          </label>
+        </div>
+        <div class="folga-grid" id="pct-shortcuts" role="group" aria-label="Atalhos de porcentagem">
+          <button type="button" class="folga-btn pct-preset" data-pct="5" aria-pressed="false">5%</button>
+          <button type="button" class="folga-btn pct-preset" data-pct="10" aria-pressed="false">10%</button>
+          <button type="button" class="folga-btn pct-preset" data-pct="20" aria-pressed="false">20%</button>
+          <button type="button" class="folga-btn pct-preset" data-pct="50" aria-pressed="false">50%</button>
+        </div>
+
+        <!-- Campo "Parte" (visível apenas no modo "Qual é a %") -->
+        <div class="selectors" id="pct-part-wrap" hidden>
+          <label class="selector">
+            <span class="sel-label">Parte</span>
+            <span class="sel-unit" id="pct-part-prefix">R$</span>
+            <input id="pct-part" class="sel-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Valor da parte">
+            <button class="amount-clear" id="pct-part-clear" type="button" aria-label="Limpar parte" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </label>
+        </div>
+      </div>
+
+      <!-- Cartão de resultado (acompanha o tema) -->
+      <div class="result" aria-live="polite">
+        <div class="r-label-row">
+          <div class="r-label" id="pct-res-label">Valor com desconto</div>
+          <button class="copy-digite" id="pct-copy" type="button" aria-label="Copiar resultado da porcentagem" disabled>
+            <svg class="ico-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <svg class="ico-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          </button>
+        </div>
+        <div class="r-big gold" id="pct-res-main">R$ —</div>
+        <div class="r-diff" id="pct-res-diff" hidden></div>
+        <div class="r-hint" id="pct-res-hint">Digite o valor acima para calcular.</div>
+
+        <details class="fee-details" id="fold-pct-detail">
+          <summary>
+            <span>Conta detalhada</span>
+            <span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </summary>
+          <div class="detail-rows" id="pct-detail-rows"></div>
+          <div class="plain-note" id="pct-detail-note" hidden></div>
+        </details>
+      </div>
+
+    </div>
+
+  </section>
+
+
+</main>
+<div class="pc3-oculto" hidden aria-hidden="true"><button id="nav-settings" type="button" tabindex="-1"></button><section id="screen-settings"></section><button id="size-minus" type="button" tabindex="-1"></button><button id="size-plus" type="button" tabindex="-1"></button><input id="size-pct" type="text" tabindex="-1" value="100"><div id="history-list"></div><p id="history-empty"></p><button id="btn-clear-history" type="button" tabindex="-1"></button><span id="sum-history"></span><button id="cb-save" type="button" tabindex="-1"></button><button id="pct-save" type="button" tabindex="-1"></button></div>
+
+
+<!-- Aviso rápido no topo -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Caixa de confirmação interna (substitui confirm() nativo) -->
+<div class="confirm-backdrop" id="confirm-backdrop" hidden>
+  <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirm-msg">
+    <p class="confirm-msg" id="confirm-msg">Tem certeza?</p>
+    <div class="confirm-actions">
+      <button class="btn ghost" type="button" id="confirm-cancel">Cancelar</button>
+      <button class="btn danger" type="button" id="confirm-ok">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =====================================================================
+     CHAVE DE ARMAZENAMENTO E VERSÃO
+     Preserva integralmente a chave passoCertoCashback.v1 e o formato do
+     histórico e preferências já salvos no aparelho do usuário.
+     ===================================================================== */
+  var STORE_KEY = "passoCertoCashback.v1";
+  var APP_VERSION = "v1.0 · 27/12/2026";
+  var MAX_HISTORY = 50;
+
+  /* Formatadores nativos em pt-BR (sem bibliotecas externas) */
+  var nfMoney = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var nfNum = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+  /* =====================================================================
+     ESTADO EM MEMÓRIA
+     Valores digitados nunca são salvos nem restaurados ao reabrir o app.
+     ===================================================================== */
+  var state = {
+    theme: "dark",
+    scale: 100,
+    tab: "cashback",       // "cashback" ou "percent"
+    // Cashback
+    cbCurrency: "BRL",     // "BRL" ou "USD"
+    cbAmount: "",
+    cbPct: "",
+    cbCap: "",
+    // Porcentagem
+    pctMode: "discount",   // "discount" | "increase" | "of" | "ratio"
+    pctUnit: "BRL",        // "BRL" | "USD" | "NUM"
+    pctBase: "",
+    pctRate: "",
+    pctPart: "",
+    // Histórico salvo manualmente
+    history: []
+  };
+
+  var lastCbCalc = null;
+  var lastPctCalc = null;
+  var toastTimer = null;
+  var pendingConfirmAction = null;
+  var lastFocusBeforeModal = null;
+
+  function $(id){ return document.getElementById(id); }
+
+  /* Escapa caracteres especiais antes de inserir texto em HTML dinâmico */
+  function esc(str){
+    return String(str == null ? "" : str).replace(/[&<>"']/g, function(ch){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch];
+    });
+  }
+
+  /* =====================================================================
+     LEITURA DE NÚMEROS BRASILEIROS (parseNum) E ARREDONDAMENTO
+     - "1.234" -> 1234
+     - "1.234,56" -> 1234.56
+     - "12,50" -> 12.5
+     - "12.50" -> 12.5
+     - vazio ou inválido -> NaN
+     ===================================================================== */
+  function parseNum(v){
+    if(typeof v === "number") return isFinite(v) ? v : NaN;
+    if(v == null) return NaN;
+    var s = String(v).trim().replace(/\s+/g, "").replace(/R\$|US\$/gi, "");
+    if(!s) return NaN;
+    var sign = "";
+    if(s.charAt(0) === "-" || s.charAt(0) === "+"){
+      sign = s.charAt(0) === "-" ? "-" : "";
+      s = s.slice(1);
+    }
+    if(!s) return NaN;
+    var hasComma = s.indexOf(",") > -1;
+    var hasDot = s.indexOf(".") > -1;
+    if(hasComma && hasDot){
+      if(s.lastIndexOf(",") > s.lastIndexOf(".")){
+        s = s.replace(/\./g, "").replace(",", ".");
+      } else {
+        s = s.replace(/,/g, "");
+      }
+    } else if(hasComma){
+      s = s.replace(",", ".");
+    } else if(hasDot){
+      var parts = s.split(".");
+      var grouped = parts.length > 2
+        ? /^[1-9]\d{0,2}$/.test(parts[0]) && parts.slice(1).every(function(g){ return /^\d{3}$/.test(g); })
+        : /^[1-9]\d{0,2}$/.test(parts[0]) && /^\d{3}$/.test(parts[1]);
+      if(grouped) s = parts.join("");
+    }
+    if(!/^\d*\.?\d+$/.test(s)) return NaN;
+    var n = parseFloat(sign + s);
+    return isFinite(n) ? n : NaN;
+  }
+
+  /* Arredondamento consistente ao centavo (evita erro binário de ponto flutuante) */
+  function round2(v){
+    var n = Number(v);
+    if(!isFinite(n)) return 0;
+    var r = Math.round((Math.abs(n) + Number.EPSILON) * 100) / 100;
+    return n < 0 ? -r : r;
+  }
+
+  function unitSymbol(unit){
+    if(unit === "BRL") return "R$";
+    if(unit === "USD") return "US$";
+    return "#";
+  }
+
+  function fmtUnit(v, unit){
+    var n = round2(v);
+    if(!isFinite(n)) return unit === "NUM" ? "—" : unitSymbol(unit) + " —";
+    var sign = n < 0 ? "−" : "";
+    var abs = Math.abs(n);
+    if(unit === "BRL") return sign + "R$ " + nfMoney.format(abs);
+    if(unit === "USD") return sign + "US$ " + nfMoney.format(abs);
+    return sign + nfNum.format(abs);
+  }
+
+  function fmtDash(unit){
+    if(unit === "BRL") return "R$ —";
+    if(unit === "USD") return "US$ —";
+    return "—";
+  }
+
+  function fmtPct(v){
+    var r = round2(v);
+    if(!isFinite(r)) return "—";
+    return nfNum.format(r) + "%";
+  }
+
+  /* Destaca o prefixo ("R$"/"US$") e os centavos (",00") menores no resultado,
+     preservando textContent exato para leitores de tela e testes. */
+  function destacarCentavos(el){
+    if(!el) return;
+    var t = String(el.textContent || "");
+    var m = /^(−?(?:R|US)\$\s?)(\d[\d.]*)(,\d{2})$/.exec(t);
+    if(!m) return;
+    el.innerHTML =
+      '<span class="r-cur">' + esc(m[1]) + '</span>' +
+      '<span class="r-int">' + esc(m[2]) + '</span>' +
+      '<span class="r-cents">' + esc(m[3]) + '</span>';
+  }
+
+  function fmtNow(){
+    try {
+      return new Intl.DateTimeFormat("pt-BR", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      }).format(new Date());
+    } catch (e) {
+      return new Date().toLocaleString("pt-BR");
+    }
+  }
+
+  /* Limpa colagem e bloqueia sinal negativo / letras */
+  function sanitizePositiveInput(el){
+    var raw = el.value;
+    var hadMinus = raw.indexOf("-") > -1;
+    var clean = raw.replace(/R\$|US\$/gi, "").replace(/-/g, "").replace(/[^\d.,]/g, "");
+    if(clean !== raw) el.value = clean;
+    return hadMinus;
+  }
+
+  function syncClearBtn(inputId, btnId){
+    var input = $(inputId);
+    var btn = $(btnId);
+    if(!input || !btn) return;
+    var has = String(input.value || "").trim().length > 0;
+    btn.hidden = !has;
+    btn.classList.toggle("show", has);
+  }
+
+  /* =====================================================================
+     MICROINTERAÇÕES (CSS transform/opacity)
+     ===================================================================== */
+  function microReplay(el, cls){
+    if(!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  /* Feedback tátil curto em botões de Configurações (toque rápido no Android) */
+  document.addEventListener("pointerdown", function(e){
+    var alvo = e.target && e.target.closest ? e.target.closest("#screen-settings button") : null;
+    if(!alvo || alvo.disabled) return;
+    alvo.classList.add("is-pressed");
+    clearTimeout(alvo._pressTimer);
+    alvo._pressTimer = setTimeout(function(){ alvo.classList.remove("is-pressed"); }, 150);
+  }, true);
+
+  /* =====================================================================
+     PERSISTÊNCIA (localStorage — passoCertoCashback.v1)
+     ===================================================================== */
+  function clampScale(v){
+    var n = Math.round(Number(v));
+    if(!isFinite(n)) n = 100;
+    return Math.min(130, Math.max(70, n));
+  }
+
+  function loadStorage(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return;
+      var saved = JSON.parse(raw);
+      if(saved && (saved.theme === "dark" || saved.theme === "light")){
+        state.theme = saved.theme;
+      }
+      if(saved && typeof saved.scale === "number" && isFinite(saved.scale)){
+        state.scale = clampScale(saved.scale);
+      }
+      if(saved && Array.isArray(saved.history)){
+        state.history = saved.history.slice(0, MAX_HISTORY).filter(function(item){
+          return item && typeof item.id === "string" && typeof item.resultText === "string";
+        });
+      }
+    } catch (e) {
+      // Segue com valores padrão sem gerar erro no console
+    }
+  }
+
+  function saveStorage(){
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        theme: state.theme,
+        scale: state.scale,
+        history: state.history.slice(0, MAX_HISTORY)
+      }));
+    } catch (e) {}
+  }
+
+  /* =====================================================================
+     TEMA, TAMANHO DO TEXTO, TOAST E CÓPIA
+     ===================================================================== */
+  function applyTheme(){
+    document.documentElement.setAttribute("data-theme", state.theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute("content", state.theme === "light" ? "#E6EAF0" : "#0D1526");
+    var btn = $("theme-ball");
+    var isLight = state.theme === "light";
+    btn.setAttribute("aria-checked", isLight ? "true" : "false");
+    var label = isLight
+      ? "Tema claro ligado. Toque para voltar ao tema escuro"
+      : "Tema escuro. Toque para ligar o tema claro";
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+  }
+
+  function applyScale(){
+    state.scale = clampScale(state.scale);
+    document.documentElement.style.fontSize = (16 * state.scale / 100) + "px";
+    var input = $("size-pct");
+    if(input && document.activeElement !== input) input.value = String(state.scale);
+  }
+
+  function applyTypedScale(){
+    var input = $("size-pct");
+    var raw = parseInt(String(input.value || "").replace(/[^\d]/g, ""), 10);
+    if(!isFinite(raw)){ input.value = String(state.scale); return; }
+    state.scale = clampScale(raw);
+    input.value = String(state.scale);
+    saveStorage();
+    applyScale();
+  }
+
+  function showToast(msg){
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2200);
+  }
+
+  function flashCopied(btn){
+    if(!btn) return;
+    btn.classList.add("copied");
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(function(){ btn.classList.remove("copied"); }, 1600);
+  }
+
+  function copyText(text, okMsg, triggerBtn){
+    if(!text) return;
+    var ok = function(){
+      if(triggerBtn) flashCopied(triggerBtn);
+      showToast(okMsg || "Copiado");
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(function(){ fallbackCopy(text, ok); });
+    } else {
+      fallbackCopy(text, ok);
+    }
+  }
+
+  function fallbackCopy(text, cb){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      cb();
+    } catch (e) {
+      showToast("Não foi possível copiar");
+    }
+  }
+
+  /* =====================================================================
+     NAVEGAÇÃO: Calculadora <-> Configurações e Cashback <-> Porcentagem
+     ===================================================================== */
+  function showScreen(which){
+    var onSettings = which === "settings";
+    $("screen-calc").classList.toggle("active", !onSettings);
+    $("screen-settings").classList.toggle("active", onSettings);
+    var gear = $("nav-settings");
+    gear.classList.toggle("is-settings", onSettings);
+    if(onSettings){
+      gear.setAttribute("aria-label", "Voltar para a calculadora");
+      gear.setAttribute("title", "Voltar para a calculadora");
+    } else {
+      gear.setAttribute("aria-label", "Configurações");
+      gear.setAttribute("title", "Configurações");
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function setTab(tab){
+    state.tab = tab;
+    var isCb = tab === "cashback";
+    $("panel-cashback").hidden = !isCb;
+    $("panel-percent").hidden = isCb;
+    $("tab-cashback").setAttribute("aria-pressed", isCb ? "true" : "false");
+    $("tab-percent").setAttribute("aria-pressed", isCb ? "false" : "true");
+  }
+
+  /* =====================================================================
+     CÁLCULO E RENDERIZAÇÃO — CASHBACK (lógica original preservada)
+     ===================================================================== */
+  function renderCashback(){
+    var unit = state.cbCurrency;
+    var sym = unitSymbol(unit);
+
+    $("cb-cur-chip").textContent = sym;
+    $("cb-cap-prefix").textContent = sym;
+    syncClearBtn("cb-amount", "cb-clear");
+    syncClearBtn("cb-cap", "cb-cap-clear");
+
+    var amountRaw = parseNum(state.cbAmount);
+    var pctRaw = parseNum(state.cbPct);
+    var capRaw = parseNum(state.cbCap);
+
+    var hasAmount = isFinite(amountRaw) && amountRaw > 0;
+    var hasPctInput = state.cbPct.trim() !== "";
+    var pct = isFinite(pctRaw) && pctRaw >= 0 ? pctRaw : 0;
+    // Teto zero ou vazio significa sem teto
+    var cap = isFinite(capRaw) && capRaw > 0 ? round2(capRaw) : 0;
+
+    // Marca atalho ativo (1%, 2%, 5%, 10%)
+    document.querySelectorAll(".cb-preset").forEach(function(btn){
+      var preset = parseFloat(btn.dataset.pct);
+      var active = hasPctInput && isFinite(pctRaw) && Math.abs(pctRaw - preset) < 0.0001;
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    // Atualiza resumo do bloco recolhido "Teto máximo (opcional)"
+    var capMeta = $("cb-cap-meta");
+    if(cap > 0){
+      capMeta.textContent = fmtUnit(cap, unit);
+      capMeta.classList.add("accent");
+    } else {
+      capMeta.textContent = "sem teto";
+      capMeta.classList.remove("accent");
+    }
+
+    var backEl = $("cb-res-back");
+    var finalEl = $("cb-res-final");
+    var noticeEl = $("cb-cap-notice");
+    var hintEl = $("cb-res-hint");
+    var detailRows = $("cb-detail-rows");
+    var detailNote = $("cb-detail-note");
+
+    if(!hasAmount){
+      backEl.textContent = fmtDash(unit);
+      finalEl.textContent = fmtDash(unit);
+      noticeEl.hidden = true;
+      hintEl.hidden = false;
+      hintEl.textContent = state.cbAmount.trim()
+        ? "Digite um valor maior que zero para calcular."
+        : "Digite o valor da compra para calcular.";
+      $("cb-copy").disabled = true;
+      $("cb-save").disabled = true;
+      lastCbCalc = null;
+
+      if(cap > 0 && pct > 0){
+        var spendOnly = round2(cap / (pct / 100));
+        detailRows.innerHTML =
+          '<div class="detail-row"><span>Teto máximo</span><b>' + esc(fmtUnit(cap, unit)) + '</b></div>' +
+          '<div class="detail-row"><span>Porcentagem</span><b>' + esc(fmtPct(pct)) + '</b></div>' +
+          '<div class="detail-row"><span>Gasto para atingir</span><b class="mint">' + esc(fmtUnit(spendOnly, unit)) + '</b></div>';
+        detailNote.hidden = false;
+        detailNote.innerHTML = 'Para receber todo o teto de <b>' + esc(fmtUnit(cap, unit)) + '</b> com <b>' + esc(fmtPct(pct)) + '</b>, basta gastar <b>' + esc(fmtUnit(spendOnly, unit)) + '</b>.';
+      } else {
+        detailRows.innerHTML = '<p class="empty">Digite o valor da compra para ver a conta passo a passo.</p>';
+        detailNote.hidden = true;
+      }
+      return;
+    }
+
+    var amount = round2(amountRaw);
+    var rawBack = round2(amount * (pct / 100));
+    var capped = cap > 0 && rawBack > cap;
+    var back = capped ? cap : rawBack;
+    // Consistência exata ao centavo: Preço final = Compra − Volta
+    var finalPrice = round2(Math.max(0, amount - back));
+    var spendForCap = (cap > 0 && pct > 0) ? round2(cap / (pct / 100)) : 0;
+
+    backEl.textContent = fmtUnit(back, unit);
+    finalEl.textContent = fmtUnit(finalPrice, unit);
+    destacarCentavos(backEl);
+    destacarCentavos(finalEl);
+
+    if(capped){
+      noticeEl.hidden = false;
+      noticeEl.textContent = "Bateu no teto de " + fmtUnit(cap, unit) + ". O cashback fica limitado a esse máximo.";
+    } else {
+      noticeEl.hidden = true;
+    }
+
+    if(!hasPctInput || pct === 0){
+      hintEl.hidden = false;
+      hintEl.textContent = "Escolha ou digite a porcentagem de cashback acima.";
+    } else {
+      hintEl.hidden = true;
+    }
+
+    var summaryParts = [
+      "Cashback " + fmtPct(pct) + " em " + fmtUnit(amount, unit),
+      "Você recebe de volta: " + fmtUnit(back, unit),
+      "Preço final: " + fmtUnit(finalPrice, unit)
+    ];
+    if(capped){
+      summaryParts.push("Teto aplicado: " + fmtUnit(cap, unit) + " (bruto seria " + fmtUnit(rawBack, unit) + ")");
+    } else if(cap > 0){
+      summaryParts.push("Teto: " + fmtUnit(cap, unit));
+    }
+    if(spendForCap > 0){
+      summaryParts.push("Gasto para atingir o teto: " + fmtUnit(spendForCap, unit));
+    }
+
+    lastCbCalc = {
+      kind: "cashback",
+      resultText: "Volta " + fmtUnit(back, unit) + " · Final " + fmtUnit(finalPrice, unit),
+      subtitle: "Compra " + fmtUnit(amount, unit) + " · " + fmtPct(pct) + (cap > 0 ? " · Teto " + fmtUnit(cap, unit) + (capped ? " (atingido)" : "") : ""),
+      copyText: summaryParts.join(" · ")
+    };
+
+    $("cb-copy").disabled = false;
+    $("cb-save").disabled = false;
+
+    var rowsHtml = '';
+    rowsHtml += '<div class="detail-row"><span>Compra</span><b>' + esc(fmtUnit(amount, unit)) + '</b></div>';
+    rowsHtml += '<div class="detail-row"><span>Porcentagem</span><b>' + esc(fmtPct(pct)) + '</b></div>';
+    if(capped){
+      rowsHtml += '<div class="detail-row"><span>Sem teto</span><b>' + esc(fmtUnit(rawBack, unit)) + '</b></div>';
+      rowsHtml += '<div class="detail-row"><span>Teto aplicado</span><b>' + esc(fmtUnit(cap, unit)) + '</b></div>';
+    } else if(cap > 0){
+      rowsHtml += '<div class="detail-row"><span>Teto máximo</span><b>' + esc(fmtUnit(cap, unit)) + '</b></div>';
+    }
+    rowsHtml += '<div class="detail-row"><span>Você recebe</span><b class="mint">' + esc(fmtUnit(back, unit)) + '</b></div>';
+    rowsHtml += '<div class="detail-row"><span>Preço final</span><b>' + esc(fmtUnit(finalPrice, unit)) + '</b></div>';
+    if(spendForCap > 0){
+      rowsHtml += '<div class="detail-row"><span>Gasto até o teto</span><b class="mint">' + esc(fmtUnit(spendForCap, unit)) + '</b></div>';
+    }
+    detailRows.innerHTML = rowsHtml;
+
+    var noteParts = [];
+    noteParts.push(
+      'Conta: <b>' + esc(fmtUnit(amount, unit)) + '</b> × <b>' + esc(fmtPct(pct)) + '</b> = <b>' + esc(fmtUnit(rawBack, unit)) + '</b>' +
+      (capped ? ', limitado ao teto de <b>' + esc(fmtUnit(cap, unit)) + '</b>.' : '.') +
+      ' Subtraindo da compra, o preço final fica <b>' + esc(fmtUnit(finalPrice, unit)) + '</b>.'
+    );
+    if(spendForCap > 0){
+      noteParts.push(
+        'Para receber todo o teto de <b>' + esc(fmtUnit(cap, unit)) + '</b> com <b>' + esc(fmtPct(pct)) + '</b>, basta gastar <b>' + esc(fmtUnit(spendForCap, unit)) + '</b>.'
+      );
+    }
+    detailNote.hidden = false;
+    detailNote.innerHTML = noteParts.join("<br>");
+  }
+
+  /* =====================================================================
+     CÁLCULO E RENDERIZAÇÃO — PORCENTAGEM (4 modos preservados)
+     ===================================================================== */
+  function renderPercent(){
+    var mode = state.pctMode;
+    var unit = state.pctUnit;
+    var isRatio = mode === "ratio";
+
+    document.querySelectorAll(".pct-mode").forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.dataset.mode === mode ? "true" : "false");
+    });
+    document.querySelectorAll(".pct-unit-btn").forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.dataset.unit === unit ? "true" : "false");
+    });
+
+    $("pct-question").textContent = isRatio ? "Qual é o valor total?" : "Qual é o valor?";
+    $("pct-cur-chip").textContent = unitSymbol(unit);
+    $("pct-rate-wrap").hidden = isRatio;
+    $("pct-shortcuts").hidden = isRatio;
+    $("pct-part-wrap").hidden = !isRatio;
+    $("pct-part-prefix").textContent = unitSymbol(unit);
+    syncClearBtn("pct-base", "pct-base-clear");
+    syncClearBtn("pct-part", "pct-part-clear");
+
+    var baseRaw = parseNum(state.pctBase);
+    var rateRaw = parseNum(state.pctRate);
+    var partRaw = parseNum(state.pctPart);
+    var hasRateInput = state.pctRate.trim() !== "";
+    var rate = isFinite(rateRaw) && rateRaw >= 0 ? rateRaw : 0;
+
+    document.querySelectorAll(".pct-preset").forEach(function(btn){
+      var preset = parseFloat(btn.dataset.pct);
+      var active = !isRatio && hasRateInput && isFinite(rateRaw) && Math.abs(rateRaw - preset) < 0.0001;
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    var lblEl = $("pct-res-label");
+    var mainEl = $("pct-res-main");
+    var diffEl = $("pct-res-diff");
+    var hintEl = $("pct-res-hint");
+    var detailRows = $("pct-detail-rows");
+    var detailNote = $("pct-detail-note");
+
+    // --- MODO 4: Qual é a % de uma parte no total ---
+    if(isRatio){
+      lblEl.textContent = "Porcentagem da parte";
+      diffEl.hidden = true;
+      diffEl.className = "r-diff";
+
+      var baseStr = state.pctBase.trim();
+      var partStr = state.pctPart.trim();
+
+      if(!baseStr && !partStr){
+        mainEl.textContent = "—";
+        hintEl.hidden = false;
+        hintEl.textContent = "Digite o valor total e a parte acima.";
+        $("pct-copy").disabled = true;
+        $("pct-save").disabled = true;
+        lastPctCalc = null;
+        detailRows.innerHTML = '<p class="empty">Digite o valor total e a parte para ver a conta passo a passo.</p>';
+        detailNote.hidden = true;
+        return;
+      }
+
+      if(isFinite(baseRaw) && baseRaw === 0){
+        mainEl.textContent = "—";
+        hintEl.hidden = false;
+        hintEl.textContent = "Não dá para dividir por zero. Digite um valor total maior que zero.";
+        $("pct-copy").disabled = true;
+        $("pct-save").disabled = true;
+        lastPctCalc = null;
+        detailRows.innerHTML = '<p class="empty">Para calcular a porcentagem, o valor total precisa ser maior que zero.</p>';
+        detailNote.hidden = true;
+        return;
+      }
+
+      if(!isFinite(baseRaw) || baseRaw < 0 || !isFinite(partRaw) || partRaw < 0){
+        mainEl.textContent = "—";
+        hintEl.hidden = false;
+        hintEl.textContent = "Digite o valor total e a parte acima.";
+        $("pct-copy").disabled = true;
+        $("pct-save").disabled = true;
+        lastPctCalc = null;
+        detailRows.innerHTML = '<p class="empty">Preencha os dois valores para ver a conta passo a passo.</p>';
+        detailNote.hidden = true;
+        return;
+      }
+
+      var total = round2(baseRaw);
+      var part = round2(partRaw);
+      if(total === 0){
+        mainEl.textContent = "—";
+        hintEl.hidden = false;
+        hintEl.textContent = "Não dá para dividir por zero. Digite um valor total maior que zero.";
+        $("pct-copy").disabled = true;
+        $("pct-save").disabled = true;
+        lastPctCalc = null;
+        return;
+      }
+
+      var ratioPct = round2((part / total) * 100);
+      var pctText = fmtPct(ratioPct);
+      mainEl.textContent = pctText;
+      diffEl.hidden = false;
+      diffEl.className = "r-diff neutral";
+      diffEl.textContent = fmtUnit(part, unit) + " de " + fmtUnit(total, unit);
+      hintEl.hidden = true;
+
+      lastPctCalc = {
+        kind: "percent",
+        resultText: pctText,
+        subtitle: "Qual é a % · " + fmtUnit(part, unit) + " de " + fmtUnit(total, unit),
+        copyText: fmtUnit(part, unit) + " equivale a " + pctText + " de " + fmtUnit(total, unit)
+      };
+      $("pct-copy").disabled = false;
+      $("pct-save").disabled = false;
+
+      detailRows.innerHTML =
+        '<div class="detail-row"><span>Valor total</span><b>' + esc(fmtUnit(total, unit)) + '</b></div>' +
+        '<div class="detail-row"><span>Parte</span><b>' + esc(fmtUnit(part, unit)) + '</b></div>' +
+        '<div class="detail-row"><span>Porcentagem</span><b class="mint">' + esc(pctText) + '</b></div>';
+      detailNote.hidden = false;
+      detailNote.innerHTML = 'Conta: dividimos a parte (<b>' + esc(fmtUnit(part, unit)) + '</b>) pelo total (<b>' + esc(fmtUnit(total, unit)) + '</b>) e multiplicamos por 100 = <b>' + esc(pctText) + '</b>.';
+      return;
+    }
+
+    // --- MODOS 1, 2 e 3: Desconto, Acréscimo e X% de um valor ---
+    var hasBase = isFinite(baseRaw) && baseRaw > 0;
+    if(mode === "discount") lblEl.textContent = "Valor com desconto";
+    else if(mode === "increase") lblEl.textContent = "Valor com acréscimo";
+    else lblEl.textContent = (hasRateInput && rate > 0 ? fmtPct(rate) : "X%") + " do valor";
+
+    if(!hasBase){
+      mainEl.textContent = fmtDash(unit);
+      diffEl.hidden = true;
+      diffEl.className = "r-diff";
+      hintEl.hidden = false;
+      hintEl.textContent = state.pctBase.trim()
+        ? "Digite um valor maior que zero para calcular."
+        : "Digite o valor acima para calcular.";
+      $("pct-copy").disabled = true;
+      $("pct-save").disabled = true;
+      lastPctCalc = null;
+      detailRows.innerHTML = '<p class="empty">Digite os valores para ver a conta passo a passo.</p>';
+      detailNote.hidden = true;
+      return;
+    }
+
+    var base = round2(baseRaw);
+    var diff = round2(base * (rate / 100));
+
+    if(mode === "discount"){
+      var over100 = rate > 100;
+      var appliedDiff = over100 ? base : diff;
+      var finalDisc = round2(Math.max(0, base - diff));
+
+      mainEl.textContent = fmtUnit(finalDisc, unit);
+      destacarCentavos(mainEl);
+      diffEl.hidden = false;
+      diffEl.className = "r-diff";
+      diffEl.textContent = "Diferença (desconto): −" + fmtUnit(appliedDiff, unit) + " (" + fmtPct(rate) + ")";
+
+      if(!hasRateInput || rate === 0){
+        hintEl.hidden = false;
+        hintEl.textContent = "Escolha ou digite a porcentagem de desconto acima.";
+      } else if(over100){
+        hintEl.hidden = false;
+        hintEl.textContent = "Desconto maior que 100% zera o valor final.";
+      } else {
+        hintEl.hidden = true;
+      }
+
+      lastPctCalc = {
+        kind: "percent",
+        resultText: fmtUnit(finalDisc, unit) + " (−" + fmtUnit(appliedDiff, unit) + ")",
+        subtitle: "Desconto de " + fmtPct(rate) + " em " + fmtUnit(base, unit),
+        copyText: "Desconto de " + fmtPct(rate) + " em " + fmtUnit(base, unit) + " · Final: " + fmtUnit(finalDisc, unit) + " (economia de " + fmtUnit(appliedDiff, unit) + ")"
+      };
+      detailRows.innerHTML =
+        '<div class="detail-row"><span>Original</span><b>' + esc(fmtUnit(base, unit)) + '</b></div>' +
+        '<div class="detail-row"><span>Desconto (' + esc(fmtPct(rate)) + ')</span><b class="mint">−' + esc(fmtUnit(appliedDiff, unit)) + '</b></div>' +
+        '<div class="detail-row"><span>Valor final</span><b>' + esc(fmtUnit(finalDisc, unit)) + '</b></div>';
+      detailNote.hidden = false;
+      detailNote.innerHTML = 'Conta: <b>' + esc(fmtPct(rate)) + '</b> de <b>' + esc(fmtUnit(base, unit)) + '</b> dá <b>' + esc(fmtUnit(diff, unit)) + '</b>' +
+        (over100 ? '. Como passa de 100%, o valor final para em <b>' + esc(fmtUnit(0, unit)) + '</b>.' : '. Tirando esse valor do original, sobra <b>' + esc(fmtUnit(finalDisc, unit)) + '</b>.');
+    } else if(mode === "increase"){
+      var finalInc = round2(base + diff);
+      mainEl.textContent = fmtUnit(finalInc, unit);
+      destacarCentavos(mainEl);
+      diffEl.hidden = false;
+      diffEl.className = "r-diff inc";
+      diffEl.textContent = "Diferença (acréscimo): +" + fmtUnit(diff, unit) + " (" + fmtPct(rate) + ")";
+
+      if(!hasRateInput || rate === 0){
+        hintEl.hidden = false;
+        hintEl.textContent = "Escolha ou digite a porcentagem de acréscimo acima.";
+      } else {
+        hintEl.hidden = true;
+      }
+
+      lastPctCalc = {
+        kind: "percent",
+        resultText: fmtUnit(finalInc, unit) + " (+" + fmtUnit(diff, unit) + ")",
+        subtitle: "Acréscimo de " + fmtPct(rate) + " em " + fmtUnit(base, unit),
+        copyText: "Acréscimo de " + fmtPct(rate) + " em " + fmtUnit(base, unit) + " · Final: " + fmtUnit(finalInc, unit) + " (+" + fmtUnit(diff, unit) + ")"
+      };
+      detailRows.innerHTML =
+        '<div class="detail-row"><span>Original</span><b>' + esc(fmtUnit(base, unit)) + '</b></div>' +
+        '<div class="detail-row"><span>Acréscimo (' + esc(fmtPct(rate)) + ')</span><b>+' + esc(fmtUnit(diff, unit)) + '</b></div>' +
+        '<div class="detail-row"><span>Valor final</span><b>' + esc(fmtUnit(finalInc, unit)) + '</b></div>';
+      detailNote.hidden = false;
+      detailNote.innerHTML = 'Conta: <b>' + esc(fmtPct(rate)) + '</b> de <b>' + esc(fmtUnit(base, unit)) + '</b> dá <b>' + esc(fmtUnit(diff, unit)) + '</b>. Somando ao valor original, fica <b>' + esc(fmtUnit(finalInc, unit)) + '</b>.';
+    } else {
+      mainEl.textContent = fmtUnit(diff, unit);
+      destacarCentavos(mainEl);
+      diffEl.hidden = true;
+      diffEl.className = "r-diff";
+
+      if(!hasRateInput || rate === 0){
+        hintEl.hidden = false;
+        hintEl.textContent = "Escolha ou digite a porcentagem acima.";
+      } else {
+        hintEl.hidden = true;
+      }
+
+      lastPctCalc = {
+        kind: "percent",
+        resultText: fmtUnit(diff, unit),
+        subtitle: fmtPct(rate) + " de " + fmtUnit(base, unit),
+        copyText: fmtPct(rate) + " de " + fmtUnit(base, unit) + " = " + fmtUnit(diff, unit)
+      };
+      detailRows.innerHTML =
+        '<div class="detail-row"><span>Valor base</span><b>' + esc(fmtUnit(base, unit)) + '</b></div>' +
+        '<div class="detail-row"><span>Porcentagem</span><b>' + esc(fmtPct(rate)) + '</b></div>' +
+        '<div class="detail-row"><span>Resultado</span><b class="mint">' + esc(fmtUnit(diff, unit)) + '</b></div>';
+      detailNote.hidden = false;
+      detailNote.innerHTML = 'Conta: multiplicamos <b>' + esc(fmtUnit(base, unit)) + '</b> por <b>' + esc(fmtPct(rate)) + '</b> e dividimos por 100 = <b>' + esc(fmtUnit(diff, unit)) + '</b>.';
+    }
+
+    $("pct-copy").disabled = false;
+    $("pct-save").disabled = false;
+  }
+
+  /* =====================================================================
+     HISTÓRICO (dentro de Configurações)
+     ===================================================================== */
+  function addHistoryItem(calc){
+    if(!calc) return;
+    var item = {
+      id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7),
+      kind: calc.kind,
+      subtitle: calc.subtitle,
+      resultText: calc.resultText,
+      copyText: calc.copyText,
+      createdAt: fmtNow()
+    };
+    state.history.unshift(item);
+    if(state.history.length > MAX_HISTORY) state.history = state.history.slice(0, MAX_HISTORY);
+    saveStorage();
+    renderHistory();
+    showToast("Salvo no histórico (em Configurações).");
+  }
+
+  function renderHistory(){
+    var list = $("history-list");
+    var empty = $("history-empty");
+    var clearBtn = $("btn-clear-history");
+    var sum = $("sum-history");
+    var count = state.history.length;
+
+    if(count === 0){
+      sum.textContent = "Nenhuma conta salva ainda";
+      empty.hidden = false;
+      clearBtn.hidden = true;
+      list.innerHTML = "";
+      return;
+    }
+
+    sum.textContent = count === 1 ? "1 conta salva" : count + " contas salvas";
+    empty.hidden = true;
+    clearBtn.hidden = false;
+
+    list.innerHTML = state.history.map(function(item){
+      var isPct = item.kind === "percent";
+      var tagLabel = isPct ? "Porcentagem" : "Cashback";
+      return (
+        '<div class="hist-row" data-id="' + esc(item.id) + '">' +
+          '<div class="hist-main">' +
+            '<div class="hist-head">' +
+              '<span class="hist-tag' + (isPct ? ' pct' : '') + '">' + tagLabel + '</span>' +
+              '<span class="hist-time">' + esc(item.createdAt || "") + '</span>' +
+            '</div>' +
+            '<div class="hist-res">' + esc(item.resultText) + '</div>' +
+            '<div class="hist-sub">' + esc(item.subtitle || "") + '</div>' +
+          '</div>' +
+          '<div class="hist-row-actions">' +
+            '<button type="button" class="mini-btn" data-action="copy" data-id="' + esc(item.id) + '">Copiar</button>' +
+            '<button type="button" class="mini-btn danger" data-action="delete" data-id="' + esc(item.id) + '">Excluir</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+  }
+
+  /* =====================================================================
+     CAIXA DE CONFIRMAÇÃO NA PRÓPRIA TELA (sem confirm() nativo)
+     ===================================================================== */
+  function openConfirm(msg, onConfirm){
+    lastFocusBeforeModal = document.activeElement;
+    pendingConfirmAction = onConfirm;
+    $("confirm-msg").textContent = msg;
+    var bd = $("confirm-backdrop");
+    bd.hidden = false;
+    bd.classList.add("show");
+    $("confirm-cancel").focus();
+  }
+
+  function closeConfirm(){
+    pendingConfirmAction = null;
+    var bd = $("confirm-backdrop");
+    bd.classList.remove("show");
+    bd.hidden = true;
+    if(lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === "function"){
+      try { lastFocusBeforeModal.focus(); } catch (e) {}
+    }
+    lastFocusBeforeModal = null;
+  }
+
+  /* =====================================================================
+     EVENTOS
+     ===================================================================== */
+  function bindEvents(){
+    // Navegação topo: engrenagem vira seta de voltar em Configurações
+    $("nav-settings").addEventListener("click", function(){
+      var onSettings = $("screen-settings").classList.contains("active");
+      showScreen(onSettings ? "calc" : "settings");
+      microReplay(this, onSettings ? "back-turn" : "gear-turn");
+      var gearBtn = this;
+      clearTimeout(gearBtn._microTimer);
+      gearBtn._microTimer = setTimeout(function(){ gearBtn.classList.remove("gear-turn", "back-turn"); }, 340);
+    });
+
+    // Chavinha de tema (escuro <-> claro)
+    $("theme-ball").addEventListener("click", function(){
+      state.theme = state.theme === "light" ? "dark" : "light";
+      saveStorage();
+      applyTheme();
+      microReplay(this, "theme-pop");
+    });
+
+    // Tamanho do texto em Configurações (70% a 130%)
+    $("size-minus").addEventListener("click", function(){
+      state.scale = clampScale(state.scale - 10);
+      saveStorage();
+      applyScale();
+    });
+    $("size-plus").addEventListener("click", function(){
+      state.scale = clampScale(state.scale + 10);
+      saveStorage();
+      applyScale();
+    });
+    $("size-pct").addEventListener("blur", applyTypedScale);
+    $("size-pct").addEventListener("keydown", function(e){
+      if(e.key === "Enter"){ e.preventDefault(); applyTypedScale(); $("size-pct").blur(); }
+    });
+
+    // Um acordeão .set-fold aberto por vez em Configurações (igual ao Cartões v1.3)
+    document.querySelectorAll("#screen-settings .set-fold").forEach(function(d){
+      d.addEventListener("toggle", function(){
+        if(!d.open) return;
+        document.querySelectorAll("#screen-settings .set-fold").forEach(function(other){
+          if(other !== d) other.open = false;
+        });
+      });
+    });
+
+    // Seletor principal Cashback / Porcentagem
+    $("tab-cashback").addEventListener("click", function(){ setTab("cashback"); });
+    $("tab-percent").addEventListener("click", function(){ setTab("percent"); });
+
+    // Bloqueia sinal negativo em todos os campos numéricos
+    ["cb-amount", "cb-pct", "cb-cap", "pct-base", "pct-rate", "pct-part"].forEach(function(id){
+      $(id).addEventListener("keydown", function(ev){
+        if(ev.key === "-" || ev.key === "Subtract"){
+          ev.preventDefault();
+          showToast("Valor negativo não é permitido.");
+        }
+      });
+    });
+
+    // --- Cashback ---
+    $("cb-amount").addEventListener("input", function(ev){
+      sanitizePositiveInput(ev.target);
+      state.cbAmount = ev.target.value;
+      renderCashback();
+    });
+    $("cb-clear").addEventListener("click", function(){
+      state.cbAmount = "";
+      $("cb-amount").value = "";
+      renderCashback();
+      $("cb-amount").focus();
+    });
+    $("cb-swap").addEventListener("click", function(){
+      state.cbCurrency = state.cbCurrency === "BRL" ? "USD" : "BRL";
+      renderCashback();
+      microReplay(this, "swap-spin");
+    });
+    $("cb-pct").addEventListener("input", function(ev){
+      if(sanitizePositiveInput(ev.target)) showToast("Porcentagem negativa bloqueada.");
+      state.cbPct = ev.target.value;
+      renderCashback();
+    });
+    $("cb-cap").addEventListener("input", function(ev){
+      sanitizePositiveInput(ev.target);
+      state.cbCap = ev.target.value;
+      renderCashback();
+    });
+    $("cb-cap-clear").addEventListener("click", function(){
+      state.cbCap = "";
+      $("cb-cap").value = "";
+      renderCashback();
+      $("cb-cap").focus();
+    });
+    document.querySelectorAll(".cb-preset").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        state.cbPct = btn.dataset.pct;
+        $("cb-pct").value = btn.dataset.pct;
+        renderCashback();
+      });
+    });
+    $("cb-copy").addEventListener("click", function(){
+      if(lastCbCalc) copyText(lastCbCalc.copyText, "Resultado copiado.", this);
+    });
+    $("cb-save").addEventListener("click", function(){
+      addHistoryItem(lastCbCalc);
+    });
+
+    // --- Porcentagem ---
+    document.querySelectorAll(".pct-mode").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        state.pctMode = btn.dataset.mode;
+        renderPercent();
+      });
+    });
+    document.querySelectorAll(".pct-unit-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        state.pctUnit = btn.dataset.unit;
+        renderPercent();
+      });
+    });
+    $("pct-base").addEventListener("input", function(ev){
+      sanitizePositiveInput(ev.target);
+      state.pctBase = ev.target.value;
+      renderPercent();
+    });
+    $("pct-base-clear").addEventListener("click", function(){
+      state.pctBase = "";
+      $("pct-base").value = "";
+      renderPercent();
+      $("pct-base").focus();
+    });
+    $("pct-rate").addEventListener("input", function(ev){
+      if(sanitizePositiveInput(ev.target)) showToast("Porcentagem negativa bloqueada.");
+      state.pctRate = ev.target.value;
+      renderPercent();
+    });
+    $("pct-part").addEventListener("input", function(ev){
+      sanitizePositiveInput(ev.target);
+      state.pctPart = ev.target.value;
+      renderPercent();
+    });
+    $("pct-part-clear").addEventListener("click", function(){
+      state.pctPart = "";
+      $("pct-part").value = "";
+      renderPercent();
+      $("pct-part").focus();
+    });
+    document.querySelectorAll(".pct-preset").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        state.pctRate = btn.dataset.pct;
+        $("pct-rate").value = btn.dataset.pct;
+        renderPercent();
+      });
+    });
+    $("pct-copy").addEventListener("click", function(){
+      if(lastPctCalc) copyText(lastPctCalc.copyText, "Resultado copiado.", this);
+    });
+    $("pct-save").addEventListener("click", function(){
+      addHistoryItem(lastPctCalc);
+    });
+
+    // --- Histórico (delegação de eventos) ---
+    $("history-list").addEventListener("click", function(ev){
+      var btn = ev.target.closest("button[data-action]");
+      if(!btn) return;
+      var id = btn.dataset.id;
+      var action = btn.dataset.action;
+      var item = state.history.find(function(h){ return h.id === id; });
+      if(!item) return;
+
+      if(action === "copy"){
+        copyText(item.copyText || item.resultText, "Item copiado.");
+      } else if(action === "delete"){
+        openConfirm("Excluir este cálculo do histórico?", function(){
+          state.history = state.history.filter(function(h){ return h.id !== id; });
+          saveStorage();
+          renderHistory();
+          showToast("Item excluído.");
+        });
+      }
+    });
+
+    $("btn-clear-history").addEventListener("click", function(){
+      if(!state.history.length) return;
+      openConfirm("Apagar todo o histórico salvo neste aparelho?", function(){
+        state.history = [];
+        saveStorage();
+        renderHistory();
+        showToast("Histórico apagado.");
+      });
+    });
+
+    // --- Confirmação interna ---
+    $("confirm-cancel").addEventListener("click", closeConfirm);
+    $("confirm-ok").addEventListener("click", function(){
+      var fn = pendingConfirmAction;
+      closeConfirm();
+      if(typeof fn === "function") fn();
+    });
+    $("confirm-backdrop").addEventListener("click", function(ev){
+      if(ev.target === this) closeConfirm();
+    });
+    document.addEventListener("keydown", function(ev){
+      if(ev.key === "Escape" && !$("confirm-backdrop").hidden) closeConfirm();
+    });
+  }
+
+  /* =====================================================================
+     RODAPÉ DE VERSÃO
+     ===================================================================== */
+  function showAppVersion(){
+    var el = $("app-version");
+    if(!el) return;
+    var nome = document.createElement("span");
+    nome.className = "av-name";
+    nome.textContent = "Passo Certo Cashback";
+    var num = document.createElement("span");
+    num.className = "av-num";
+    num.textContent = APP_VERSION.replace(/^v/, "Versão ");
+    el.textContent = "";
+    el.appendChild(nome);
+    el.appendChild(num);
+  }
+
+  /* =====================================================================
+     INICIALIZAÇÃO
+     ===================================================================== */
+  function init(){
+    loadStorage();
+    applyTheme();
+    applyScale();
+    showAppVersion();
+
+    // Garante campos sempre vazios ao abrir
+    ["cb-amount", "cb-pct", "cb-cap", "pct-base", "pct-rate", "pct-part"].forEach(function(id){
+      $(id).value = "";
+    });
+
+    setTab("cashback");
+    showScreen("calc");
+    renderCashback();
+    renderPercent();
+    renderHistory();
+    bindEvents();
+  }
+
+  init();
+})();
+<pc3-fim-script>
+<script>
+/* 3 EM 1: conversa com o Passo Certo Cartões (app que hospeda este).
+   - Botão "Cartões" pede para voltar.
+   - Avisa quando o tema ou o tamanho do texto mudam aqui dentro.
+   - Se o topo não couber, o botão de voltar fica só com a seta. */
+(function(){
+  if (window.parent === window) return;
+  var root = document.documentElement;
+  function prefs(){
+    var fs = parseFloat(getComputedStyle(root).fontSize) || 16;
+    return { theme: root.getAttribute("data-theme") === "light" ? "light" : "dark", scale: Math.round(fs / 16 * 100) };
+  }
+  function send(tipo){ var p = prefs(); p.pc3 = tipo; parent.postMessage(p, "*"); }
+  var back = document.getElementById("pc3-back");
+  if (back) back.addEventListener("click", function(){ parent.postMessage({ pc3: "voltar" }, "*"); });
+  new MutationObserver(function(){ send("prefs"); fitBack(); }).observe(root, { attributes: true, attributeFilter: ["data-theme", "style"] });
+  function fitBack(){
+    var bar = document.querySelector(".topbar");
+    if (!bar) return;
+    root.classList.remove("pc3-back-compact");
+    /* Também fica só com a seta se o nome do app ou o status ficarem cortados ("..."). */
+    var cortado = Array.prototype.some.call(bar.querySelectorAll(".bp-name, .q-label, .q-value, .brand-pill"), function(e){
+      return getComputedStyle(e).display !== "none" && e.scrollWidth > e.clientWidth + 1;
+    });
+    if (cortado || bar.scrollWidth > bar.clientWidth + 1 || root.scrollWidth > root.clientWidth) root.classList.add("pc3-back-compact");
+  }
+  window.addEventListener("resize", fitBack);
+  window.addEventListener("load", function(){ setTimeout(fitBack, 200); });
+  setTimeout(fitBack, 50);
+  /* Botão voltar do Android dentro do app: o hospedeiro decide (fecha Configurações ou volta ao Cartões). */
+  window.addEventListener("keydown", function(e){ if (e.key === "Escape") parent.postMessage({ pc3: "esc" }, "*"); });
+})();
+<pc3-fim-script>
+</body>
+</html>
+</script>
+<script type="text/plain" id="pc3-src-conversor"><!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0D1526">
+<meta name="description" content="Passo Certo Conversor — conversão rápida e bidirecional de moedas com cotações ao vivo e uso offline.">
+<meta property="og:title" content="Passo Certo Conversor">
+<meta property="og:description" content="Conversão rápida e bidirecional de moedas com cotações ao vivo e uso offline.">
+<meta property="og:image" content="https://sovweb3.github.io/passo-certo/conversor/icons/profile-1024.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://sovweb3.github.io/passo-certo/conversor/icons/profile-1024.png">
+<title>Passo Certo Conversor</title>
+<script>
+(function(){
+  try{
+    var raw = localStorage.getItem('passo_certo_converter_v2') || localStorage.getItem('passo_certo_converter_v1');
+    var theme = raw ? JSON.parse(raw).theme : 'dark';
+    if(theme === 'sepia') theme = 'light';
+    if(theme !== 'light' && theme !== 'dark') theme = 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if(tc) tc.setAttribute('content', theme === 'light' ? '#E6EAF0' : '#0D1526');
+  }catch(e){}
+})();
+<pc3-fim-script>
+<style>
+/* Ícones: SVG inline da família Lucide (https://lucide.dev), licença ISC.
+   Copyright (c) 2026 Lucide Icons and Contributors. Parte dos ícones deriva do
+   Feather (MIT, Copyright (c) 2013-present Cole Bemis). 100% offline, sem CDN. */
+
+/* =====================================================================
+   DESIGN TOKENS UNIFICADOS — família Passo Certo (referência: Cartões v1.3)
+   ===================================================================== */
+:root{
+  --bg:#0D1526;
+  --block:#18243D;
+  --block2:#1E2C4A;
+  --field:#0A1120;
+  --line:rgba(255,255,255,.08);
+  --ink:#F2F5FC;
+  --muted:#A9B8D8;
+  --gold:#F2B705;
+  --gold-strong:#F5C542;
+  --mint:#34D399;
+  --mint-soft:#7ED3B2;
+  --pink:#F7A8B8;
+  --active-bg:#153060;
+  --active-line:rgba(242,183,5,.48);
+  --active-ink:#F6F8FF;
+  --active-accent:#F5D56D;
+
+  --mn-line:rgba(255,255,255,.08);
+  --mn-soft:#18243D;
+  --mn-soft2:#1E2C4A;
+
+  --radius-sm:12px;
+  --radius-md:16px;
+  --radius-lg:20px;
+  --radius-pill:999px;
+
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme:dark;
+}
+
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0D1526;
+  --block:#18243D;
+  --block2:#1E2C4A;
+  --field:#0A1120;
+  --line:rgba(255,255,255,.08);
+  --ink:#F2F5FC;
+  --muted:#A9B8D8;
+  --gold:#F2B705;
+  --gold-strong:#F5C542;
+  --mint:#34D399;
+  --mint-soft:#7ED3B2;
+  --pink:#F7A8B8;
+  --active-bg:#153060;
+  --active-line:rgba(242,183,5,.52);
+  --active-ink:#F6F8FF;
+  --active-accent:#F5D56D;
+  --mn-line:rgba(255,255,255,.08);
+  --mn-soft:#18243D;
+  --mn-soft2:#1E2C4A;
+  --result-bg:#15213A;
+  --result-ink:#E2E8F0;
+  --result-muted:#CBD5E1;
+  --result-hint:#A8B5C8;
+  --result-line:rgba(255,255,255,.07);
+  --result-shadow:0 1px 2px rgba(1,4,12,.35), 0 10px 24px rgba(1,4,12,.35);
+  --sheet-bg:linear-gradient(180deg,#16223A,#0F192C);
+  --sheet-shadow:0 -14px 34px rgba(1,4,12,.8), inset 0 1px 0 rgba(255,255,255,.10);
+  --backdrop:rgba(2,8,20,.62);
+}
+
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#E6EAF0;
+  --block:#FFFFFF;
+  --block2:#EEF1F6;
+  --field:#EEF1F6;
+  --line:rgba(10,30,66,.09);
+  --ink:#111827;
+  --muted:#4B5563;
+  --gold:#9A6700;
+  --gold-strong:#9A6700;
+  --mint:#0F766E;
+  --mint-soft:#0F766E;
+  --pink:#B23A5B;
+  --active-bg:#FFFFFF;
+  --active-line:rgba(154,103,0,.52);
+  --active-ink:#111827;
+  --active-accent:#9A6700;
+  --mn-line:rgba(10,30,66,.09);
+  --mn-soft:#FFFFFF;
+  --mn-soft2:#EEF1F6;
+  --result-bg:#FFFFFF;
+  --result-ink:#111827;
+  --result-muted:#4B5563;
+  --result-hint:#56616F;
+  --result-line:rgba(10,30,66,.07);
+  --result-shadow:0 1px 2px rgba(10,30,66,.05), 0 8px 22px rgba(10,30,66,.07);
+  --sheet-bg:linear-gradient(180deg,#F7F9FC,#EEF1F6);
+  --sheet-shadow:0 -12px 32px rgba(110,124,148,.42), inset 0 1.5px 0 #fff;
+  --backdrop:rgba(42,46,54,.38);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{
+  font-size:16px;
+  scroll-padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-variant-numeric:tabular-nums;
+  min-height:100dvh;
+  padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));
+}
+h1,h2,h3,.question,.settings-title{
+  font-family:var(--font-sans);
+  text-wrap:balance;
+}
+p{text-wrap:pretty}
+button,input,select{font:inherit;color:inherit}
+button{
+  cursor:pointer;
+  transition:transform 140ms var(--ease-out), background-color 160ms var(--ease-out),
+             border-color 160ms var(--ease-out), color 160ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+button:active:not(:disabled){transform:scale(0.96)}
+button,input,select,summary{min-height:44px}
+button svg,summary .chev svg{display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.wrap{
+  max-width:34rem;
+  min-height:100dvh;
+  margin:0 auto;
+  padding:var(--space-4) var(--space-4) var(--space-3);
+  display:flex;
+  flex-direction:column;
+}
+@media(min-width:760px){
+  .wrap{max-width:38rem;padding-top:1.6rem}
+}
+@media(max-width:430px){
+  .wrap{padding-top:.75rem}
+}
+
+/* ==================== TOPBAR (idêntico ao Cartões v1.3) ==================== */
+.topbar{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  margin-bottom:.9rem;
+  max-width:100%;
+}
+@media(max-width:430px){
+  .topbar{margin-bottom:.75rem;gap:8px}
+}
+
+.quote-pill{
+  flex:0 1 auto;
+  width:max-content;
+  min-width:0;
+  max-width:100%;
+  height:44px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+  margin-right:auto;
+  background:var(--mn-soft);
+  border:1px solid var(--mn-line);
+  border-radius:var(--radius-pill);
+  padding:0 0 0 .9rem;
+}
+.quote-pill .q-label{
+  flex:none;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.quote-pill .q-value{
+  flex:0 1 auto;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-weight:700;
+  font-size:14px;
+  white-space:nowrap;
+}
+.quote-pill .q-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  flex:none;
+  background:var(--mint);
+}
+.quote-pill .q-dot.is-offline{background:var(--pink)}
+.quote-pill .q-dot.is-ref{background:var(--gold)}
+
+.icon-btn{
+  flex:none;
+  width:44px;
+  height:44px;
+  min-height:44px;
+  border-radius:50%;
+  border:1px solid var(--mn-line);
+  background:var(--mn-soft2);
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  padding:0;
+}
+.quote-pill .icon-btn{
+  align-self:stretch;
+  height:auto;
+  min-height:0;
+  width:auto;
+  aspect-ratio:1 / 1;
+  border-color:transparent;
+}
+.icon-btn svg{width:18px;height:18px}
+.quote-pill .icon-btn svg{width:17px;height:17px}
+#quote-refresh svg{transform-origin:50% 50%}
+#quote-refresh.spinning svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:430px){
+  .quote-pill{padding-left:12px;gap:6px}
+  .quote-pill .q-label{display:none}
+  .quote-pill .q-value{font-size:13px}
+}
+
+/* Chavinha de tema (dark ↔ light) — idêntica ao Cartões v1.3 */
+#theme-ball.theme-switch{
+  position:relative;
+  flex:none;
+  width:68px;
+  height:44px;
+  min-height:44px;
+  padding:0;
+  border-radius:999px;
+  display:block;
+  background:#3B4A6B;
+  border:1px solid #5C6E96;
+  box-shadow:inset 0 1px 2px rgba(1,4,12,.35);
+  transition:background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+html[data-theme="light"] #theme-ball.theme-switch{
+  background:#0E9F6E;
+  border-color:#0B7F58;
+  box-shadow:inset 0 1px 2px rgba(4,60,40,.22);
+}
+#theme-ball .ts-knob{
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(150deg,#6B7DA3 0%,#55668C 55%,#46567A 100%);
+  color:#F5C542;
+  box-shadow:0 2px 5px rgba(1,4,12,.65), 0 1px 1px rgba(1,4,12,.45),
+             inset 0 1.5px 0 rgba(214,226,255,.30), inset 0 -2px 3px rgba(8,14,30,.45);
+  transform:translateX(0);
+  transition:transform 220ms var(--ease-out), color 220ms var(--ease-out);
+}
+html[data-theme="light"] #theme-ball .ts-knob{
+  transform:translateX(24px);
+  color:#0B7F58;
+  background:linear-gradient(145deg,#FFFFFF,#E6F6EF);
+  box-shadow:0 2px 5px rgba(4,60,40,.40), 0 1px 1px rgba(4,60,40,.25),
+             inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -2px 3px rgba(11,127,88,.14);
+}
+#theme-ball.theme-switch:active{transform:none}
+#theme-ball.theme-switch svg{width:19px;height:19px;display:none}
+html[data-theme="dark"] #theme-ball.theme-switch .ico-moon,
+html[data-theme="light"] #theme-ball.theme-switch .ico-sun{display:block}
+#theme-ball.theme-pop .ts-knob svg{animation:ts-icon-in 260ms var(--ease-out)}
+@keyframes ts-icon-in{
+  from{transform:rotate(-60deg) scale(.6);opacity:.25}
+  to{transform:rotate(0deg) scale(1);opacity:1}
+}
+
+/* Engrenagem de Configurações — idêntica ao Cartões v1.3 */
+.gear-btn{
+  flex:none;
+  width:44px;
+  height:44px;
+  min-height:44px;
+  border-radius:50%;
+  border:1px solid var(--mn-line);
+  background:var(--mn-soft);
+  color:var(--muted);
+  display:grid;
+  place-items:center;
+  padding:0;
+}
+.gear-btn span{display:grid;place-items:center}
+.gear-btn svg{width:21px;height:21px}
+.gear-btn .g-back{display:none}
+.gear-btn.is-settings{
+  background:linear-gradient(145deg,#F8C93F,#E3A804);
+  border-color:rgba(255,248,220,.5);
+  color:#231a00;
+}
+.gear-btn.is-settings .g-gear{display:none}
+.gear-btn.is-settings .g-back{display:grid}
+.gear-btn .g-gear,.gear-btn .g-back{transition:transform 260ms var(--ease-out)}
+.gear-btn:active .g-gear{transform:rotate(60deg)}
+.gear-btn.gear-turn .g-gear{display:grid;animation:gear-turn 320ms var(--ease-out) forwards}
+.gear-btn.is-settings.gear-turn .g-back{display:none}
+.gear-btn.back-turn .g-back{animation:back-turn 280ms var(--ease-out)}
+@keyframes gear-turn{from{transform:rotate(0deg)}to{transform:rotate(90deg)}}
+@keyframes back-turn{from{transform:rotate(-90deg);opacity:.4}to{transform:rotate(0deg);opacity:1}}
+
+/* ==================== TELAS ==================== */
+.screen{display:none}
+.screen.active{display:flex;flex-direction:column;flex:1;animation:soft-in 220ms var(--ease-out)}
+@keyframes soft-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ==================== BLOCOS E CAMPOS ==================== */
+.block{
+  background:var(--mn-soft);
+  border:1px solid var(--mn-line);
+  border-radius:1.25rem;
+  padding:1rem;
+  margin-bottom:.75rem;
+}
+.block-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+  margin-bottom:.75rem;
+}
+.question{
+  font-weight:700;
+  font-size:1.28rem;
+  line-height:1.2;
+  margin:0;
+}
+.text-action{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-weight:700;
+  font-size:.88rem;
+  padding:.3rem .55rem;
+  min-height:36px;
+  border-radius:var(--radius-pill);
+}
+.text-action:hover{color:var(--ink);background:var(--mn-soft2)}
+.text-action.accent{color:var(--gold)}
+.text-action[hidden]{display:none}
+
+.cur-stack{display:flex;flex-direction:column;gap:.25rem}
+
+.cur-box{
+  background:var(--mn-soft2);
+  border:1.5px solid transparent;
+  border-radius:var(--radius-md);
+  padding:.8rem .9rem .7rem;
+  transition:border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.cur-box:focus-within{
+  border-color:var(--active-line);
+  box-shadow:0 0 0 3px rgba(242,183,5,.18);
+}
+.cur-box-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6rem;
+}
+.cur-pick{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  background:var(--mn-soft);
+  border:1px solid var(--mn-line);
+  border-radius:var(--radius-pill);
+  padding:.38rem .75rem .38rem .6rem;
+  font-weight:800;
+  font-size:.98rem;
+  min-height:44px;
+}
+.cur-pick:hover{border-color:var(--active-line)}
+.cur-pick .cur-flag{font-size:1.18rem;line-height:1}
+.cur-pick .cur-code{letter-spacing:.02em}
+.cur-pick .chev{color:var(--gold);display:grid;place-items:center;margin-left:1px}
+.cur-pick .chev svg{width:14px;height:14px}
+
+.cur-input{
+  flex:1;
+  min-width:0;
+  width:100%;
+  border:0;
+  background:transparent;
+  outline:none;
+  text-align:right;
+  font-weight:800;
+  font-size:min(2.15rem, 8.2vw);
+  line-height:1.15;
+  letter-spacing:-.015em;
+  padding:.2rem 0;
+  font-variant-numeric:tabular-nums;
+}
+.cur-input::placeholder{color:var(--muted);opacity:.5}
+.cur-input.is-target{color:var(--mint)}
+
+.cur-name{
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--muted);
+  margin-top:.2rem;
+  padding-left:.15rem;
+}
+
+/* Botão de inverter moedas (centralizado entre origem e destino) */
+.swap-wrap{
+  display:flex;
+  justify-content:center;
+  margin:-14px 0;
+  position:relative;
+  z-index:2;
+}
+.swap-btn{
+  width:46px;
+  height:46px;
+  min-height:46px;
+  border-radius:50%;
+  border:3px solid var(--mn-soft);
+  background:linear-gradient(145deg,#F8C93F,#E3A804);
+  color:#231a00;
+  display:grid;
+  place-items:center;
+  padding:0;
+  box-shadow:0 2px 8px rgba(2,6,16,.28);
+}
+.swap-btn svg{width:20px;height:20px;transform-origin:50% 50%}
+.swap-btn.swap-spin svg{animation:swap-spin 360ms var(--ease-out)}
+@keyframes swap-spin{
+  from{transform:rotate(0deg) scale(.92)}
+  60%{transform:rotate(200deg) scale(1.06)}
+  to{transform:rotate(180deg) scale(1)}
+}
+
+/* ==================== CARTÃO DE RESULTADO / TAXA ==================== */
+.result{
+  background:var(--result-bg);
+  color:var(--result-ink);
+  border:1px solid var(--result-line);
+  border-radius:1.25rem;
+  padding:1rem;
+  margin-bottom:.75rem;
+  box-shadow:var(--result-shadow);
+}
+.r-label-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:36px;
+}
+.r-label{
+  font-size:.78rem;
+  font-weight:900;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--result-muted);
+}
+.copy-icon-btn{
+  flex:none;
+  width:40px;
+  height:40px;
+  min-height:40px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:1px solid var(--mn-line);
+  background:var(--mn-soft2);
+  color:var(--result-ink);
+}
+html[data-theme="dark"] .copy-icon-btn:not(:disabled){
+  background:#22314F;
+  border-color:rgba(226,232,240,.22);
+  color:#F1F5F9;
+}
+html[data-theme="light"] .copy-icon-btn:not(:disabled){
+  background:#F1F3F7;
+  border-color:rgba(10,30,66,.12);
+  color:#1F2937;
+}
+.copy-icon-btn:disabled{opacity:.42;cursor:default}
+.copy-icon-btn.copied{
+  color:#0F766E;
+  background:rgba(126,211,178,.28);
+  border-color:rgba(15,118,110,.55);
+  box-shadow:0 0 0 2px rgba(15,118,110,.28);
+}
+html[data-theme="dark"] .copy-icon-btn.copied{
+  color:#34D399;
+  background:#16302F;
+  border-color:rgba(52,211,153,.6);
+  box-shadow:0 0 0 2px rgba(52,211,153,.35);
+}
+.copy-icon-btn .ico-check{display:none}
+.copy-icon-btn.copied .ico-copy{display:none}
+.copy-icon-btn.copied .ico-check{display:block;animation:copy-pop 360ms var(--ease-out)}
+@keyframes copy-pop{
+  0%{transform:scale(.6);opacity:.3}
+  60%{transform:scale(1.14);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+
+.rate-main{
+  font-weight:800;
+  font-size:1.25rem;
+  line-height:1.25;
+  color:var(--gold-strong);
+  margin-top:.15rem;
+}
+.rate-inv{
+  font-size:.86rem;
+  font-weight:600;
+  color:var(--result-hint);
+  margin-top:.2rem;
+}
+.r-alert{
+  margin:.7rem 0 0;
+  padding:.5rem .7rem;
+  border-radius:.75rem;
+  font-size:.82rem;
+  font-weight:700;
+  line-height:1.35;
+  background:rgba(247,168,184,.14);
+  color:#B23A5B;
+}
+html[data-theme="dark"] .r-alert{
+  background:rgba(247,168,184,.12);
+  color:#F7A8B8;
+}
+.r-alert[hidden]{display:none}
+
+.btn{
+  border:0;
+  border-radius:var(--radius-pill);
+  padding:.75rem 1.15rem;
+  font-weight:900;
+  font-size:.98rem;
+  background:linear-gradient(145deg,#F8C93F,#E3A804);
+  color:#231a00;
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  justify-content:center;
+  box-shadow:0 1px 2px rgba(2,6,16,.18), 0 4px 10px rgba(2,6,16,.14);
+}
+html[data-theme="light"] .btn{
+  box-shadow:0 1px 2px rgba(10,30,66,.08), 0 4px 10px rgba(154,103,0,.16);
+}
+.btn:active:not(:disabled){box-shadow:none}
+.btn.block-btn{width:100%;margin-top:.85rem}
+.btn.ghost{
+  background:var(--mn-soft2);
+  color:var(--ink);
+  border:1px solid var(--mn-line);
+  box-shadow:none;
+}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.copied-state{
+  background:linear-gradient(145deg,#9BE0C6,#6FC7A4);
+  color:#07301f;
+}
+
+/* ==================== MOEDAS RÁPIDAS ==================== */
+.fav-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:.65rem;
+}
+.sec-label{
+  font-size:.82rem;
+  font-weight:800;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.chips-wrap{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+}
+.chip{
+  background:var(--mn-soft2);
+  border:1.5px solid transparent;
+  color:var(--ink);
+  border-radius:var(--radius-pill);
+  padding:.48rem .85rem;
+  font-size:.9rem;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:.38rem;
+  min-height:42px;
+}
+.chip:hover{border-color:var(--mn-line)}
+.chip.active{
+  background:var(--active-bg);
+  border-color:var(--active-line);
+  color:var(--active-accent);
+  font-weight:800;
+}
+
+/* ==================== RODAPÉ ==================== */
+.app-footer{
+  margin-top:auto;
+  padding:.6rem 0 .15rem;
+  text-align:center;
+}
+.wa-link{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.8rem;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  padding:.35rem .6rem;
+  border-radius:var(--radius-pill);
+}
+.wa-link b{color:var(--mint)}
+
+/* ==================== TELA CONFIGURAÇÕES ==================== */
+.settings-title{
+  font-weight:800;
+  font-size:1.85rem;
+  line-height:1.1;
+  margin:.25rem 0 .9rem;
+  letter-spacing:-.01em;
+}
+.size-row{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  background:var(--mn-soft);
+  border:1px solid var(--mn-line);
+  border-radius:1.25rem;
+  padding:.5rem .55rem .5rem 1rem;
+  margin-bottom:.75rem;
+}
+.size-row-label{
+  flex:1;
+  min-width:0;
+  font-weight:700;
+  font-size:1.02rem;
+}
+.size-ctl{
+  flex:none;
+  height:46px;
+  display:flex;
+  align-items:center;
+  background:var(--mn-soft2);
+  border:1px solid transparent;
+  border-radius:var(--radius-pill);
+  padding:2px;
+}
+.size-ctl button{
+  flex:none;
+  width:42px;
+  height:42px;
+  min-height:42px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  font-weight:900;
+  font-size:1.2rem;
+  line-height:1;
+  color:var(--gold);
+  padding:0;
+}
+.size-pct-wrap{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  min-width:3.4rem;
+}
+#size-pct{
+  width:2.5rem;
+  border:0;
+  background:transparent;
+  color:inherit;
+  text-align:right;
+  font-weight:800;
+  font-size:.92rem;
+  padding:0;
+  min-height:40px;
+}
+.pct-suffix{font-weight:800;font-size:.92rem}
+
+.set-fold{
+  background:var(--mn-soft);
+  border:1px solid var(--mn-line);
+  border-radius:1.25rem;
+  margin-bottom:.75rem;
+  overflow:hidden;
+  contain:layout style;
+}
+.set-fold>summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:.9rem;
+  cursor:pointer;
+  padding:.85rem 1rem;
+  min-height:4.4rem;
+}
+.set-fold>summary::-webkit-details-marker{display:none}
+.set-icon{
+  flex:none;
+  width:2.9rem;
+  height:2.9rem;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+}
+.set-icon svg{width:1.4rem;height:1.4rem}
+.set-icon.gold{color:var(--gold);background:rgba(242,183,5,.16)}
+.set-icon.mint{color:var(--mint);background:rgba(52,211,153,.15)}
+.set-icon.slate{color:var(--muted);background:rgba(169,184,216,.16)}
+.set-text{flex:1;min-width:0;display:block}
+.set-title{
+  display:block;
+  font-weight:700;
+  font-size:1.08rem;
+  line-height:1.25;
+}
+.set-sub{
+  display:block;
+  font-size:.85rem;
+  color:var(--muted);
+  font-weight:600;
+  line-height:1.3;
+  margin-top:.12rem;
+}
+.set-fold>summary .chev{
+  flex:none;
+  color:var(--muted);
+  display:grid;
+  place-items:center;
+  transition:transform 180ms var(--ease-out);
+}
+.set-fold[open]>summary .chev{transform:rotate(180deg)}
+.set-body{
+  padding:.1rem 1rem 1rem;
+}
+details[open] > .set-body{animation:fold-fade 120ms ease-out}
+@keyframes fold-fade{from{opacity:0}to{opacity:1}}
+
+.detail-rows{display:grid;gap:.5rem;margin:.3rem 0 .2rem}
+.detail-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:1rem;
+  font-size:.9rem;
+}
+.detail-row span{color:var(--muted);font-weight:600}
+.detail-row b{font-weight:800;text-align:right;overflow-wrap:anywhere}
+
+.legal{font-size:.9rem;line-height:1.55;color:var(--muted);font-weight:500}
+.legal h3{
+  font-size:.98rem;
+  font-weight:800;
+  color:var(--ink);
+  margin:1.2rem 0 .3rem;
+}
+.legal h3:first-child{margin-top:.2rem}
+.legal p{margin:0 0 .5rem}
+.legal .legal-date{font-size:.8rem;margin-top:.85rem}
+
+.app-version{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  margin:1rem .4rem .2rem;
+  text-align:center;
+  color:var(--muted);
+}
+.app-version .av-name{font-weight:800;font-size:.82rem;letter-spacing:.02em}
+.app-version .av-num{font-size:.72rem;font-weight:600;opacity:.85}
+
+/* ==================== NATIVE <dialog> BOTTOM SHEETS ==================== */
+dialog.sheet-dialog{
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  width:min(34rem,100%);
+  max-width:100vw;
+  max-height:88dvh;
+  margin:auto auto 0 auto;
+  overflow:visible;
+}
+@media(min-width:600px){
+  dialog.sheet-dialog{margin:auto}
+}
+dialog.sheet-dialog:modal{
+  overscroll-behavior:contain;
+}
+dialog.sheet-dialog::backdrop{
+  background:var(--backdrop);
+  overflow:hidden;
+  overscroll-behavior:contain;
+}
+dialog.sheet-dialog[open] .sheet{
+  animation:sheet-in 240ms var(--ease-out);
+}
+@keyframes sheet-in{
+  from{transform:translateY(22px);opacity:.7}
+  to{transform:translateY(0);opacity:1}
+}
+.sheet{
+  background:var(--sheet-bg);
+  border:1px solid var(--mn-line);
+  border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow:var(--sheet-shadow);
+  padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));
+  max-height:88dvh;
+  display:flex;
+  flex-direction:column;
+  gap:.75rem;
+}
+@media(min-width:600px){
+  .sheet{border-radius:var(--radius-lg)}
+}
+.sheet-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:.75rem;
+}
+.sheet-head h2{
+  font-size:1.15rem;
+  font-weight:800;
+  margin:0;
+}
+.sheet-head p{
+  font-size:.85rem;
+  font-weight:600;
+  color:var(--muted);
+  margin:.15rem 0 0;
+}
+.search-input{
+  width:100%;
+  background:var(--field);
+  border:1.5px solid var(--mn-line);
+  border-radius:var(--radius-md);
+  padding:.65rem .9rem;
+  font-size:.96rem;
+  font-weight:600;
+  outline:none;
+}
+.search-input:focus{
+  border-color:var(--active-line);
+  box-shadow:0 0 0 3px rgba(242,183,5,.18);
+}
+.currency-list{
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  display:grid;
+  gap:.45rem;
+  padding:2px 2px 4px;
+}
+.currency-row{
+  width:100%;
+  text-align:left;
+  background:var(--mn-soft2);
+  border:1.5px solid transparent;
+  border-radius:var(--radius-md);
+  padding:.65rem .85rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.65rem;
+}
+.currency-row:hover{border-color:var(--mn-line)}
+.currency-row.is-current{
+  background:var(--active-bg);
+  border-color:var(--active-line);
+}
+.currency-row-left{
+  display:flex;
+  align-items:center;
+  gap:.7rem;
+  min-width:0;
+}
+.currency-row-flag{font-size:1.35rem;line-height:1;flex:none}
+.currency-row-meta{min-width:0}
+.currency-row-code{font-weight:800;font-size:.98rem;line-height:1.2}
+.currency-row-name{
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.currency-row-badge{
+  font-size:.72rem;
+  font-weight:800;
+  color:var(--active-accent);
+  white-space:nowrap;
+  flex:none;
+}
+.currency-empty{
+  text-align:center;
+  padding:1.2rem .5rem;
+  color:var(--muted);
+  font-size:.9rem;
+  font-weight:600;
+}
+.fav-manager-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.48rem;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:.2rem 0;
+}
+
+/* ==================== TOAST ==================== */
+.toast{
+  position:fixed;
+  left:50%;
+  top:calc(12px + env(safe-area-inset-top,0px));
+  transform:translate(-50%,-0.75rem);
+  background:var(--gold);
+  color:#231a00;
+  font-weight:800;
+  font-size:.875rem;
+  line-height:1.35;
+  padding:.5rem 1rem;
+  border-radius:var(--radius-pill);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  z-index:100;
+  box-shadow:0 8px 20px rgba(2,6,16,.35);
+  max-width:min(92vw,26rem);
+  text-align:center;
+}
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  button:active:not(:disabled){transform:none}
+}
+
+/* ===== v2: Conversor mínimo ===== */
+.pc3-oculto{ display:none !important; }
+.block-head{ justify-content:flex-end; min-height:0; margin-bottom:.35rem; }
+.block-head:not(:has(#clear-conv-btn:not([hidden]))){ display:none; }
+/* Linha da cotação: discreta, com um "Copiar" pequeno à direita. */
+.result{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.25rem .6rem; padding:.45rem .6rem .45rem .9rem; }
+.result .r-label-row:empty{ display:none; }
+.r-label-row{ flex:none; margin:0; }
+.r-label-row .r-label{ white-space:nowrap; }
+.rate-main{ min-width:0; font-size:1.02rem; overflow-wrap:anywhere; }
+#fx-alert{ grid-column:1 / -1; margin:.25rem 0 0; }
+.btn.block-btn.pc3-copy{ flex:none; width:auto; min-height:44px; margin:0; padding:0 .9rem;
+  background:transparent; border:1px solid var(--line); color:var(--ink); box-shadow:none; font-size:.88rem; }
+.btn.block-btn.pc3-copy svg{ width:16px; height:16px; }
+.quote-pill{ cursor:pointer; }
+
+/* ===== v3: botão de atualizar menor e concêntrico com a ponta da pílula ===== */
+.quote-pill{ padding-top:5px; padding-bottom:5px; padding-right:5px; }
+.quote-pill .icon-btn{ align-self:center; width:32px; height:32px; min-width:32px; min-height:0; aspect-ratio:1 / 1; flex:none; }
+.quote-pill .icon-btn svg{ width:15px; height:15px; }
+/* ===== v3: linha da taxa numa linha só ===== */
+.rate-main{ white-space:nowrap; overflow-wrap:normal; }
+.btn.block-btn.pc3-copy.pc3-so-icone{ width:44px; min-width:44px; padding:0; border-radius:50%; justify-content:center; }
+.btn.block-btn.pc3-copy.pc3-so-icone #copy-conv-label{ display:none; }
+
+/* v2: o botão de voltar fica na própria linha do topo, no lugar da engrenagem.
+   Redondo de 44px, só com a seta (o nome vai no aria-label). */
+.pc3-back{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;
+  border-radius:50%;border:1px solid var(--line);background:var(--block);color:var(--ink);
+  box-shadow:var(--shadow);cursor:pointer;transition:transform 140ms cubic-bezier(.22,1,.36,1)}
+.pc3-back svg{display:block;width:22px;height:22px}
+.pc3-back .pc3-back-txt{display:none} /* só a seta; o nome fica no aria-label */
+.pc3-back:active{transform:scale(.96)}
+.pc3-back:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){ .pc3-back{transition:none} .pc3-back:active{transform:none} }
+/* A pílula do nome/cotação fica à esquerda, logo depois do voltar; tema vai para a direita. */
+.topbar .brand-pill, .topbar .quote-pill{ margin-right:auto; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <!-- ======== TOPO COMPARTILHADO (padrão Cartões v1.3) ======== -->
+  <header class="topbar">
+    <button type="button" class="pc3-back" id="pc3-back" aria-label="Voltar ao Passo Certo Cartões" title="Voltar ao Passo Certo Cartões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="pc3-back-txt">Voltar ao Cartões</span></button>
+    
+    <div class="quote-pill" role="status" aria-live="polite" aria-label="Status das cotações">
+      <span class="q-dot" id="fx-status-dot" aria-hidden="true"></span>
+      <span class="q-value" id="fx-status-text">Buscando…</span>
+      <button class="icon-btn" id="quote-refresh" type="button" aria-label="Atualizar cotações" title="Atualizar cotações">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+      </button>
+    </div>
+
+    <button class="theme-ball theme-switch" id="theme-ball" type="button" role="switch" aria-checked="false" aria-label="Tema escuro. Toque para ligar o tema claro" title="Tema escuro. Toque para ligar o tema claro">
+      <span class="ts-knob" aria-hidden="true">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </span>
+    </button>
+
+  </header>
+
+  <!-- ======== TELA CONVERSOR ======== -->
+  <section id="screen-converter" class="screen active" aria-label="Conversor de moedas">
+    <div class="block">
+      <div class="block-head">
+        <button id="clear-conv-btn" type="button" class="text-action" hidden>Limpar</button>
+      </div>
+
+      <div class="cur-stack">
+        <!-- Moeda de origem -->
+        <div class="cur-box">
+          <div class="cur-box-top">
+            <button id="pick-from-btn" type="button" class="cur-pick" aria-haspopup="dialog" aria-label="Escolher moeda de origem">
+              <span class="cur-flag" id="from-flag" aria-hidden="true">🇺🇸</span>
+              <span class="cur-code" id="from-code">USD</span>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <input id="from-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" class="cur-input" aria-label="Valor de origem">
+          </div>
+          <div id="from-name" class="cur-name">Dólar americano</div>
+        </div>
+
+        <!-- Inverter moedas -->
+        <div class="swap-wrap">
+          <button id="swap-btn" type="button" class="swap-btn" title="Inverter moedas" aria-label="Inverter moedas">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+          </button>
+        </div>
+
+        <!-- Moeda de destino -->
+        <div class="cur-box">
+          <div class="cur-box-top">
+            <button id="pick-to-btn" type="button" class="cur-pick" aria-haspopup="dialog" aria-label="Escolher moeda de destino">
+              <span class="cur-flag" id="to-flag" aria-hidden="true">🇧🇷</span>
+              <span class="cur-code" id="to-code">BRL</span>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <input id="to-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" class="cur-input is-target" aria-label="Valor convertido">
+          </div>
+          <div id="to-name" class="cur-name">Real brasileiro</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumo da taxa + copiar -->
+    <div class="result" aria-live="polite">
+      <div id="unit-rate-line" class="rate-main">1 USD = 5,6525 BRL</div>
+      <p id="fx-alert" class="r-alert" role="status" hidden></p>
+      <button id="copy-conv-btn" type="button" class="btn block-btn pc3-copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <span id="copy-conv-label">Copiar</span>
+      </button>
+    </div>
+
+
+  </section>
+
+</main>
+<div class="pc3-oculto" hidden aria-hidden="true"><button id="nav-settings" type="button" tabindex="-1"></button><section id="screen-settings"></section><button id="size-minus" type="button" tabindex="-1"></button><button id="size-plus" type="button" tabindex="-1"></button><input id="size-pct" type="text" tabindex="-1" value="100"><button id="settings-refresh-btn" type="button" tabindex="-1"></button><button id="settings-edit-favs-btn" type="button" tabindex="-1"></button><span id="sum-favs"></span><span id="det-status"></span><span id="det-source"></span><span id="sum-rates"></span><p id="app-version"></p><div id="fav-chips-wrap"></div><button id="open-fav-btn" type="button" tabindex="-1"></button><dialog id="fav-dialog"><div id="fav-manager-grid"></div><button id="close-fav-btn" type="button" tabindex="-1"></button><button id="done-fav-btn" type="button" tabindex="-1"></button></dialog><button id="copy-icon-btn" type="button" tabindex="-1"></button></div>
+
+
+<!-- ======== DIALOG: ESCOLHER MOEDA ======== -->
+<dialog id="currency-dialog" class="sheet-dialog" closedby="any" aria-labelledby="currency-dialog-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h2 id="currency-dialog-title">Escolher moeda</h2>
+        <p id="currency-dialog-sub">Toque para selecionar.</p>
+      </div>
+      <button id="close-currency-btn" type="button" class="icon-btn" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <input id="currency-search" type="search" class="search-input" placeholder="Buscar moeda (ex.: Euro, Peso, Iene...)" autocomplete="off" autofocus>
+    <div id="currency-list" class="currency-list"></div>
+  </div>
+</dialog>
+
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+(() => {
+  const APP_VERSION = 'v1.0 · 27/12/2026';
+  const STORAGE_KEY = 'passo_certo_converter_v2';
+  const LEGACY_STORAGE_KEY = 'passo_certo_converter_v1';
+  const FX_CACHE_KEY = 'passo_certo_fx_rates_v1';
+  const SPIN_MIN_MS = 600;
+
+  const CURRENCIES = [
+    { code: 'USD', flag: '🇺🇸', name: 'Dólar americano' },
+    { code: 'BRL', flag: '🇧🇷', name: 'Real brasileiro' },
+    { code: 'EUR', flag: '🇪🇺', name: 'Euro' },
+    { code: 'GBP', flag: '🇬🇧', name: 'Libra esterlina' },
+    { code: 'ARS', flag: '🇦🇷', name: 'Peso argentino' },
+    { code: 'IDR', flag: '🇮🇩', name: 'Rupia indonésia' },
+    { code: 'JPY', flag: '🇯🇵', name: 'Iene japonês' },
+    { code: 'CAD', flag: '🇨🇦', name: 'Dólar canadense' },
+    { code: 'AUD', flag: '🇦🇺', name: 'Dólar australiano' },
+    { code: 'CHF', flag: '🇨🇭', name: 'Franco suíço' },
+    { code: 'CNY', flag: '🇨🇳', name: 'Yuan chinês' },
+    { code: 'MXN', flag: '🇲🇽', name: 'Peso mexicano' },
+    { code: 'CLP', flag: '🇨🇱', name: 'Peso chileno' },
+    { code: 'COP', flag: '🇨🇴', name: 'Peso colombiano' },
+    { code: 'PEN', flag: '🇵🇪', name: 'Sol peruano' },
+    { code: 'UYU', flag: '🇺🇾', name: 'Peso uruguaio' },
+    { code: 'PYG', flag: '🇵🇾', name: 'Guarani paraguaio' },
+    { code: 'AED', flag: '🇦🇪', name: 'Dirham dos Emirados' },
+    { code: 'TRY', flag: '🇹🇷', name: 'Lira turca' },
+    { code: 'INR', flag: '🇮🇳', name: 'Rúpia indiana' },
+    { code: 'KRW', flag: '🇰🇷', name: 'Won sul-coreano' },
+    { code: 'SGD', flag: '🇸🇬', name: 'Dólar de Singapura' },
+    { code: 'HKD', flag: '🇭🇰', name: 'Dólar de Hong Kong' },
+    { code: 'SEK', flag: '🇸🇪', name: 'Coroa sueca' },
+    { code: 'DKK', flag: '🇩🇰', name: 'Coroa dinamarquesa' }
+  ];
+
+  const ZERO_DEC = new Set(['JPY', 'KRW', 'PYG', 'IDR', 'CLP', 'COP']);
+
+  const FALLBACK_RATES = {
+    USD: 1, BRL: 5.6525, EUR: 0.92, GBP: 0.79, ARS: 1030, IDR: 16200,
+    JPY: 156, CAD: 1.43, AUD: 1.59, CHF: 0.89, CNY: 7.29, MXN: 20.2,
+    CLP: 990, COP: 4380, PEN: 3.74, UYU: 43.8, PYG: 7850, AED: 3.6725,
+    TRY: 35.1, INR: 85.1, KRW: 1450, SGD: 1.35, HKD: 7.77, SEK: 11.0, DKK: 6.87
+  };
+
+  const state = {
+    theme: 'dark',
+    scale: 100,
+    from: 'USD',
+    to: 'BRL',
+    fromVal: '',
+    toVal: '',
+    lastEdited: 'from',
+    favs: ['USD', 'BRL', 'EUR', 'GBP', 'ARS', 'IDR'],
+    rates: null,            /* v2: sem cotação fixa; null = ainda sem cotação */
+    updatedLabel: '',
+    quoteAt: null,          /* v2: data/hora da própria cotação (ms) */
+    quoteDayOnly: false,    /* v2: a fonte só informou o dia */
+    sourceName: '',
+    isRef: true,
+    isOffline: typeof navigator !== 'undefined' && navigator.onLine === false,
+    pickingSlot: null,
+    settingsOpen: false
+  };
+
+  let toastTimer = null;
+  let copyTimer = null;
+  let refreshing = false;
+
+  const $ = (id) => document.getElementById(id);
+
+  function normalizeText(s) {
+    return String(s || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
+  /* Converte texto digitado em pt-BR ou en-US para número não-negativo */
+  function parseNum(v) {
+    if (typeof v === 'number') return Number.isFinite(v) ? Math.max(0, v) : 0;
+    let s = String(v || '').trim().replace(/\s+/g, '');
+    if (!s || /[eE]/.test(s)) return 0;
+    s = s.replace(/[^0-9.,-]/g, '');
+    if (!s) return 0;
+    const lastComma = s.lastIndexOf(',');
+    const lastDot = s.lastIndexOf('.');
+    if (lastComma > -1 && lastDot > -1) {
+      if (lastComma > lastDot) {
+        s = s.replace(/\./g, '').replace(',', '.');
+      } else {
+        s = s.replace(/,/g, '');
+      }
+    } else if (lastComma > -1) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else if (lastDot > -1) {
+      const parts = s.split('.');
+      if (parts.length > 2) {
+        s = parts.join('');
+      } else if (parts.length === 2 && parts[1].length === 3 && parts[0].replace('-', '').length >= 1) {
+        s = parts[0] + parts[1];
+      }
+    }
+    const n = parseFloat(s);
+    return Number.isFinite(n) ? Math.max(0, n) : 0;
+  }
+
+  function clampScale(v) {
+    const n = Math.round(Number(v));
+    if (!Number.isFinite(n)) return 100;
+    return Math.min(130, Math.max(70, n));
+  }
+
+  function getCur(code) {
+    return CURRENCIES.find(c => c.code === code) || CURRENCIES[0];
+  }
+
+  function getRate(from, to) {
+    if (!state.rates) return 0; /* v2: sem cotação, não calcula */
+    const rFrom = state.rates[from] || 0;
+    const rTo = state.rates[to] || 0;
+    if (!(rFrom > 0) || !(rTo > 0)) return 0;
+    return rTo / rFrom;
+  }
+
+  function fmtAmount(n, code) {
+    const dec = ZERO_DEC.has(code) ? 0 : 2;
+    return Number(n || 0).toLocaleString('pt-BR', {
+      minimumFractionDigits: dec,
+      maximumFractionDigits: dec
+    });
+  }
+
+  function fmtRate(rate) {
+    if (!Number.isFinite(rate) || rate <= 0) return '—';
+    if (rate >= 100) {
+      return rate.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    if (rate < 0.01) {
+      return rate.toLocaleString('pt-BR', { minimumFractionDigits: 6, maximumFractionDigits: 6 });
+    }
+    return rate.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  }
+
+  function showToast(msg) {
+    const el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function fallbackCopy(text, cb) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      cb();
+    } catch (e) {
+      showToast('Não foi possível copiar');
+    }
+  }
+
+  function copyText(text, successMsg, onSuccess) {
+    const done = () => {
+      if (onSuccess) onSuccess();
+      if (successMsg) showToast(successMsg);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (saved.theme === 'light' || saved.theme === 'dark') state.theme = saved.theme;
+        else if (saved.theme === 'sepia') state.theme = 'light';
+        if (typeof saved.appZoom === 'number' && Number.isFinite(saved.appZoom)) {
+          state.scale = clampScale(saved.appZoom);
+        }
+        if (saved.from && CURRENCIES.some(c => c.code === saved.from)) state.from = saved.from;
+        if (saved.to && CURRENCIES.some(c => c.code === saved.to)) state.to = saved.to;
+        if (state.from === state.to) state.to = state.from === 'USD' ? 'BRL' : 'USD';
+        if (Array.isArray(saved.favs) && saved.favs.length >= 2) {
+          const valid = saved.favs.filter(code => CURRENCIES.some(c => c.code === code));
+          if (valid.length >= 2) state.favs = [...new Set(valid)];
+        }
+        return;
+      }
+      const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacyRaw) {
+        const legacy = JSON.parse(legacyRaw);
+        if (legacy.theme === 'light' || legacy.theme === 'dark') state.theme = legacy.theme;
+        else if (legacy.theme === 'sepia') state.theme = 'light';
+        if (legacy.from && CURRENCIES.some(c => c.code === legacy.from)) state.from = legacy.from;
+        if (legacy.to && CURRENCIES.some(c => c.code === legacy.to)) state.to = legacy.to;
+        if (Array.isArray(legacy.favs) && legacy.favs.length >= 2) {
+          const valid = legacy.favs.filter(code => CURRENCIES.some(c => c.code === code));
+          if (valid.length >= 2) state.favs = [...new Set(valid)];
+        }
+        saveState();
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        theme: state.theme,
+        appZoom: state.scale,
+        from: state.from,
+        to: state.to,
+        favs: state.favs
+      }));
+    } catch (e) {}
+  }
+
+  function loadFxCache() {
+    try {
+      const raw = localStorage.getItem(FX_CACHE_KEY);
+      if (!raw) return;
+      const cached = JSON.parse(raw);
+      if (cached && cached.rates && Number(cached.rates.BRL) > 0) {
+        state.rates = { ...cached.rates, USD: 1 };
+        state.updatedLabel = cached.updatedLabel || 'salvo';
+        /* v2: guarda quando a cotação é. Cache antigo não tinha a data: fica sem data. */
+        state.quoteAt = Number(cached.quoteAt) > 0 ? Number(cached.quoteAt) : null;
+        state.quoteDayOnly = !!cached.quoteDayOnly;
+        state.sourceName = cached.sourceName || 'Cache salvo';
+        state.isRef = false;
+      }
+    } catch (e) {}
+  }
+
+  function saveFxCache() {
+    try {
+      localStorage.setItem(FX_CACHE_KEY, JSON.stringify({
+        rates: state.rates,
+        updatedLabel: state.updatedLabel,
+        quoteAt: state.quoteAt,
+        quoteDayOnly: state.quoteDayOnly,
+        sourceName: state.sourceName
+      }));
+    } catch (e) {}
+  }
+
+  function applyTheme(animate) {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    const tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', state.theme === 'light' ? '#E6EAF0' : '#0D1526');
+
+    const btn = $('theme-ball');
+    if (btn) {
+      const claro = state.theme === 'light';
+      btn.setAttribute('aria-checked', claro ? 'true' : 'false');
+      const label = claro
+        ? 'Tema claro ligado. Toque para desligar e voltar ao tema escuro'
+        : 'Tema escuro. Toque para ligar o tema claro';
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+      if (animate) {
+        btn.classList.remove('theme-pop');
+        void btn.offsetWidth;
+        btn.classList.add('theme-pop');
+      }
+    }
+  }
+
+  function applyScale() {
+    state.scale = clampScale(state.scale);
+    document.documentElement.style.fontSize = `${(16 * state.scale / 100).toFixed(2)}px`;
+    const inp = $('size-pct');
+    if (inp && document.activeElement !== inp) inp.value = String(state.scale);
+  }
+
+  function applyTypedScale() {
+    const inp = $('size-pct');
+    const raw = String(inp.value || '').replace(/[^0-9]/g, '');
+    state.scale = clampScale(raw === '' ? state.scale : Number(raw));
+    inp.value = String(state.scale);
+    saveState();
+    applyScale();
+  }
+
+  /* v2: texto curto com a data da cotação. Ex.: "27/12 21:00" ou "27/12". */
+  function pc3Quando() {
+    if (!(Number(state.quoteAt) > 0)) return '';
+    const d = new Date(state.quoteAt);
+    const dia = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+    if (state.quoteDayOnly) return dia;
+    return dia + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  }
+  /* Cotação com mais de 48 horas conta como antiga. */
+  function pc3Antiga() {
+    return Number(state.quoteAt) > 0 && (Date.now() - state.quoteAt) > 48 * 3600 * 1000;
+  }
+
+  /* v2: se o número não cabe no campo, diminui a fonte aos poucos (até 55%). */
+  function pc3AjustarFonte() {
+    ['from-input', 'to-input'].forEach(function (id) {
+      const el = $(id);
+      if (!el) return;
+      el.style.fontSize = '';
+      let tam = parseFloat(getComputedStyle(el).fontSize);
+      const minimo = Math.min(tam * 0.55, 11); /* desce ate 11px se o numero for muito longo */
+      let voltas = 0;
+      while (el.scrollWidth > el.clientWidth + 1 && tam > minimo && voltas < 60) {
+        tam -= 1;
+        el.style.fontSize = tam + 'px';
+        voltas++;
+      }
+    });
+  }
+
+
+  /* v3: mantém "1 USD = 5,6500 BRL" numa linha só. */
+  function pc3AjustarTaxa() {
+    const linha = $('unit-rate-line');
+    const btn = $('copy-conv-btn');
+    if (!linha || !btn) return;
+    const naoCabe = () => linha.scrollWidth > linha.clientWidth + 1;
+    linha.style.fontSize = '';
+    btn.classList.remove('pc3-so-icone');
+    btn.removeAttribute('aria-label');
+    if (naoCabe()) {
+      /* Espaço apertado: "Copiar" vira só o ícone, com o nome para o leitor de tela. */
+      btn.classList.add('pc3-so-icone');
+      btn.setAttribute('aria-label', 'Copiar');
+    }
+    let tam = parseFloat(getComputedStyle(linha).fontSize);
+    const minimo = tam * 0.8;
+    let voltas = 0;
+    while (naoCabe() && tam > minimo && voltas < 20) {
+      tam -= 0.5;
+      linha.style.fontSize = tam + 'px';
+      voltas++;
+    }
+  }
+  window.addEventListener('resize', pc3AjustarTaxa);
+  /* Tamanho do texto ou tema mudados no Cartões: confere de novo. */
+  new MutationObserver(pc3AjustarTaxa).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class', 'data-theme'] });
+
+  function renderStatus() {
+    const dot = $('fx-status-dot');
+    const txt = $('fx-status-text');
+    const alertEl = $('fx-alert');
+    const quando = pc3Quando();
+    let label = '';
+    let alertMsg = '';
+    let titulo = '';
+    dot.classList.remove('is-offline', 'is-ref');
+
+    if (!state.rates) {
+      dot.classList.add('is-offline');
+      label = state.isOffline ? 'Sem cotação' : 'Buscando…';
+      alertMsg = state.isOffline ? 'Sem internet e sem cotação salva. Toque em atualizar quando conectar.' : '';
+      titulo = 'Sem cotação';
+    } else if (state.isOffline) {
+      dot.classList.add('is-offline');
+      label = quando ? 'Offline · ' + quando : 'Offline';
+      titulo = 'Sem internet: usando a última cotação salva' + (quando ? ' (' + quando + ')' : '');
+    } else if (pc3Antiga()) {
+      dot.classList.add('is-ref');
+      label = 'Antiga · ' + quando;
+      titulo = 'Cotação antiga. Toque em atualizar.';
+    } else {
+      label = quando || 'Atualizada';
+      titulo = 'Cotação de ' + (quando || 'agora');
+    }
+
+    txt.textContent = label;
+    txt.parentElement.setAttribute('title', titulo);
+
+    if (alertMsg) {
+      alertEl.textContent = alertMsg;
+      alertEl.hidden = false;
+    } else {
+      alertEl.hidden = true;
+    }
+  }
+
+  function stopSpin(startedAt) {
+    const wait = Math.max(0, SPIN_MIN_MS - (Date.now() - startedAt));
+    setTimeout(() => {
+      $('quote-refresh').classList.remove('spinning');
+      $('quote-refresh').removeAttribute('aria-busy');
+      refreshing = false;
+    }, wait);
+  }
+
+  async function fetchRatesPrimary() {
+    const res = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data || !data.rates || !(Number(data.rates.BRL) > 0)) throw new Error('invalid');
+    const t = Date.parse(data.time_last_update_utc || '');
+    return { rates: data.rates, source: 'ExchangeRate-API', at: Number.isFinite(t) ? t : null, dayOnly: false };
+  }
+
+  async function fetchRatesFallback() {
+    const res = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const map = data && data.usd;
+    if (!map || !(Number(map.brl) > 0)) throw new Error('invalid');
+    const out = { USD: 1 };
+    CURRENCIES.forEach(c => {
+      const val = Number(map[c.code.toLowerCase()]);
+      if (Number.isFinite(val) && val > 0) out[c.code] = val;
+    });
+    /* A currency-api só informa o dia (AAAA-MM-DD). */
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(data.date || '') ? Date.parse(data.date + 'T12:00:00-03:00') : NaN;
+    return { rates: out, source: 'currency-api', at: Number.isFinite(d) ? d : null, dayOnly: true };
+  }
+
+  async function fetchLiveRates(silent) {
+    if (refreshing) return;
+    refreshing = true;
+    const startedAt = Date.now();
+    $('quote-refresh').classList.add('spinning');
+    $('quote-refresh').setAttribute('aria-busy', 'true');
+    try {
+      let result;
+      try {
+        result = await fetchRatesPrimary();
+      } catch (err) {
+        result = await fetchRatesFallback();
+      }
+      state.rates = { ...result.rates, USD: 1 };
+      state.isOffline = false;
+      state.isRef = false;
+      state.sourceName = result.source;
+      /* v2: mostra a data da própria cotação, não a hora da busca. */
+      state.quoteAt = result.at;
+      state.quoteDayOnly = result.dayOnly;
+      state.updatedLabel = '';
+      saveFxCache();
+      renderStatus();
+      recalcAndRender();
+      if (!silent) showToast('Cotações atualizadas');
+    } catch (e) {
+      state.isOffline = true;
+      renderStatus();
+      if (!silent) showToast(state.rates ? 'Sem internet · usando a última cotação salva' : 'Sem internet e sem cotação salva');
+    } finally {
+      stopSpin(startedAt);
+    }
+  }
+
+  function recalcAndRender() {
+    const fromC = getCur(state.from);
+    const toC = getCur(state.to);
+
+    $('from-flag').textContent = fromC.flag;
+    $('from-code').textContent = fromC.code;
+    $('from-name').textContent = fromC.name;
+
+    $('to-flag').textContent = toC.flag;
+    $('to-code').textContent = toC.code;
+    $('to-name').textContent = toC.name;
+
+    const rate = getRate(state.from, state.to);
+    const inv = rate > 0 ? (1 / rate) : 0;
+    const semCotacao = !(rate > 0);
+    $('unit-rate-line').textContent = semCotacao ? 'Sem cotação' : `1 ${state.from} = ${fmtRate(rate)} ${state.to}`;
+    /* v2: sem cotacao, o campo vazio mostra um traco em vez de 0,00, para nao parecer resultado. */
+    $('from-input').placeholder = semCotacao ? '—' : '0,00';
+    $('to-input').placeholder = semCotacao ? '—' : '0,00';
+
+    const fromInp = $('from-input');
+    const toInp = $('to-input');
+
+    if (state.lastEdited === 'from') {
+      if (String(state.fromVal).trim() === '') {
+        state.toVal = '';
+        toInp.value = '';
+      } else {
+        const v = parseNum(state.fromVal);
+        state.toVal = semCotacao ? '' : fmtAmount(v * rate, state.to);
+        toInp.value = state.toVal;
+      }
+    } else {
+      if (String(state.toVal).trim() === '') {
+        state.fromVal = '';
+        fromInp.value = '';
+      } else {
+        const v = parseNum(state.toVal);
+        state.fromVal = semCotacao ? '' : fmtAmount(v / rate, state.from);
+        fromInp.value = state.fromVal;
+      }
+    }
+
+    const hasAny = Boolean(String(state.fromVal).trim() || String(state.toVal).trim());
+    $('clear-conv-btn').hidden = !hasAny;
+    $('copy-icon-btn').disabled = !hasAny;
+
+    renderFavChips();
+    pc3AjustarFonte();
+    pc3AjustarTaxa(); /* v3 */
+    const sumFavs = $('sum-favs');
+    if (sumFavs) sumFavs.textContent = `${state.favs.length} moedas nos atalhos`;
+  }
+
+  function renderFavChips() {
+    const wrap = $('fav-chips-wrap');
+    wrap.textContent = '';
+    state.favs.forEach(code => {
+      const c = getCur(code);
+      const isActive = code === state.from || code === state.to;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `chip${isActive ? ' active' : ''}`;
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      btn.textContent = `${c.flag} ${c.code}`;
+      btn.addEventListener('click', () => {
+        if (code === state.to) return;
+        if (code === state.from) {
+          const tmp = state.from;
+          state.from = state.to;
+          state.to = tmp;
+          spinSwapIcon();
+        } else {
+          state.to = code;
+        }
+        state.lastEdited = 'from';
+        saveState();
+        recalcAndRender();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderFavManager() {
+    const grid = $('fav-manager-grid');
+    grid.textContent = '';
+    CURRENCIES.forEach(c => {
+      const selected = state.favs.includes(c.code);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `chip${selected ? ' active' : ''}`;
+      btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      btn.textContent = `${c.flag} ${c.code}`;
+      btn.addEventListener('click', () => {
+        if (selected) {
+          if (state.favs.length <= 2) return showToast('Mantenha pelo menos 2 moedas');
+          state.favs = state.favs.filter(x => x !== c.code);
+        } else {
+          state.favs.push(c.code);
+        }
+        saveState();
+        renderFavManager();
+        renderFavChips();
+        const sumFavs = $('sum-favs');
+        if (sumFavs) sumFavs.textContent = `${state.favs.length} moedas nos atalhos`;
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderCurrencyList(filter) {
+    const q = normalizeText(filter);
+    const list = $('currency-list');
+    list.textContent = '';
+    const filtered = CURRENCIES.filter(c => normalizeText(`${c.code} ${c.name}`).includes(q));
+    if (!filtered.length) {
+      const empty = document.createElement('div');
+      empty.className = 'currency-empty';
+      empty.textContent = 'Nenhuma moeda encontrada.';
+      list.appendChild(empty);
+      return;
+    }
+    filtered.forEach(c => {
+      const isCurrent = (state.pickingSlot === 'from' && c.code === state.from)
+        || (state.pickingSlot === 'to' && c.code === state.to);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `currency-row${isCurrent ? ' is-current' : ''}`;
+
+      const left = document.createElement('span');
+      left.className = 'currency-row-left';
+
+      const flag = document.createElement('span');
+      flag.className = 'currency-row-flag';
+      flag.setAttribute('aria-hidden', 'true');
+      flag.textContent = c.flag;
+
+      const meta = document.createElement('span');
+      meta.className = 'currency-row-meta';
+
+      const code = document.createElement('div');
+      code.className = 'currency-row-code';
+      code.textContent = c.code;
+
+      const name = document.createElement('div');
+      name.className = 'currency-row-name';
+      name.textContent = c.name;
+
+      meta.appendChild(code);
+      meta.appendChild(name);
+      left.appendChild(flag);
+      left.appendChild(meta);
+      btn.appendChild(left);
+
+      if (isCurrent) {
+        const badge = document.createElement('span');
+        badge.className = 'currency-row-badge';
+        badge.textContent = 'Atual';
+        btn.appendChild(badge);
+      }
+
+      btn.addEventListener('click', () => {
+        if (state.pickingSlot === 'from') {
+          if (c.code === state.to) state.to = state.from;
+          state.from = c.code;
+        } else {
+          if (c.code === state.from) state.from = state.to;
+          state.to = c.code;
+        }
+        state.lastEdited = 'from';
+        saveState();
+        recalcAndRender();
+        $('currency-dialog').close();
+      });
+      list.appendChild(btn);
+    });
+  }
+
+  function spinSwapIcon() {
+    const btn = $('swap-btn');
+    btn.classList.remove('swap-spin');
+    void btn.offsetWidth;
+    btn.classList.add('swap-spin');
+  }
+
+  function toggleSettings(force) {
+    state.settingsOpen = typeof force === 'boolean' ? force : !state.settingsOpen;
+    const gear = $('nav-settings');
+    $('screen-converter').classList.toggle('active', !state.settingsOpen);
+    $('screen-settings').classList.toggle('active', state.settingsOpen);
+
+    gear.classList.remove('gear-turn', 'back-turn');
+    void gear.offsetWidth;
+    if (state.settingsOpen) {
+      gear.classList.add('is-settings', 'gear-turn');
+      gear.setAttribute('aria-label', 'Voltar ao conversor');
+      gear.setAttribute('title', 'Voltar ao conversor');
+      setTimeout(() => gear.classList.remove('gear-turn'), 340);
+    } else {
+      gear.classList.remove('is-settings');
+      gear.classList.add('back-turn');
+      gear.setAttribute('aria-label', 'Configurações');
+      gear.setAttribute('title', 'Configurações');
+      setTimeout(() => gear.classList.remove('back-turn'), 300);
+    }
+    window.scrollTo({ top: 0 });
+  }
+
+  function flashCopied() {
+    const iconBtn = $('copy-icon-btn');
+    const mainBtn = $('copy-conv-btn');
+    const label = $('copy-conv-label');
+    iconBtn.classList.add('copied');
+    mainBtn.classList.add('copied-state');
+    label.textContent = 'Copiado!';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      iconBtn.classList.remove('copied');
+      mainBtn.classList.remove('copied-state');
+      label.textContent = 'Copiar';
+    }, 1600);
+  }
+
+  function handleCopy() {
+    const val = (state.toVal || '').trim();
+    if (!val) {
+      showToast('Digite um valor primeiro');
+      $('from-input').focus();
+      return;
+    }
+    copyText(`${val} ${state.to}`, `Copiado: ${val} ${state.to}`, flashCopied);
+  }
+
+  function bindDialogLightDismissFallback() {
+    if ('closedBy' in HTMLDialogElement.prototype) return;
+    const isOutside = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    document.querySelectorAll('dialog[closedby="any"]').forEach(dialog => {
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e, dialog); });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e, dialog)) dialog.close();
+      });
+    });
+  }
+
+  function openCurrencyPicker(slot) {
+    state.pickingSlot = slot;
+    $('currency-dialog-sub').textContent = slot === 'from'
+      ? 'Escolha a moeda de origem.'
+      : 'Escolha a moeda de destino.';
+    const search = $('currency-search');
+    search.value = '';
+    renderCurrencyList('');
+    $('currency-dialog').showModal();
+  }
+
+  function openFavDialog() {
+    renderFavManager();
+    $('fav-dialog').showModal();
+  }
+
+  function bindEvents() {
+    $('theme-ball').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(true);
+      saveState();
+    });
+
+    $('nav-settings').addEventListener('click', () => toggleSettings());
+    $('quote-refresh').addEventListener('click', () => fetchLiveRates(false));
+    /* v2: tocar em qualquer parte da pílula também atualiza. */
+    document.querySelector('.quote-pill').addEventListener('click', (e) => { if (!e.target.closest('#quote-refresh')) fetchLiveRates(false); });
+    $('settings-refresh-btn').addEventListener('click', () => fetchLiveRates(false));
+
+    $('size-minus').addEventListener('click', () => {
+      state.scale = clampScale(state.scale - 5);
+      saveState();
+      applyScale();
+    });
+    $('size-plus').addEventListener('click', () => {
+      state.scale = clampScale(state.scale + 5);
+      saveState();
+      applyScale();
+    });
+    $('size-pct').addEventListener('change', applyTypedScale);
+    $('size-pct').addEventListener('blur', applyTypedScale);
+
+    const fromInp = $('from-input');
+    const toInp = $('to-input');
+
+    fromInp.addEventListener('input', (e) => {
+      state.fromVal = e.target.value;
+      state.lastEdited = 'from';
+      recalcAndRender();
+    });
+    toInp.addEventListener('input', (e) => {
+      state.toVal = e.target.value;
+      state.lastEdited = 'to';
+      recalcAndRender();
+    });
+
+    $('clear-conv-btn').addEventListener('click', () => {
+      state.fromVal = '';
+      state.toVal = '';
+      fromInp.value = '';
+      toInp.value = '';
+      recalcAndRender();
+      fromInp.focus();
+    });
+
+    $('swap-btn').addEventListener('click', () => {
+      const tmp = state.from;
+      state.from = state.to;
+      state.to = tmp;
+      state.lastEdited = 'from';
+      spinSwapIcon();
+      saveState();
+      recalcAndRender();
+    });
+
+    $('copy-conv-btn').addEventListener('click', handleCopy);
+    $('copy-icon-btn').addEventListener('click', handleCopy);
+
+    $('pick-from-btn').addEventListener('click', () => openCurrencyPicker('from'));
+    $('pick-to-btn').addEventListener('click', () => openCurrencyPicker('to'));
+    $('close-currency-btn').addEventListener('click', () => $('currency-dialog').close());
+    $('currency-search').addEventListener('input', (e) => renderCurrencyList(e.target.value));
+
+    $('open-fav-btn').addEventListener('click', openFavDialog);
+    $('settings-edit-favs-btn').addEventListener('click', openFavDialog);
+    $('close-fav-btn').addEventListener('click', () => $('fav-dialog').close());
+    $('done-fav-btn').addEventListener('click', () => $('fav-dialog').close());
+
+    bindDialogLightDismissFallback();
+
+    window.addEventListener('online', () => {
+      state.isOffline = false;
+      renderStatus();
+      fetchLiveRates(true);
+    });
+    window.addEventListener('offline', () => {
+      state.isOffline = true;
+      renderStatus();
+    });
+  }
+
+  /* Autoteste rápido de funções puras */
+  (function selfTest() {
+    console.assert(parseNum('1.250,50') === 1250.5, 'parseNum pt-BR');
+    console.assert(parseNum('1250,5') === 1250.5, 'parseNum virgula');
+    console.assert(parseNum('12.50') === 12.5, 'parseNum ponto');
+    console.assert(parseNum('1e9') === 0, 'parseNum rejeita notação científica');
+    console.assert(normalizeText('Dólar suíço') === 'dolar suico', 'normalizeText remove acentos');
+    console.assert(clampScale(150) === 130 && clampScale(50) === 70, 'clampScale 70..130');
+  })();
+
+  /* Selo de versão no rodapé de Configurações */
+  (function showAppVersion() {
+    const el = $('app-version');
+    if (!el) return;
+    const nome = document.createElement('span');
+    nome.className = 'av-name';
+    nome.textContent = 'Passo Certo Conversor';
+    const num = document.createElement('span');
+    num.className = 'av-num';
+    num.textContent = APP_VERSION.replace(/^v/, 'Versão ');
+    el.textContent = '';
+    el.appendChild(nome);
+    el.appendChild(num);
+  })();
+
+  loadState();
+  loadFxCache();
+  applyTheme(false);
+  applyScale();
+  renderStatus();
+  bindEvents();
+  recalcAndRender();
+  fetchLiveRates(true);
+  pc3AjustarFonte(); /* v2: valores longos sem corte */
+})();
+<pc3-fim-script>
+<script>
+/* 3 EM 1: conversa com o Passo Certo Cartões (app que hospeda este).
+   - Botão "Cartões" pede para voltar.
+   - Avisa quando o tema ou o tamanho do texto mudam aqui dentro.
+   - Se o topo não couber, o botão de voltar fica só com a seta. */
+(function(){
+  if (window.parent === window) return;
+  var root = document.documentElement;
+  function prefs(){
+    var fs = parseFloat(getComputedStyle(root).fontSize) || 16;
+    return { theme: root.getAttribute("data-theme") === "light" ? "light" : "dark", scale: Math.round(fs / 16 * 100) };
+  }
+  function send(tipo){ var p = prefs(); p.pc3 = tipo; parent.postMessage(p, "*"); }
+  var back = document.getElementById("pc3-back");
+  if (back) back.addEventListener("click", function(){ parent.postMessage({ pc3: "voltar" }, "*"); });
+  new MutationObserver(function(){ send("prefs"); fitBack(); }).observe(root, { attributes: true, attributeFilter: ["data-theme", "style"] });
+  function fitBack(){
+    var bar = document.querySelector(".topbar");
+    if (!bar) return;
+    root.classList.remove("pc3-back-compact");
+    /* Também fica só com a seta se o nome do app ou o status ficarem cortados ("..."). */
+    var cortado = Array.prototype.some.call(bar.querySelectorAll(".bp-name, .q-label, .q-value, .brand-pill"), function(e){
+      return getComputedStyle(e).display !== "none" && e.scrollWidth > e.clientWidth + 1;
+    });
+    if (cortado || bar.scrollWidth > bar.clientWidth + 1 || root.scrollWidth > root.clientWidth) root.classList.add("pc3-back-compact");
+  }
+  window.addEventListener("resize", fitBack);
+  window.addEventListener("load", function(){ setTimeout(fitBack, 200); });
+  setTimeout(fitBack, 50);
+  /* Botão voltar do Android dentro do app: o hospedeiro decide (fecha Configurações ou volta ao Cartões). */
+  window.addEventListener("keydown", function(e){ if (e.key === "Escape") parent.postMessage({ pc3: "esc" }, "*"); });
+})();
+<pc3-fim-script>
+</body>
+</html>
+</script>
+<script>
+/* ===== 3 EM 1: abre Cashback e Conversor dentro deste arquivo =====
+   Cada app fica num <iframe srcdoc>: o CSS e o JS de cada um ficam isolados,
+   e tudo funciona offline e abrindo o arquivo direto no celular.
+   O botão voltar do Android volta ao Cartões (usa o histórico do navegador). */
+(function(){
+  var APPS = {
+    cashback: { titulo: "Passo Certo Cashback", chave: "passoCertoCashback.v1", campoEscala: "scale" },
+    conversor: { titulo: "Passo Certo Conversor", chave: "passo_certo_converter_v2", campoEscala: "appZoom" }
+  };
+  var quadros = {};   /* iframes já criados (ficam vivos para não perder o que foi digitado) */
+  var aberto = null;  /* app aberto agora */
+  var camada = document.createElement("div");
+  camada.className = "pc3-layer";
+  camada.hidden = true;
+  document.body.appendChild(camada);
+
+  function fonte(nome){
+    var el = document.getElementById("pc3-src-" + nome);
+    return el.textContent.split('<pc3-fim-script').join('<' + '/script');
+  }
+  function prefsCartoes(){
+    return {
+      theme: document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark",
+      scale: clampScale(state.scale)
+    };
+  }
+  /* Antes de abrir, grava tema e tamanho do Cartões no armazenamento do outro app,
+     para ele já nascer igual. O resto dos dados salvos dele não muda. */
+  function alinharArmazenamento(nome){
+    var app = APPS[nome], p = prefsCartoes();
+    try{
+      var salvo = JSON.parse(localStorage.getItem(app.chave) || "null");
+      if(!salvo || typeof salvo !== "object") salvo = {};
+      salvo.theme = p.theme;
+      salvo[app.campoEscala] = p.scale;
+      localStorage.setItem(app.chave, JSON.stringify(salvo));
+    }catch(e){}
+  }
+  function docDe(nome){
+    var f = quadros[nome];
+    try{ return f && f.contentDocument; }catch(e){ return null; }
+  }
+  /* Deixa o app aberto com o mesmo tema e tamanho do Cartões, usando os próprios controles dele. */
+  function alinharApp(nome){
+    var d = docDe(nome); if(!d || !d.documentElement) return;
+    var p = prefsCartoes();
+    var tema = d.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    if(tema !== p.theme){ var b = d.getElementById("theme-ball"); if(b) b.click(); }
+    var fs = parseFloat(d.defaultView.getComputedStyle(d.documentElement).fontSize) || 16;
+    if(Math.round(fs / 16 * 100) !== p.scale){
+      var inp = d.getElementById("size-pct");
+      if(inp){ inp.value = String(p.scale); inp.dispatchEvent(new Event("change")); inp.dispatchEvent(new Event("blur")); }
+    }
+  }
+  /* Traz para o Cartões o tema e o tamanho escolhidos dentro do outro app. */
+  function trazerPrefs(tema, escala){
+    if((tema === "light" || tema === "dark") && tema !== prefsCartoes().theme){
+      var b = document.getElementById("theme-ball"); if(b) b.click();
+    }
+    escala = clampScale(escala);
+    if(isFinite(escala) && escala !== clampScale(state.scale)){
+      var inp = document.getElementById("size-pct");
+      if(inp){ inp.value = String(escala); inp.dispatchEvent(new Event("blur")); }
+    }
+  }
+  function mostrar(nome){
+    if(!quadros[nome]){
+      alinharArmazenamento(nome);
+      var f = document.createElement("iframe");
+      f.id = "pc3-frame-" + nome;
+      f.title = APPS[nome].titulo;
+      f.setAttribute("srcdoc", fonte(nome));
+      f.addEventListener("load", function(){ alinharApp(nome); });
+      camada.appendChild(f);
+      quadros[nome] = f;
+    } else {
+      alinharApp(nome);
+    }
+    Object.keys(quadros).forEach(function(k){ quadros[k].style.display = (k === nome) ? "block" : "none"; });
+    camada.hidden = false;
+    document.documentElement.classList.add("pc3-open");
+    aberto = nome;
+    window.scrollTo(0, 0);
+    try{ quadros[nome].contentWindow.focus(); }catch(e){}
+  }
+  function esconder(){
+    if(!aberto) return;
+    alinharApp(aberto); /* garante tema/tamanho iguais antes de mostrar o Cartões */
+    /* O alinhamento acima pode ter mudado o app; traz de volta o que vale lá. */
+    var d = docDe(aberto);
+    if(d && d.documentElement){
+      var fs = parseFloat(d.defaultView.getComputedStyle(d.documentElement).fontSize) || 16;
+      trazerPrefs(d.documentElement.getAttribute("data-theme"), Math.round(fs / 16 * 100));
+    }
+    camada.hidden = true;
+    document.documentElement.classList.remove("pc3-open");
+    aberto = null;
+    previewFitTopbar();
+  }
+  function abrir(nome){
+    if(aberto) return;
+    mostrar(nome);
+    try{ history.pushState({ pc3: nome }, ""); }catch(e){}
+  }
+  function voltarPelaTela(){
+    /* Se o histórico tem a nossa marca, volta por ele (assim o botão do Android fica em dia). */
+    if(history.state && history.state.pc3) history.back(); else esconder();
+  }
+  window.addEventListener("popstate", function(){
+    if(!aberto) return;
+    var d = docDe(aberto);
+    var cfg = d && d.getElementById("screen-settings");
+    if(cfg && cfg.classList.contains("active")){
+      /* Estava em Configurações do outro app: volta para a tela dele e mantém a marca no histórico. */
+      var g = d.getElementById("nav-settings"); if(g) g.click();
+      try{ history.pushState({ pc3: aberto }, ""); }catch(e){}
+      return;
+    }
+    esconder();
+  });
+  window.addEventListener("message", function(ev){
+    var f = aberto && quadros[aberto];
+    if(!f || ev.source !== f.contentWindow || !ev.data || !ev.data.pc3) return;
+    if(ev.data.pc3 === "voltar") voltarPelaTela();
+    else if(ev.data.pc3 === "prefs") trazerPrefs(ev.data.theme, ev.data.scale);
+  });
+  [["conv-shortcut", "conversor"], ["conv-shortcut-more", "conversor"], ["cb-shortcut", "cashback"], ["cb-shortcut-more", "cashback"]].forEach(function(par){
+    var b = document.getElementById(par[0]);
+    if(b) b.addEventListener("click", function(){ abrir(par[1]); });
+  });
+  /* Tema trocado no Cartões: os apps já abertos acompanham. */
+  new MutationObserver(function(){
+    Object.keys(quadros).forEach(function(k){ if(k !== aberto) alinharApp(k); });
+    if(aberto) alinharApp(aberto);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "style"] });
+})();
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(function(){});}</script>
 </body>
 </html>
