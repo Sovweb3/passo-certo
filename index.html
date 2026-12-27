@@ -1956,7 +1956,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.3 · 27/12/2026';
+var APP_VERSION = 'v1.3.1 · 27/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -2009,7 +2009,8 @@ var PREV_PLASMA_NOTE_SUPORTE = "Standard é grátis, mas compra em reais custa c
    Tarifas confirmadas valem para o Premium; não foram levadas para Standard
    nem Platinum. IOF sem confirmação: o número iof continua 0 só para o
    cálculo não inventar alíquota, e a tela mostra "sem confirmação". */
-var PLASMA_NOTE = "Plano Premium. Compra fora do dólar: câmbio 0% até US$ 3.000 por mês; acima disso, 0,5% da Plasma + cerca de 1% da Visa. Depósito por Pix: US$ 0,40 por depósito. Saque por Pix: 0,25% + US$ 1. Caixa eletrônico: US$ 1 + 0,65%. 2 cartões virtuais grátis. Não há tarifa separada de fim de semana. O cartão é emitido por um parceiro internacional, não por um banco brasileiro. Cashback pago em XPL, token volátil que pode cair de preço, às quintas-feiras: cai por faixas e conforme a categoria do lojista (no Premium, 2% até US$ 1.000 por mês, 1% de US$ 1.000 a US$ 2.000 e 0,25% acima de US$ 2.000). O cashback fica à parte e não entra no valor que cai na sua conta. IOF, spread da cotação do Pix e custo de venda do XPL seguem sem confirmação oficial. Estes dados são do Premium; Standard e Platinum têm regras próprias. Auditado com o suporte em 27/12/2026.";
+var PREV_PLASMA_NOTE_PIX_USD = "Plano Premium. Compra fora do dólar: câmbio 0% até US$ 3.000 por mês; acima disso, 0,5% da Plasma + cerca de 1% da Visa. Depósito por Pix: US$ 0,40 por depósito. Saque por Pix: 0,25% + US$ 1. Caixa eletrônico: US$ 1 + 0,65%. 2 cartões virtuais grátis. Não há tarifa separada de fim de semana. O cartão é emitido por um parceiro internacional, não por um banco brasileiro. Cashback pago em XPL, token volátil que pode cair de preço, às quintas-feiras: cai por faixas e conforme a categoria do lojista (no Premium, 2% até US$ 1.000 por mês, 1% de US$ 1.000 a US$ 2.000 e 0,25% acima de US$ 2.000). O cashback fica à parte e não entra no valor que cai na sua conta. IOF, spread da cotação do Pix e custo de venda do XPL seguem sem confirmação oficial. Estes dados são do Premium; Standard e Platinum têm regras próprias. Auditado com o suporte em 27/12/2026.";
+var PLASMA_NOTE = "Plano Premium. Compra fora do dólar: câmbio 0% até US$ 3.000 por mês; acima disso, 0,5% da Plasma + cerca de 1% da Visa. Depósito por Pix: R$ 0,40 por depósito (mínimo de R$ 10). Saque por Pix: 0,25% + US$ 1. Caixa eletrônico: US$ 1 + 0,65%. 2 cartões virtuais grátis. Não há tarifa separada de fim de semana. O cartão é emitido por um parceiro internacional, não por um banco brasileiro. Cashback pago em XPL, token volátil que pode cair de preço, às quintas-feiras: cai por faixas e conforme a categoria do lojista (no Premium, 2% até US$ 1.000 por mês, 1% de US$ 1.000 a US$ 2.000 e 0,25% acima de US$ 2.000). O cashback fica à parte e não entra no valor que cai na sua conta. A cotação do Pix pode ter spread do parceiro, sem percentual fixo publicado. IOF e custo de venda do XPL seguem sem confirmação oficial. Estes dados são do Premium; Standard e Platinum têm regras próprias. Auditado com o suporte em 27/12/2026.";
 
 /* Revolut Brasil, conferido em 25/12/2026: plano Standard em dia útil,
    dentro da cota de R$ 1.000/mês, converter dólar para real no app não tem
@@ -2127,6 +2128,9 @@ var DEFAULT_STATE = {
   /* Marca que a Plasma One fechada com o suporte (27/12/2026) já passou
      uma vez pelos dados salvos. Não volta a rodar depois. */
   seededAuditoriaPlasmaFechado2712:true,
+  /* Marca que a correção da taxa do Pix da Plasma One (R$ 0,40, mínimo R$ 10)
+     já passou uma vez pelos dados salvos. Não volta a rodar depois. */
+  seededPlasmaPixReais2712:true,
   /* Marca que o Jota Link fechado em 27/12/2026 (3,99%) já passou uma vez
      pelos dados salvos. Não volta a rodar depois. */
   seededJotaLink2712:true,
@@ -2482,6 +2486,19 @@ function seedAuditoriaPlasmaFechado2712(s){
   s.seededAuditoriaPlasmaFechado2712 = true;
   return s;
 }
+/* Correção da nota da Plasma One Premium em 27/12/2026: depósito por Pix
+   em R$ 0,40 (mínimo R$ 10) e frase sobre spread do parceiro. Só troca a
+   nota do cartão plasma quando o texto salvo for exatamente
+   PREV_PLASMA_NOTE_PIX_USD; não altera notas editadas nem números. */
+function seedPlasmaPixReais2712(s){
+  if(s.seededPlasmaPixReais2712) return s;
+  (s.cards || []).forEach(function(c){
+    if(!c || c.id !== "plasma") return;
+    if(c.note === PREV_PLASMA_NOTE_PIX_USD) c.note = PLASMA_NOTE;
+  });
+  s.seededPlasmaPixReais2712 = true;
+  return s;
+}
 /* Jota Link fechado em 27/12/2026: 3,99% no crédito à vista, recebe no
    próximo dia útil. Uma única vez: se o link salvo da Jota ainda for 0
    (sem taxa cadastrada), passa para 3,99%. Qualquer outro valor foi
@@ -2515,6 +2532,7 @@ function loadState(){
     var auditoria7Seeded = s.seededAuditoria7Cartoes2612 === true; /* antes de completar com o padrão */
     var kastFechadoSeeded = s.seededAuditoriaKastFechado2612 === true; /* antes de completar com o padrão */
     var plasmaFechadoSeeded = s.seededAuditoriaPlasmaFechado2712 === true; /* antes de completar com o padrão */
+    var plasmaPixReaisSeeded = s.seededPlasmaPixReais2712 === true; /* antes de completar com o padrão */
     var jotaLinkSeeded = s.seededJotaLink2712 === true; /* antes de completar com o padrão */
     var genericsPruned = s.prunedGenerics2512 === true;
     var pickReset = s.resetPick2512 === true;
@@ -2552,6 +2570,8 @@ function loadState(){
     seedAuditoriaKastFechado2612(s);
     s.seededAuditoriaPlasmaFechado2712 = plasmaFechadoSeeded;
     seedAuditoriaPlasmaFechado2712(s);
+    s.seededPlasmaPixReais2712 = plasmaPixReaisSeeded;
+    seedPlasmaPixReais2712(s);
     s.seededJotaLink2712 = jotaLinkSeeded;
     seedJotaLink2712(s);
     s.prunedGenerics2512 = genericsPruned;
@@ -4695,15 +4715,40 @@ function bind(){
   console.assert(mp.theme === "sepia" && mp.scale === 110 && mp.history.length === 1 && mp.machines.length === 1
     && mp.seededAuditoriaPlasmaFechado2712 === true,
     "Plasma fechada: preserva tema, tamanho do texto, histórico e maquininhas");
-  console.assert(PLASMA_NOTE.indexOf("Aguardando suporte") < 0 && PLASMA_NOTE.indexOf("R$ 0,40") < 0
-    && PLASMA_NOTE.indexOf("US$ 0,40") >= 0 && PLASMA_NOTE.indexOf("IOF 0%") < 0,
-    "Plasma fechada: nota sem 'Aguardando suporte', sem R$ 0,40 e sem IOF 0%");
+  console.assert(PLASMA_NOTE.indexOf("Aguardando suporte") < 0 && PLASMA_NOTE.indexOf("US$ 0,40") < 0
+    && PLASMA_NOTE.indexOf("R$ 0,40") >= 0 && PLASMA_NOTE.indexOf("IOF 0%") < 0,
+    "Plasma fechada: nota sem 'Aguardando suporte', sem US$ 0,40, com R$ 0,40 e sem IOF 0%");
+  console.assert(PLASMA_NOTE.indexOf("Depósito por Pix: R$ 0,40 por depósito (mínimo de R$ 10).") >= 0
+    && PLASMA_NOTE.indexOf("A cotação do Pix pode ter spread do parceiro, sem percentual fixo publicado. IOF e custo de venda do XPL seguem sem confirmação oficial.") >= 0,
+    "Plasma Pix em reais: frases atualizadas corretamente");
   console.assert(iofListaTexto(mp.cards[0]) === "IOF sem confirmação" && iofListaTexto(mp.cards[1]) === "IOF 1,1%"
     && iofListaTexto({ id:"kast", iof:0 }) === "IOF 0%",
     "Plasma: IOF 0 salvo aparece como sem confirmação; IOF editado e outros cartões seguem iguais");
   mp.cards[0].note = "depois";
   seedAuditoriaPlasmaFechado2712(mp);
   console.assert(mp.cards[0].note === "depois", "Plasma fechada: migração não roda de novo");
+
+  /* Correção do Pix da Plasma One (27/12/2026): US$ 0,40 -> R$ 0,40 */
+  var mpix = { seededPlasmaPixReais2712:false,
+    cards:[
+      { id:"plasma", name:"Plasma One Premium", spread:0, cashback:2, teto:0, iof:0, note:PREV_PLASMA_NOTE_PIX_USD, auditStatus:"fechado" },
+      { id:"plasma", name:"Plasma editada", spread:0.4, cashback:1.5, teto:10, iof:1.1, note:"minha nota editada", auditStatus:"fechado" },
+      { id:"plasma", name:"Plasma vazia", spread:0, cashback:2, teto:0, iof:0, note:"", auditStatus:"fechado" },
+      { id:"kast", name:"Kast", spread:0, cashback:1.5, teto:30, iof:0, note:PREV_PLASMA_NOTE_PIX_USD, auditStatus:"fechado" }
+    ]};
+  seedPlasmaPixReais2712(mpix);
+  console.assert(mpix.cards[0].note === PLASMA_NOTE && mpix.cards[0].spread === 0
+    && mpix.cards[0].cashback === 2 && mpix.cards[0].teto === 0 && mpix.cards[0].iof === 0,
+    "Plasma Pix reais: troca exatamente PREV_PLASMA_NOTE_PIX_USD sem alterar números");
+  console.assert(mpix.cards[1].note === "minha nota editada" && mpix.cards[1].spread === 0.4
+    && mpix.cards[1].cashback === 1.5 && mpix.cards[1].teto === 10 && mpix.cards[1].iof === 1.1,
+    "Plasma Pix reais: nota editada e números do usuário ficam intactos");
+  console.assert(mpix.cards[2].note === "", "Plasma Pix reais: nota vazia não é alterada");
+  console.assert(mpix.cards[3].note === PREV_PLASMA_NOTE_PIX_USD, "Plasma Pix reais: outro cartão não é alterado");
+  console.assert(mpix.seededPlasmaPixReais2712 === true, "Plasma Pix reais: marca migração como executada");
+  mpix.cards[0].note = "editei depois";
+  seedPlasmaPixReais2712(mpix);
+  console.assert(mpix.cards[0].note === "editei depois", "Plasma Pix reais: migração não roda de novo");
 
   var plasmaLine = cashbackLineHtml({ card:plasmaDefault, cashbackUsd:5, cashbackBrl:28 });
   console.assert(plasmaLine.indexOf("XPL") >= 0 && plasmaLine.indexOf("token volátil") >= 0 && plasmaLine.indexOf("US$") < 0,
