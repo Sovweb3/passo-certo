@@ -1,89 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Passo Certo Cartões">
   <defs>
-    <!-- Full-bleed matte dark slate background gradient for maskable icons -->
-    <linearGradient id="bgGradM" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#18253F"/>
-      <stop offset="55%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#0B1120"/>
-    </linearGradient>
-
-    <radialGradient id="topGlowM" cx="35%" cy="28%" r="60%">
-      <stop offset="0%" stop-color="#F5C542" stop-opacity="0.16"/>
-      <stop offset="60%" stop-color="#34D399" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    <radialGradient id="bgGlow" cx="50%" cy="40%" r="72%">
+      <stop offset="0%" stop-color="#142038"/>
+      <stop offset="68%" stop-color="#0D1526"/>
+      <stop offset="100%" stop-color="#090F1C"/>
     </radialGradient>
-
-    <linearGradient id="bevelM" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
-      <stop offset="50%" stop-color="#94A3B8" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.32"/>
+    <linearGradient id="goldGrad" x1="120" y1="156" x2="392" y2="356" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFCA28"/>
+      <stop offset="55%" stop-color="#F2B705"/>
+      <stop offset="100%" stop-color="#E0A100"/>
     </linearGradient>
-
-    <linearGradient id="goldGradM" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFE082"/>
-      <stop offset="28%" stop-color="#F5C542"/>
-      <stop offset="72%" stop-color="#E2AE24"/>
-      <stop offset="100%" stop-color="#C88D0F"/>
+    <linearGradient id="checkGrad" x1="296" y1="348" x2="404" y2="274" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2CD496"/>
+      <stop offset="100%" stop-color="#45E2A9"/>
     </linearGradient>
-
-    <linearGradient id="goldSheenM" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
-      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#784E00" stop-opacity="0.18"/>
-    </linearGradient>
-
-    <linearGradient id="cardBevelM" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFF7D6" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#9C6B04" stop-opacity="0.55"/>
-    </linearGradient>
-
-    <linearGradient id="chipGradM" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#784E00" stop-opacity="0.38"/>
-    </linearGradient>
-
-    <linearGradient id="emeraldGradM" x1="0.2" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="#4ADE9B"/>
-      <stop offset="55%" stop-color="#34D399"/>
-      <stop offset="100%" stop-color="#10B981"/>
-    </linearGradient>
-
-    <filter id="cardShadowM" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.58"/>
-    </filter>
-    <filter id="badgeShadowM" x="-25%" y="-25%" width="150%" height="160%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#020617" flood-opacity="0.55"/>
-    </filter>
+    <mask id="cardCut" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#FFFFFF"/>
+      <polygon points="292,374 378,256 420,256 420,374" fill="#000000"/>
+      <path d="M 302 315 L 332 346 L 398 278"
+            fill="none" stroke="#000000" stroke-width="40"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
   </defs>
 
-  <!-- Opaque full-bleed background (no rounded corners so Android masks cleanly) -->
-  <rect x="0" y="0" width="512" height="512" fill="url(#bgGradM)"/>
-  <rect x="0" y="0" width="512" height="512" fill="url(#topGlowM)"/>
+  <!-- Full-bleed opaque midnight navy canvas for Android adaptive masks -->
+  <rect width="512" height="512" fill="url(#bgGlow)"/>
 
-  <!-- Centered symbol scaled to 0.72 so 100% fits inside Android 20% safe margin (x:102..410, y:102..410) -->
-  <g transform="translate(256, 256) scale(0.72) translate(-256, -256)">
-    <g filter="url(#cardShadowM)" transform="translate(248, 252) rotate(-5)">
-      <rect x="-154" y="-98" width="308" height="196" rx="28" fill="url(#goldGradM)"/>
-      <rect x="-154" y="-98" width="308" height="196" rx="28" fill="url(#goldSheenM)"/>
-      <rect x="-152" y="-96" width="304" height="192" rx="26" fill="none" stroke="url(#cardBevelM)" stroke-width="3"/>
-      <rect x="-154" y="-56" width="308" height="32" fill="#0F172A" fill-opacity="0.18"/>
-      <rect x="-118" y="-2" width="58" height="44" rx="10" fill="url(#chipGradM)" stroke="#FFF5C2" stroke-opacity="0.45" stroke-width="2.5"/>
-      <line x1="-118" y1="20" x2="-60" y2="20" stroke="#FFF5C2" stroke-opacity="0.38" stroke-width="2"/>
-      <line x1="-89" y1="-2" x2="-89" y2="42" stroke="#FFF5C2" stroke-opacity="0.38" stroke-width="2"/>
-      <g transform="translate(108, 20)" fill="none" stroke="#0F172A" stroke-opacity="0.36" stroke-width="5.5" stroke-linecap="round">
-        <path d="M-12 -11 A16 16 0 0 1 -12 11"/>
-        <path d="M-1 -20 A28 28 0 0 1 -1 20"/>
-      </g>
-      <rect x="-118" y="62" width="96" height="12" rx="6" fill="#0F172A" fill-opacity="0.26"/>
-      <rect x="-10" y="62" width="44" height="12" rx="6" fill="#0F172A" fill-opacity="0.18"/>
+  <!-- Scaled to 86% centered so mark sits cleanly inside Android 20% safe zone -->
+  <g transform="translate(256 256) scale(0.84) translate(-256 -256)">
+    <g mask="url(#cardCut)">
+      <rect x="120" y="164" width="272" height="184" rx="34"
+            fill="none" stroke="url(#goldGrad)" stroke-width="22"
+            stroke-linejoin="round"/>
+      <line x1="124" y1="220" x2="388" y2="220"
+            stroke="url(#goldGrad)" stroke-width="21"/>
     </g>
 
-    <g filter="url(#badgeShadowM)" transform="translate(362, 344)">
-      <circle cx="0" cy="0" r="68" fill="#0F172A"/>
-      <circle cx="0" cy="0" r="56" fill="url(#emeraldGradM)"/>
-      <circle cx="0" cy="0" r="54.5" fill="none" stroke="#D1FAE5" stroke-opacity="0.55" stroke-width="2.5"/>
-      <path d="M-23 2 L-7 19 L25 -16" fill="none" stroke="#06281E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M-23 2 L-7 19 L25 -16" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <path d="M 302 315 L 332 346 L 398 278"
+          fill="none" stroke="url(#checkGrad)" stroke-width="24"
+          stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
