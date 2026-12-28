@@ -136,7 +136,7 @@ body{
 h1,h2,h3,.display{font-family:var(--font-sans)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-button,input,select,summary{min-height:2.75rem}
+button,input,select,summary{min-height:var(--tap-comfort)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:34rem;margin:0 auto;padding:var(--space-4) var(--space-4) var(--space-4)}
 @media(min-width:760px){.wrap{max-width:38rem;padding-top:1.6rem}}
@@ -196,7 +196,7 @@ html[data-theme="sepia"] .theme-ball .ico-warm{display:block}
   .topbar{gap:.5rem}
   .quote-pill{height:2.9rem;padding:0 .28rem 0 .8rem;gap:.38rem}
   .quote-pill .q-when{display:none}
-  .quote-pill .q-label{font-size:.64rem}
+  .quote-pill .q-label{font-size:.6875rem}
   .quote-pill .q-value{font-size:.94rem}
   .quote-pill .icon-btn{width:2.75rem;height:2.75rem;min-height:2.75rem}
   .theme-ball{width:2.65rem;height:2.65rem;min-height:2.65rem}
@@ -344,10 +344,10 @@ details.fold .fold-body{padding:0 1rem 1rem}
 .folga-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem;margin:.2rem 0 .8rem}
 .folga-btn{
   border:1.5px solid var(--line);background:var(--field);border-radius:var(--radius-pill);
-  width:100%;min-width:0;padding:.48rem .1rem;font-weight:800;
-  font-size:clamp(.78rem,3.5vw,.92rem);min-height:2.75rem;white-space:nowrap;
+  width:100%;min-width:0;padding:.35rem .1rem;font-weight:800;
+  font-size:clamp(.78rem,3.5vw,.92rem);min-height:3rem;white-space:nowrap;
 }
-.folga-btn small{display:block;font-size:clamp(.52rem,2.3vw,.66rem);font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0;white-space:nowrap}
+.folga-btn small{display:block;font-size:.6875rem;font-weight:700;color:var(--muted);text-transform:none;letter-spacing:0;white-space:nowrap}
 @media(max-width:380px){.folga-grid{gap:.25rem}}
 .folga-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#231a00}
 .folga-btn[aria-pressed="true"] small{color:#5c4700}
@@ -623,7 +623,7 @@ html{scroll-padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))}
 .card-item-head{display:flex;align-items:center;gap:8px}
 .card-item-name{flex:1;min-width:0;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
 .card-pill{
-  flex:none;min-height:40px;height:40px;padding:0 .7rem;border:1.5px solid var(--line);background:transparent;
+  flex:none;min-height:48px;min-width:48px;padding:0 .75rem;border:1.5px solid var(--line);background:transparent;
   border-radius:var(--radius-pill);font-weight:800;font-size:.82rem;white-space:nowrap;
 }
 .card-pill.danger{color:var(--pink);border-color:rgba(247,168,184,.5)}
@@ -634,13 +634,14 @@ html{scroll-padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))}
 }
 .card-item .inote.open{display:block;-webkit-line-clamp:unset;overflow:visible}
 .note-toggle{
-  margin-top:4px;border:0;background:transparent;color:var(--gold);font-weight:800;font-size:.78rem;
-  padding:4px 0;min-height:32px;
+  margin-top:0;border:0;background:transparent;color:var(--gold);font-weight:800;font-size:.78rem;
+  padding:12px 0;min-height:48px;display:inline-flex;align-items:center;
 }
+.note-toggle[hidden]{display:none}
 /* Pílula pequena de auditoria, na linha das taxas. Não muda o layout oficial. */
 .audit-pill{
   display:inline-block;margin-left:.35rem;padding:0 .4rem;border-radius:var(--radius-pill);
-  border:1px solid var(--line);font-size:.66rem;font-weight:800;line-height:1.5;vertical-align:middle;
+  border:1px solid var(--line);font-size:.6875rem;font-weight:800;line-height:1.5;vertical-align:middle;
   white-space:nowrap;
 }
 .audit-pill.fechado{color:var(--mint);border-color:var(--mint)}
@@ -1689,6 +1690,10 @@ html[data-theme] .app-btn{ border-width:1px; border-color:var(--line); backgroun
 .pc3-layer[hidden]{ display:none; }
 .pc3-layer iframe{ display:block; width:100%; height:100%; border:0; background:var(--bg); }
 html.pc3-open, html.pc3-open body{ overflow:hidden; }
+/* Alvos de toque M3 (48px) */
+.mini-btn, .hist-btn, .r-label-row, .fee-details > summary, .undo-toast .undo-btn{ min-height:48px; }
+.mini-btn{ min-width:48px; }
+.amount-clear, .copy-digite, .hist-row .hist-del{ width:48px; height:48px; min-width:48px; min-height:48px; }
 </style>
 </head>
 <body>
@@ -2060,7 +2065,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.4.6 · 28/12/2026';
+var APP_VERSION = 'v1.4.7 · 28/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -2664,9 +2669,14 @@ function seedAuditoriaArq2812(s){
   return s;
 }
 function loadState(){
+  var sysTheme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
   try{
     var raw = localStorage.getItem(STORE_KEY);
-    if(!raw) return clone(DEFAULT_STATE);
+    if(!raw){
+      var fresh = clone(DEFAULT_STATE);
+      fresh.theme = sysTheme;
+      return fresh;
+    }
     var s = JSON.parse(raw);
     var unoSeeded = s.seededUno === true; /* antes de completar com o padrão */
     var oficialSeeded = s.seededOficial2512 === true;
@@ -3245,12 +3255,14 @@ function renderCalibNotice(c){
 /* Valor enorme não quebra o resultado em duas linhas: a fonte
    encolhe conforme o tamanho do texto, sem rolagem lateral. */
 function fitResultFont(){
+  var bases = { "res-digite": 2.9, "res-net": 2.35 };
   ["res-digite","res-net"].forEach(function(id){
     var el = $(id);
     if(!el) return;
     var len = (el.textContent || "").length;
+    var base = bases[id];
     el.style.fontSize = len <= 11 ? ""
-      : Math.max(1.05, 2.55 * 11 / len) + "rem";
+      : Math.max(1.05, +(base * 11 / len).toFixed(3)) + "rem";
   });
 }
 function quoteHelpText(q, nowMs){
@@ -4234,6 +4246,8 @@ function runCalibrate(){
 /* ---------- tema e tamanho ---------- */
 function applyTheme(){
   document.documentElement.setAttribute("data-theme", state.theme);
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  if(metaTheme) metaTheme.setAttribute("content", state.theme === "light" ? "#E6EAF0" : "#0D1526");
   var themeBtn = $("theme-ball");
   if(themeBtn){
     /* role="switch": ligado (aria-checked=true) = tema claro; desligado = tema escuro */
@@ -5218,7 +5232,7 @@ function bind(){
     && legal.indexOf("25 de dezembro de 2026") < 0
     && !!document.querySelector('#fold-terms .legal a[href*="privacidade.html"]'),
     "v1.4.6: termos atualizados e link de privacidade");
-  console.assert(APP_VERSION === "v1.4.6 · 28/12/2026", "v1.4.6: versão");
+  console.assert(APP_VERSION === "v1.4.7 · 28/12/2026", "v1.4.7: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
@@ -5288,7 +5302,7 @@ setTimeout(previewFitTopbar, 50);
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#0D1526">
 <meta name="description" content="Passo Certo Cashback — calculadora simples de cashback e porcentagem direto no celular.">
 <title>Passo Certo Cashback</title>
 <style>
@@ -6355,7 +6369,7 @@ button:active:not(:disabled){transform:scale(0.96)}
 .hist-main{flex:1;min-width:0}
 .hist-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}
 .hist-tag{
-  font-size:.66rem;
+  font-size:.6875rem;
   font-weight:800;
   letter-spacing:.04em;
   text-transform:uppercase;
