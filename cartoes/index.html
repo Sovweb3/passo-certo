@@ -1670,42 +1670,73 @@ html[data-theme="dark"] .legal{ color:#9FB0D0; font-weight:500; }
 html[data-theme="light"] .legal .legal-date{ color:#66717F; }
 html[data-theme="dark"] .legal .legal-date{ color:#8FA0C2; }
 
-/* PRÉVIA: atalho do conversor no topo */
-.conv-btn{ text-decoration:none; }
-.conv-btn svg{ display:block; width:1.28rem; height:1.28rem; }
-/* Botão de atualizar circular e menor, com a mesma folga (5px) em cima, embaixo e à direita.
-   A pílula inteira continua atualizando a cotação, então a área de toque não diminui. */
-.quote-pill{ padding-top:5px; padding-bottom:5px; padding-right:5px; }
-.quote-pill .icon-btn{ align-self:stretch; width:auto; height:auto; min-height:0; aspect-ratio:1 / 1; flex:none; }
-/* A pílula inteira atualiza a cotação. */
-.quote-pill{ cursor:pointer; }
-/* Texto grande: esconde a palavra "Dólar" para caber tudo. */
-html.conv-hide-label .quote-pill .q-label{ display:none; }
-/* Se ainda não couber, o atalho sai do topo e vai para "Mais opções". */
-.conv-more{ display:none; }
-html.conv-in-more #conv-shortcut, html.conv-in-more #cb-shortcut{ display:none; }
-html.conv-in-more .conv-more{ display:flex; }
+/* ===== 3 EM 1: topo limpo + barra inferior M3 compacta (3 abas) ===== */
+:root{ --nav-h:60px; }
+.topbar{ gap:8px; margin-left:0; margin-right:0; max-width:100%; }
+.quote-pill{ min-height:44px; height:auto; padding:5px 6px 5px 12px; gap:6px; cursor:pointer; }
+.quote-pill:active:not(:disabled){ transform:scale(0.985); }
+.quote-pill .icon-btn{ align-self:center; width:32px; height:32px; min-height:32px; aspect-ratio:1 / 1; flex:none; margin-left:2px; }
 
-/* ===== 3 EM 1: Cashback e Conversor dentro do Cartões ===== */
-html[data-theme] .app-btn{ border-width:1px; border-color:var(--line); background:var(--block); color:var(--muted); }
-.app-btn svg{ display:block; }
-.app-btn svg{ display:block; width:1.28rem; height:1.28rem; }
-/* Topo compacto para caber os dois atalhos com botões redondos de 44px:
-   espaço de 4px entre os itens, pílula com menos respiro à esquerda e o topo
-   avança 8px para cada lado (a margem da tela é 16px, então sobram 8px). */
-.topbar{ gap:4px; }
-@media(max-width:430px){
-  .topbar{ gap:4px; margin-left:-8px; margin-right:-8px; max-width:none; }
-  .quote-pill{ padding-left:8px; gap:4px; }
-  /* Botão de atualizar com tamanho fixo (não cresce com o texto), sempre redondo e centralizado. */
-  .quote-pill .icon-btn{ align-self:center; width:32px; height:32px; aspect-ratio:1 / 1; }
-  .quote-pill{ padding-top:5px; padding-bottom:5px; padding-right:6px; }
+/* Destaque do cartão de resultado no tema escuro com brilho dourado sutil */
+html[data-theme="dark"] .result{
+  background:radial-gradient(120% 95% at 16% 0%, rgba(242,183,5,.10), rgba(21,33,58,0) 58%), #15213A;
+  border-color:rgba(242,183,5,.28);
+  box-shadow:0 1px 2px rgba(1,4,12,.4), 0 10px 26px rgba(1,4,12,.45), 0 0 24px rgba(242,183,5,.13), inset 0 1px 0 rgba(245,213,109,.14);
 }
-/* Camada que cobre a tela com o app aberto (iframe isolado: CSS e JS não se misturam). */
-.pc3-layer{ position:fixed; inset:0; z-index:1000; background:var(--bg); }
+
+/* Respiro inferior para o conteúdo não ficar atrás da barra fixa */
+body{ padding-bottom:calc(var(--nav-h) + 1rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+html{ scroll-padding-bottom:calc(var(--nav-h) + 1rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+
+/* Camada dos iframes para acima da barra (z-index 40 < --z-bar 50) */
+.pc3-layer{
+  position:fixed; top:0; left:0; right:0;
+  bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  z-index:40; background:var(--bg);
+}
 .pc3-layer[hidden]{ display:none; }
-.pc3-layer iframe{ display:block; width:100%; height:100%; border:0; background:var(--bg); }
+.pc3-layer iframe{ display:block; width:100%; height:100%; border:0; background:var(--bg); animation:fold-fade 160ms var(--ease-out); }
 html.pc3-open, html.pc3-open body{ overflow:hidden; }
+
+/* Barra inferior Material 3 compacta (60px + área segura) com aba ativa em pílula dourada cheia */
+.bottom-nav{
+  position:fixed; left:0; right:0; bottom:0; z-index:var(--z-bar);
+  background:rgba(16,25,44,.96); border-top:1px solid rgba(255,255,255,.08);
+  box-shadow:0 -4px 18px rgba(1,4,12,.38);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+html[data-theme="light"] .bottom-nav{
+  background:rgba(255,255,255,.96); border-top-color:rgba(10,30,66,.09);
+  box-shadow:0 -4px 16px rgba(10,30,66,.06);
+}
+.bottom-nav-inner{
+  max-width:var(--wrap-max); margin:0 auto; height:var(--nav-h);
+  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+}
+.nav-tab{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  border:0; background:transparent; padding:6px 4px; min-width:48px; min-height:48px;
+  color:var(--muted);
+}
+.nav-tab:active:not(:disabled){ transform:none; }
+.nav-pill{
+  position:relative; width:56px; height:28px; border-radius:var(--radius-pill);
+  display:grid; place-items:center; transition:color 160ms var(--ease-out);
+}
+.nav-pill::before{
+  content:""; position:absolute; inset:0; border-radius:var(--radius-pill);
+  background:#F2B705; box-shadow:0 2px 10px rgba(242,183,5,.28);
+  opacity:0; transform:scaleX(.45);
+  transition:transform 200ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+.nav-pill svg{ position:relative; z-index:1; width:20px; height:20px; }
+.nav-label{ font-size:11.5px; line-height:14px; font-weight:600; letter-spacing:.01em; white-space:nowrap; }
+.nav-tab[aria-current="page"] .nav-pill{ color:#1F1600; }
+.nav-tab[aria-current="page"] .nav-pill::before{ opacity:1; transform:scaleX(1); }
+.nav-tab[aria-current="page"] .nav-pill svg{ stroke-width:2.25; }
+.nav-tab[aria-current="page"] .nav-label{ font-weight:800; color:#F5C542; }
+html[data-theme="light"] .nav-tab[aria-current="page"] .nav-label{ color:#7A5200; }
 /* Alvos de toque M3 (48px) */
 .mini-btn, .hist-btn, .r-label-row, .fee-details > summary, .undo-toast .undo-btn{ min-height:48px; }
 .mini-btn{ min-width:48px; }
@@ -1715,21 +1746,16 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
 <body>
 <main class="wrap">
 
-  <!-- ======== TOPO COMPARTILHADO (opção A) ======== -->
+  <!-- ======== TOPO COMPARTILHADO ======== -->
   <div class="topbar">
-      <div class="quote-pill" role="status" aria-label="Cotação do dólar">
+      <button class="quote-pill" id="quote-refresh" type="button" aria-label="Atualizar cotação do dólar" title="Atualizar cotação do dólar">
         <span class="q-label">Dólar</span>
         <span class="q-value" id="quote-value">R$ —</span>
         <span class="q-when" id="quote-when"></span>
-        <button class="icon-btn" id="quote-refresh" type="button" aria-label="Atualizar cotação" title="Atualizar cotação">
+        <span class="icon-btn" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-        </button>
-      </div>
-      <!-- PRÉVIA (não publicada): atalho para o Passo Certo Conversor.
-           Botão redondo no mesmo estilo da engrenagem, com o ícone Lucide "coins". -->
-      <button type="button" class="theme-ball conv-btn app-btn" id="conv-shortcut" aria-label="Abrir o conversor de moedas" title="Conversor de moedas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg></button>
-      <!-- 3 EM 1: atalho do Passo Certo Cashback (com Porcentagem), ícone Lucide "percent". -->
-      <button type="button" class="theme-ball conv-btn app-btn" id="cb-shortcut" aria-label="Abrir o Passo Certo Cashback" title="Cashback e porcentagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></button>
+        </span>
+      </button>
       <button class="theme-ball theme-switch" id="theme-ball" type="button" role="switch" aria-checked="false" aria-label="Tema escuro. Toque para ligar o tema claro" title="Tema escuro. Toque para ligar o tema claro">
         <!-- Chavinha: a bolinha (.ts-knob) desliza e leva o ícone atual (lua no escuro, sol no claro). O ícone do sépia fica sem uso. -->
         <span class="ts-knob" aria-hidden="true"><!-- Ícones Lucide: moon (escuro), sun (claro), sunrise (sépia) -->
@@ -1820,9 +1846,6 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
           <button class="mini-btn" id="quote-auto" type="button" hidden>Voltar à automática</button>
         </div>
         <p class="sec-sub" id="quote-manual-note" style="margin:.2rem 0 .4rem"></p>
-        <!-- 3 EM 1: atalhos quando não cabem no topo -->
-        <button class="btn ghost block-btn conv-more" id="conv-shortcut-more" type="button">Conversor de moedas</button>
-        <button class="btn ghost block-btn conv-more" id="cb-shortcut-more" type="button">Cashback e porcentagem</button>
         <button class="btn ghost block-btn" id="best-path" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
           Melhor caminho
@@ -2052,7 +2075,22 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
   </div>
 </div>
 
-<!-- Opção A: barra inferior flutuante removida -->
+<nav class="bottom-nav" id="bottom-nav" aria-label="Navegação principal">
+  <div class="bottom-nav-inner">
+    <button type="button" class="nav-tab" id="nav-card" data-tab="cartoes" aria-current="page">
+      <span class="nav-pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg></span>
+      <span class="nav-label">Cartões</span>
+    </button>
+    <button type="button" class="nav-tab" id="nav-conversor" data-tab="conversor">
+      <span class="nav-pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></svg></span>
+      <span class="nav-label">Conversor</span>
+    </button>
+    <button type="button" class="nav-tab" id="nav-cashback" data-tab="cashback">
+      <span class="nav-pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+      <span class="nav-label">Cashback</span>
+    </button>
+  </div>
+</nav>
 <div class="toast" id="toast" role="status"></div>
 <!-- Aviso com "Desfazer" no lugar da janela "Tem certeza?" do histórico -->
 <div class="undo-toast" id="undo-toast" role="status" aria-live="polite" hidden>
@@ -2081,7 +2119,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.4.9 · 28/12/2026';
+var APP_VERSION = 'v1.5.0 · 28/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -4289,7 +4327,6 @@ function applyScale(){
   var input = $("size-pct");
   if(input && document.activeElement !== input) input.value = String(state.scale);
   renderSettingsSummaries();
-  if(typeof previewFitTopbar === "function") previewFitTopbar(); /* PRÉVIA */
 }
 function applyTypedScale(){
   var raw = String($("size-pct").value || "").replace(/[^0-9]/g, "");
@@ -5248,7 +5285,7 @@ function bind(){
     && legal.indexOf("25 de dezembro de 2026") < 0
     && !!document.querySelector('#fold-terms .legal a[href*="privacidade.html"]'),
     "v1.4.6: termos atualizados e link de privacidade");
-  console.assert(APP_VERSION === "v1.4.9 · 28/12/2026", "v1.4.9: versão");
+  console.assert(APP_VERSION === "v1.5.0 · 28/12/2026", "v1.5.0: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
@@ -5276,39 +5313,6 @@ refreshQuote(true);
   }
 })();
 
-
-/* PRÉVIA: a pílula inteira do dólar atualiza a cotação (o botão continua funcionando). */
-(function previewPillRefresh(){
-  var pill = document.querySelector(".quote-pill");
-  if(!pill) return;
-  pill.addEventListener("click", function(e){
-    if(e.target.closest("#quote-refresh")) return; /* o botão já tem o próprio clique */
-    refreshQuote(false);
-  });
-})();
-/* 3 EM 1: confere se o topo cabe. Primeiro esconde "Dólar"; se ainda não
-   couber, leva os dois atalhos para "Mais opções". */
-function previewFitTopbar(){
-  var root = document.documentElement;
-  var bar = document.querySelector(".topbar");
-  root.classList.remove("conv-hide-label", "conv-in-more");
-  function cabe(){
-    var kids = Array.prototype.filter.call(bar.children, function(k){ return getComputedStyle(k).display !== "none"; });
-    var soma = kids.reduce(function(a,k){ return a + k.getBoundingClientRect().width; }, 0);
-    var gap = parseFloat(getComputedStyle(bar).columnGap) || 0;
-    return soma + gap * (kids.length - 1) <= bar.clientWidth + 0.5 && root.scrollWidth <= root.clientWidth;
-  }
-  /* O valor da cotação cortado ("R$ ...") também conta como não caber. */
-  var val = document.getElementById("quote-value");
-  function cortado(){ return !!(val && val.scrollWidth > val.clientWidth + 1); }
-  if(cabe() && !cortado()) return;
-  root.classList.add("conv-hide-label");
-  if(cabe() && !cortado()) return;
-  root.classList.add("conv-in-more");
-}
-window.addEventListener("resize", previewFitTopbar);
-window.addEventListener("load", function(){ setTimeout(previewFitTopbar, 300); });
-setTimeout(previewFitTopbar, 50);
 </script>
 
 <!-- 3 EM 1: código dos apps embutidos (texto, não executa aqui) -->
@@ -10564,7 +10568,29 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
 
   function fonte(nome){
     var el = document.getElementById("pc3-src-" + nome);
-    return el.textContent.split('<pc3-fim-script').join('<' + '/script');
+    var html = el.textContent.split('<pc3-fim-script').join('<' + '/script');
+    return html.replace(/<\/head>/i, '<style id="pc3-nav-hide">#pc3-back{display:none!important}</style></head>');
+  }
+  function atualizarAbas(){
+    var ativa = aberto || "cartoes";
+    Array.prototype.forEach.call(document.querySelectorAll("#bottom-nav .nav-tab"), function(b){
+      if(b.getAttribute("data-tab") === ativa) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+  }
+  var saindoDireto = false;
+  function fecharFolhaInterna(nome){
+    var d = docDe(nome);
+    if(!d) return false;
+    var dlg = d.querySelector("dialog[open]");
+    if(dlg){ dlg.close(); return true; }
+    var cfm = d.querySelector("#confirm-backdrop.show");
+    if(cfm){
+      var cb = d.getElementById("confirm-cancel");
+      if(cb) cb.click(); else cfm.classList.remove("show");
+      return true;
+    }
+    return false;
   }
   function prefsCartoes(){
     return {
@@ -10631,7 +10657,7 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
       f.id = "pc3-frame-" + nome;
       f.title = APPS[nome].titulo;
       f.setAttribute("srcdoc", fonte(nome));
-      f.addEventListener("load", function(){ alinharApp(nome); ligarEsc(nome); });
+      f.addEventListener("load", function(){ alinharApp(nome); ligarEsc(nome); if(aberto === nome){ try{ f.contentWindow.focus(); }catch(e){} } });
       camada.appendChild(f);
       quadros[nome] = f;
     } else {
@@ -10641,6 +10667,7 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
     camada.hidden = false;
     document.documentElement.classList.add("pc3-open");
     aberto = nome;
+    atualizarAbas();
     window.scrollTo(0, 0);
     try{ quadros[nome].contentWindow.focus(); }catch(e){}
   }
@@ -10656,19 +10683,44 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
     camada.hidden = true;
     document.documentElement.classList.remove("pc3-open");
     aberto = null;
-    previewFitTopbar();
+    atualizarAbas();
   }
   function abrir(nome){
-    if(aberto) return;
+    if(aberto === nome) return;
+    if(typeof closeSheet === "function") closeSheet();
+    if(typeof closeConfirm === "function") closeConfirm();
+    var cfg = document.getElementById("screen-settings");
+    if(cfg && cfg.classList.contains("active") && typeof showScreen === "function"){
+      showScreen("card");
+    }
+    var trocando = !!aberto;
     mostrar(nome);
-    try{ history.pushState({ pc3: nome }, ""); }catch(e){}
+    try{
+      if(trocando) history.replaceState({ pc3: nome }, "");
+      else history.pushState({ pc3: nome }, "");
+    }catch(e){}
   }
   function voltarPelaTela(){
     /* Se o histórico tem a nossa marca, volta por ele (assim o botão do Android fica em dia). */
     if(history.state && history.state.pc3) history.back(); else esconder();
   }
-  window.addEventListener("popstate", function(){
+  function irParaCartoes(){
     if(!aberto) return;
+    fecharFolhaInterna(aberto);
+    if(history.state && history.state.pc3){ saindoDireto = true; history.back(); }
+    else esconder();
+  }
+  window.addEventListener("popstate", function(){
+    if(!aberto){ saindoDireto = false; return; }
+    if(saindoDireto){
+      saindoDireto = false;
+      esconder();
+      return;
+    }
+    if(fecharFolhaInterna(aberto)){
+      try{ history.pushState({ pc3: aberto }, ""); }catch(e){}
+      return;
+    }
     var d = docDe(aberto);
     var cfg = d && d.getElementById("screen-settings");
     if(cfg && cfg.classList.contains("active")){
@@ -10679,16 +10731,33 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
     }
     esconder();
   });
+  window.addEventListener("keydown", function(e){
+    if(e.key !== "Escape" || !aberto) return;
+    if(fecharFolhaInterna(aberto)) return;
+    voltarPelaTela();
+  });
   window.addEventListener("message", function(ev){
     var f = aberto && quadros[aberto];
     if(!f || ev.source !== f.contentWindow || !ev.data || !ev.data.pc3) return;
     if(ev.data.pc3 === "voltar") voltarPelaTela();
     else if(ev.data.pc3 === "prefs") trazerPrefs(ev.data.theme, ev.data.scale);
   });
-  [["conv-shortcut", "conversor"], ["conv-shortcut-more", "conversor"], ["cb-shortcut", "cashback"], ["cb-shortcut-more", "cashback"]].forEach(function(par){
-    var b = document.getElementById(par[0]);
-    if(b) b.addEventListener("click", function(){ abrir(par[1]); });
+  Array.prototype.forEach.call(document.querySelectorAll("#bottom-nav .nav-tab"), function(b){
+    b.addEventListener("click", function(){
+      var tab = b.getAttribute("data-tab");
+      if(tab === "cartoes"){
+        if(aberto) irParaCartoes();
+        else if(typeof showScreen === "function"){
+          var cfg = document.getElementById("screen-settings");
+          if(cfg && cfg.classList.contains("active")) showScreen("card");
+          else window.scrollTo({ top:0, behavior:(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth" });
+        }
+      } else if(APPS[tab]){
+        abrir(tab);
+      }
+    });
   });
+  atualizarAbas();
   /* Tema trocado no Cartões: os apps já abertos acompanham. */
   new MutationObserver(function(){
     Object.keys(quadros).forEach(function(k){ if(k !== aberto) alinharApp(k); });
