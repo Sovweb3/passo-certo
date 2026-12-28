@@ -28,6 +28,7 @@
    Token = variável de design: cor, espaço, raio ou tamanho com nome fixo.
    Os dois apps usam exatamente este bloco, então nunca mais divergem.
    ===================================================================== */
+[hidden]{display:none!important}
 :root{
   /* Cores — tema escuro (padrão) */
   --bg:#050f24;            /* fundo da página (azul-marinho) */
@@ -53,6 +54,7 @@
   --radius-sm:12px;        /* controles internos: campos, botões pequenos */
   --radius-md:16px;        /* campos principais, linhas de lista */
   --radius-lg:20px;        /* blocos e cartões grandes */
+  --radius-xl:28px;        /* folhas inferiores e diálogos (M3) */
   --radius-pill:999px;     /* pílulas e cápsulas */
   --radius:var(--radius-lg); /* nome antigo, mantido para não quebrar nada */
 
@@ -102,24 +104,6 @@ html[data-theme="light"]{
   --active-ink:#0A1E42;
   --active-accent:#8f6200;
   --shadow:0 14px 34px rgba(10,30,66,.12);
-}
-html[data-theme="sepia"]{
-  /* Cores — tema sépia (leitura confortável, tons de papel) */
-  --bg:#f3e9d7;
-  --block:#fffaf0;
-  --block2:#f8efdd;
-  --field:#f3e9d7;
-  --line:rgba(94,64,28,.18);
-  --ink:#3d2c17;
-  --muted:#7a6448;
-  --gold:#c98a04;
-  --mint:#2e8b6e;
-  --pink:#c96f84;
-  --active-bg:#fffaf0;
-  --active-line:rgba(201,138,4,.52);
-  --active-ink:#3d2c17;
-  --active-accent:#8a5e02;
-  --shadow:0 14px 34px rgba(94,64,28,.16);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:16px;scroll-padding-bottom:calc(6.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -189,8 +173,7 @@ button,input,select,summary{min-height:var(--tap-comfort)}
 }
 .theme-ball svg{width:1.28rem;height:1.28rem;display:none}
 html[data-theme="dark"] .theme-ball .ico-moon,
-html[data-theme="light"] .theme-ball .ico-sun,
-html[data-theme="sepia"] .theme-ball .ico-warm{display:block}
+html[data-theme="light"] .theme-ball .ico-sun{display:block}
 @media(max-width:430px){
   /* celular: os três na mesma altura menor, proporcionais à tela */
   .topbar{gap:.5rem}
@@ -254,7 +237,7 @@ html[data-theme="light"] .selector select{
 .sheet{
   position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(34rem,100%);
   max-height:88dvh;overflow-y:auto;background:var(--block);color:var(--ink);
-  border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;
+  border:1px solid var(--line);border-bottom:0;border-radius:var(--radius-xl,28px) var(--radius-xl,28px) 0 0;
   padding:1rem 1rem calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   box-shadow:0 -18px 44px rgba(0,0,0,.45);
 }
@@ -374,7 +357,7 @@ details.fold .fold-body{padding:0 1rem 1rem}
 .confirm-backdrop.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 220ms ease,visibility 0s}
 .confirm-box{
   width:min(34rem,100%);max-width:100%;background:var(--block);color:var(--ink);
-  border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;
+  border:1px solid var(--line);border-bottom:0;border-radius:var(--radius-xl,28px) var(--radius-xl,28px) 0 0;
   padding:1.1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));
   box-shadow:0 -18px 44px rgba(0,0,0,.45);
 }
@@ -483,13 +466,8 @@ details.fold .fold-body{padding:0 1rem 1rem}
 .set-icon.gold{color:var(--gold);background:rgba(242,183,5,.16)}
 .set-icon.blue{color:#7cc4ea;background:rgba(90,150,210,.22)}
 .set-icon.mint{color:var(--mint);background:rgba(126,211,178,.15)}
-.set-icon.green{color:#63d6a4;background:rgba(80,200,150,.16)}
-.set-icon.pink{color:var(--pink);background:rgba(247,168,184,.16)}
 .set-icon.slate{color:var(--muted);background:rgba(169,184,216,.16)}
 html[data-theme="light"] .set-icon.blue{color:#1f6fa8}
-html[data-theme="light"] .set-icon.green{color:#177a5b}
-html[data-theme="sepia"] .set-icon.blue{color:#2a6b96}
-html[data-theme="sepia"] .set-icon.green{color:#2e8b6e}
 .set-text{flex:1;min-width:0;display:block}
 .set-title{display:block;font-family:var(--font-sans);font-weight:700;font-size:1.22rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .set-sub{display:block;font-size:.92rem;color:var(--muted);font-weight:600;line-height:1.35;margin-top:.18rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -644,7 +622,6 @@ html{scroll-padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))}
   margin-top:0;border:0;background:transparent;color:var(--gold);font-weight:800;font-size:.78rem;
   padding:12px 0;min-height:48px;display:inline-flex;align-items:center;
 }
-.note-toggle[hidden]{display:none}
 /* Pílula pequena de auditoria, na linha das taxas. Não muda o layout oficial. */
 .audit-pill{
   display:inline-block;margin-left:.35rem;padding:0 .4rem;border-radius:var(--radius-pill);
@@ -695,7 +672,7 @@ button:active:not(:disabled){ transform:scale(0.96); }
 }
 
 /* 2c. Copiar: encolhe ao tocar, vira check verde com pop e brilho leve por 1,6s. */
-.copy-digite{ transition:transform 140ms var(--ease-out), color 180ms var(--ease-out), box-shadow 220ms var(--ease-out), background-color 180ms var(--ease-out); }
+.copy-digite{ transition:transform 140ms var(--ease-out), color 180ms var(--ease-out), background-color 180ms var(--ease-out); }
 .copy-digite:active:not(:disabled){ transform:scale(0.96); }
 .copy-digite.copied{
   color:#177a5b; background:rgba(126,211,178,.22);
@@ -720,8 +697,7 @@ button:active:not(:disabled){ transform:scale(0.96); }
   animation:soft-in 200ms var(--ease-out);
 }
 .amount-error[hidden]{ display:none; }
-html[data-theme="light"] .amount-error, html[data-theme="sepia"] .amount-error{ color:#b3264a; }
-html[data-theme="sepia"] .amount-field.is-invalid{ border-color:#b3264a; }
+html[data-theme="light"] .amount-error{ color:#b3264a; }
 
 /* 3. Desfazer: aviso no topo com botão "Desfazer" e barra de 5 segundos. */
 .undo-toast{
@@ -760,7 +736,7 @@ h1, h2, h3, .question, .settings-title, .sec-title, .set-title, .sheet-head h2, 
 .sheet-head p, .sec-sub, .small-note{ text-wrap:pretty; }
 button svg, summary .chev svg{ display:block; }
 /* ícones de traço parecem "baixos" quando centralizados pela caixa; sobe meio pixel */
-.copy-digite .ico-copy, .gear-btn .g-gear svg, .theme-ball .ico-warm{ position:relative; top:-.5px; }
+.copy-digite .ico-copy, .gear-btn .g-gear svg{ position:relative; top:-.5px; }
 .btn svg, .hist-btn svg{ position:relative; top:-.5px; }
 
 /* 6. Entrada suave (ease-out) do resultado, notas, painéis e telas. */
@@ -826,17 +802,7 @@ html[data-theme="light"]{
   --active-ink:#111827;
   --active-accent:#9A6700;
   --shadow:none;
-  --tx-up:-6px -6px 14px rgba(255,255,255,.96), 10px 10px 22px rgba(138,152,174,.52), inset 0 1.5px 0 rgba(255,255,255,.98);
-  --tx-up-sm:-3px -3px 7px rgba(255,255,255,.98), 4px 4px 10px rgba(138,152,174,.55), inset 0 1px 0 rgba(255,255,255,.98);
-  --tx-in:inset 4px 4px 10px rgba(138,152,174,.44), inset -4px -4px 10px rgba(255,255,255,.96);
-  --tx-in-sm:inset 2px 2px 6px rgba(138,152,174,.36), inset -2px -2px 6px rgba(255,255,255,.95);
-  --tx-press:inset 4px 4px 9px rgba(138,152,174,.58), inset -3px -3px 8px rgba(255,255,255,.95);
-  --tx-convex:linear-gradient(145deg,#FCFDFE,#E4E8EF);
-  --tx-focus:0 0 0 3px rgba(154,103,0,.30);
-  --tx-puck:linear-gradient(145deg,#FFFFFF,#EEF1F6);
-  --tx-puck-shadow:-2px -2px 6px rgba(255,255,255,.98), 3px 4px 9px rgba(138,152,174,.58), inset 0 1px 0 #fff;
   --tx-track:#DFE4EC;
-  --tx-row:#E9EDF3;
   --tx-sheet:linear-gradient(180deg,#F7F9FC,#EEF1F6);
   --tx-sheet-shadow:0 -12px 32px rgba(110,124,148,.42), inset 0 1.5px 0 #fff;
 }
@@ -851,53 +817,9 @@ html[data-theme="dark"]{
   --ink:#F2F5FC;
   --muted:#A9B8D8;
   --shadow:none;
-  --tx-up:-5px -5px 14px rgba(148,180,240,.06), 10px 12px 26px rgba(2,6,16,.78), inset 0 1px 0 rgba(255,255,255,.10);
-  --tx-up-sm:-2px -2px 6px rgba(148,180,240,.07), 4px 5px 12px rgba(2,6,16,.72), inset 0 1px 0 rgba(255,255,255,.12);
-  --tx-in:inset 4px 4px 10px rgba(2,5,14,.78), inset -3px -3px 8px rgba(148,180,240,.06);
-  --tx-in-sm:inset 2px 2px 6px rgba(2,5,14,.62), inset -2px -2px 5px rgba(148,180,240,.05);
-  --tx-press:inset 4px 4px 10px rgba(1,4,12,.85), inset -2px -2px 6px rgba(148,180,240,.05);
-  --tx-convex:linear-gradient(145deg,#1C2B48,#111C31);
-  --tx-focus:0 0 0 3px rgba(242,183,5,.32);
-  --tx-puck:linear-gradient(145deg,#26385C,#182642);
-  --tx-puck-shadow:-2px -2px 6px rgba(148,180,240,.10), 3px 4px 10px rgba(1,4,12,.8), inset 0 1px 0 rgba(255,255,255,.16);
   --tx-track:#0A1120;
-  --tx-row:#0E1729;
   --tx-sheet:linear-gradient(180deg,#16223A,#0F192C);
   --tx-sheet-shadow:0 -14px 34px rgba(1,4,12,.8), inset 0 1px 0 rgba(255,255,255,.10);
-}
-
-/* ---------- MODO SÉPIA: papel quente / pergaminho ---------- */
-html[data-theme="sepia"]{
-  --bg:#EFE2CB;
-  --block:#FBF4E6;
-  --block2:#FDF8EE;
-  --field:#EBDFC8;
-  --line:rgba(255,252,244,.85);
-  --ink:#3A2914;
-  --muted:#6E5838;
-  --gold:#8A5E02;
-  --mint:#1F6B52;
-  --pink:#A8455E;
-  --mutedwhite:#6E5838;
-  --onwhite:#3A2914;
-  --active-bg:#FFFBF2;
-  --active-line:rgba(138,94,2,.5);
-  --active-ink:#3A2914;
-  --active-accent:#8A5E02;
-  --shadow:none;
-  --tx-up:-6px -6px 14px rgba(255,252,242,.95), 10px 10px 22px rgba(150,118,72,.46), inset 0 1.5px 0 rgba(255,253,246,.98);
-  --tx-up-sm:-3px -3px 7px rgba(255,252,242,.98), 4px 4px 10px rgba(150,118,72,.48), inset 0 1px 0 rgba(255,253,246,.98);
-  --tx-in:inset 4px 4px 10px rgba(150,118,72,.40), inset -4px -4px 10px rgba(255,252,242,.95);
-  --tx-in-sm:inset 2px 2px 6px rgba(150,118,72,.32), inset -2px -2px 6px rgba(255,252,242,.95);
-  --tx-press:inset 4px 4px 9px rgba(150,118,72,.52), inset -3px -3px 8px rgba(255,252,242,.95);
-  --tx-convex:linear-gradient(145deg,#FFFCF4,#EFE3CC);
-  --tx-focus:0 0 0 3px rgba(138,94,2,.30);
-  --tx-puck:linear-gradient(145deg,#FFFDF7,#F6EDDB);
-  --tx-puck-shadow:-2px -2px 6px rgba(255,252,242,.98), 3px 4px 9px rgba(150,118,72,.5), inset 0 1px 0 #fff;
-  --tx-track:#E8DBC2;
-  --tx-row:#F1E7D3;
-  --tx-sheet:linear-gradient(180deg,#FDF8EE,#F4EAD6);
-  --tx-sheet-shadow:0 -12px 32px rgba(120,90,48,.38), inset 0 1.5px 0 #fffdf6;
 }
 
 /* 1. Base com microtextura fosca — v1.2.2: PNG pré-renderizado, 100% offline.
@@ -910,212 +832,49 @@ html[data-theme] body{
   background-color:var(--bg);
   background-image:none;
 }
-body::before{
-  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
-  background-image:url("data:image/png;base64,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");
-  background-repeat:repeat;
-  opacity:.045; /* tema claro (padrão) */
-}
-html[data-theme="light"] body::before{ opacity:.045; }
-html[data-theme="dark"] body::before{ opacity:.06; }  /* no escuro um pouco mais presente, sem virar ruído */
-html[data-theme="sepia"] body::before{ opacity:.05; }
 /* O conteúdo principal fica acima da camada de textura. O container principal
    aqui é <main class="wrap"> (não existe .app). As folhas (70), avisos (80) e
    confirmação (80) ficam fora do <main> e mantêm seus z-index mais altos. */
 .wrap{ position:relative; z-index:1; }
 
-/* 2. Cartões e superfícies em alto-relevo */
-html[data-theme] .block,
-html[data-theme] details.fold,
-html[data-theme] .set-fold,
-html[data-theme] .size-row{
-  border:1px solid var(--line);
-  box-shadow:var(--tx-up);
-}
-html[data-theme="light"] .block,
-html[data-theme="light"] details.fold,
-html[data-theme="light"] .set-fold,
-html[data-theme="light"] .size-row{ background:linear-gradient(145deg,#F7F9FC,#F0F3F8); }
-html[data-theme="dark"] .block,
-html[data-theme="dark"] details.fold,
-html[data-theme="dark"] .set-fold,
-html[data-theme="dark"] .size-row{ background:linear-gradient(145deg,#16223A,#101A2E); }
-html[data-theme="sepia"] .block,
-html[data-theme="sepia"] details.fold,
-html[data-theme="sepia"] .set-fold,
-html[data-theme="sepia"] .size-row{ background:linear-gradient(145deg,#FFFCF5,#F8F0DF); }
-
-/* Cartão de resultado: claro e legível nos 3 temas, com relevo externo mais profundo */
-html[data-theme] .result{
-  border:1px solid rgba(255,255,255,.85);
-  box-shadow:var(--tx-up);
-}
-html[data-theme="light"] .result{ background:linear-gradient(145deg,#FFFFFF,#F7F9FC); color:#111827; }
-html[data-theme="sepia"] .result{ background:linear-gradient(145deg,#FFFDF7,#FBF5E8); color:#3A2914; }
-html[data-theme="dark"] .result{
-  /* destaque claro elegante do Passo Certo, ancorado no fundo escuro */
-  background:linear-gradient(145deg,#F7F9FC,#E9EDF4);
-  color:#0A1E42;
-  border-color:rgba(255,255,255,.55);
-  box-shadow:-4px -4px 14px rgba(148,180,240,.10), 10px 14px 30px rgba(1,4,12,.82), inset 0 1.5px 0 #fff;
-}
+/* 2. Cores do cartão de resultado no modo claro */
 html[data-theme="light"] .result .r-label,
 html[data-theme="light"] .result .r-hint,
-html[data-theme="light"] .cashback-line,
-html[data-theme="sepia"] .result .r-label,
-html[data-theme="sepia"] .result .r-hint,
-html[data-theme="sepia"] .cashback-line{ color:var(--muted); }
+html[data-theme="light"] .cashback-line{ color:var(--muted); }
 html[data-theme="light"] .result .r-big.gold{ color:#9A6700; }
-html[data-theme="sepia"] .result .r-big.gold{ color:#8A5E02; }
 html[data-theme="light"] .result .r-net,
 html[data-theme="light"] .cashback-line b{ color:#0F766E; }
-html[data-theme="sepia"] .result .r-net,
-html[data-theme="sepia"] .cashback-line b{ color:#1F6B52; }
-html[data-theme="light"] .result .r-sep{ background:rgba(138,152,174,.38); box-shadow:0 1px 0 rgba(255,255,255,.95); }
-html[data-theme="sepia"] .result .r-sep{ background:rgba(150,118,72,.32); box-shadow:0 1px 0 rgba(255,252,242,.95); }
-html[data-theme="dark"] .result .r-sep{ background:rgba(10,30,66,.12); box-shadow:0 1px 0 rgba(255,255,255,.9); }
 
-/* 3. Campos e seletores em baixo-relevo (cavados) */
+/* 3. Transição suave de foco nos campos */
 html[data-theme] .amount-field,
-html[data-theme] .selector,
-html[data-theme] .field input,
-html[data-theme] .field select,
-html[data-theme] .field textarea,
-html[data-theme] .custom-folga input,
-html[data-theme] .size-ctl{
-  background:var(--field);
-  border:1px solid var(--line);
-  box-shadow:var(--tx-in);
-}
-html[data-theme] .amount-field,
-html[data-theme] .selector{ transition:box-shadow 160ms var(--ease-out), border-color 160ms var(--ease-out); }
-html[data-theme] .amount-field:focus-within,
-html[data-theme] .selector:focus-within,
-html[data-theme] .field input:focus,
-html[data-theme] .field select:focus,
-html[data-theme] .field textarea:focus,
-html[data-theme] .custom-folga input:focus{
-  border-color:var(--active-line);
-  box-shadow:var(--tx-in), var(--tx-focus);
-}
-html[data-theme] .amount-field.is-invalid{ border-color:var(--pink); box-shadow:var(--tx-in), 0 0 0 3px rgba(179,38,74,.18); }
-html[data-theme="light"] #amount{ color:#111827; }
-html[data-theme="light"] .cur-chip,
-html[data-theme="light"] .machine-name .chev{ color:#9A6700; }
-html[data-theme="sepia"] .cur-chip,
-html[data-theme="sepia"] .machine-name .chev{ color:#8A5E02; }
+html[data-theme] .selector{ transition:border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
 
-/* Linhas internas: cartões, maquininhas, histórico, ranking — baixo-relevo suave */
-html[data-theme] .card-item,
-html[data-theme] .item-row,
-html[data-theme] .hist-row,
-html[data-theme] .rank-row,
-html[data-theme] .adv-fold,
-html[data-theme] .edit-form{
-  background:var(--tx-row);
-  border:1px solid var(--line);
-  box-shadow:var(--tx-in-sm);
-}
-html[data-theme] .edit-form{ border-style:dashed; }
-
-/* 4. Botões convexos táteis: saltam em repouso, afundam ao pressionar */
-html[data-theme] .quote-pill,
-html[data-theme] .theme-ball,
-html[data-theme] .gear-btn,
-html[data-theme] .icon-btn,
-html[data-theme] .swap-btn,
-html[data-theme] .copy-digite,
-html[data-theme] .mini-btn,
-html[data-theme] .card-pill,
-html[data-theme] .btn.ghost,
-html[data-theme] .hist-btn,
-html[data-theme] .folga-btn,
-html[data-theme] .brand-row,
-html[data-theme] .undo-toast .undo-btn{
-  background:var(--tx-convex);
-  border:1px solid var(--line);
-  box-shadow:var(--tx-up-sm);
-  transition:transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out),
-             background-color 160ms var(--ease-out), color 160ms var(--ease-out), opacity 160ms var(--ease-out);
-}
+/* 4. Botões primários chapados e estados ativos */
 html[data-theme] .theme-ball{ border-color:rgba(242,183,5,.55); }
-html[data-theme="light"] .theme-ball{ border-color:rgba(154,103,0,.45); color:#9A6700; }
-html[data-theme="sepia"] .theme-ball{ border-color:rgba(138,94,2,.45); color:#8A5E02; }
-html[data-theme="light"] .swap-btn{ color:var(--gold); }
+html[data-theme="light"] .theme-ball{ color:#9A6700; }
 html[data-theme] .copy-digite:disabled{ box-shadow:none; background:transparent; border-color:transparent; }
 html[data-theme] .mini-btn.danger,
 html[data-theme] .card-pill.danger,
 html[data-theme] .hist-btn.danger{ color:var(--pink); }
-
-/* Botões dourados primários: tecla física dourada (brilho em cima, sombra embaixo) */
-html[data-theme] .btn:not(.ghost){
-  background:linear-gradient(145deg,#F8C93F,#E3A804);
-  color:#231a00;
-  box-shadow:-2px -2px 6px rgba(255,255,255,.10), 4px 5px 12px rgba(2,6,16,.45), inset 0 1.5px 0 rgba(255,248,220,.45);
-  transition:transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
-}
-html[data-theme="light"] .btn:not(.ghost){
-  box-shadow:-2px -2px 6px rgba(255,255,255,.9), 4px 5px 11px rgba(138,152,174,.55), inset 0 1.5px 0 rgba(255,248,220,.7);
-}
-html[data-theme="sepia"] .btn:not(.ghost){
-  box-shadow:-2px -2px 6px rgba(255,252,242,.9), 4px 5px 11px rgba(150,118,72,.5), inset 0 1.5px 0 rgba(255,248,220,.7);
-}
-html[data-theme] .btn.mint{ background:linear-gradient(145deg,#9BE0C6,#6FC7A4); color:#07301f; }
-html[data-theme] .gear-btn.is-settings{
-  background:linear-gradient(145deg,#F8C93F,#E3A804); border-color:rgba(255,248,220,.5); color:#231a00;
-  box-shadow:var(--tx-up-sm), inset 0 1.5px 0 rgba(255,248,220,.5);
-}
-
-/* Pressionado: vira baixo-relevo (a escala 0.96 já vem das microinterações v1.1) */
-html[data-theme] .theme-ball:active,
-html[data-theme] .gear-btn:active,
-html[data-theme] .icon-btn:active,
-html[data-theme] .swap-btn:active,
-html[data-theme] .copy-digite:active:not(:disabled),
-html[data-theme] .mini-btn:active,
-html[data-theme] .card-pill:active,
-html[data-theme] .btn:active:not(:disabled),
-html[data-theme] .hist-btn:active,
-html[data-theme] .folga-btn:active,
-html[data-theme] .brand-row:active,
-html[data-theme] .undo-toast .undo-btn:active,
-html[data-theme] .quote-pill:active .icon-btn{
-  box-shadow:var(--tx-press);
-}
-html[data-theme] .btn:not(.ghost):active:not(:disabled){
-  box-shadow:inset 0 3px 7px rgba(90,60,0,.38), inset 0 -1px 0 rgba(255,248,220,.25);
-}
-html[data-theme] .copy-digite.copied{
-  color:#0F766E; background:rgba(126,211,178,.28);
-  box-shadow:var(--tx-in-sm), 0 0 0 2px rgba(15,118,110,.45);
-}
-html[data-theme="dark"] .copy-digite.copied{ color:#177a5b; }
-
-/* Chips de folga: o escolhido fica afundado com anel dourado */
-html[data-theme] .folga-btn[aria-pressed="true"]{
-  border-color:var(--active-line); box-shadow:var(--tx-press);
-}
+html[data-theme] .btn:not(.ghost){ background:#F2B705; color:#231a00; }
+html[data-theme] .btn.mint{ background:#7ED3B2; color:#07301f; }
+html[data-theme] .gear-btn.is-settings{ background:#F2B705; border-color:transparent; color:#231a00; }
 html[data-theme="light"] .folga-btn[aria-pressed="true"]{ background:#FBEFC9; color:#6B4700; }
-html[data-theme="sepia"] .folga-btn[aria-pressed="true"]{ background:#F6E7BE; color:#6B4700; }
-html[data-theme="dark"] .folga-btn[aria-pressed="true"]{ background:linear-gradient(145deg,#2A2410,#1C1A12); color:#F5D56D; }
-
-/* Marca escolhida na folha: afundada com contorno verde */
-html[data-theme] .brand-row[aria-checked="true"]{ box-shadow:var(--tx-press); border-color:var(--mint); }
+html[data-theme="dark"] .folga-btn[aria-pressed="true"]{ background:#2A2410; color:#F5D56D; }
+html[data-theme] .brand-row[aria-checked="true"]{ border-color:var(--mint); }
 
 /* 5. Seletor Tap / Física / Link: trilho cavado + puck deslizante (3 temas) */
 html[data-theme] .segmented{
   position:relative;
   background:var(--tx-track);
   border:1px solid var(--line);
-  box-shadow:var(--tx-in);
 }
 html[data-theme] .segmented::before{
   content:""; position:absolute; z-index:0;
   top:.3rem; bottom:.3rem; left:.3rem;
   width:calc((100% - .6rem - .6rem) / 3);
   border-radius:var(--radius-pill);
-  background:var(--tx-puck);
-  box-shadow:var(--tx-puck-shadow);
+  background:var(--mn-soft);
   transition:transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 html[data-theme] .segmented:has(button:nth-child(2)[aria-pressed="true"])::before{ transform:translateX(calc(100% + .3rem)); }
@@ -1140,15 +899,11 @@ html[data-theme] .confirm-box{
 }
 html[data-theme="light"] .sheet-backdrop,
 html[data-theme="light"] .confirm-backdrop{ background:rgba(42,46,54,.38); }
-html[data-theme="sepia"] .sheet-backdrop,
-html[data-theme="sepia"] .confirm-backdrop{ background:rgba(58,41,20,.38); }
 
 /* 7. Ícones redondos de Configurações: pastilhas cavadas */
-html[data-theme] .set-icon{ box-shadow:var(--tx-in-sm); }
 html[data-theme="light"] .set-icon.gold{ color:#9A6700; }
 html[data-theme="light"] .set-icon.mint{ color:#0F766E; }
-html[data-theme="light"] .set-divider,
-html[data-theme="sepia"] .set-divider{ background:rgba(138,152,174,.32); box-shadow:0 1px 0 rgba(255,255,255,.9); }
+html[data-theme="light"] .set-divider{ background:rgba(138,152,174,.32); box-shadow:0 1px 0 rgba(255,255,255,.9); }
 html[data-theme="dark"] .set-divider{ background:rgba(255,255,255,.06); box-shadow:0 1px 0 rgba(148,180,240,.05); }
 html[data-theme] details.fold>summary .chev{ color:var(--gold); }
 
@@ -1156,13 +911,11 @@ html[data-theme] details.fold>summary .chev{ color:var(--gold); }
 html[data-theme="light"] .audit-pill.fechado{ color:#0F766E; border-color:rgba(15,118,110,.55); }
 html[data-theme="light"] .audit-pill.parcial{ color:#9A6700; border-color:rgba(154,103,0,.55); }
 html[data-theme="light"] .audit-pill.pendente{ color:#4B5563; border-color:rgba(75,85,99,.4); }
-html[data-theme="sepia"] .audit-pill.fechado{ color:#1F6B52; border-color:rgba(31,107,82,.55); }
-html[data-theme="sepia"] .audit-pill.parcial{ color:#8A5E02; border-color:rgba(138,94,2,.55); }
 html[data-theme] .rank-row .pos{ color:var(--gold); }
 html[data-theme="light"] .rank-row .rnet{ color:#0F766E; }
 
 /* 8. Avisos flutuantes elevados */
-html[data-theme] .undo-toast{ background:var(--tx-sheet); border-color:var(--line); box-shadow:var(--tx-up); }
+html[data-theme] .undo-toast{ background:var(--tx-sheet); border-color:var(--line); box-shadow:0 8px 20px rgba(2,6,16,.24); }
 html[data-theme] .toast{ box-shadow:0 8px 20px rgba(2,6,16,.35), inset 0 1.5px 0 rgba(255,248,220,.5); }
 
 /* Movimento reduzido: o puck troca de posição sem deslizar (o resto já é coberto acima) */
@@ -1213,47 +966,6 @@ html[data-theme="dark"] .result .copy-digite:disabled{
   color:#A8B5C8;
   opacity:.7;
   box-shadow:none;
-}
-html[data-theme="dark"] .result .copy-digite.copied{
-  color:#34D399;
-  background:linear-gradient(145deg,#1B3A3A,#122A2C);
-  border-color:rgba(52,211,153,.75);
-  box-shadow:var(--tx-in-sm), 0 0 0 2px rgba(52,211,153,.45), 0 0 14px rgba(52,211,153,.40);
-}
-
-/* ---------- MODO SÉPIA: pergaminho quente esculpido ---------- */
-html[data-theme="sepia"] .result{
-  background:linear-gradient(145deg,#FBF3E2,#F1E3C9);
-  color:#3A2914;
-  border:1px solid rgba(150,118,72,.28);
-  box-shadow:-6px -6px 14px rgba(255,252,242,.95), 10px 12px 24px rgba(150,118,72,.50), inset 0 1.5px 0 rgba(255,253,246,.98);
-}
-html[data-theme="sepia"] .result .r-label{ color:#5E4A2C; }
-html[data-theme="sepia"] .result .r-big.gold{ color:#7A5200; }
-html[data-theme="sepia"] .result .r-net,
-html[data-theme="sepia"] .result .cashback-line b{ color:#1B5E46; }
-html[data-theme="sepia"] .result .cashback-line{ color:#3A2914; }
-html[data-theme="sepia"] .result .r-hint{ color:#5E4A2C; }
-html[data-theme="sepia"] .result .r-sep{
-  background:rgba(150,118,72,.36);
-  box-shadow:0 1px 0 rgba(255,252,242,.9);
-}
-html[data-theme="sepia"] .result .copy-digite:not(:disabled){
-  background:linear-gradient(145deg,#FFF9EC,#EBDCC0);
-  border:1px solid rgba(110,88,56,.38);
-  color:#3A2914;
-  box-shadow:-3px -3px 7px rgba(255,252,242,.98), 4px 4px 10px rgba(150,118,72,.52), inset 0 1px 0 rgba(255,253,246,.98);
-}
-html[data-theme="sepia"] .result .copy-digite:disabled{
-  border:1px solid rgba(110,88,56,.22);
-  color:#6E5838;
-  opacity:.7;
-}
-html[data-theme="sepia"] .result .copy-digite.copied{
-  color:#1B5E46;
-  background:linear-gradient(145deg,#EAF3E4,#DCEBD4);
-  border-color:rgba(27,94,70,.6);
-  box-shadow:var(--tx-in-sm), 0 0 0 2px rgba(27,94,70,.40);
 }
 
 /* =====================================================================
@@ -1308,7 +1020,6 @@ html[data-theme="light"] #theme-ball .ts-knob{
 #theme-ball.theme-switch svg{ width:19px; height:19px; display:none; }
 html[data-theme="dark"] #theme-ball.theme-switch .ico-moon,
 html[data-theme="light"] #theme-ball.theme-switch .ico-sun{ display:block; }
-html[data-theme="sepia"] #theme-ball.theme-switch .ico-warm{ display:none; }
 /* o ícone novo entra com um leve giro + escala */
 #theme-ball.theme-pop .ts-knob svg{ animation:ts-icon-in 260ms var(--ease-out); }
 @keyframes ts-icon-in{
@@ -1341,7 +1052,6 @@ html[data-theme] #screen-settings .card-pill.is-pressed,
 html[data-theme] #screen-settings .mini-btn.is-pressed,
 html[data-theme] #screen-settings .btn.ghost.is-pressed,
 html[data-theme] #screen-settings .hist-btn.is-pressed{
-  box-shadow:var(--tx-press);
   border-color:var(--active-line);
 }
 html[data-theme] #screen-settings .btn:not(.ghost).is-pressed{
@@ -1356,7 +1066,7 @@ html[data-theme] #screen-settings .mini-btn.just-edited{
 @keyframes edit-flash{
   0%{ box-shadow:0 0 0 0 rgba(242,183,5,.0); }
   30%{ box-shadow:0 0 0 3px rgba(242,183,5,.45); }
-  100%{ box-shadow:var(--tx-up-sm); }
+  100%{ box-shadow:none; }
 }
 /* Salvar: check rápido "✓ Salvo" em verde antes de fechar */
 html[data-theme] #screen-settings .btn.saved-flash{
@@ -1437,9 +1147,6 @@ html[data-theme="light"] #theme-ball .ts-knob{
    (valor digitado grande). Mantém a paleta do Passo Certo, os temas
    escuro/claro, a chavinha e os ajustes da prévia da chavinha.
    ===================================================================== */
-
-/* 1. Fundo liso: sai a microtextura PNG do fundo */
-body::before{ display:none; }
 
 /* 2. Superfícies lisas: sem alto/baixo-relevo em blocos, campos, listas,
    chips e botões pequenos. A separação vem do tom e de bordas sutis. */
@@ -1593,14 +1300,12 @@ html[data-theme="dark"] .result .copy-digite.copied{ color:#34D399; background:#
 
 /* v1.4: linha discreta abaixo de "Cai na sua conta" */
 .r-estimate{ margin:.35rem 0 0; font-size:.8rem; font-weight:600; line-height:1.35; color:var(--mutedwhite); }
-html[data-theme="light"] .result .r-estimate,
-html[data-theme="sepia"] .result .r-estimate{ color:var(--muted); }
+html[data-theme="light"] .result .r-estimate{ color:var(--muted); }
 html[data-theme="dark"] .result .r-estimate{ color:#A8B5C8; }
 /* v1.4: observações que foram para dentro de "Ver detalhes" */
 .fee-details .detail-notes:empty{ display:none; }
 .fee-details .detail-note{ margin:.5rem 0 0; font-size:.82rem; line-height:1.4; color:var(--mutedwhite); }
-html[data-theme="light"] .fee-details .detail-note,
-html[data-theme="sepia"] .fee-details .detail-note{ color:var(--muted); }
+html[data-theme="light"] .fee-details .detail-note{ color:var(--muted); }
 html[data-theme="dark"] .fee-details .detail-note{ color:#A8B5C8; }
 /* A linha de cashback e o aviso de IOF continuam no DOM (IDs preservados),
    mas ficam ocultos: as linhas "Cashback" e "IOF" da tabela já dizem o mesmo,
@@ -1611,8 +1316,7 @@ html[data-theme="dark"] .fee-details .detail-note{ color:#A8B5C8; }
 .fee-details .r-hint{ margin-top:.5rem; }
 /* O aviso de IOF dentro dos detalhes deixa de ser vermelho: é só uma informação. */
 .fee-details .r-alert{ background:transparent; padding:.5rem 0 0; margin:0; font-weight:600; color:var(--mutedwhite); }
-html[data-theme="light"] .fee-details .r-alert,
-html[data-theme="sepia"] .fee-details .r-alert{ background:transparent; color:var(--muted); }
+html[data-theme="light"] .fee-details .r-alert{ background:transparent; color:var(--muted); }
 html[data-theme="dark"] .fee-details .r-alert{ background:transparent; color:#A8B5C8; }
 
 /* 6. Detalhes das taxas recolhidos dentro do resultado */
@@ -1761,7 +1465,7 @@ html[data-theme="light"] .nav-tab[aria-current="page"] .nav-label{ color:#7A5200
         <span class="ts-knob" aria-hidden="true"><!-- Ícones Lucide: moon (escuro), sun (claro), sunrise (sépia) -->
         <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
         <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-        <svg class="ico-warm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6"/><path d="M16 17a4 4 0 0 0-8 0"/><path d="m19.07 9.93-1.41 1.41"/><path d="M2 17h2"/><path d="M20 17h2"/><path d="M22 21H2"/><path d="m4.93 9.93 1.41 1.41"/><path d="m9 6 3-3 3 3"/></svg></span>
+</span>
       </button>
       <!-- Opção A: engrenagem no topo. Abre Configurações; lá vira "voltar" (seta). -->
       <button class="theme-ball gear-btn" id="nav-settings" type="button" aria-label="Configurações" title="Configurações"><span class="g-gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></span><span class="g-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span></button>
@@ -1801,7 +1505,7 @@ html[data-theme="light"] .nav-tab[aria-current="page"] .nav-label{ color:#7A5200
         <div class="r-label">Digite na maquininha</div>
         <button class="copy-digite" id="copy-digite" type="button" aria-label="Copiar valor para digitar na maquininha" disabled>
           <svg class="ico-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-          <svg class="ico-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20 6 9 17l-5-5"/></svg>
+          <svg class="ico-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
         </button>
       </div>
       <div class="r-big gold" id="res-digite">R$ —</div>
@@ -2119,7 +1823,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.5.0 · 28/12/2026';
+var APP_VERSION = 'v1.5.1 · 28/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -5285,7 +4989,7 @@ function bind(){
     && legal.indexOf("25 de dezembro de 2026") < 0
     && !!document.querySelector('#fold-terms .legal a[href*="privacidade.html"]'),
     "v1.4.6: termos atualizados e link de privacidade");
-  console.assert(APP_VERSION === "v1.5.0 · 28/12/2026", "v1.5.0: versão");
+  console.assert(APP_VERSION === "v1.5.1 · 28/12/2026", "v1.5.1: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
@@ -6530,7 +6234,7 @@ html[data-theme="light"] .confirm-backdrop{background:rgba(42,46,54,.38)}
   color:var(--ink);
   border:1px solid var(--mn-line);
   border-bottom:0;
-  border-radius:28px 28px 0 0;
+  border-radius:var(--radius-xl,28px) var(--radius-xl,28px) 0 0;
   padding:1.15rem 1rem calc(1.1rem + env(safe-area-inset-bottom,0px));
   box-shadow:var(--tx-sheet-shadow);
 }
@@ -6558,7 +6262,7 @@ html[data-theme="light"] .confirm-backdrop{background:rgba(42,46,54,.38)}
    Redondo de 44px, só com a seta (o nome vai no aria-label). */
 .pc3-back{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;
   border-radius:50%;border:1px solid var(--line);background:var(--block);color:var(--ink);
-  box-shadow:var(--shadow);cursor:pointer;transition:transform 140ms cubic-bezier(.22,1,.36,1)}
+  box-shadow:none;cursor:pointer;transition:transform 140ms cubic-bezier(.22,1,.36,1)}
 .pc3-back svg{display:block;width:22px;height:22px}
 .pc3-back .pc3-back-txt{display:none} /* só a seta; o nome fica no aria-label */
 .pc3-back:active{transform:scale(.96)}
@@ -8227,7 +7931,7 @@ html[data-theme="light"] #theme-ball.theme-switch .ico-sun{display:block}
   border:1px solid var(--line);
   background:var(--block);
   color:var(--ink);
-  box-shadow:var(--shadow);
+  box-shadow:none;
   cursor:pointer;
   transition:transform 140ms cubic-bezier(.22,1,.36,1);
 }
@@ -8823,7 +8527,7 @@ dialog.sheet-dialog[open] .sheet{
 .sheet{
   background:var(--sheet-bg);
   border:1px solid var(--mn-line);
-  border-radius:28px 28px 0 0;
+  border-radius:var(--radius-xl,28px) var(--radius-xl,28px) 0 0;
   box-shadow:var(--sheet-shadow);
   padding:var(--space-3) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom,0px));
   max-height:88dvh;
