@@ -2058,7 +2058,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.4.3 · 28/12/2026';
+var APP_VERSION = 'v1.4.4 · 28/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -3252,16 +3252,11 @@ function quoteHelpText(q, nowMs){
   if(!q || !q.usd) return "";
   if(q.manual) return "";
   var now = nowMs ? new Date(nowMs) : new Date();
-  /* Sem internet: a última cotação salva continua valendo como estimativa. */
+  /* Sem conexão: a última cotação salva continua valendo como estimativa. */
   if(q.cached)
-    return "Sem internet. Usando a última cotação salva.";
-  if(isWeekendDay(now)){
-    var d = quoteDate(q);
-    if(d && quoteCalendarAgeDays(d, now) > 5)
-      return "Cotação desatualizada. Toque em atualizar.";
-    /* Fim de semana com fechamento recente: não pedir para atualizar à toa. */
-    return "Mercado fechado no fim de semana: usando o último fechamento (estimativa).";
-  }
+    return "Sem conexão. Usando a última cotação salva.";
+  if(quoteMarketClosed(q, nowMs))
+    return "Mercado fechado. Última cotação de " + quoteDayMonth(q) + ".";
   if(quoteStale(q, nowMs))
     return "Cotação desatualizada. Toque em atualizar.";
   if(q.source === "Frankfurter")
@@ -3276,7 +3271,7 @@ function quoteHelpText(q, nowMs){
    informação técnica e vão para dentro de "Ver detalhes". */
 function quoteFrontText(q, nowMs){
   var t = quoteHelpText(q, nowMs);
-  return (t.indexOf("Sem internet.") === 0 || t.indexOf("Cotação desatualizada.") === 0) ? t : "";
+  return (t.indexOf("Sem conexão.") === 0 || t.indexOf("Mercado fechado.") === 0 || t.indexOf("Cotação desatualizada.") === 0) ? t : "";
 }
 function quoteDetailText(q, nowMs){
   var t = quoteHelpText(q, nowMs);
@@ -3520,10 +3515,36 @@ function quoteStale(q, nowMs){
   var d = quoteDate(q);
   var now = nowMs ? new Date(nowMs) : new Date();
   if(!d) return false;
-  if(isWeekendDay(now)) return quoteCalendarAgeDays(d, now) > 5;
-  if(isDailyQuoteSource(q)) return quoteCalendarAgeDays(d, now) > 0;
-  if(d.toDateString() !== now.toDateString()) return true;
+  /* v1.4.4: só é "velha" a cotação de hoje, com mais de 30 minutos, em horário
+     de mercado. Dia anterior, fim de semana, feriado e madrugada viram
+     "Mercado fechado" (quoteMarketClosed), sem pedir para atualizar. */
+  if(quoteCalendarAgeDays(d, now) > 0) return false;
+  if(isDailyQuoteSource(q)) return false;
+  if(!isMarketHours(now)) return false;
   return (now - d) > 30 * 60 * 1000;
+}
+/* Horário de mercado: dias úteis, das 9h às 18h (horário local). */
+function isMarketHours(now){
+  if(isWeekendDay(now)) return false;
+  var h = now.getHours();
+  return h >= 9 && h < 18;
+}
+/* Mercado fechado: a cotação é de um dia anterior (fim de semana, feriado)
+   ou é de hoje mas estamos fora do horário de mercado. */
+function quoteMarketClosed(q, nowMs){
+  if(!q || q.manual || q.cached) return false;
+  var d = quoteDate(q);
+  if(!d) return false;
+  var now = nowMs ? new Date(nowMs) : new Date();
+  if(quoteCalendarAgeDays(d, now) > 0) return true;
+  if(isDailyQuoteSource(q)) return false;
+  return !isMarketHours(now) && (now - d) > 30 * 60 * 1000;
+}
+function quoteDayMonth(q){
+  var d = quoteDate(q);
+  if(!d) return "";
+  var dd = d.getDate(), mm = d.getMonth() + 1;
+  return (dd < 10 ? "0" : "") + dd + "/" + (mm < 10 ? "0" : "") + mm;
 }
 /* AwesomeAPI: bid é a referência. Rejeita bid maior que ask,
    diferença bid/ask acima de 1% e horário no futuro. */
@@ -3689,6 +3710,8 @@ function refreshQuote(silent){
     var cur = state.quote || {};
     var curD = quoteDate(cur), newD = quoteDate(best);
     if(!cur.manual && curD && newD && newD < curD && cur.usd){
+      /* Busca funcionou (só veio algo mais antigo): não está sem conexão. */
+      if(state.quote.cached){ state.quote.cached = false; save(); }
       renderQuote(); renderResult();
       stopQuoteSpin(startedAt);
       return;
@@ -5080,25 +5103,25 @@ function bind(){
     "Cotação manual não pode aparecer como velha");
   var cacheQ = { usd:5.6487, manual:false, cached:true, at:"2026-12-24T09:30:30" };
   console.assert(quoteStale(cacheQ, sabado) === false
-    && quoteHelpText(cacheQ, sabado) === "Sem internet. Usando a última cotação salva."
-    && quoteFrontText(cacheQ, sabado) === "Sem internet. Usando a última cotação salva.",
+    && quoteHelpText(cacheQ, sabado) === "Sem conexão. Usando a última cotação salva."
+    && quoteFrontText(cacheQ, sabado) === "Sem conexão. Usando a última cotação salva.",
     "Cache offline deve avisar que está usando a última cotação salva");
   var fdsRecente = { usd:5.6487, manual:false, cached:false, source:"currency-api", dateOnly:true,
     at:"2026-12-24T12:00:00-03:00" };
   console.assert(quoteStale(fdsRecente, sabado) === false
-    && quoteHelpText(fdsRecente, sabado) === "Mercado fechado no fim de semana: usando o último fechamento (estimativa).",
+    && quoteHelpText(fdsRecente, sabado) === "Mercado fechado. Última cotação de 24/12.",
     "Sábado com fechamento de 24/12 não pode dizer cotação velha");
   /* v1.4: fim de semana vai para os detalhes, não para a frente. */
-  console.assert(quoteFrontText(fdsRecente, sabado) === ""
-    && quoteDetailText(fdsRecente, sabado) === "Mercado fechado no fim de semana: usando o último fechamento (estimativa).",
-    "v1.4: aviso de fim de semana fica só em Ver detalhes");
+  console.assert(quoteFrontText(fdsRecente, sabado) === "Mercado fechado. Última cotação de 24/12."
+    && quoteDetailText(fdsRecente, sabado) === "",
+    "v1.4.4: mercado fechado aparece na frente, sem pedir para atualizar");
   console.assert(quoteDetailText(cacheQ, sabado) === "",
     "v1.4: aviso de sem internet não se repete nos detalhes");
   var fdsVelha = { usd:5.6487, manual:false, cached:false, source:"currency-api", dateOnly:true,
     at:"2026-12-18T12:00:00-03:00" };
-  console.assert(quoteStale(fdsVelha, sabado) === true
-    && quoteHelpText(fdsVelha, sabado).indexOf("Cotação desatualizada") === 0,
-    "Sábado com cotação de mais de 5 dias deve avisar que está desatualizada");
+  console.assert(quoteStale(fdsVelha, sabado) === false
+    && quoteHelpText(fdsVelha, sabado) === "Mercado fechado. Última cotação de 18/12.",
+    "v1.4.4: cotação antiga no fim de semana diz mercado fechado, sem pedir para atualizar");
   var diariaHoje = { usd:5.65, manual:false, cached:false, source:"ExchangeRate-API",
     at:"2026-12-28T00:00:00-03:00" };
   console.assert(quoteStale(diariaHoje, segunda) === false
@@ -5106,8 +5129,9 @@ function bind(){
     "Fonte diária de hoje em dia útil não fica velha só porque passou de 30 minutos");
   var diariaOntem = { usd:5.65, manual:false, cached:false, source:"PTAX",
     at:"2026-12-24T13:00:00-03:00" };
-  console.assert(quoteStale(diariaOntem, segunda) === true,
-    "Fonte diária de dia útil anterior deve ser desatualizada na segunda");
+  console.assert(quoteStale(diariaOntem, segunda) === false
+    && quoteHelpText(diariaOntem, segunda) === "Mercado fechado. Última cotação de 24/12.",
+    "v1.4.4: fonte diária de dia anterior diz mercado fechado");
   var awesomeVelha = { usd:5.65, manual:false, cached:false, source:"AwesomeAPI",
     at:"2026-12-28T14:00:00-03:00" };
   console.assert(quoteStale(awesomeVelha, segunda) === true
@@ -5136,7 +5160,7 @@ function bind(){
     && legal.indexOf("Texto atualizado em 27 de dezembro de 2026.") >= 0
     && legal.indexOf("25 de dezembro de 2026") < 0,
     "v1.4: termos atualizados");
-  console.assert(APP_VERSION === "v1.4.3 · 28/12/2026", "v1.4.3: versão");
+  console.assert(APP_VERSION === "v1.4.4 · 28/12/2026", "v1.4.4: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
