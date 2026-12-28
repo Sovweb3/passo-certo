@@ -1,7 +1,8 @@
-const CACHE_NAME = 'passo-certo-root-shell-v11';
+const CACHE_NAME = 'passo-certo-root-shell-v12';
 const APP_SHELL = [
   './',
   './index.html',
+  './privacidade.html',
   './manifest.webmanifest',
   './icon.svg',
   './icon-maskable.svg',
@@ -41,14 +42,15 @@ self.addEventListener('fetch', event => {
   if (url.pathname.includes('/conversor/')) return;
 
   if (request.mode === 'navigate') {
+    const target = url.pathname.endsWith('/privacidade.html') ? './privacidade.html' : './index.html';
     event.respondWith(
       fetch(request).then(response => {
         if (response && response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+          caches.open(CACHE_NAME).then(cache => cache.put(target, copy));
         }
         return response;
-      }).catch(() => caches.match('./index.html'))
+      }).catch(() => caches.match(target))
     );
     return;
   }

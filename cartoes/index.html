@@ -546,6 +546,7 @@ html[data-theme="sepia"] .set-icon.green{color:#2e8b6e}
 .legal h3:first-child{margin-top:.2rem}
 .legal p{margin:0 0 .55rem}
 .legal .legal-date{font-size:.8rem;margin-top:.9rem}
+.legal a{color:var(--mint);font-weight:700;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ===== OPÇÃO A: engrenagem no topo, sem barra inferior ===== */
@@ -1970,14 +1971,15 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
           <h3>Sua privacidade</h3>
           <p>Não tem conta, não tem cadastro e não tem rastreamento. Ninguém pede seu nome, seu e-mail ou seus dados de cartão.</p>
           <p>Seus cartões, suas maquininhas, seu histórico e suas preferências ficam salvos só neste aparelho, no navegador. Eles não são enviados para nenhum servidor nosso.</p>
-          <p>A única coisa que o app busca na internet é a cotação do dólar, em fonte pública. Nenhum dado seu vai junto nessa busca.</p>
+          <p>A única coisa que o app busca na internet são as cotações de moedas, em fontes públicas. Nenhum dado que você digitou vai junto — apenas o endereço IP e o tipo de navegador, como em qualquer acesso à internet.</p>
           <p>Se você apagar os dados do navegador neste aparelho, tudo que estava salvo aqui é apagado junto. Se quiser guardar uma cópia, use a cópia de segurança em Configurações &gt; Dados e privacidade.</p>
+          <p><a href="../privacidade.html" target="_blank" rel="noopener noreferrer">Abrir política de privacidade completa</a></p>
 
           <h3>Marcas de outras empresas</h3>
           <p>Ton, Mercado Pago, InfinitePay, SumUp, PagSeguro, Inter Pag, PicPay, RecargaPay, Jota, Nubank, Cielo, Azulzinha da Caixa e os nomes dos cartões citados aqui pertencem aos seus respectivos donos.</p>
           <p>Este app não tem vínculo, parceria nem patrocínio com nenhuma dessas empresas. Os nomes aparecem só para você identificar de qual taxa está falando.</p>
 
-          <p class="legal-date">Texto atualizado em 27 de dezembro de 2026.</p>
+          <p class="legal-date">Texto atualizado em 28 de dezembro de 2026.</p>
           </div>
         </details>
       </div>
@@ -2058,7 +2060,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.4.5 · 28/12/2026';
+var APP_VERSION = 'v1.4.6 · 28/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -5212,10 +5214,11 @@ function bind(){
   console.assert(legal.indexOf("Cada caso é um caso") >= 0
     && legal.indexOf("Este app não é consultoria financeira, jurídica ou de impostos.") >= 0
     && legal.indexOf("As taxas padrão foram conferidas em dezembro de 2026.") >= 0
-    && legal.indexOf("Texto atualizado em 27 de dezembro de 2026.") >= 0
-    && legal.indexOf("25 de dezembro de 2026") < 0,
-    "v1.4: termos atualizados");
-  console.assert(APP_VERSION === "v1.4.5 · 28/12/2026", "v1.4.5: versão");
+    && legal.indexOf("Texto atualizado em 28 de dezembro de 2026.") >= 0
+    && legal.indexOf("25 de dezembro de 2026") < 0
+    && !!document.querySelector('#fold-terms .legal a[href*="privacidade.html"]'),
+    "v1.4.6: termos atualizados e link de privacidade");
+  console.assert(APP_VERSION === "v1.4.6 · 28/12/2026", "v1.4.6: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
@@ -9463,17 +9466,49 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
     pc3AjustarTaxa();
   }
 
+  /* v1.4.6: datas e mercado fechado seguem o horário de Brasília, igual ao Cartões. */
+  const PC3_BR_TZ = 'America/Sao_Paulo';
+  function pc3BrParts(d) {
+    try {
+      const o = {};
+      new Intl.DateTimeFormat('en-US', {
+        timeZone: PC3_BR_TZ, year: 'numeric', month: 'numeric', day: 'numeric',
+        hour: 'numeric', hourCycle: 'h23', weekday: 'short'
+      }).formatToParts(d).forEach(p => { o[p.type] = p.value; });
+      const wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
+      const h = parseInt(o.hour, 10);
+      if (wd === undefined || !Number.isFinite(h)) throw new Error('intl');
+      return { y: +o.year, m: +o.month, d: +o.day, h: h === 24 ? 0 : h, wd };
+    } catch (_) {
+      return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), wd: d.getDay() };
+    }
+  }
+  function pc3DiaMes(ms) {
+    if (!(Number(ms) > 0)) return '';
+    const b = pc3BrParts(new Date(ms));
+    return String(b.d).padStart(2, '0') + '/' + String(b.m).padStart(2, '0');
+  }
+  function pc3AgeDays(ms, nowMs) {
+    if (!(Number(ms) > 0)) return 0;
+    const a = pc3BrParts(new Date(ms));
+    const b = pc3BrParts(new Date(nowMs || Date.now()));
+    return Math.round((Date.UTC(b.y, b.m - 1, b.d) - Date.UTC(a.y, a.m - 1, a.d)) / 86400000);
+  }
   /* Texto curto com a data da cotação. Ex.: "27/12 21:00" ou "27/12". */
   function pc3Quando() {
     if (!(Number(state.quoteAt) > 0)) return '';
     const d = new Date(state.quoteAt);
-    const dia = d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+    const dia = pc3DiaMes(state.quoteAt);
     if (state.quoteDayOnly) return dia;
-    return dia + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    try {
+      return dia + ' ' + d.toLocaleTimeString('pt-BR', { timeZone: PC3_BR_TZ, hour: '2-digit', minute: '2-digit' });
+    } catch (_) {
+      return dia + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
   }
-  /* Cotação com mais de 48 horas conta como antiga. */
-  function pc3Antiga() {
-    return Number(state.quoteAt) > 0 && (Date.now() - state.quoteAt) > 48 * 3600 * 1000;
+  /* Fontes diárias: cotação de dia anterior (fim de semana, feriado) é mercado fechado. */
+  function pc3MercadoFechado(nowMs) {
+    return Number(state.quoteAt) > 0 && pc3AgeDays(state.quoteAt, nowMs) > 0;
   }
 
   /* Se o número não cabe no campo, diminui a fonte aos poucos sem cortar */
@@ -9537,7 +9572,7 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
     pc3AjustarFonte();
     pc3AjustarTaxa();
     pc3AjustarPilula();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class', 'data-theme'] });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-theme'] });
 
   /* v4: quando o Conversor volta a ficar visível (ou muda de largura), refaz os ajustes de
      tamanho dos campos, da linha da cotação e da palavra "Dólar" na pílula. */
@@ -9604,23 +9639,25 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
       /* Sem cotação: mantém "Sem cotação" (ou "Buscando…" enquanto procura) */
       dot.classList.add('is-offline');
       label = state.isOffline ? 'Sem cotação' : 'Buscando…';
-      alertMsg = state.isOffline ? 'Sem internet e sem cotação salva. Toque em atualizar quando conectar.' : '';
+      alertMsg = state.isOffline ? 'Sem conexão e sem cotação salva. Toque em atualizar quando conectar.' : '';
       titulo = label;
     } else if (state.isOffline) {
       /* Offline: mostra o valor salvo, pontinho rosa e o aviso "Offline" */
       dot.classList.add('is-offline');
       label = dolar;
       aviso = 'Offline';
-      titulo = 'Sem internet: usando a última cotação salva' + (quando ? ' (' + quando + ')' : '');
-      alertMsg = 'Sem internet · usando a última cotação salva' + (quando ? ' de ' + quando : '') + '.';
-    } else if (pc3Antiga()) {
-      /* Antiga (mais de 48 h): mostra o valor salvo, pontinho dourado e o aviso "Antiga" */
+      titulo = 'Sem conexão. Usando a última cotação salva' + (quando ? ' (' + quando + ')' : '') + '.';
+      alertMsg = 'Sem conexão. Usando a última cotação salva.';
+    } else if (pc3MercadoFechado()) {
+      /* Mercado fechado: cotação de dia anterior (fim de semana/feriado), sem pedir para atualizar */
       dot.classList.add('is-ref');
       label = dolar;
-      aviso = 'Antiga';
+      aviso = 'Fechado';
       avisoAntigo = true;
-      titulo = 'Cotação antiga' + (quando ? ' de ' + quando : '') + '. Toque em atualizar.';
-      alertMsg = 'Cotação antiga' + (quando ? ' de ' + quando : '') + '. Toque em atualizar.';
+      const dm = pc3DiaMes(state.quoteAt);
+      const msg = dm ? 'Mercado fechado. Última cotação de ' + dm + '.' : 'Mercado fechado.';
+      titulo = msg;
+      alertMsg = msg;
     } else {
       label = dolar;
       titulo = 'Cotação do dólar: ' + dolar + (quando ? ', de ' + quando : '');
@@ -9678,8 +9715,16 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     if (!data || !data.rates || !(Number(data.rates.BRL) > 0)) throw new Error('invalid');
-    const t = Date.parse(data.time_last_update_utc || '');
-    return { rates: data.rates, source: 'ExchangeRate-API', at: Number.isFinite(t) ? t : null, dayOnly: false };
+    const ux = parseInt(data.time_last_update_unix, 10);
+    const rawMs = Number.isFinite(ux) && ux > 0 ? ux * 1000 : Date.parse(data.time_last_update_utc || '');
+    let at = null;
+    if (Number.isFinite(rawMs) && rawMs > 0) {
+      const u = new Date(rawMs);
+      const ymd = u.getUTCFullYear() + '-' + String(u.getUTCMonth() + 1).padStart(2, '0') + '-' + String(u.getUTCDate()).padStart(2, '0');
+      const anchored = Date.parse(ymd + 'T12:00:00-03:00');
+      at = Number.isFinite(anchored) ? anchored : null;
+    }
+    return { rates: data.rates, source: 'ExchangeRate-API', at, dayOnly: true };
   }
 
   async function fetchRatesFallback() {
@@ -9724,7 +9769,7 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
     } catch (e) {
       state.isOffline = true;
       renderStatus();
-      if (!silent) showToast(state.rates ? 'Sem internet · usando a última cotação salva' : 'Sem internet e sem cotação salva');
+      if (!silent) showToast(state.rates ? 'Sem conexão. Usando a última cotação salva.' : 'Sem conexão e sem cotação salva.');
     } finally {
       stopSpin(startedAt);
     }
