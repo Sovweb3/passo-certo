@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0D1526">
-<meta name="description" content="Passo Certo Cartões — quanto digitar na maquininha para zerar o saldo do cartão em dólar, recebendo em reais.">
-<meta property="og:title" content="Passo Certo Cartões">
-<meta property="og:description" content="Quanto digitar na maquininha para zerar o saldo do cartão em dólar, recebendo em reais.">
+<meta name="description" content="Calculadora de câmbio, taxas de cartão internacional/global, maquininha e cashback.">
+<meta property="og:title" content="Passo Certo: Câmbio e Taxas">
+<meta property="og:description" content="Calcule câmbio, taxas de cartão global, maquininha e cashback em segundos.">
 <meta property="og:image" content="https://sovweb3.github.io/passo-certo/cartoes/icons/profile-1024.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
@@ -17,7 +17,7 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
-<title>Passo Certo Cartões</title>
+<title>Passo Certo: Câmbio e Taxas</title>
 <style>
 /* Ícones: SVG inline da família Lucide (https://lucide.dev), licença ISC.
    Copyright (c) 2026 Lucide Icons and Contributors. Parte dos ícones deriva do
@@ -996,7 +996,7 @@ html[data-theme="dark"] .result .copy-digite:disabled{
 html[data-theme] #theme-ball.theme-switch{
   background:#3B4A6B; border:1px solid #5C6E96;
 }
-/* Claro = ligado: trilho verde esmeralda (pedido do Léo) */
+/* Claro = ligado */
 html[data-theme="light"] #theme-ball.theme-switch{
   background:#0E9F6E; border-color:#0B7F58;
   box-shadow:inset 2px 2px 5px rgba(4,60,40,.38), inset -1px -1px 3px rgba(255,255,255,.35);
@@ -1351,7 +1351,7 @@ html[data-theme="dark"] .r-alert{ background:rgba(247,168,184,.12); color:#F7A8B
 
 /* =====================================================================
    v1.3 · 27/12/2026 — destaque dos títulos de seção e explicação.
-   Pedido do Léo: nos termos, títulos como "O que este app é" estavam
+   Nos termos, títulos como "O que este app é" estavam
    quase iguais ao texto. Agora o título fica quase preto (claro) ou
    branco forte (escuro) e mais pesado; o corpo fica um pouco mais suave,
    ainda com bom contraste; e há mais espaço antes de cada título.
@@ -1474,11 +1474,11 @@ html[data-theme="light"] .nav-tab[aria-current="page"] .nav-label{ color:#7A5200
   <!-- ======== TELA CARTÃO ======== -->
   <section id="screen-card" class="screen active" aria-label="Cartão">
     <div class="block">
-      <h1 class="question" id="question">Quanto você tem em dólar?</h1>
+      <h1 class="question" id="question">Qual é o valor em dólar?</h1>
       <div class="amount-row">
         <label class="amount-field" aria-label="Valor">
           <span class="cur-chip" id="cur-chip">US$</span>
-          <input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Valor que você tem">
+          <input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Valor para simular">
           <button class="amount-clear" id="amount-clear" type="button" aria-label="Limpar valor" hidden>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
@@ -1502,15 +1502,15 @@ html[data-theme="light"] .nav-tab[aria-current="page"] .nav-label{ color:#7A5200
 
     <div class="result" aria-live="polite">
       <div class="r-label-row">
-        <div class="r-label">Digite na maquininha</div>
-        <button class="copy-digite" id="copy-digite" type="button" aria-label="Copiar valor para digitar na maquininha" disabled>
+        <div class="r-label">Valor na maquininha</div>
+        <button class="copy-digite" id="copy-digite" type="button" aria-label="Copiar valor na maquininha" disabled>
           <svg class="ico-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <svg class="ico-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
         </button>
       </div>
       <div class="r-big gold" id="res-digite">R$ —</div>
       <div class="r-sep"></div>
-      <div class="r-label">Cai na sua conta</div>
+      <div class="r-label">Valor líquido estimado</div>
       <div class="r-big r-net" id="res-net">R$ —</div>
       <!-- v1.4: linha discreta. O app mostra uma estimativa, não um valor garantido. -->
       <p class="r-estimate" id="res-estimate" hidden>Valor estimado. Confira no app do seu cartão.</p>
@@ -1536,7 +1536,7 @@ html[data-theme="light"] .nav-tab[aria-current="page"] .nav-label{ color:#7A5200
       <div class="fold-body">
         <div class="folga-grid" id="folga-grid" role="group" aria-label="Folga"></div>
         <div class="raspa-note" id="raspa-note">
-          Deixa só centavos. Use com cotação atualizada; se recusar, volte ao Justo sem insistir.
+          Margem mínima (0,2%). Com a cotação oscilando, prefira uma margem maior na simulação.
         </div>
         <div class="custom-folga">
           <label for="folga-custom" style="font-weight:800">Outro %</label>
@@ -1697,13 +1697,13 @@ html[data-theme="light"] .nav-tab[aria-current="page"] .nav-label{ color:#7A5200
           <summary><span>Ler termos e privacidade</span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
           <div class="adv-body legal">
           <h3>O que este app é</h3>
-          <p>O Passo Certo Cartões é uma calculadora informativa e gratuita. Ele só faz contas com os valores que você digita, para ajudar você a estimar quanto passar na maquininha e quanto deve cair na sua conta.</p>
+          <p>O Passo Certo é uma calculadora informativa e gratuita de câmbio, taxas de cartão internacional/global e taxas de maquininha. Ele só faz contas com os valores que você digita, para ajudar você a simular custos e valores líquidos estimados.</p>
           <p>Ele não é banco, não é maquininha, não movimenta dinheiro e não faz nenhuma operação por você.</p>
 
           <h3>Taxas e cotações são só referência</h3>
           <p>As taxas de cartão e de maquininha que já vêm preenchidas são valores de referência. As taxas padrão foram conferidas em dezembro de 2026. As empresas podem mudar essas taxas a qualquer momento, sem avisar aqui.</p>
           <p>A cotação do dólar também muda o tempo todo, e a cotação que o seu cartão usa na hora da compra pode ser outra.</p>
-          <p>Por isso, antes de passar o cartão, confira sempre a taxa e as condições no aplicativo ou no site oficial da empresa. Se o valor daqui for diferente do valor de lá, vale o de lá.</p>
+          <p>Por isso, antes de fazer qualquer operação, confira sempre a taxa e as condições no aplicativo ou no site oficial da empresa. Se o valor daqui for diferente do valor de lá, vale o de lá.</p>
           <p>Você pode corrigir qualquer taxa em Configurações, do seu jeito.</p>
 
           <h3>Cada caso é um caso</h3>
@@ -1713,7 +1713,7 @@ html[data-theme="light"] .nav-tab[aria-current="page"] .nav-label{ color:#7A5200
 
           <h3>Sem promessa de ganho</h3>
           <p>Este app não promete ganho, lucro nem resultado. O número que ele mostra é uma estimativa feita com as taxas e a cotação daquele momento.</p>
-          <p>A decisão de passar o cartão, e de quanto passar, é sempre sua.</p>
+          <p>A decisão de realizar qualquer operação, e de qual valor usar, é sempre sua.</p>
           <p>O Cashback, a Porcentagem e o Conversor de moedas que abrem dentro deste app também mostram apenas estimativas. Os mesmos avisos destes termos valem para eles.</p>
 
           <h3>Sua privacidade</h3>
@@ -1823,7 +1823,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.5.1 · 28/12/2026';
+var APP_VERSION = 'v1.5.2 · 28/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -1831,7 +1831,7 @@ var APP_VERSION = 'v1.5.1 · 28/12/2026';
    Por isso o spread padrão começa em 0 e a tela lembra de calibrar depois de
    uma compra real (Configurações > Calibrar). */
 var OLD_STARTALE_NOTE = "Cashback de 1% em USDSC. A empresa não publica IOF nem spread — confira no extrato. Conferido em 25/12/2026.";
-var STARTALE_NOTE = "Cashback padrão publicado de 1% em USDSC, podendo variar por região e por tier (Core, Silver, Gold). Teto, spread e IOF não estão publicados — confira no extrato. O spread 0 e o IOF 0 do app não são 0% confirmados; o teto 0 não significa teto inexistente confirmado. Aguardando suporte. Conferido em 26/12/2026.";
+var STARTALE_NOTE = "Cashback padrão publicado de 1% em USDSC, podendo variar por região e por tier (Core, Silver, Gold). Teto, spread e IOF não estão publicados — confira no extrato. O spread 0 e o IOF 0 do app não são 0% confirmados; o teto 0 não significa teto inexistente confirmado. Aguardando confirmação oficial. Conferido em 26/12/2026.";
 
 /* Uno, conferido em 25/12/2026: cashback base de 5% (teto de US$ 20 por
    semana e US$ 60 por mês, por isso o teto mensal cadastrado é 60) e taxa
@@ -1903,7 +1903,7 @@ var KAST_NOTE = "Plano Standard grátis. No Brasil, até 2 cartões virtuais gr�
    migração única reconhecer quem ainda está com o texto padrão antigo. */
 var PREV_ARQ_NOTE = "Plano Standard (antigo DolarApp): gastar USDs em compra em reais custa 0,5% de câmbio (Cartão Local em reais sai a 0%). Sem cashback no Standard (Premium 1%/0,5%; Prestige 2%/0,5%). Sem IOF publicado nos cartões BR e em USDs. Conferido em 25/12/2026.";
 /* ARQ Global Standard: ficha auditada em 28/12/2026 (IOF 0% confirmado oficialmente). */
-var ARQ_NOTE = "Local usa saldo em BRL sem custo no Brasil; comprar USDs com BRL custa 0,5% na entrada. Premium/Prestige têm cashback (1%/2% nos primeiros US$ 500/mês, 0,5% depois) em saldo próprio que cai em USDs se a assinatura cancelar; exclusões só ATM e Finanças e Investimentos; físico Standard Global US$ 2,99 / Local R$ 15. Premium/Prestige não compensam no meu perfil. 5 pontos sem confirmação aguardando especialista da ARQ, protocolo 20261228993941.";
+var ARQ_NOTE = "Local usa saldo em BRL sem custo no Brasil; comprar USDs com BRL custa 0,5% na entrada. Premium/Prestige têm cashback (1%/2% nos primeiros US$ 500/mês, 0,5% depois) em saldo próprio que cai em USDs se a assinatura cancelar; exclusões só ATM e Finanças e Investimentos; físico Standard Global US$ 2,99 / Local R$ 15. Alguns detalhes seguem sem confirmação oficial. Conferido em 28/12/2026.";
 /* Bitget Wallet Card: relatório oficial de 25/12/2026 (web3.bitget.com, LATAM).
    Mastercard virtual; 1,7% sobre câmbio da Mastercard em compras em reais
    (isenção acabou em 31/07/2026); assetback 2% padrão / 3% novo titular ou US$ 100/mês. */
@@ -2801,12 +2801,12 @@ var MACHINE_NOTES = {
   },
   "interpag-master": {
     tap: "Inter Pag Tap: sem taxa cadastrada neste plano. Ajuste em Configurações se usar.",
-    fisica: "Seu plano Inter Pag (Mastercard crédito à vista, 30 dias): 2,24%. Se antecipar (+2,69%), sobe para ~4,93%.",
+    fisica: "Plano Inter Pag de referência (Mastercard crédito à vista, 30 dias): 2,24%. Se antecipar (+2,69%), sobe para ~4,93%.",
     link: "Inter Pag Link: sem taxa cadastrada neste plano. Ajuste em Configurações se usar."
   },
   "interpag-visa": {
     tap: "Inter Pag Tap: sem taxa cadastrada neste plano. Ajuste em Configurações se usar.",
-    fisica: "Seu plano Inter Pag (Visa crédito à vista, 30 dias): 2,54%. Se antecipar (+2,69%), sobe para ~5,23%.",
+    fisica: "Plano Inter Pag de referência (Visa crédito à vista, 30 dias): 2,54%. Se antecipar (+2,69%), sobe para ~5,23%.",
     link: "Inter Pag Link: sem taxa cadastrada neste plano. Ajuste em Configurações se usar."
   },
   pagseguro: {
@@ -3132,7 +3132,7 @@ function renderResult(){
   $("res-estimate").hidden = !r.ok;
   setTimeout(microBumpResult, 0);
   $("question").textContent = state.currency === "USD"
-    ? "Quanto você tem em dólar?" : "Quanto você tem em reais?";
+    ? "Qual é o valor em dólar?" : "Qual é o valor em reais?";
   $("cur-chip").textContent = state.currency === "USD" ? "US$" : "R$";
   if(!r.ok){
     $("res-digite").textContent = "R$ —";
@@ -3146,7 +3146,7 @@ function renderResult(){
       ? "Selecione o cartão, a maquininha e digite um valor para calcular."
       : !r.card ? "Selecione o cartão para calcular."
       : !r.machine ? "Selecione a maquininha para calcular."
-      : "Digite um valor para ver quanto passar na maquininha.";
+      : "Digite um valor para simular a conversão e as taxas.";
     renderCalibNotice(null);
     $("detail-rows").innerHTML = "";
     $("rank-list").innerHTML = "";
@@ -3178,7 +3178,7 @@ function renderResult(){
     ["IOF", iofSemConfirmacao(r.card) ? "não informado pela empresa" : fmtPct(r.card.iof||0)],
     ["Câmbio final do cartão", fmtBRL(r.effRate) + " por dólar"],
     ["Folga", fmtPct(state.folga)],
-    ["Sobra no cartão", fmtUSD(Math.max(r.sobraUsd,0))],
+    ["Margem restante", fmtUSD(Math.max(r.sobraUsd,0))],
     ["Taxa da maquininha", fmtBRL(r.fee)],
     /* v1.3: o rótulo já diz "Benefício à parte"/"Cashback à parte"; tira o mesmo
        começo do valor para não repetir. O conteúdo do benefício não muda. */
@@ -3717,7 +3717,7 @@ function historyCSV(){
 }
 /* PDF simples gerado no próprio arquivo, sem biblioteca externa. */
 function historyPDF(){
-  var lines = ["Passo Certo Cartões — Histórico", ""];
+  var lines = ["Passo Certo: Histórico", ""];
   if(!state.history.length) lines.push("Nenhuma operação salva.");
   state.history.forEach(function(h){
     var d = new Date(h.at);
@@ -4989,7 +4989,7 @@ function bind(){
     && legal.indexOf("25 de dezembro de 2026") < 0
     && !!document.querySelector('#fold-terms .legal a[href*="privacidade.html"]'),
     "v1.4.6: termos atualizados e link de privacidade");
-  console.assert(APP_VERSION === "v1.5.1 · 28/12/2026", "v1.5.1: versão");
+  console.assert(APP_VERSION === "v1.5.2 · 28/12/2026", "v1.5.2: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
@@ -5010,7 +5010,7 @@ refreshQuote(true);
   var el = document.getElementById("app-version");
   /* Nome do app e, menor, a versão tirada de APP_VERSION ("v1.2.3 · ..." vira "Versão 1.2.3 · ..."). */
   if(el){
-    var nome = document.createElement("span"); nome.className = "av-name"; nome.textContent = "Passo Certo Cartões";
+    var nome = document.createElement("span"); nome.className = "av-name"; nome.textContent = "Passo Certo";
     var num = document.createElement("span"); num.className = "av-num";
     num.textContent = APP_VERSION.replace(/^v/, "Versão ");
     el.textContent = ""; el.appendChild(nome); el.appendChild(num);

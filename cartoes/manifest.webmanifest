@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Passo Certo Cartões",
+  "name": "Passo Certo: Câmbio e Taxas",
   "short_name": "Passo Certo",
-  "description": "Passo Certo Cartões — quanto digitar na maquininha para zerar o saldo do cartão em dólar, recebendo em reais.",
+  "description": "Calculadora de câmbio, taxas de cartão internacional/global, maquininha e cashback.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
