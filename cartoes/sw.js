@@ -1,4 +1,4 @@
-const CACHE_NAME = 'passo-certo-cartoes-shell-v12';
+const CACHE_NAME = 'passo-certo-cartoes-shell-v13';
 const CACHE_PREFIX = 'passo-certo-cartoes-shell-';
 const APP_SHELL = [
   './',

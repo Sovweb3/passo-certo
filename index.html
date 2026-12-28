@@ -2058,7 +2058,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.4 · 27/12/2026';
+var APP_VERSION = 'v1.4.3 · 28/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -2134,10 +2134,11 @@ var PREV_KAST_NOTE = "Plano Standard: 0% de câmbio da Kast em reais por promoç
 var PREV_KAST_NOTE_SUPORTE = "Plano Standard grátis. Compra em reais tem 0% da taxa de câmbio da KAST até 31/12/2027, se for elegível e paga em real. Compra fora de dólar abaixo de US$ 25 paga US$ 0,10. Cashback Standard é 1,5% até US$ 2.000 por mês, mas não pode ser sacado: só abate a próxima compra. Pix tem custo embutido na cotação, sem percentual publicado. IOF na compra com cartão: não tenho confirmação oficial. Aguardando suporte. Conferido em 26/12/2026.";
 /* KAST fechada com o suporte humano em 26/12/2026, 20:06 (horário de Brasília). */
 var KAST_NOTE = "Plano Standard grátis. No Brasil, até 2 cartões virtuais grátis; cada virtual adicional custa US$ 2. Entrega do cartão físico: US$ 50. Compra em reais tem 0% da taxa de câmbio da KAST até 31/12/2027 (promoção do Brasil). Outras moedas fora do dólar: 1,75%. Compra abaixo de US$ 25 (cerca de R$ 141,95) paga taxa fixa de US$ 0,10 (cerca de R$ 0,57), mesmo com o 0%; abaixo de cerca de R$ 37,85, essa taxa sozinha já passa de 1,5%. Cashback Standard é 1,5% até US$ 2.000 de gasto por mês (teto de US$ 30), fica bloqueado 14 dias antes do resgate e não pode ser sacado por Pix: só abate a próxima compra, sem somar ao valor que cai na conta. Não gera cashback: caixa eletrônico, adiantamento, transferências e quasi-cash, taxas, reembolso, estorno, chargeback e compras canceladas (lista de 31/08/2026). Spread embutido do Pix e IOF separado na compra com cartão: sem confirmação oficial. Auditado com o suporte em 26/12/2026.";
-/* ARQ (antigo DolarApp): relatório oficial de 25/12/2026 (arqfinance.com).
-   Plano Standard: converter USDs para BRL custa 0,5% (Cartão Local em BRL: 0%).
-   Sem cashback no Standard; sem IOF publicado nos cartões BR e em USDs. */
-var ARQ_NOTE = "Plano Standard (antigo DolarApp): gastar USDs em compra em reais custa 0,5% de câmbio (Cartão Local em reais sai a 0%). Sem cashback no Standard (Premium 1%/0,5%; Prestige 2%/0,5%). Sem IOF publicado nos cartões BR e em USDs. Conferido em 25/12/2026.";
+/* ARQ (antigo DolarApp): nota anterior de 25/12/2026, guardada para a
+   migração única reconhecer quem ainda está com o texto padrão antigo. */
+var PREV_ARQ_NOTE = "Plano Standard (antigo DolarApp): gastar USDs em compra em reais custa 0,5% de câmbio (Cartão Local em reais sai a 0%). Sem cashback no Standard (Premium 1%/0,5%; Prestige 2%/0,5%). Sem IOF publicado nos cartões BR e em USDs. Conferido em 25/12/2026.";
+/* ARQ Global Standard: ficha auditada em 28/12/2026 (IOF 0% confirmado oficialmente). */
+var ARQ_NOTE = "Local usa saldo em BRL sem custo no Brasil; comprar USDs com BRL custa 0,5% na entrada. Premium/Prestige têm cashback (1%/2% nos primeiros US$ 500/mês, 0,5% depois) em saldo próprio que cai em USDs se a assinatura cancelar; exclusões só ATM e Finanças e Investimentos; físico Standard Global US$ 2,99 / Local R$ 15. Premium/Prestige não compensam no meu perfil. 5 pontos sem confirmação aguardando especialista da ARQ, protocolo 20261228993941.";
 /* Bitget Wallet Card: relatório oficial de 25/12/2026 (web3.bitget.com, LATAM).
    Mastercard virtual; 1,7% sobre câmbio da Mastercard em compras em reais
    (isenção acabou em 31/07/2026); assetback 2% padrão / 3% novo titular ou US$ 100/mês. */
@@ -2162,7 +2163,7 @@ var DEFAULT_STATE = {
     { id:"binance",  name:"Binance Card Brasil", spread:0.9, cashback:1.5, teto:0, iof:0, note:BINANCE_NOTE, plan:"Plano único", cbAsset:"BRL (conta Spot)", auditStatus:"fechado" },
     { id:"revolut",  name:"Revolut",              spread:0,   cashback:0,   teto:0, iof:0, note:REVOLUT_NOTE, plan:"Standard", cbAsset:"RevPoints (pontos)", auditStatus:"fechado" },
     { id:"kast",     name:"Kast",                 spread:0,   cashback:1.5, teto:30, iof:0, note:KAST_NOTE, plan:"Standard", cbAsset:"Crédito USD (só próx. compra)", auditStatus:"fechado" },
-    { id:"arq",           name:"ARQ",                  spread:0.5, cashback:0,   teto:0,  iof:0, note:ARQ_NOTE, plan:"Standard", cbAsset:"Sem cashback", auditStatus:"pendente" },
+    { id:"arq",           name:"ARQ Global Standard",  spread:0.5, cashback:0,   teto:0,  iof:0, note:ARQ_NOTE, plan:"Standard", cbAsset:"Sem cashback", auditStatus:"fechado" },
     { id:"bitget-wallet", name:"Bitget Wallet",        spread:1.7, cashback:2,   teto:0,  iof:0, note:BITGET_NOTE, plan:"Não informado", cbAsset:"Assetback (auditoria pendente)", auditStatus:"pendente" },
     { id:"solid", name:"Solid Card", spread:2, cashback:3, teto:0, iof:0, note:SOLID_NOTE, plan:"Core", cbAsset:"FUSE ou 90% em USD/EUR/BTC", auditStatus:"pendente" }
   ],
@@ -2239,6 +2240,9 @@ var DEFAULT_STATE = {
   /* Marca que o Jota Link fechado em 27/12/2026 (3,99%) já passou uma vez
      pelos dados salvos. Não volta a rodar depois. */
   seededJotaLink2712:true,
+  /* Marca que a ficha auditada do ARQ Global Standard (28/12/2026) já passou
+     uma vez pelos dados salvos. Não volta a rodar depois. */
+  seededAuditoriaArq2812:true,
   prunedGenerics2512:true,
   resetPick2512:true,
   currency:"USD", amount:"", folga:0.5, /* valor sempre vazio ao abrir: quem digita é a pessoa */
@@ -2492,7 +2496,7 @@ var AUDIT_META = {
   binance: { plan:"Plano único", cbAsset:"BRL (conta Spot)", auditStatus:"fechado" },
   revolut: { plan:"Standard", cbAsset:"RevPoints (pontos)", auditStatus:"fechado" },
   kast: { plan:"Standard", cbAsset:"Crédito USD (só próx. compra)", auditStatus:"fechado" },
-  arq: { plan:"Standard", cbAsset:"Sem cashback", auditStatus:"pendente" },
+  arq: { plan:"Standard", cbAsset:"Sem cashback", auditStatus:"fechado" },
   "bitget-wallet": { plan:"Não informado", cbAsset:"Assetback (auditoria pendente)", auditStatus:"pendente" },
   solid: { plan:"Core", cbAsset:"FUSE ou 90% em USD/EUR/BTC", auditStatus:"pendente" }
 };
@@ -2638,6 +2642,25 @@ function seedJotaLink2712(s){
   s.seededJotaLink2712 = true;
   return s;
 }
+/* ARQ Global Standard auditado em 28/12/2026 (IOF 0% confirmado oficialmente).
+   Roda uma única vez nos dados salvos: só atualiza o cartão arq existente,
+   trocando o nome apenas se ainda for o padrão antigo "ARQ" (sem cashback/teto
+   editados) e a nota apenas se ainda for PREV_ARQ_NOTE (ou undefined). Taxas
+   editadas, nome editado, nota editada/apagada e outros cartões ficam intactos;
+   se a pessoa excluiu o cartão, ele não volta. */
+function seedAuditoriaArq2812(s){
+  if(s.seededAuditoriaArq2812) return s;
+  (s.cards || []).forEach(function(c){
+    if(!c || c.id !== "arq") return;
+    fillAuditMeta(c);
+    c.auditStatus = "fechado";
+    if(c.name === "ARQ" && !(Number(c.cashback) > 0) && !(Number(c.teto) > 0))
+      c.name = "ARQ Global Standard";
+    if(c.note === undefined || c.note === PREV_ARQ_NOTE) c.note = ARQ_NOTE;
+  });
+  s.seededAuditoriaArq2812 = true;
+  return s;
+}
 function loadState(){
   try{
     var raw = localStorage.getItem(STORE_KEY);
@@ -2659,6 +2682,7 @@ function loadState(){
     var plasmaPixReaisSeeded = s.seededPlasmaPixReais2712 === true; /* antes de completar com o padrão */
     var plasmaSemMinimoSeeded = s.seededPlasmaSemMinimo2712 === true; /* antes de completar com o padrão */
     var jotaLinkSeeded = s.seededJotaLink2712 === true; /* antes de completar com o padrão */
+    var arqAuditadoSeeded = s.seededAuditoriaArq2812 === true; /* antes de completar com o padrão */
     var genericsPruned = s.prunedGenerics2512 === true;
     var pickReset = s.resetPick2512 === true;
     var interUnified = s.unifiedInterPag2712 === true;
@@ -2702,6 +2726,8 @@ function loadState(){
     seedPlasmaSemMinimo2712(s);
     s.seededJotaLink2712 = jotaLinkSeeded;
     seedJotaLink2712(s);
+    s.seededAuditoriaArq2812 = arqAuditadoSeeded;
+    seedAuditoriaArq2812(s);
     s.prunedGenerics2512 = genericsPruned;
     pruneGenerics2512(s);
     s.resetPick2512 = pickReset;
@@ -4837,11 +4863,15 @@ function bind(){
     && plasmaDefault.plan === "Premium" && plasmaDefault.auditStatus === "fechado", "Plasma XPL auditada");
   console.assert(kastDef.cashback === 1.5 && kastDef.teto === 30 && kastDef.cbAsset === "Crédito USD (só próx. compra)"
     && kastDef.auditStatus === "fechado", "Kast crédito auditado");
-  console.assert(defCard("arq").spread === 0.5 && defCard("arq").note === ARQ_NOTE && defCard("arq").auditStatus === "pendente"
-    && defCard("bitget-wallet").spread === 1.7 && defCard("bitget-wallet").cashback === 2 && defCard("bitget-wallet").note === BITGET_NOTE
+  console.assert(defCard("arq").name === "ARQ Global Standard" && defCard("arq").spread === 0.5
+    && defCard("arq").cashback === 0 && defCard("arq").teto === 0 && defCard("arq").iof === 0
+    && defCard("arq").note === ARQ_NOTE && defCard("arq").auditStatus === "fechado"
+    && !iofSemConfirmacao(defCard("arq")) && iofListaTexto(defCard("arq")) === "IOF 0%",
+    "ARQ Global Standard: 0,5%/0%/0%, IOF 0% confirmado, auditado e nota de 28/12/2026");
+  console.assert(defCard("bitget-wallet").spread === 1.7 && defCard("bitget-wallet").cashback === 2 && defCard("bitget-wallet").note === BITGET_NOTE
     && defCard("bitget-wallet").auditStatus === "pendente"
     && solidDefault.spread === 2 && solidDefault.note === SOLID_NOTE && solidDefault.auditStatus === "pendente",
-    "ARQ, Bitget e Solid mantêm taxas e notas, com auditoria pendente");
+    "Bitget e Solid mantêm taxas e notas, com auditoria pendente");
 
   var mig = { seededAuditoria7Cartoes2612:false, theme:"light", scale:120, history:[{ digite:10 }],
     cards:[
@@ -4852,7 +4882,7 @@ function bind(){
       { id:"startale", name:"Startale Card", spread:0, cashback:1, teto:0, iof:0, note:OLD_STARTALE_NOTE },
       { id:"plasma", name:"Plasma One Premium", spread:0, cashback:2, teto:0, iof:0, note:PREV_PLASMA_NOTE },
       { id:"kast", name:"Kast", spread:0, cashback:1.5, teto:30, iof:0, note:PREV_KAST_NOTE },
-      { id:"arq", name:"ARQ", spread:0.5, cashback:0, teto:0, iof:0, note:ARQ_NOTE },
+      { id:"arq", name:"ARQ", spread:0.5, cashback:0, teto:0, iof:0, note:PREV_ARQ_NOTE },
       { id:"solid", name:"Solid Card", spread:2, cashback:3, teto:0, iof:0, note:SOLID_NOTE },
       { id:"meu", name:"Meu cartão", spread:1.2, cashback:4, teto:0, iof:0, note:"nota minha" },
       { id:"kast", name:"Kast editado", spread:0.8, cashback:9, teto:10, iof:1, note:"nota kast minha" }
@@ -4862,7 +4892,7 @@ function bind(){
     "Migração atualiza nota padrão do Uno e grava metadados");
   console.assert(mig.cards[4].note === STARTALE_NOTE && mig.cards[5].note === PLASMA_NOTE && mig.cards[6].note === KAST_NOTE,
     "Migração atualiza notas padrão de Startale, Plasma e KAST");
-  console.assert(mig.cards[7].note === ARQ_NOTE && mig.cards[7].spread === 0.5 && mig.cards[7].auditStatus === "pendente"
+  console.assert(mig.cards[7].note === PREV_ARQ_NOTE && mig.cards[7].spread === 0.5 && mig.cards[7].auditStatus === "fechado"
     && mig.cards[8].note === SOLID_NOTE && mig.cards[8].spread === 2,
     "Migração não mexe em nota nem taxa de ARQ e Solid");
   console.assert(mig.cards[9].note === "nota minha" && mig.cards[9].spread === 1.2 && mig.cards[9].cbAsset === undefined,
@@ -4987,6 +5017,40 @@ function bind(){
   seedPlasmaSemMinimo2712(mmin);
   console.assert(mmin.cards[0].note === "editei depois", "Plasma sem mínimo: migração não roda de novo");
 
+  /* ARQ Global Standard auditado (28/12/2026) */
+  var marq = { seededAuditoriaArq2812:false,
+    cards:[
+      { id:"arq", name:"ARQ", spread:0.5, cashback:0, teto:0, iof:0, note:PREV_ARQ_NOTE, plan:"Standard", cbAsset:"Sem cashback", auditStatus:"pendente" },
+      { id:"arq", name:"ARQ Custom", spread:0.8, cashback:1, teto:50, iof:1.1, note:"minha nota arq", auditStatus:"pendente" },
+      { id:"arq", name:"ARQ", spread:0.5, cashback:0, teto:0, iof:0, note:"", auditStatus:"pendente" },
+      { id:"kast", name:"Kast", spread:0, cashback:1.5, teto:30, iof:0, note:PREV_ARQ_NOTE, auditStatus:"fechado" }
+    ]};
+  seedAuditoriaArq2812(marq);
+  console.assert(marq.cards[0].name === "ARQ Global Standard" && marq.cards[0].auditStatus === "fechado"
+    && marq.cards[0].note === ARQ_NOTE && marq.cards[0].spread === 0.5
+    && marq.cards[0].cashback === 0 && marq.cards[0].teto === 0 && marq.cards[0].iof === 0,
+    "ARQ auditado: atualiza nome, status e nota padrão antiga");
+  console.assert(marq.cards[1].name === "ARQ Custom" && marq.cards[1].spread === 0.8
+    && marq.cards[1].cashback === 1 && marq.cards[1].teto === 50 && marq.cards[1].iof === 1.1
+    && marq.cards[1].note === "minha nota arq" && marq.cards[1].auditStatus === "fechado",
+    "ARQ auditado: preserva nome, taxas e nota editados pela pessoa");
+  console.assert(marq.cards[2].note === "" && marq.cards[2].name === "ARQ Global Standard",
+    "ARQ auditado: nota vazia apagada pela pessoa fica vazia");
+  console.assert(marq.cards[3].note === PREV_ARQ_NOTE && marq.cards[3].name === "Kast",
+    "ARQ auditado: não altera outros cartões");
+  console.assert(marq.seededAuditoriaArq2812 === true, "ARQ auditado: marca migração como executada");
+  marq.cards[0].note = "editei depois";
+  marq.cards[0].name = "ARQ meu";
+  seedAuditoriaArq2812(marq);
+  console.assert(marq.cards[0].note === "editei depois" && marq.cards[0].name === "ARQ meu",
+    "ARQ auditado: migração não roda de novo");
+  var marqDel = { seededArq2512:true, seededAuditoriaArq2812:false, cards:[{ id:"startale", name:"Startale Card" }] };
+  seedAuditoriaArq2812(marqDel);
+  console.assert(marqDel.cards.length === 1 && marqDel.seededAuditoriaArq2812 === true,
+    "ARQ auditado: cartão excluído pela pessoa não volta");
+  console.assert(floor2(100 * 0.995 * effRateOf(5.65, 0.5, 0)) === 559.37,
+    "ARQ Global Standard: US$ 100 a R$ 5,65, folga 0,5% -> digite R$ 559,37");
+
   var plasmaLine = cashbackLineHtml({ card:plasmaDefault, cashbackUsd:5, cashbackBrl:28 });
   console.assert(plasmaLine.indexOf("XPL") >= 0 && plasmaLine.indexOf("token volátil") >= 0 && plasmaLine.indexOf("US$") < 0,
     "Plasma mostra XPL volátil, sem tratar como dólar");
@@ -5072,7 +5136,7 @@ function bind(){
     && legal.indexOf("Texto atualizado em 27 de dezembro de 2026.") >= 0
     && legal.indexOf("25 de dezembro de 2026") < 0,
     "v1.4: termos atualizados");
-  console.assert(APP_VERSION === "v1.4 · 27/12/2026", "v1.4: versão");
+  console.assert(APP_VERSION === "v1.4.3 · 28/12/2026", "v1.4.3: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
