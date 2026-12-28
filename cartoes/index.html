@@ -219,7 +219,7 @@ html[data-theme="sepia"] .theme-ball .ico-warm{display:block}
 #amount::placeholder{color:var(--muted);opacity:.55}
 .swap-btn{
   flex:none;width:3.4rem;border-radius:var(--radius-md);border:1px solid var(--line);
-  background:var(--block2);color:var(--pink);display:grid;place-items:center;
+  background:var(--block2);color:var(--gold);display:grid;place-items:center;
 }
 .swap-btn svg{width:1.45rem;height:1.45rem}
 /* minmax(0,1fr): sem isso a coluna da grade respeita a largura mínima do <select>,
@@ -233,8 +233,11 @@ html[data-theme="sepia"] .theme-ball .ico-warm{display:block}
 .selector select{
   flex:1;min-width:0;border:0;background:transparent;outline:none;appearance:none;-webkit-appearance:none;
   font-weight:800;font-size:1.02rem;text-align:right;padding-right:1.5rem;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F2B705' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F2B705' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right center;
+}
+html[data-theme="light"] .selector select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239A6700' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 .selector select option{color:#0A1E42}
 .machine-selector{width:100%;text-align:left;gap:.45rem}
@@ -251,9 +254,13 @@ html[data-theme="sepia"] .theme-ball .ico-warm{display:block}
 .sheet{
   position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(34rem,100%);
   max-height:88dvh;overflow-y:auto;background:var(--block);color:var(--ink);
-  border:1px solid var(--line);border-bottom:0;border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+  border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;
   padding:1rem 1rem calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   box-shadow:0 -18px 44px rgba(0,0,0,.45);
+}
+.sheet::before{
+  content:"";display:block;flex:none;width:32px;height:4px;border-radius:var(--radius-pill);
+  background:var(--muted);opacity:.4;margin:0 auto .75rem;
 }
 .sheet-head{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.85rem}
 .sheet-head h2{font-family:var(--font-sans);font-size:1.12rem;margin:0}
@@ -367,7 +374,7 @@ details.fold .fold-body{padding:0 1rem 1rem}
 .confirm-backdrop.show{display:grid}
 .confirm-box{
   width:min(34rem,100%);max-width:100%;background:var(--block);color:var(--ink);
-  border:1px solid var(--line);border-bottom:0;border-radius:1.4rem 1.4rem 0 0;
+  border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;
   padding:1.1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));
   box-shadow:0 -18px 44px rgba(0,0,0,.45);
 }
@@ -1034,7 +1041,7 @@ html[data-theme] .undo-toast .undo-btn{
 html[data-theme] .theme-ball{ border-color:rgba(242,183,5,.55); }
 html[data-theme="light"] .theme-ball{ border-color:rgba(154,103,0,.45); color:#9A6700; }
 html[data-theme="sepia"] .theme-ball{ border-color:rgba(138,94,2,.45); color:#8A5E02; }
-html[data-theme="light"] .swap-btn{ color:#C2410C; }
+html[data-theme="light"] .swap-btn{ color:var(--gold); }
 html[data-theme] .copy-digite:disabled{ box-shadow:none; background:transparent; border-color:transparent; }
 html[data-theme] .mini-btn.danger,
 html[data-theme] .card-pill.danger,
@@ -1527,7 +1534,16 @@ html[data-theme] .segmented::before{ box-shadow:none; border:1px solid var(--mn-
 html[data-theme] .gear-btn.is-settings{ box-shadow:none; }
 /* chavinha: mantém o desenho, só tira sombras pesadas do trilho */
 html[data-theme] #theme-ball.theme-switch{ box-shadow:inset 0 1px 2px rgba(1,4,12,.35); }
-html[data-theme="light"] #theme-ball.theme-switch{ box-shadow:inset 0 1px 2px rgba(4,60,40,.22); }
+html[data-theme="light"] #theme-ball.theme-switch{
+  background:var(--gold); border-color:#7A5200;
+  box-shadow:inset 0 1px 2px rgba(58,41,20,.28);
+}
+html[data-theme="light"] #theme-ball .ts-knob{
+  color:var(--gold);
+  background:linear-gradient(145deg,#FFFFFF,#FFFBF0);
+  box-shadow:0 2px 5px rgba(58,41,20,.30), 0 1px 1px rgba(58,41,20,.20),
+             inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -2px 3px rgba(154,103,0,.14);
+}
 
 /* 3. Relevo leve só no cartão de resultado e no botão principal */
 html[data-theme] .result{
@@ -1738,7 +1754,7 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
           </button>
         </label>
         <button class="swap-btn" id="swap" type="button" aria-label="Inverter dólar e reais" title="Inverter USD/BRL">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
         </button>
       </div>
       <p class="amount-error" id="amount-error" role="alert" hidden>Valor inválido. Use só números, com vírgula ou ponto. Ex.: 1.250,50</p>
@@ -1749,7 +1765,7 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
         </label>
         <button class="selector machine-selector" id="machine-open" type="button" aria-haspopup="dialog" aria-label="Maquininha: escolher marca e jeito de passar">
           <span class="sel-label">Maquininha</span>
-          <span class="machine-name"><span id="machine-name">Ton</span><span class="mod-signal" id="machine-mod">· Tap</span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></span>
+          <span class="machine-name"><span id="machine-name">Ton</span><span class="mod-signal" id="machine-mod">· Tap</span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></span>
         </button>
       </div>
     </div>
@@ -1785,7 +1801,7 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
 
     <details class="fold" id="fold-folga">
       <summary>Mais opções
-        <span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="fold-body">
         <div class="folga-grid" id="folga-grid" role="group" aria-label="Folga"></div>
@@ -1808,12 +1824,12 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
         <button class="btn ghost block-btn conv-more" id="conv-shortcut-more" type="button">Conversor de moedas</button>
         <button class="btn ghost block-btn conv-more" id="cb-shortcut-more" type="button">Cashback e porcentagem</button>
         <button class="btn ghost block-btn" id="best-path" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
           Melhor caminho
         </button>
         <div class="rank-list" id="rank-list"></div>
         <button class="btn mint block-btn" id="save-history" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
           Salvar no histórico
         </button>
       </div>
@@ -1835,7 +1851,7 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
     </div>
 
     <details class="set-fold" id="set-cards">
-      <summary><span class="set-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg></span><span class="set-text"><span class="set-title">Cartões</span><span class="set-sub" id="sum-cards">Cartões · ativo</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg></span><span class="set-text"><span class="set-title">Cartões</span><span class="set-sub" id="sum-cards">Cartões · ativo</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <p class="sec-sub">Confira a taxa de câmbio, o cashback e o IOF de cada cartão. Toque em Editar para ajustar do seu jeito.</p>
         <div id="cards-list"></div>
@@ -1865,7 +1881,7 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
     </details>
 
     <details class="set-fold" id="set-machines">
-      <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg></span><span class="set-text"><span class="set-title">Maquininhas</span><span class="set-sub" id="sum-machines">Maquininhas · em uso</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg></span><span class="set-text"><span class="set-title">Maquininhas</span><span class="set-sub" id="sum-machines">Maquininhas · em uso</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <p class="sec-sub">Aqui fica a taxa de cada maquininha no Tap, na Física e no Link. A taxa pode mudar conforme quanto você vende no mês, então confira a sua e ajuste aqui.</p>
         <div id="machines-list"></div>
@@ -1886,7 +1902,7 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
     </details>
 
     <details class="set-fold" id="set-calibrate">
-      <summary><span class="set-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="set-text"><span class="set-title">Calibrar</span><span class="set-sub">Descubra a taxa real de uma compra</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="set-text"><span class="set-title">Calibrar</span><span class="set-sub">Descubra a taxa real de uma compra</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <p class="sec-sub">Fez uma compra real? Informe quanto foi em reais e quanto debitou em dólar. O app descobre a taxa real do cartão a partir dela.</p>
         <div class="field"><label for="cal-card">Cartão da compra</label><select id="cal-card"></select></div>
@@ -1901,7 +1917,7 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
     </details>
 
     <details class="set-fold" id="set-history">
-      <summary><span class="set-icon pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="set-text"><span class="set-title">Histórico</span><span class="set-sub" id="sum-history">Nenhuma operação salva ainda</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="set-text"><span class="set-title">Histórico</span><span class="set-sub" id="sum-history">Nenhuma operação salva ainda</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <p class="sec-sub">Operações que você salvou na tela do cartão.</p>
         <div id="history-list"></div>
@@ -1923,7 +1939,7 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
     </details>
 
     <details class="set-fold" id="set-data">
-      <summary><span class="set-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="set-text"><span class="set-title">Dados e privacidade</span><span class="set-sub">Cópia de segurança e termos</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="set-text"><span class="set-title">Dados e privacidade</span><span class="set-sub">Cópia de segurança e termos</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <h3 class="set-subhead" style="margin-top:.2rem">Cópia de segurança</h3>
         <p class="sec-sub">Seus cartões, maquininhas e preferências ficam salvos só neste aparelho. Guarde uma cópia para levar para outro celular.</p>
@@ -1938,7 +1954,7 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
         <button class="btn mint block-btn" id="import-run" type="button" style="margin-top:0">Restaurar cópia</button>
 
         <details class="adv-fold" id="adv-ai-import">
-          <summary><span>Avançado: importar cartão por IA</span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <summary><span>Avançado: importar cartão por IA</span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
           <div class="adv-body">
             <p class="small-note" style="margin-top:0">Opcional, para quem quer pedir a outra IA que pesquise um cartão que não está na lista. Escreva o nome do cartão, copie o pedido e cole na IA que você usa. Depois cole aqui em cima, em Restaurar cópia, a resposta que ela devolver.</p>
             <div class="field">
@@ -1951,7 +1967,7 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
 
         <div class="set-divider"></div>
         <details class="adv-fold" id="fold-terms">
-          <summary><span>Ler termos e privacidade</span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <summary><span>Ler termos e privacidade</span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
           <div class="adv-body legal">
           <h3>O que este app é</h3>
           <p>O Passo Certo Cartões é uma calculadora informativa e gratuita. Ele só faz contas com os valores que você digita, para ajudar você a estimar quanto passar na maquininha e quanto deve cair na sua conta.</p>
@@ -2004,7 +2020,7 @@ html.pc3-open, html.pc3-open body{ overflow:hidden; }
         <p>Escolha a marca e o jeito de passar.</p>
       </div>
       <button class="icon-btn" id="machine-sheet-close" type="button" aria-label="Fechar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="brand-list" id="brand-list" role="radiogroup" aria-label="Marca da maquininha"></div>
@@ -2065,7 +2081,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.4.7 · 28/12/2026';
+var APP_VERSION = 'v1.4.8 · 28/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -5232,7 +5248,7 @@ function bind(){
     && legal.indexOf("25 de dezembro de 2026") < 0
     && !!document.querySelector('#fold-terms .legal a[href*="privacidade.html"]'),
     "v1.4.6: termos atualizados e link de privacidade");
-  console.assert(APP_VERSION === "v1.4.7 · 28/12/2026", "v1.4.7: versão");
+  console.assert(APP_VERSION === "v1.4.8 · 28/12/2026", "v1.4.8: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
@@ -5486,9 +5502,9 @@ button,input,summary{min-height:var(--tap-min)}
   transition:background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), transform 140ms var(--ease-out);
 }
 html[data-theme="light"] #theme-ball.theme-switch{
-  background:#0E9F6E;
-  border-color:#0B7F58;
-  box-shadow:inset 0 1px 2px rgba(4,60,40,.22);
+  background:var(--gold);
+  border-color:#7A5200;
+  box-shadow:inset 0 1px 2px rgba(58,41,20,.28);
 }
 #theme-ball .ts-knob{
   position:absolute;
@@ -5508,10 +5524,10 @@ html[data-theme="light"] #theme-ball.theme-switch{
 }
 html[data-theme="light"] #theme-ball .ts-knob{
   transform:translateX(24px);
-  color:#0B7F58;
-  background:linear-gradient(145deg,#FFFFFF,#E6F6EF);
-  box-shadow:0 2px 5px rgba(4,60,40,.40), 0 1px 1px rgba(4,60,40,.25),
-             inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -2px 3px rgba(11,127,88,.14);
+  color:var(--gold);
+  background:linear-gradient(145deg,#FFFFFF,#FFFBF0);
+  box-shadow:0 2px 5px rgba(58,41,20,.30), 0 1px 1px rgba(58,41,20,.20),
+             inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -2px 3px rgba(154,103,0,.14);
 }
 #theme-ball.theme-switch svg{width:19px;height:19px;display:none}
 html[data-theme="dark"] #theme-ball.theme-switch .ico-moon,
@@ -5776,12 +5792,12 @@ html[data-theme="light"] .unit-btn[aria-pressed="true"]{
   border-radius:var(--radius-md);
   border:1px solid transparent;
   background:var(--mn-soft2);
-  color:var(--pink);
+  color:var(--gold);
   display:grid;
   place-items:center;
   padding:0;
 }
-html[data-theme="light"] .swap-btn{color:#C2410C}
+html[data-theme="light"] .swap-btn{color:var(--gold)}
 .swap-btn svg{width:1.45rem;height:1.45rem;transform-origin:50% 50%}
 .swap-btn.swap-spin svg{animation:swap-spin 360ms var(--ease-out)}
 @keyframes swap-spin{
@@ -6501,7 +6517,7 @@ html[data-theme="light"] .confirm-backdrop{background:rgba(42,46,54,.38)}
   color:var(--ink);
   border:1px solid var(--mn-line);
   border-bottom:0;
-  border-radius:1.4rem 1.4rem 0 0;
+  border-radius:28px 28px 0 0;
   padding:1.15rem 1rem calc(1.1rem + env(safe-area-inset-bottom,0px));
   box-shadow:var(--tx-sheet-shadow);
 }
@@ -6544,7 +6560,7 @@ html[data-theme="light"] .confirm-backdrop{background:rgba(42,46,54,.38)}
 
   <!-- ======== TOPO COMPARTILHADO (pílula do nome + chavinha de tema + engrenagem/voltar) ======== -->
   <header class="topbar">
-    <button type="button" class="pc3-back" id="pc3-back" aria-label="Voltar ao Passo Certo Cartões" title="Voltar ao Passo Certo Cartões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="pc3-back-txt">Voltar ao Cartões</span></button>
+    <button type="button" class="pc3-back" id="pc3-back" aria-label="Voltar ao Passo Certo Cartões" title="Voltar ao Passo Certo Cartões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="pc3-back-txt">Voltar ao Cartões</span></button>
     
     <div class="brand-pill" aria-label="Passo Certo Cashback">
       <span class="bp-name">Passo Certo <span class="bp-accent">Cashback</span></span>
@@ -8149,9 +8165,9 @@ button svg,summary .chev svg{display:block}
   transition:background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
 }
 html[data-theme="light"] #theme-ball.theme-switch{
-  background:#0E9F6E;
-  border-color:#0B7F58;
-  box-shadow:inset 0 1px 2px rgba(4,60,40,.22);
+  background:var(--gold);
+  border-color:#7A5200;
+  box-shadow:inset 0 1px 2px rgba(58,41,20,.28);
 }
 #theme-ball .ts-knob{
   position:absolute;
@@ -8171,10 +8187,10 @@ html[data-theme="light"] #theme-ball.theme-switch{
 }
 html[data-theme="light"] #theme-ball .ts-knob{
   transform:translateX(24px);
-  color:#0B7F58;
-  background:linear-gradient(145deg,#FFFFFF,#E6F6EF);
-  box-shadow:0 2px 5px rgba(4,60,40,.40), 0 1px 1px rgba(4,60,40,.25),
-             inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -2px 3px rgba(11,127,88,.14);
+  color:var(--gold);
+  background:linear-gradient(145deg,#FFFFFF,#FFFBF0);
+  box-shadow:0 2px 5px rgba(58,41,20,.30), 0 1px 1px rgba(58,41,20,.20),
+             inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -2px 3px rgba(154,103,0,.14);
 }
 #theme-ball.theme-switch:active{transform:none}
 #theme-ball.theme-switch svg{width:19px;height:19px;display:none}
@@ -8796,13 +8812,17 @@ dialog.sheet-dialog[open] .sheet{
 .sheet{
   background:var(--sheet-bg);
   border:1px solid var(--mn-line);
-  border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+  border-radius:28px 28px 0 0;
   box-shadow:var(--sheet-shadow);
-  padding:var(--space-4) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom,0px));
+  padding:var(--space-3) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom,0px));
   max-height:88dvh;
   display:flex;
   flex-direction:column;
   gap:var(--space-3);
+}
+.sheet::before{
+  content:"";display:block;flex:none;width:32px;height:4px;border-radius:var(--radius-pill);
+  background:var(--muted);opacity:.4;margin:0 auto;
 }
 @media(min-width:600px){
   .sheet{border-radius:var(--radius-lg)}
@@ -8951,7 +8971,7 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
 <main class="wrap">
   <!-- ======== TOPO COMPARTILHADO (padrão Cartões v1.3) ======== -->
   <header class="topbar">
-    <button type="button" class="pc3-back" id="pc3-back" aria-label="Voltar ao Passo Certo Cartões" title="Voltar ao Passo Certo Cartões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="pc3-back-txt">Voltar ao Cartões</span></button>
+    <button type="button" class="pc3-back" id="pc3-back" aria-label="Voltar ao Passo Certo Cartões" title="Voltar ao Passo Certo Cartões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span class="pc3-back-txt">Voltar ao Cartões</span></button>
 
     <div class="quote-pill" role="status" aria-live="polite" aria-label="Status das cotações">
       <span class="q-dot" id="fx-status-dot" aria-hidden="true"></span>
@@ -8986,7 +9006,7 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
           <button id="pick-from-btn" type="button" class="cur-pick" aria-haspopup="dialog" aria-label="Escolher moeda de origem">
             <span class="cur-flag" id="from-flag" aria-hidden="true">🇺🇸</span>
             <span class="cur-code" id="from-code">USD</span>
-            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
           </button>
           <div id="from-name" class="cur-name">Dólar americano</div>
         </div>
@@ -8996,7 +9016,7 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
       <!-- Linha fina + botão redondo dourado de inverter à direita -->
       <div class="swap-divider">
         <button id="swap-btn" type="button" class="swap-btn" title="Inverter moedas" aria-label="Inverter moedas">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
         </button>
       </div>
 
@@ -9006,7 +9026,7 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
           <button id="pick-to-btn" type="button" class="cur-pick" aria-haspopup="dialog" aria-label="Escolher moeda de destino">
             <span class="cur-flag" id="to-flag" aria-hidden="true">🇧🇷</span>
             <span class="cur-code" id="to-code">BRL</span>
-            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
           </button>
           <div id="to-name" class="cur-name">Real brasileiro</div>
         </div>
@@ -9027,11 +9047,11 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
     <div class="rate-card" aria-live="polite">
       <div class="rate-row">
         <div class="rate-info">
-          <svg class="rate-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
+          <svg class="rate-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>
           <div id="unit-rate-line" class="rate-main">Sem cotação</div>
         </div>
         <button id="copy-conv-btn" type="button" class="pc3-copy">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <span id="copy-conv-label">Copiar</span>
         </button>
       </div>
@@ -9089,7 +9109,7 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
         <p id="currency-dialog-sub">Toque para selecionar.</p>
       </div>
       <button id="close-currency-btn" type="button" class="icon-btn" aria-label="Fechar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <input id="currency-search" type="search" class="search-input" placeholder="Buscar moeda (ex.: Euro, Peso, Iene...)" autocomplete="off" autofocus>
