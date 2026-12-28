@@ -2058,7 +2058,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.4.4 · 28/12/2026';
+var APP_VERSION = 'v1.4.5 · 28/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -3178,6 +3178,8 @@ function renderFolgas(){
    Usa a data informada pela fonte, não a hora em que o app buscou. */
 function quoteWhenShort(){
   var q = state.quote;
+  /* v1.4.5: a hora gravada na manual é a de quando a pessoa digitou, não de fonte. */
+  if(q && q.manual) return " · manual";
   if(!q || !q.at) return "";
   var d = new Date(q.at);
   if(isNaN(d)) return "";
@@ -3186,8 +3188,9 @@ function quoteWhenShort(){
 /* Texto da data: com hora quando a fonte informa a hora; só o dia quando
    a fonte informa apenas a data (para não inventar um horário). */
 function quoteWhenText(q, d){
+  /* Fonte só com data: o dia é o de Brasília, em qualquer fuso do aparelho. */
+  if(q.dateOnly) return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",timeZone:BR_TZ});
   var day = d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
-  if(q.dateOnly) return day;
   return day + " " + d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
 }
 function renderQuote(){
@@ -3484,14 +3487,30 @@ function quoteDate(q){
   var d = new Date(q.at);
   return isNaN(d) ? null : d;
 }
-/* Dias de calendário entre a data da cotação e hoje, no horário local. */
+/* v1.4.5: mercado e cotações seguem o relógio de Brasília em qualquer lugar do
+   mundo. Brasília não tem horário de verão desde 2019, então -03:00 é fixo. */
+var BR_TZ = "America/Sao_Paulo";
+function brParts(d){
+  try{
+    var o = {};
+    new Intl.DateTimeFormat("en-US", { timeZone:BR_TZ, year:"numeric", month:"numeric",
+      day:"numeric", hour:"numeric", hourCycle:"h23", weekday:"short" })
+      .formatToParts(d).forEach(function(p){ o[p.type] = p.value; });
+    var wd = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 }[o.weekday];
+    var h = parseInt(o.hour, 10);
+    if(wd === undefined || !isFinite(h)) throw new Error("intl");
+    return { y:+o.year, m:+o.month, d:+o.day, h:(h === 24 ? 0 : h), wd:wd };
+  }catch(e){
+    return { y:d.getFullYear(), m:d.getMonth() + 1, d:d.getDate(), h:d.getHours(), wd:d.getDay() };
+  }
+}
+/* Dias de calendário entre a data da cotação e hoje, no calendário de Brasília. */
 function quoteCalendarAgeDays(d, now){
-  var a = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  var b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.round((b - a) / 86400000);
+  var a = brParts(d), b = brParts(now);
+  return Math.round((Date.UTC(b.y, b.m - 1, b.d) - Date.UTC(a.y, a.m - 1, a.d)) / 86400000);
 }
 function isWeekendDay(now){
-  var day = now.getDay();
+  var day = brParts(now).wd;
   return day === 0 || day === 6; /* domingo ou sábado */
 }
 /* Fontes que publicam uma cotação por dia (muitas à meia-noite).
@@ -3526,7 +3545,7 @@ function quoteStale(q, nowMs){
 /* Horário de mercado: dias úteis, das 9h às 18h (horário local). */
 function isMarketHours(now){
   if(isWeekendDay(now)) return false;
-  var h = now.getHours();
+  var h = brParts(now).h;
   return h >= 9 && h < 18;
 }
 /* Mercado fechado: a cotação é de um dia anterior (fim de semana, feriado)
@@ -3543,7 +3562,7 @@ function quoteMarketClosed(q, nowMs){
 function quoteDayMonth(q){
   var d = quoteDate(q);
   if(!d) return "";
-  var dd = d.getDate(), mm = d.getMonth() + 1;
+  var b = brParts(d), dd = b.d, mm = b.m;
   return (dd < 10 ? "0" : "") + dd + "/" + (mm < 10 ? "0" : "") + mm;
 }
 /* AwesomeAPI: bid é a referência. Rejeita bid maior que ask,
@@ -3582,9 +3601,11 @@ function parseExchangeRateQuote(data, nowMs){
   if(isFinite(ts) && ts > 0){
     var atMs = ts * 1000;
     if(atMs > (nowMs || Date.now()) + 5 * 60 * 1000) return null;
-    at = new Date(atMs).toISOString();
+    /* Publicada por volta de 00:02 UTC (21h do dia anterior em Brasília):
+       vale o dia UTC da atualização, às 12h de Brasília, só como data. */
+    at = new Date(new Date(atMs).toISOString().slice(0, 10) + "T12:00:00-03:00").toISOString();
   }
-  return { usd:rate, at:at, source:"ExchangeRate-API" };
+  return { usd:rate, at:at, dateOnly:!!at, source:"ExchangeRate-API" };
 }
 /* PTAX (Banco Central): cotacaoCompra do último boletim do dia.
    Dia sem boletim volta vazio: recua um dia, até 7. */
@@ -3598,13 +3619,15 @@ function parsePtaxQuote(data){
   if(isFinite(venda) && venda > 0 && venda < compra) return null;
   var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/.exec(String(last.dataHoraCotacao || ""));
   if(!m) return null;
-  var d = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
+  /* O boletim do Banco Central é no horário de Brasília (-03:00). */
+  var d = new Date(m[1] + "-" + m[2] + "-" + m[3] + "T" + m[4] + ":" + m[5] + ":" + m[6] + "-03:00");
   if(isNaN(d)) return null;
   return { usd:compra, at:d.toISOString(), source:"PTAX" };
 }
 function ptaxUrl(date){
   function pad(n){ return (n < 10 ? "0" : "") + n; }
-  var mmddyyyy = pad(date.getMonth() + 1) + "-" + pad(date.getDate()) + "-" + date.getFullYear();
+  var br = brParts(date); /* o boletim é pedido pela data de Brasília */
+  var mmddyyyy = pad(br.m) + "-" + pad(br.d) + "-" + br.y;
   return "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
     + "CotacaoDolarDia(dataCotacao=@dataCotacao)?@dataCotacao='"
     + mmddyyyy + "'&$format=json";
@@ -3629,7 +3652,7 @@ function parseFrankfurterQuote(data){
   if(data.quote && String(data.quote).toUpperCase() !== "BRL") return null;
   var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(data.date || ""));
   if(!m) return null;
-  var d = new Date(+m[1], +m[2] - 1, +m[3], 12, 0, 0);
+  var d = new Date(m[1] + "-" + m[2] + "-" + m[3] + "T12:00:00-03:00");
   if(isNaN(d)) return null;
   return { usd:rate, at:d.toISOString(), dateOnly:true, source:"Frankfurter" };
 }
@@ -3651,17 +3674,30 @@ var QUOTE_SOURCES = [
   { name:"ExchangeRate-API", url:"https://open.er-api.com/v6/latest/USD",
     read:function(d){ return parseExchangeRateQuote(d); } }
 ];
+/* Escolha da cotação: o dia (Brasília) mais recente vence; no mesmo dia, fonte
+   ao vivo vence fonte diária; depois, o horário mais recente. Assim uma fonte
+   diária marcada ao meio-dia não ganha de uma cotação ao vivo da manhã. */
+function quoteRank(q){
+  var ms = q && q.at ? Date.parse(q.at) : NaN;
+  if(!isFinite(ms)) return null;
+  var b = brParts(new Date(ms));
+  return { day:Date.UTC(b.y, b.m - 1, b.d), live:isDailyQuoteSource(q) ? 0 : 1, ms:ms };
+}
+function quoteRankBetter(a, b){
+  if(a.day !== b.day) return a.day > b.day;
+  if(a.live !== b.live) return a.live > b.live;
+  return a.ms > b.ms;
+}
 function pickFreshestQuote(list){
-  var best = null;
+  var best = null, bestR = null;
   var now = Date.now() + 6*3600*1000;
   list.forEach(function(q){
     if(!q) return;
     var atMs = q.at ? Date.parse(q.at) : NaN;
     if(isFinite(atMs) && atMs > now) q.at = null;
-    if(!best){ best = q; return; }
-    var bestMs = best.at ? Date.parse(best.at) : NaN;
-    var thisMs = q.at ? Date.parse(q.at) : NaN;
-    if(isFinite(thisMs) && (!isFinite(bestMs) || thisMs > bestMs)) best = q;
+    var r = quoteRank(q);
+    if(!best){ best = q; bestR = r; return; }
+    if(r && (!bestR || quoteRankBetter(r, bestR))){ best = q; bestR = r; }
   });
   return best;
 }
@@ -5096,8 +5132,8 @@ function bind(){
     "Tamanho do texto deve ficar entre 70% e 130%");
 
   /* Aviso de cotação: fim de semana, cache, manual e fontes diárias. */
-  var sabado = new Date(2026, 11, 26, 10, 55, 0).getTime(); /* sábado 26/12/2026 */
-  var segunda = new Date(2026, 11, 28, 15, 0, 0).getTime(); /* segunda 28/12/2026 */
+  var sabado = Date.parse("2026-12-26T10:55:00-03:00"); /* sábado 26/12/2026, em Brasília */
+  var segunda = Date.parse("2026-12-28T15:00:00-03:00"); /* segunda 28/12/2026, em Brasília */
   var manualQ = { usd:5.65, manual:true, at:"2026-12-24T09:30:30", cached:false };
   console.assert(quoteStale(manualQ, sabado) === false && quoteHelpText(manualQ, sabado) === "",
     "Cotação manual não pode aparecer como velha");
@@ -5141,6 +5177,25 @@ function bind(){
     at:"2026-12-28T14:45:00-03:00" };
   console.assert(quoteStale(awesomeNova, segunda) === false,
     "AwesomeAPI com menos de 30 minutos em dia útil não é velha");
+  /* v1.4.5: relógio de Brasília, cotação manual e escolha da fonte. */
+  var ptaxQ = parsePtaxQuote({ value:[{ cotacaoCompra:5.65, cotacaoVenda:5.66, dataHoraCotacao:"2026-12-28 13:05:00.000" }] });
+  console.assert(ptaxQ && ptaxQ.at === "2026-12-28T16:05:00.000Z",
+    "v1.4.5: PTAX 13:05 de Brasília deve virar 16:05 UTC em qualquer fuso");
+  var erQ = parseExchangeRateQuote({ result:"success", rates:{ BRL:5.6486 }, time_last_update_unix:1798416151 }, Date.parse("2026-12-28T13:00:00Z"));
+  var segManha = Date.parse("2026-12-28T10:00:00-03:00");
+  console.assert(erQ && erQ.dateOnly === true && quoteHelpText(erQ, segManha) === ""
+    && quoteStale(erQ, segManha) === false,
+    "v1.4.5: ExchangeRate-API de 00:02 UTC não pode virar mercado fechado numa segunda de manhã");
+  var vivaManha = { usd:5.64, source:"AwesomeAPI", at:"2026-12-28T09:50:00-03:00" };
+  console.assert(pickFreshestQuote([erQ, vivaManha]) === vivaManha
+    && pickFreshestQuote([vivaManha, erQ]) === vivaManha,
+    "v1.4.5: fonte ao vivo do dia vence fonte diária do mesmo dia");
+  var ontemQ = { usd:5.6, source:"AwesomeAPI", at:"2026-12-24T14:00:00-03:00" };
+  console.assert(pickFreshestQuote([ontemQ, erQ]) === erQ, "v1.4.5: dia mais novo vence");
+  console.assert(isMarketHours(new Date(segunda)) === true
+    && isMarketHours(new Date(Date.parse("2026-12-28T20:00:00-03:00"))) === false
+    && isMarketHours(new Date(sabado)) === false,
+    "v1.4.5: horário de mercado é o de Brasília");
   /* v1.4: tela simples. */
   console.assert(document.querySelector("#fee-details > summary span").textContent === "Ver detalhes",
     "v1.4: o bloco de detalhes se chama Ver detalhes");
@@ -5160,7 +5215,7 @@ function bind(){
     && legal.indexOf("Texto atualizado em 27 de dezembro de 2026.") >= 0
     && legal.indexOf("25 de dezembro de 2026") < 0,
     "v1.4: termos atualizados");
-  console.assert(APP_VERSION === "v1.4.4 · 28/12/2026", "v1.4.4: versão");
+  console.assert(APP_VERSION === "v1.4.5 · 28/12/2026", "v1.4.5: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
@@ -10470,6 +10525,19 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
       if(inp){ inp.value = String(escala); inp.dispatchEvent(new Event("blur")); }
     }
   }
+  /* v1.4.5: Esc dentro do app aberto volta ao Cartões. Se houver painel aberto
+     (seletor de moedas, confirmação), o Esc só fecha o painel. Fica no hospedeiro,
+     em fase de captura, porque o painel fecha logo depois da tecla. */
+  function ligarEsc(nome){
+    var w; try{ w = quadros[nome] && quadros[nome].contentWindow; }catch(e){ return; }
+    if(!w) return;
+    w.addEventListener("keydown", function(e){
+      if(e.key !== "Escape" || aberto !== nome) return;
+      var d = docDe(nome);
+      if(d && d.querySelector("dialog[open], #confirm-backdrop:not([hidden])")) return;
+      voltarPelaTela();
+    }, true);
+  }
   function mostrar(nome){
     if(!quadros[nome]){
       alinharArmazenamento(nome);
@@ -10477,7 +10545,7 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
       f.id = "pc3-frame-" + nome;
       f.title = APPS[nome].titulo;
       f.setAttribute("srcdoc", fonte(nome));
-      f.addEventListener("load", function(){ alinharApp(nome); });
+      f.addEventListener("load", function(){ alinharApp(nome); ligarEsc(nome); });
       camada.appendChild(f);
       quadros[nome] = f;
     } else {
