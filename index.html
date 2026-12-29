@@ -273,38 +273,36 @@ html[data-theme="light"] .selector select{
 .segmented button[aria-pressed="true"] small{color:#5c4700}
 .sheet-note{font-size:.84rem;color:var(--muted);font-weight:600;line-height:1.45;margin:.7rem .2rem 0}
 
-/* janela da maquininha: topo fixo, marcas em 2 colunas (só elas rolam), rodapé fixo com o jeito de passar */
+/* janela da maquininha: cabe em uma tela no celular e rola suave em telas pequenas ou texto 130% */
 .sheet.sheet-machine{
-  max-height:88vh;max-height:88dvh;
-  display:flex;flex-direction:column;overflow:hidden;
+  max-height:92vh;max-height:92dvh;
+  display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
 }
 .sheet-machine .sheet-head{flex-shrink:0}
 .sheet-machine .brand-list{
-  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  flex:0 0 auto;
   grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px;align-content:start;
-  /* max-content: cada linha da grade fica com a altura do conteúdo. Sem isso, com o texto em 130%
-     a lista (que rola por dentro) espremia as linhas em 48px e o nome de 3 linhas
-     "Inter Pag (Master 30d)" vazava para fora do cartão. */
   grid-auto-rows:max-content;
   padding:2px;
 }
-.sheet-machine .brand-row{min-height:48px;gap:.5rem;padding:.5rem .65rem;font-size:.95rem;line-height:1.2}
+.sheet-machine .brand-row{min-height:46px;gap:.5rem;padding:.45rem .65rem;font-size:.94rem;line-height:1.2}
 .sheet-machine .brand-row .dot{width:1rem;height:1rem}
 .sheet-machine .brand-row .dot::after{width:.48rem;height:.48rem}
 /* Nomes de marca nunca quebram no meio da palavra: a quebra só acontece nos espaços
    (ex.: "Mercado Pago" vira duas linhas, mas "InfinitePay" fica inteiro). */
 .sheet-machine .brand-row .brand-name{min-width:0;overflow-wrap:normal;word-break:normal;hyphens:manual}
 /* Celular: menos respiro lateral e menos espaço entre a bolinha e o nome (8px e 4px, na grade de 4px).
-   Assim a palavra mais longa ("RecargaPay") cabe inteira mesmo com o texto em 130% numa tela de 360px.
-   A altura mínima de 48px do botão continua, então o toque segue confortável. */
+   Assim a palavra mais longa ("RecargaPay") cabe inteira mesmo com o texto em 130% numa tela de 360px. */
 @media(max-width:430px){
   .sheet-machine .brand-row{padding-left:8px;padding-right:8px;gap:4px}
 }
 .sheet-machine .sheet-foot{
-  flex-shrink:0;margin-top:.7rem;padding-top:.1rem;border-top:1px solid var(--line);
+  flex-shrink:0;margin-top:.55rem;padding-top:.1rem;border-top:1px solid var(--line);
 }
-.sheet-machine .sheet-foot .sheet-label{margin-top:.65rem}
-.sheet-machine .sheet-note{min-height:2.4em}
+.sheet-machine .sheet-foot .sheet-label{margin-top:.5rem;margin-bottom:.3rem}
+.sheet-machine .sheet-foot .sheet-label:first-child{margin-top:.35rem}
+.sheet-machine .sheet-note{margin-top:.5rem;min-height:2.2em;font-size:.82rem;line-height:1.38}
+.sheet-machine .sheet-foot .block-btn{margin-top:.6rem}
 @media(max-width:340px){
   .sheet-machine .brand-row{font-size:.88rem;padding:.45rem .5rem;gap:.4rem}
 }
@@ -886,9 +884,10 @@ html[data-theme] .segmented:has(button:nth-child(3)[aria-pressed="true"])::befor
 html[data-theme] .segmented.seg-2::before{ width:calc((100% - .6rem - .3rem) / 2); }
 html[data-theme] .segmented.seg-2:has(button:nth-child(2)[aria-pressed="true"])::before,
 html[data-theme] .segmented.seg-2:has(button:nth-child(3)[aria-pressed="true"])::before{ transform:translateX(calc(100% + .3rem)); }
-.interpag-controls[hidden], #standard-mod-wrap[hidden]{ display:none !important; }
-.interpag-controls .sheet-label, #standard-mod-wrap .sheet-label{ margin-top:.55rem; margin-bottom:.4rem; }
-.interpag-controls .segmented.seg-2, #standard-mod-wrap .segmented{ margin-bottom:.15rem; }
+html[data-theme] .segmented.seg-1::before{ width:calc(100% - .6rem); transform:translateX(0) !important; }
+.segmented[hidden], .segmented button[hidden]{ display:none !important; }
+.segmented.seg-slim button{ min-height:44px; padding:.42rem .2rem; font-size:.93rem; }
+.segmented button{ min-height:44px; }
 .segmented button:disabled{ opacity:.42; cursor:default; }
 html[data-theme] .segmented button{ position:relative; z-index:1; background:transparent; }
 html[data-theme] .segmented button[aria-pressed="true"]{ background:transparent; color:var(--ink); }
@@ -1847,34 +1846,29 @@ html[data-theme="light"] .brand-row[aria-checked="true"] .dot::after{ background
     </div>
     <div class="brand-list" id="brand-list" role="radiogroup" aria-label="Marca da maquininha"></div>
     <div class="sheet-foot">
-    <div id="standard-mod-wrap">
-      <p class="sheet-label" id="standard-mod-label">Jeito de passar · Visa e Mastercard</p>
-      <div class="segmented" id="modality-seg" role="group" aria-label="Jeito de passar">
-        <button type="button" data-modality="tap" aria-pressed="true">Tap<small id="fee-tap"></small></button>
-        <button type="button" data-modality="fisica" id="mod-btn-fisica" aria-pressed="false">Física<small id="fee-fisica"></small></button>
-        <button type="button" data-modality="link" aria-pressed="false">Link<small id="fee-link"></small></button>
+      <p class="sheet-label" id="sheet-mod-label">Jeito de passar</p>
+      <div class="segmented seg-slim" id="modality-seg" role="group" aria-label="Jeito de passar">
+        <button type="button" data-modality="tap" id="mod-btn-tap" aria-pressed="true">Tap</button>
+        <button type="button" data-modality="fisica" id="mod-btn-fisica" aria-pressed="false">Física</button>
+        <button type="button" data-modality="link" id="mod-btn-link" aria-pressed="false">Link</button>
       </div>
-      <p class="sheet-label">Modalidade</p>
-      <div class="segmented seg-2" id="paytype-seg" role="group" aria-label="Modalidade de pagamento">
-        <button type="button" data-paytype="credito" aria-pressed="true">Crédito<small id="fee-pay-cred"></small></button>
-        <button type="button" data-paytype="debito" id="pay-btn-debito" aria-pressed="false">Débito<small id="fee-pay-deb"></small></button>
-      </div>
-    </div>
-    <div class="interpag-controls" id="interpag-tap-controls" hidden>
-      <p class="sheet-label">Tap no celular · Bandeira</p>
-      <div class="segmented seg-2" id="inter-brand-seg" role="group" aria-label="Bandeira na Inter Pag">
+      <p class="sheet-label">Bandeira</p>
+      <div class="segmented seg-2 seg-slim" id="inter-brand-seg" role="group" aria-label="Bandeira do cartão">
         <button type="button" data-inter-brand="master" aria-pressed="true">Mastercard</button>
         <button type="button" data-inter-brand="visa" aria-pressed="false">Visa</button>
       </div>
-      <p class="sheet-label">Modalidade (Tap)</p>
-      <div class="segmented" id="inter-mode-seg" role="group" aria-label="Modalidade no Tap da Inter Pag">
+      <p class="sheet-label" id="sheet-pay-label">Modalidade</p>
+      <div class="segmented seg-2" id="paytype-seg" role="group" aria-label="Modalidade de pagamento">
+        <button type="button" data-paytype="debito" id="pay-btn-debito" aria-pressed="false">Débito<small id="fee-pay-deb"></small></button>
+        <button type="button" data-paytype="credito" id="pay-btn-credito" aria-pressed="true">Crédito<small id="fee-pay-cred"></small></button>
+      </div>
+      <div class="segmented" id="inter-mode-seg" role="group" aria-label="Modalidade no Tap da Inter Pag" hidden>
         <button type="button" data-inter-mode="debito" aria-pressed="false">Débito<small id="fee-inter-deb"></small></button>
         <button type="button" data-inter-mode="credito30" aria-pressed="true">Créd. 30d<small id="fee-inter-c30"></small></button>
         <button type="button" data-inter-mode="creditoD1" aria-pressed="false">Créd. D+1<small id="fee-inter-cd1"></small></button>
       </div>
-    </div>
-    <p class="sheet-note" id="modality-note"></p>
-    <button class="btn block-btn" id="machine-sheet-done" type="button">Pronto</button>
+      <p class="sheet-note" id="modality-note"></p>
+      <button class="btn block-btn" id="machine-sheet-done" type="button">Pronto</button>
     </div>
   </div>
 </div>
@@ -1927,7 +1921,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.5.8 · 29/12/2026';
+var APP_VERSION = 'v1.5.9 · 29/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -2744,15 +2738,33 @@ function interTapRatesOf(m){
   var rates = (m && m.tapRates) || (def && def.tapRates);
   return rates[state.interBrand === "visa" ? "visa" : "master"];
 }
+var CARD_BRANDS = {
+  uno: "visa",
+  peanut: "visa",
+  plasma: "visa",
+  solid: "visa",
+  binance: "master",
+  "bitget-wallet": "master"
+};
+function cardBrandOf(c){
+  if(!c) return "";
+  if(CARD_BRANDS[c.id]) return CARD_BRANDS[c.id];
+  var txt = String((c.name || "") + " " + (c.note || "")).toLowerCase();
+  var hasM = txt.indexOf("mastercard") >= 0;
+  var hasV = /\bvisa\b/.test(txt);
+  if(hasM && !hasV) return "master";
+  if(hasV && !hasM) return "visa";
+  return "";
+}
 function machineModLabel(m){
+  var b = state.interBrand === "visa" ? "Visa" : "Master";
   if(isInterTap(m)){
-    var b = state.interBrand === "visa" ? "Visa" : "Master";
     var md = state.interMode === "debito" ? "Déb." : state.interMode === "creditoD1" ? "Créd. D+1" : "Créd. 30d";
     return "Tap " + b + " " + md;
   }
   var mod = effectiveModality(m);
   var pt = effectivePayType(m, mod);
-  return modalityLabel(mod) + (pt === "debito" ? " · Déb." : " · Créd.");
+  return modalityLabel(mod) + " " + b + (pt === "debito" ? " Déb." : " Créd.");
 }
 function feePctOf(m){
   if(isInterTap(m)){
@@ -2952,29 +2964,29 @@ function renderSelectors(){
   renderSettingsSummaries();
   renderSheet();
 }
-/* Notas curtas das maquininhas conferidas em 25/12/2026, uma por jeito de passar. */
+/* Notas curtas das maquininhas conferidas em 25/12/2026 (prazo e Pix quando aplicável). */
 var MACHINE_NOTES = {
   ton: {
-    tap: "Visa e Mastercard · Recebe na hora. Pix QR 0% com chave na Conta Ton (0,49% sem chave).",
-    fisica: "Visa e Mastercard · Recebe na hora (faixa R$ 3–6 mil/mês). Pix QR 0% com chave na Conta Ton.",
-    link: "Visa e Mastercard · Só crédito, recebe em 30 dias."
+    tap: "Recebe na hora. Pix QR 0% na Conta Ton (0,49% sem chave).",
+    fisica: "Recebe na hora (faixa R$ 3–6 mil/mês). Pix QR 0% na Conta Ton.",
+    link: "Só crédito, recebe em 30 dias."
   },
   mercadopago: {
-    tap: "Visa e Mastercard · Recebe na hora. Código QR / Pix de venda cobra 0,49%.",
-    fisica: "Visa e Mastercard · Recebe na hora (faixa até R$ 3 mil/mês). Pix/QR na Point cobra 0,49%.",
-    link: "Visa e Mastercard · Só crédito, recebe na hora (3,99% em 30 dias). Pix no link cobra 0,99%."
+    tap: "Recebe na hora. Pix/QR de venda cobra 0,49%.",
+    fisica: "Recebe na hora (faixa até R$ 3 mil/mês). Pix/QR na Point cobra 0,49%.",
+    link: "Só crédito, recebe na hora (3,99% em 30 dias). Pix no link cobra 0,99%."
   },
   infinitepay: {
-    tap: "Visa e Mastercard · Recebe em 1 dia útil (faixa até R$ 20 mil/mês).",
-    link: "Visa e Mastercard · Só crédito, recebe em 1 dia útil (cartão estrangeiro pede CPF/CNPJ)."
+    tap: "Recebe em 1 dia útil (faixa até R$ 20 mil/mês).",
+    link: "Só crédito, recebe em 1 dia útil (cartão estrangeiro pede CPF/CNPJ)."
   },
   sumup: {
-    tap: "Visa e Mastercard · Recebe em até 1h ou 1 dia útil (faixa até R$ 3 mil/mês). Pix 0% na Conta SumUp (0,90% fora).",
-    link: "Visa e Mastercard · Só crédito, recebe em até 2 dias úteis. Pix 0% na Conta SumUp."
+    tap: "Recebe em até 1h ou 1 dia útil (até R$ 3 mil/mês). Pix 0% na Conta SumUp (0,90% fora).",
+    link: "Só crédito, recebe em até 2 dias úteis. Pix 0% na Conta SumUp."
   },
   recargapay: {
-    tap: "Visa e Mastercard · Recebe na hora ou em 1 dia útil.",
-    link: "Visa e Mastercard · Só crédito, recebe em 1 dia útil."
+    tap: "Recebe na hora ou em 1 dia útil.",
+    link: "Só crédito, recebe em 1 dia útil."
   }
 };
 
@@ -2995,12 +3007,22 @@ function renderSheet(){
       save(); renderSelectors(); renderResult();
     });
   });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-inter-brand]"), function(b){
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-inter-brand") === state.interBrand));
+  });
+  var bNome = state.interBrand === "visa" ? "Visa" : "Mastercard";
   var isIp = isInterTap(m);
-  $("standard-mod-wrap").hidden = isIp;
-  $("interpag-tap-controls").hidden = !isIp;
+  var modSeg = $("modality-seg");
+  $("paytype-seg").hidden = isIp;
+  $("inter-mode-seg").hidden = !isIp;
   if(isIp){
-    Array.prototype.forEach.call(document.querySelectorAll("[data-inter-brand]"), function(b){
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-inter-brand") === state.interBrand));
+    $("mod-btn-tap").textContent = "Tap no celular (PF)";
+    $("mod-btn-fisica").hidden = true;
+    $("mod-btn-link").hidden = true;
+    modSeg.classList.remove("seg-2");
+    modSeg.classList.add("seg-1");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-modality]"), function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-modality") === "tap"));
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-inter-mode]"), function(b){
       b.setAttribute("aria-pressed", String(b.getAttribute("data-inter-mode") === state.interMode));
@@ -3009,7 +3031,6 @@ function renderSheet(){
     $("fee-inter-deb").textContent = fmtPct(rIp.debito);
     $("fee-inter-c30").textContent = fmtPct(rIp.credito30);
     $("fee-inter-cd1").textContent = fmtPct(rIp.creditoD1);
-    var bNome = state.interBrand === "visa" ? "Visa" : "Mastercard";
     $("modality-note").textContent = state.interMode === "debito"
       ? "Tap no celular (PF) · " + bNome + " Débito " + fmtPct(rIp.debito) + " · Recebe em 1 dia útil."
       : state.interMode === "credito30"
@@ -3017,9 +3038,12 @@ function renderSheet(){
       : "Tap no celular (PF) · " + bNome + " Crédito " + fmtPct(rIp.creditoD1) + " · Recebe em 1 dia útil (com antecipação).";
     return;
   }
+  $("mod-btn-tap").textContent = "Tap";
+  $("mod-btn-link").hidden = false;
+  modSeg.classList.remove("seg-1");
   if(!m){
     $("mod-btn-fisica").hidden = false;
-    $("modality-seg").classList.remove("seg-2");
+    modSeg.classList.remove("seg-2");
     Array.prototype.forEach.call(document.querySelectorAll("[data-modality]"), function(b){
       b.setAttribute("aria-pressed", String(b.getAttribute("data-modality") === state.modality));
     });
@@ -3027,9 +3051,6 @@ function renderSheet(){
       b.setAttribute("aria-pressed", String(b.getAttribute("data-paytype") === state.payType));
     });
     $("pay-btn-debito").disabled = false;
-    $("fee-tap").textContent = "—";
-    $("fee-fisica").textContent = "—";
-    $("fee-link").textContent = "—";
     $("fee-pay-cred").textContent = "—";
     $("fee-pay-deb").textContent = "—";
     $("modality-note").textContent = "Selecione uma maquininha acima para ver as taxas.";
@@ -3041,7 +3062,7 @@ function renderSheet(){
   var pt = effectivePayType(nm, mod);
   var linkNoDeb = !(nm.debitFees.link > 0);
   $("mod-btn-fisica").hidden = !hasFis;
-  $("modality-seg").classList.toggle("seg-2", !hasFis);
+  modSeg.classList.toggle("seg-2", !hasFis);
   Array.prototype.forEach.call(document.querySelectorAll("[data-modality]"), function(b){
     b.setAttribute("aria-pressed", String(b.getAttribute("data-modality") === mod));
   });
@@ -3051,14 +3072,14 @@ function renderSheet(){
   $("pay-btn-debito").disabled = (mod === "link" && linkNoDeb);
   /* 0 aqui quer dizer "sem taxa cadastrada": mostra "ajustar" em vez de 0%. */
   var feeLabel = function(v){ return v > 0 ? fmtPct(v) : "ajustar"; };
-  $("fee-tap").textContent = feeLabel(pt === "debito" ? nm.debitFees.tap : nm.fees.tap);
-  $("fee-fisica").textContent = feeLabel(pt === "debito" ? nm.debitFees.fisica : nm.fees.fisica);
-  $("fee-link").textContent = feeLabel((pt === "debito" && !linkNoDeb) ? nm.debitFees.link : nm.fees.link);
   $("fee-pay-cred").textContent = feeLabel(nm.fees[mod]);
   $("fee-pay-deb").textContent = (mod === "link" && linkNoDeb) ? "só créd." : feeLabel(nm.debitFees[mod]);
-  var note = (MACHINE_NOTES[nm.id] && MACHINE_NOTES[nm.id][mod])
-    || "Visa e Mastercard · Ajuste as taxas desta maquininha em Configurações.";
-  $("modality-note").textContent = note;
+  var curFee = pt === "debito" ? nm.debitFees[mod] : nm.fees[mod];
+  var ptNome = pt === "debito" ? "Débito" : "Crédito";
+  var detail = (MACHINE_NOTES[nm.id] && MACHINE_NOTES[nm.id][mod])
+    || "Ajuste as taxas desta maquininha em Configurações.";
+  $("modality-note").textContent = modalityLabel(mod) + " · " + bNome + " " + ptNome
+    + (curFee > 0 ? " " + fmtPct(curFee) : "") + " · " + detail;
 }
 function openSheet(){ renderSheet(); $("machine-sheet-backdrop").classList.add("show"); }
 function closeSheet(){ $("machine-sheet-backdrop").classList.remove("show"); }
@@ -4488,7 +4509,11 @@ function bind(){
   $("card-select").addEventListener("change", function(){
     state.cardId = $("card-select").value;
     $("card-select").classList.toggle("is-placeholder", !state.cardId);
-    save(); renderResult();
+    var cb = cardBrandOf(card());
+    if(cb) state.interBrand = cb;
+    var curM = machine();
+    if(curM) $("machine-mod").textContent = "· " + machineModLabel(curM);
+    save(); renderResult(); renderSheet();
     $("cal-card").value = state.cardId;
     $("cal-card").classList.toggle("is-placeholder", !state.cardId);
     renderSettingsSummaries();
@@ -5263,7 +5288,16 @@ function bind(){
     && legal.indexOf("25 de dezembro de 2026") < 0
     && !!document.querySelector('#fold-terms .legal a[href*="privacidade.html"]'),
     "v1.4.6: termos atualizados e link de privacidade");
-  console.assert(APP_VERSION === "v1.5.8 · 29/12/2026", "v1.5.8: versão");
+  console.assert(cardBrandOf({ id:"plasma" }) === "visa"
+    && cardBrandOf({ id:"binance" }) === "master"
+    && cardBrandOf({ id:"custom", name:"Meu Visa", note:"" }) === "visa"
+    && cardBrandOf({ id:"custom", name:"Outro", note:"" }) === "",
+    "v1.5.9: cardBrandOf identifica Visa e Mastercard sem chutar");
+  console.assert(!!$("inter-brand-seg") && !$("inter-brand-seg").hidden
+    && !!$("modality-seg") && !!$("paytype-seg") && !!$("inter-mode-seg")
+    && $("paytype-seg").firstElementChild.getAttribute("data-paytype") === "debito",
+    "v1.5.9: seletor unificado com Jeito, Bandeira e Modalidade (Débito primeiro)");
+  console.assert(APP_VERSION === "v1.5.9 · 29/12/2026", "v1.5.9: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
