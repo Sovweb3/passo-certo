@@ -1,4 +1,4 @@
-const CACHE_NAME = 'passo-certo-root-shell-v24';
+const CACHE_NAME = 'passo-certo-root-shell-v25';
 const OFFLINE_URL = './index.html';
 const APP_SHELL = [
   './',
