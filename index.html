@@ -199,7 +199,7 @@ html[data-theme="light"] .theme-ball .ico-sun{display:block}
   flex:1;min-width:0;width:100%;border:0;background:transparent;outline:none;
   font-family:var(--font-sans);font-weight:700;font-size:1.9rem;padding:.4rem 0;
 }
-#amount::placeholder{color:var(--muted);opacity:.55}
+#amount::placeholder{color:var(--muted);opacity:.76}
 .swap-btn{
   flex:none;width:3.4rem;border-radius:var(--radius-md);border:1px solid var(--line);
   background:var(--block2);color:var(--gold);display:grid;place-items:center;
@@ -220,7 +220,7 @@ html[data-theme="light"] .theme-ball .ico-sun{display:block}
   background-repeat:no-repeat;background-position:right center;
 }
 html[data-theme="light"] .selector select{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239A6700' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238A5B00' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 .selector select option{color:#0A1E42}
 .machine-selector{width:100%;text-align:left;gap:.45rem}
@@ -229,7 +229,7 @@ html[data-theme="light"] .selector select{
 .machine-name .mod-signal{color:var(--muted);font-size:.75rem;letter-spacing:-.01em;font-weight:700;max-width:100%}
 .machine-name .mod-signal:empty{display:none}
 .machine-name .chev{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--gold);display:grid;place-items:center;flex:none}
-.is-placeholder{color:var(--muted) !important;opacity:.82;font-weight:500 !important}
+.is-placeholder{color:var(--muted) !important;opacity:1;font-weight:500 !important}
 
 /* bottom sheet da maquininha: marca + modalidade (progressive disclosure) */
 .sheet-backdrop{position:fixed;inset:0;background:rgba(2,8,20,.62);z-index:var(--z-sheet);display:block;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 180ms ease,visibility 0s linear 180ms}
@@ -423,7 +423,7 @@ details.fold .fold-body{padding:0 1rem 1rem}
      Camada 80: acima das folhas (70), para o aviso aparecer mesmo com uma folha aberta. */
   position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;
   transform:translate(-50%,-0.75rem);
-  background:var(--gold);color:#231a00;font-weight:800;font-size:.875rem;line-height:1.35;
+  background:#F2B705;color:#231a00;font-weight:800;font-size:.875rem;line-height:1.35;
   padding:.5rem 1rem;border-radius:var(--radius-pill);
   opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
   z-index:var(--z-toast);box-shadow:var(--shadow);max-width:min(92vw,26rem);text-align:center;
@@ -792,15 +792,15 @@ html[data-theme="light"]{
   --line:rgba(255,255,255,.8);
   --ink:#111827;
   --muted:#4B5563;
-  --gold:#9A6700;
+  --gold:#8A5B00;
   --mint:#0F766E;
   --pink:#B23A5B;
   --mutedwhite:#4B5563;
   --onwhite:#111827;
   --active-bg:#FFFFFF;
-  --active-line:rgba(154,103,0,.5);
+  --active-line:rgba(138,91,0,.5);
   --active-ink:#111827;
-  --active-accent:#9A6700;
+  --active-accent:#8A5B00;
   --shadow:none;
   --tx-track:#DFE4EC;
   --tx-sheet:linear-gradient(180deg,#F7F9FC,#EEF1F6);
@@ -841,7 +841,7 @@ html[data-theme] body{
 html[data-theme="light"] .result .r-label,
 html[data-theme="light"] .result .r-hint,
 html[data-theme="light"] .cashback-line{ color:var(--muted); }
-html[data-theme="light"] .result .r-big.gold{ color:#9A6700; }
+html[data-theme="light"] .result .r-big.gold{ color:#8A5B00; }
 html[data-theme="light"] .result .r-net,
 html[data-theme="light"] .cashback-line b{ color:#0F766E; }
 
@@ -851,7 +851,7 @@ html[data-theme] .selector{ transition:border-color 160ms var(--ease-out), box-s
 
 /* 4. Botões primários chapados e estados ativos */
 html[data-theme] .theme-ball{ border-color:rgba(242,183,5,.55); }
-html[data-theme="light"] .theme-ball{ color:#9A6700; }
+html[data-theme="light"] .theme-ball{ color:#8A5B00; }
 html[data-theme] .copy-digite:disabled{ box-shadow:none; background:transparent; border-color:transparent; }
 html[data-theme] .mini-btn.danger,
 html[data-theme] .card-pill.danger,
@@ -861,6 +861,7 @@ html[data-theme] .btn.mint{ background:#7ED3B2; color:#07301f; }
 html[data-theme] .gear-btn.is-settings{ background:#F2B705; border-color:transparent; color:#231a00; }
 html[data-theme="light"] .folga-btn[aria-pressed="true"]{ background:#FBEFC9; color:#6B4700; }
 html[data-theme="dark"] .folga-btn[aria-pressed="true"]{ background:#2A2410; color:#F5D56D; }
+html[data-theme="dark"] .folga-btn[aria-pressed="true"] small{ color:#F5D56D; }
 html[data-theme] .brand-row[aria-checked="true"]{ border-color:var(--mint); }
 
 /* 5. Seletor Tap / Física / Link: trilho cavado + puck deslizante (3 temas) */
@@ -901,7 +902,7 @@ html[data-theme="light"] .sheet-backdrop,
 html[data-theme="light"] .confirm-backdrop{ background:rgba(42,46,54,.38); }
 
 /* 7. Ícones redondos de Configurações: pastilhas cavadas */
-html[data-theme="light"] .set-icon.gold{ color:#9A6700; }
+html[data-theme="light"] .set-icon.gold{ color:#8A5B00; }
 html[data-theme="light"] .set-icon.mint{ color:#0F766E; }
 html[data-theme="light"] .set-divider{ background:rgba(138,152,174,.32); box-shadow:0 1px 0 rgba(255,255,255,.9); }
 html[data-theme="dark"] .set-divider{ background:rgba(255,255,255,.06); box-shadow:0 1px 0 rgba(148,180,240,.05); }
@@ -909,7 +910,7 @@ html[data-theme] details.fold>summary .chev{ color:var(--gold); }
 
 /* Pílulas de auditoria: contraste garantido no claro e no sépia */
 html[data-theme="light"] .audit-pill.fechado{ color:#0F766E; border-color:rgba(15,118,110,.55); }
-html[data-theme="light"] .audit-pill.parcial{ color:#9A6700; border-color:rgba(154,103,0,.55); }
+html[data-theme="light"] .audit-pill.parcial{ color:#8A5B00; border-color:rgba(138,91,0,.55); }
 html[data-theme="light"] .audit-pill.pendente{ color:#4B5563; border-color:rgba(75,85,99,.4); }
 html[data-theme] .rank-row .pos{ color:var(--gold); }
 html[data-theme="light"] .rank-row .rnet{ color:#0F766E; }
@@ -1081,7 +1082,7 @@ html[data-theme] #screen-settings .btn.saved-flash{
 .settings-foot{ font-size:.78rem; letter-spacing:.005em; text-wrap:balance; }
 .app-version{ display:flex; flex-direction:column; align-items:center; gap:2px; margin-top:.9rem; }
 .app-version .av-name{ font-weight:800; font-size:.8rem; color:var(--muted); letter-spacing:.02em; }
-.app-version .av-num{ font-size:.7rem; font-weight:600; opacity:.85; }
+.app-version .av-num{ font-size:.7rem; font-weight:600; opacity:1; }
 
 /* Movimento reduzido: sem deslize animado; a bolinha só aparece no lado certo */
 @media (prefers-reduced-motion: reduce){
@@ -1371,7 +1372,7 @@ html[data-theme="dark"] .set-subhead{ color:#FFFFFF; }
 /* corpo do texto: um pouco mais suave que antes, mantendo contraste */
 html[data-theme="light"] .legal{ color:#56616F; font-weight:500; }
 html[data-theme="dark"] .legal{ color:#9FB0D0; font-weight:500; }
-html[data-theme="light"] .legal .legal-date{ color:#66717F; }
+html[data-theme="light"] .legal .legal-date{ color:#56616F; }
 html[data-theme="dark"] .legal .legal-date{ color:#8FA0C2; }
 
 /* ===== 3 EM 1: topo limpo + barra inferior M3 compacta (3 abas) ===== */
@@ -1823,7 +1824,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.5.3 · 28/12/2026';
+var APP_VERSION = 'v1.5.4 · 28/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -3435,10 +3436,9 @@ function fetchFrankfurterQuote(){
     return q;
   });
 }
-/* Fontes ao vivo em paralelo. Se todas falharem, PTAX e depois Frankfurter. */
+/* Fontes públicas com CORS aberto em paralelo. Se todas falharem, PTAX e depois Frankfurter.
+   AwesomeAPI removida da chamada direta no navegador (retorna HTTP 429 sem CORS). */
 var QUOTE_SOURCES = [
-  { name:"AwesomeAPI", url:"https://economia.awesomeapi.com.br/json/last/USD-BRL",
-    read:function(d){ return parseAwesomeQuote(d); } },
   { name:"currency-api", url:"https://latest.currency-api.pages.dev/v1/currencies/usd.json",
     read:function(d){ return parseCurrencyApiQuote(d, "currency-api"); } },
   { name:"currency-api (reserva)", url:"https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json",
@@ -4989,7 +4989,7 @@ function bind(){
     && legal.indexOf("25 de dezembro de 2026") < 0
     && !!document.querySelector('#fold-terms .legal a[href*="privacidade.html"]'),
     "v1.4.6: termos atualizados e link de privacidade");
-  console.assert(APP_VERSION === "v1.5.3 · 28/12/2026", "v1.5.3: versão");
+  console.assert(APP_VERSION === "v1.5.4 · 28/12/2026", "v1.5.4: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
@@ -5105,13 +5105,13 @@ html[data-theme="light"]{
   --mn-soft2:#EEF1F6;
   --ink:#111827;
   --muted:#4B5563;
-  --gold:#9A6700;
+  --gold:#8A5B00;
   --mint:#0F766E;
   --pink:#B23A5B;
   --active-bg:#FFFFFF;
-  --active-line:rgba(154,103,0,.5);
+  --active-line:rgba(138,91,0,.5);
   --active-ink:#111827;
-  --active-accent:#9A6700;
+  --active-accent:#8A5B00;
   --tx-track:#DFE4EC;
   --tx-puck:linear-gradient(145deg,#FFFFFF,#EEF1F6);
   --tx-sheet:linear-gradient(180deg,#F7F9FC,#EEF1F6);
@@ -5467,7 +5467,7 @@ html[data-theme="light"] .unit-btn[aria-pressed="true"]{
   padding:.3rem 0;
   color:var(--ink);
 }
-.big-amount::placeholder{color:var(--muted);opacity:.55}
+.big-amount::placeholder{color:var(--muted);opacity:.76}
 
 /* Botão limpar (x): fade + escala igual ao Cartões v1.3 */
 .amount-clear{
@@ -5559,7 +5559,7 @@ html[data-theme="light"] .swap-btn{color:var(--gold)}
   padding:.3rem 0;
   color:var(--ink);
 }
-.sel-input::placeholder{color:var(--muted);opacity:.55}
+.sel-input::placeholder{color:var(--muted);opacity:.76}
 .sel-unit{
   flex:none;
   font-weight:800;
@@ -5756,7 +5756,7 @@ html[data-theme="dark"] .result .copy-digite.copied{
 .result .r-cur{font-size:.58em;font-weight:700;margin-right:.18em;opacity:.9}
 .result .r-cents{font-size:.56em;font-weight:700;letter-spacing:0;opacity:.85}
 html[data-theme="dark"] .result .r-big.gold{color:#F5C542}
-html[data-theme="light"] .result .r-big.gold{color:#9A6700}
+html[data-theme="light"] .result .r-big.gold{color:#8A5B00}
 html[data-theme="dark"] .result .r-net{color:#34D399}
 html[data-theme="light"] .result .r-net{color:#0F766E}
 
@@ -6156,7 +6156,7 @@ html[data-theme="light"] .legal h3{color:#05080F}
 html[data-theme="dark"] .legal h3{color:#FFFFFF}
 html[data-theme="light"] .legal{color:#56616F;font-weight:500}
 html[data-theme="dark"] .legal{color:#9FB0D0;font-weight:500}
-html[data-theme="light"] .legal .legal-date{color:#66717F}
+html[data-theme="light"] .legal .legal-date{color:#56616F}
 html[data-theme="dark"] .legal .legal-date{color:#8FA0C2}
 
 /* Rodapé de Configurações */
@@ -6181,7 +6181,7 @@ html[data-theme="dark"] .legal .legal-date{color:#8FA0C2}
   overflow-wrap:anywhere;
 }
 .app-version .av-name{font-weight:800;font-size:.8rem;letter-spacing:.02em}
-.app-version .av-num{font-size:.72rem;font-weight:600;opacity:.85}
+.app-version .av-num{font-size:.72rem;font-weight:600;opacity:1}
 
 /* =====================================================================
    TOAST E CONFIRMAÇÃO INTERNA (sem confirm() nativo)
@@ -7707,15 +7707,15 @@ html[data-theme="light"]{
   --line:rgba(10,30,66,.09);
   --ink:#111827;
   --muted:#4B5563;
-  --gold:#9A6700;
-  --gold-strong:#9A6700;
+  --gold:#8A5B00;
+  --gold-strong:#8A5B00;
   --mint:#0F766E;
   --mint-soft:#0F766E;
   --pink:#B23A5B;
   --active-bg:#FFFFFF;
-  --active-line:rgba(154,103,0,.52);
+  --active-line:rgba(138,91,0,.52);
   --active-ink:#111827;
-  --active-accent:#9A6700;
+  --active-accent:#8A5B00;
   --mn-line:rgba(10,30,66,.09);
   --mn-soft:#FFFFFF;
   --mn-soft2:#EEF1F6;
@@ -8046,7 +8046,7 @@ html[data-theme="light"] #theme-ball.theme-switch .ico-sun{display:block}
   overflow:hidden;
 }
 .cur-input:focus-visible{outline:none}
-.cur-input::placeholder{color:var(--muted);opacity:.48}
+.cur-input::placeholder{color:var(--muted);opacity:.76}
 .cur-input.is-target{color:var(--mint)}
 
 /* Linha divisória fina com botão redondo dourado de inverter à direita */

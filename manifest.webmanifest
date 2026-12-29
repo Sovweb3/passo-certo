@@ -4,6 +4,7 @@
   "short_name": "Passo Certo",
   "description": "Calculadora de câmbio, taxas de cartão internacional/global, maquininha e cashback.",
   "lang": "pt-BR",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -41,6 +42,36 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/cartoes-escuro.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Simulador de cartão internacional e maquininha no tema escuro"
+    },
+    {
+      "src": "./screenshots/conversor-escuro.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Conversor de moedas bidirecional"
+    },
+    {
+      "src": "./screenshots/cashback-claro.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Calculadora de cashback e porcentagem no tema claro"
+    },
+    {
+      "src": "./screenshots/desktop-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Passo Certo: câmbio, taxas de cartão e maquininha"
     }
   ]
 }
