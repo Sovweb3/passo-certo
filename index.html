@@ -1447,6 +1447,78 @@ html[data-theme="light"] .nav-tab[aria-current="page"] .nav-label{ color:#7A5200
 .mini-btn, .hist-btn, .r-label-row, .fee-details > summary, .undo-toast .undo-btn{ min-height:48px; }
 .mini-btn{ min-width:48px; }
 .amount-clear, .copy-digite, .hist-row .hist-del{ width:48px; height:48px; min-width:48px; min-height:48px; }
+
+/* ===== v1.5.6 — Polimento visual: cápsula flutuante + Ajustes agrupados + seleção dourada ===== */
+:root{ --nav-h:62px; }
+body{ padding-bottom:calc(var(--nav-h) + 26px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+html{ scroll-padding-bottom:calc(var(--nav-h) + 26px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+.pc3-layer{ bottom:calc(var(--nav-h) + 18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+
+/* 1. Barra inferior flutuante em cápsula */
+.bottom-nav{
+  left:12px; right:12px;
+  bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  max-width:calc(var(--wrap-max) - 8px);
+  margin:0 auto;
+  padding:4px 6px;
+  border-radius:999px;
+  background:rgba(19,30,52,.92);
+  border:1px solid rgba(255,255,255,.11);
+  box-shadow:0 10px 28px rgba(1,4,12,.55), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+}
+html[data-theme="light"] .bottom-nav{
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(10,30,66,.09);
+  box-shadow:0 10px 28px rgba(15,23,42,.13), 0 2px 6px rgba(15,23,42,.06), inset 0 1px 0 #fff;
+}
+.bottom-nav-inner{ height:56px; max-width:none; }
+.nav-pill{ width:54px; height:28px; }
+.nav-label{ font-size:11px; }
+
+/* 2. Tela de Ajustes agrupada em cartão único limpo */
+#screen-settings .set-fold{
+  margin-bottom:0 !important;
+  border-radius:0 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  background:var(--block) !important;
+  border-bottom:1px solid var(--line) !important;
+}
+#screen-settings .set-fold:first-of-type{
+  border-top-left-radius:22px !important;
+  border-top-right-radius:22px !important;
+}
+#screen-settings .set-fold:last-of-type{
+  border-bottom-left-radius:22px !important;
+  border-bottom-right-radius:22px !important;
+  border-bottom:0 !important;
+}
+#screen-settings .set-fold>summary{ min-height:66px; padding:12px 16px; }
+#screen-settings .set-size-card{ border-radius:22px !important; margin-bottom:12px !important; }
+html[data-theme="light"] #screen-settings .set-fold,
+html[data-theme="light"] #screen-settings .set-size-card{ background:#FFFFFF !important; }
+html[data-theme="light"] #screen-settings .set-fold{ border-bottom-color:rgba(10,30,66,.07) !important; }
+
+/* 3. Seleção na folha de Maquininha com borda dourada + fundo dourado sutil */
+html[data-theme] .brand-row{
+  border-radius:16px !important;
+  border:1.5px solid transparent !important;
+  transition:border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+html[data-theme="dark"] .brand-row[aria-checked="true"]{
+  border-color:#F2B705 !important;
+  background:rgba(242,183,5,.11) !important;
+}
+html[data-theme="light"] .brand-row[aria-checked="true"]{
+  border-color:#8A5B00 !important;
+  background:rgba(242,183,5,.14) !important;
+}
+html[data-theme="dark"] .brand-row[aria-checked="true"] .dot{ border-color:#F2B705 !important; }
+html[data-theme="dark"] .brand-row[aria-checked="true"] .dot::after{ background:#F2B705 !important; }
+html[data-theme="light"] .brand-row[aria-checked="true"] .dot{ border-color:#8A5B00 !important; }
+html[data-theme="light"] .brand-row[aria-checked="true"] .dot::after{ background:#8A5B00 !important; }
+#machine-sheet-done{ border-radius:999px !important; min-height:52px; font-size:1rem; }
 </style>
 </head>
 <body>
@@ -1827,7 +1899,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.5.5 · 28/12/2026';
+var APP_VERSION = 'v1.5.6 · 28/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -4982,7 +5054,7 @@ function bind(){
     && legal.indexOf("25 de dezembro de 2026") < 0
     && !!document.querySelector('#fold-terms .legal a[href*="privacidade.html"]'),
     "v1.4.6: termos atualizados e link de privacidade");
-  console.assert(APP_VERSION === "v1.5.5 · 28/12/2026", "v1.5.5: versão");
+  console.assert(APP_VERSION === "v1.5.6 · 28/12/2026", "v1.5.6: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
@@ -8673,6 +8745,29 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
   color:var(--pink);
 }
 .quote-pill .q-state.is-ref{color:var(--gold)}
+
+/* v1.5.6 — Seletor de moedas: cartões espaçados + borda dourada ativa + bandeira circular */
+.currency-list{ gap:10px !important; }
+.currency-row{
+  border-radius:18px !important;
+  padding:12px 14px !important;
+  border:1.5px solid transparent !important;
+}
+html[data-theme="dark"] .currency-row.is-current{
+  border-color:#F2B705 !important;
+  background:rgba(242,183,5,.12) !important;
+}
+html[data-theme="light"] .currency-row.is-current{
+  border-color:#8A5B00 !important;
+  background:rgba(242,183,5,.14) !important;
+}
+.currency-row-flag{
+  width:36px; height:36px; border-radius:50%;
+  display:grid; place-items:center;
+  background:rgba(255,255,255,.06);
+  font-size:1.25rem !important;
+}
+html[data-theme="light"] .currency-row-flag{ background:rgba(10,30,66,.06); }
 </style>
 </head>
 <body>

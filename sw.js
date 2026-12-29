@@ -1,4 +1,4 @@
-const CACHE_NAME = 'passo-certo-root-shell-v21';
+const CACHE_NAME = 'passo-certo-root-shell-v22';
 const APP_SHELL = [
   './',
   './index.html',
