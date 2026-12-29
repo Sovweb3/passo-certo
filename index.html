@@ -1375,12 +1375,13 @@ html[data-theme="dark"] .legal{ color:#9FB0D0; font-weight:500; }
 html[data-theme="light"] .legal .legal-date{ color:#56616F; }
 html[data-theme="dark"] .legal .legal-date{ color:#8FA0C2; }
 
-/* ===== 3 EM 1: topo limpo + barra inferior M3 compacta (3 abas) ===== */
+/* ===== 3 EM 1: topo limpo (2 itens) + barra inferior M3 compacta (4 abas) ===== */
 :root{ --nav-h:60px; }
-.topbar{ gap:8px; margin-left:0; margin-right:0; max-width:100%; }
-.quote-pill{ min-height:44px; height:auto; padding:5px 6px 5px 12px; gap:6px; cursor:pointer; }
+.topbar{ gap:10px; margin-left:0; margin-right:0; max-width:100%; }
+.quote-pill{ flex:1 1 auto; width:auto; margin-right:0; min-height:44px; height:auto; padding:5px 6px 5px 14px; gap:7px; cursor:pointer; }
+.quote-pill .q-when{ display:inline; }
 .quote-pill:active:not(:disabled){ transform:scale(0.985); }
-.quote-pill .icon-btn{ align-self:center; width:32px; height:32px; min-height:32px; aspect-ratio:1 / 1; flex:none; margin-left:2px; }
+.quote-pill .icon-btn{ align-self:center; width:32px; height:32px; min-height:32px; aspect-ratio:1 / 1; flex:none; margin-left:auto; }
 
 /* Destaque do cartão de resultado no tema escuro com brilho dourado sutil */
 html[data-theme="dark"] .result{
@@ -1417,7 +1418,7 @@ html[data-theme="light"] .bottom-nav{
 }
 .bottom-nav-inner{
   max-width:var(--wrap-max); margin:0 auto; height:var(--nav-h);
-  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+  display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
 }
 .nav-tab{
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
@@ -1468,8 +1469,6 @@ html[data-theme="light"] .nav-tab[aria-current="page"] .nav-label{ color:#7A5200
         <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
 </span>
       </button>
-      <!-- Opção A: engrenagem no topo. Abre Configurações; lá vira "voltar" (seta). -->
-      <button class="theme-ball gear-btn" id="nav-settings" type="button" aria-label="Configurações" title="Configurações"><span class="g-gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></span><span class="g-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span></button>
     </div>
 
   <!-- ======== TELA CARTÃO ======== -->
@@ -1794,6 +1793,10 @@ html[data-theme="light"] .nav-tab[aria-current="page"] .nav-label{ color:#7A5200
       <span class="nav-pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
       <span class="nav-label">Cashback</span>
     </button>
+    <button type="button" class="nav-tab" id="nav-settings" data-tab="ajustes" aria-label="Ajustes">
+      <span class="nav-pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <span class="nav-label">Ajustes</span>
+    </button>
   </div>
 </nav>
 <div class="toast" id="toast" role="status"></div>
@@ -1824,7 +1827,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.5.4 · 28/12/2026';
+var APP_VERSION = 'v1.5.5 · 28/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -4242,27 +4245,17 @@ function microBumpResult(){
 function showScreen(which){
   $("screen-card").classList.toggle("active", which === "card");
   $("screen-settings").classList.toggle("active", which === "settings");
-  /* Opção A: sem nav-card; a engrenagem mostra se está em Configurações */
-  var gear = $("nav-settings");
-  gear.classList.toggle("is-settings", which === "settings");
-  if(which === "settings"){ gear.setAttribute("aria-label","Voltar para o cartão"); gear.setAttribute("title","Voltar para o cartão"); }
-  else { gear.setAttribute("aria-label","Configurações"); gear.setAttribute("title","Configurações"); }
+  var navCard = $("nav-card"), navSet = $("nav-settings");
+  if(navCard && navSet && !document.documentElement.classList.contains("pc3-open")){
+    if(which === "settings"){ navCard.removeAttribute("aria-current"); navSet.setAttribute("aria-current","page"); }
+    else { navSet.removeAttribute("aria-current"); navCard.setAttribute("aria-current","page"); }
+  }
   window.scrollTo(0,0);
 }
 
 function bind(){
   bindConfirm();
   $("undo-btn").addEventListener("click", undoHistoryDelete);
-  /* Opção A: a engrenagem do topo alterna entre Cartão e Configurações */
-  $("nav-settings").addEventListener("click", function(){
-    var onSettings = $("screen-settings").classList.contains("active");
-    showScreen(onSettings ? "card" : "settings");
-    /* giro suave da engrenagem (90°) ao abrir; a seta entra girando ao voltar */
-    microReplay(this, onSettings ? "back-turn" : "gear-turn");
-    var gearBtn = this;
-    clearTimeout(gearBtn._microTimer);
-    gearBtn._microTimer = setTimeout(function(){ gearBtn.classList.remove("gear-turn", "back-turn"); }, 340);
-  });
 
   /* Opção A: os cliques da antiga barra inferior saíram; a engrenagem do topo cuida da navegação */
 
@@ -4989,7 +4982,7 @@ function bind(){
     && legal.indexOf("25 de dezembro de 2026") < 0
     && !!document.querySelector('#fold-terms .legal a[href*="privacidade.html"]'),
     "v1.4.6: termos atualizados e link de privacidade");
-  console.assert(APP_VERSION === "v1.5.4 · 28/12/2026", "v1.5.4: versão");
+  console.assert(APP_VERSION === "v1.5.5 · 28/12/2026", "v1.5.5: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
@@ -10276,7 +10269,8 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
     return html.replace(/<\/head>/i, '<style id="pc3-nav-hide">#pc3-back{display:none!important}</style></head>');
   }
   function atualizarAbas(){
-    var ativa = aberto || "cartoes";
+    var cfg = document.getElementById("screen-settings");
+    var ativa = aberto || (cfg && cfg.classList.contains("active") ? "ajustes" : "cartoes");
     Array.prototype.forEach.call(document.querySelectorAll("#bottom-nav .nav-tab"), function(b){
       if(b.getAttribute("data-tab") === ativa) b.setAttribute("aria-current", "page");
       else b.removeAttribute("aria-current");
@@ -10394,10 +10388,11 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
     if(typeof closeSheet === "function") closeSheet();
     if(typeof closeConfirm === "function") closeConfirm();
     var cfg = document.getElementById("screen-settings");
-    if(cfg && cfg.classList.contains("active") && typeof showScreen === "function"){
+    var emAjustes = !!(cfg && cfg.classList.contains("active"));
+    if(emAjustes && typeof showScreen === "function"){
       showScreen("card");
     }
-    var trocando = !!aberto;
+    var trocando = !!aberto || (emAjustes && history.state && history.state.pc3 === "ajustes");
     mostrar(nome);
     try{
       if(trocando) history.replaceState({ pc3: nome }, "");
@@ -10415,7 +10410,17 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
     else esconder();
   }
   window.addEventListener("popstate", function(){
-    if(!aberto){ saindoDireto = false; return; }
+    if(!aberto){
+      saindoDireto = false;
+      var cfgRaiz = document.getElementById("screen-settings");
+      if(cfgRaiz && cfgRaiz.classList.contains("active") && typeof showScreen === "function"){
+        if(typeof closeConfirm === "function") closeConfirm();
+        if(typeof closeSheet === "function") closeSheet();
+        showScreen("card");
+        atualizarAbas();
+      }
+      return;
+    }
     if(saindoDireto){
       saindoDireto = false;
       esconder();
@@ -10436,10 +10441,21 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
     esconder();
   });
   window.addEventListener("keydown", function(e){
-    if(e.key !== "Escape" || !aberto) return;
-    if(fecharFolhaInterna(aberto)) return;
-    voltarPelaTela();
-  });
+    if(e.key !== "Escape") return;
+    if(aberto){
+      if(fecharFolhaInterna(aberto)) return;
+      voltarPelaTela();
+      return;
+    }
+    var cfm = document.getElementById("confirm-backdrop");
+    var sht = document.getElementById("machine-sheet-backdrop");
+    if((cfm && cfm.classList.contains("show")) || (sht && sht.classList.contains("show"))) return;
+    var cfgRaiz = document.getElementById("screen-settings");
+    if(cfgRaiz && cfgRaiz.classList.contains("active") && typeof showScreen === "function"){
+      if(history.state && history.state.pc3 === "ajustes") history.back();
+      else { showScreen("card"); atualizarAbas(); }
+    }
+  }, true);
   window.addEventListener("message", function(ev){
     var f = aberto && quadros[aberto];
     if(!f || ev.source !== f.contentWindow || !ev.data || !ev.data.pc3) return;
@@ -10449,13 +10465,32 @@ html.pc3-hide-dollar .quote-pill .q-label{display:none}
   Array.prototype.forEach.call(document.querySelectorAll("#bottom-nav .nav-tab"), function(b){
     b.addEventListener("click", function(){
       var tab = b.getAttribute("data-tab");
+      var smooth = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth";
       if(tab === "cartoes"){
         if(aberto) irParaCartoes();
         else if(typeof showScreen === "function"){
           var cfg = document.getElementById("screen-settings");
-          if(cfg && cfg.classList.contains("active")) showScreen("card");
-          else window.scrollTo({ top:0, behavior:(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth" });
+          if(cfg && cfg.classList.contains("active")){
+            if(history.state && history.state.pc3 === "ajustes") history.back();
+            else { showScreen("card"); atualizarAbas(); }
+          } else window.scrollTo({ top:0, behavior:smooth });
         }
+      } else if(tab === "ajustes"){
+        var cfg2 = document.getElementById("screen-settings");
+        if(!aberto && cfg2 && cfg2.classList.contains("active")){
+          window.scrollTo({ top:0, behavior:smooth });
+          return;
+        }
+        var vindoDeSub = !!aberto;
+        if(aberto){ fecharFolhaInterna(aberto); esconder(); }
+        if(typeof closeSheet === "function") closeSheet();
+        if(typeof closeConfirm === "function") closeConfirm();
+        if(typeof showScreen === "function") showScreen("settings");
+        atualizarAbas();
+        try{
+          if(vindoDeSub && history.state && history.state.pc3) history.replaceState({ pc3: "ajustes" }, "");
+          else history.pushState({ pc3: "ajustes" }, "");
+        }catch(e){}
       } else if(APPS[tab]){
         abrir(tab);
       }
