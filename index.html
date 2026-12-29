@@ -6,15 +6,18 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0D1526">
 <meta name="description" content="Calculadora de câmbio, taxas de cartão internacional/global, maquininha e cashback.">
+<meta name="apple-mobile-web-app-title" content="Passo Certo">
+<meta property="og:site_name" content="Passo Certo">
 <meta property="og:title" content="Passo Certo: Câmbio e Taxas">
 <meta property="og:description" content="Calcule câmbio, taxas de cartão global, maquininha e cashback em segundos.">
 <meta property="og:image" content="https://sovweb3.github.io/passo-certo/icons/profile-1024.png">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sovweb3.github.io/passo-certo/icons/profile-1024.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="./icons/favicon-96x96.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <title>Passo Certo: Câmbio e Taxas</title>
@@ -10592,6 +10595,10 @@ html[data-theme="light"] .currency-row-flag{ background:rgba(10,30,66,.06); }
     });
   });
   atualizarAbas();
+  try{
+    var tabInicial = new URLSearchParams(window.location.search).get("tab");
+    if(tabInicial && APPS[tabInicial]) abrir(tabInicial);
+  }catch(e){}
   /* Tema trocado no Cartões: os apps já abertos acompanham. */
   new MutationObserver(function(){
     Object.keys(quadros).forEach(function(k){ if(k !== aberto) alinharApp(k); });

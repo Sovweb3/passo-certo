@@ -11,7 +11,49 @@
   "orientation": "portrait",
   "background_color": "#0D1526",
   "theme_color": "#0D1526",
+  "prefer_related_applications": false,
   "categories": ["finance", "utilities"],
+  "shortcuts": [
+    {
+      "name": "Cartões",
+      "short_name": "Cartões",
+      "description": "Simular taxas de cartão internacional/global e maquininha",
+      "url": "./?tab=cartoes",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Conversor",
+      "short_name": "Conversor",
+      "description": "Converter moedas com cotação atualizada",
+      "url": "./?tab=conversor",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Cashback",
+      "short_name": "Cashback",
+      "description": "Calcular cashback e porcentagens",
+      "url": "./?tab=cashback",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
   "icons": [
     {
       "src": "./icons/icon-192.png",
