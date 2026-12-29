@@ -532,7 +532,7 @@ html[data-theme="light"] .set-icon.blue{color:#1f6fa8}
 .legal h3:first-child{margin-top:.2rem}
 .legal p{margin:0 0 .55rem}
 .legal .legal-date{font-size:.8rem;margin-top:.9rem}
-.legal a{color:var(--mint);font-weight:700;text-underline-offset:3px}
+.legal a{color:var(--mint);font-weight:700;text-underline-offset:3px;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ===== OPÇÃO A: engrenagem no topo, sem barra inferior ===== */
@@ -1669,6 +1669,7 @@ html[data-theme="light"] .brand-row[aria-checked="true"] .dot::after{ background
           <div class="field"><label for="cf-type">Tipo para IOF</label>
             <select id="cf-type">
               <option value="0">Sem IOF (cartão de fora / cripto)</option>
+              <option value="unconfirmed">Não informado pela empresa (simula com 0%)</option>
               <option value="3.5">Cartão brasileiro internacional</option>
               <option value="custom">Outro valor (digite no campo IOF)</option>
             </select>
@@ -1791,22 +1792,22 @@ html[data-theme="light"] .brand-row[aria-checked="true"] .dot::after{ background
           <summary><span>Ler termos e privacidade</span><span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
           <div class="adv-body legal">
           <h3>O que este app é</h3>
-          <p>O Passo Certo é uma calculadora informativa e gratuita de câmbio, taxas de cartão internacional/global e taxas de maquininha. Ele só faz contas com os valores que você digita, para ajudar você a simular custos e valores líquidos estimados.</p>
-          <p>Ele não é banco, não é maquininha, não movimenta dinheiro e não faz nenhuma operação por você.</p>
+          <p>O Passo Certo é uma calculadora informativa, independente e gratuita de câmbio, taxas de cartão internacional/global e taxas de maquininha. Ele só faz contas com os valores que você digita, para ajudar você a simular custos e valores líquidos estimados.</p>
+          <p>Ele não é banco, não é emissor de cartão, não é maquininha, não é suporte das empresas citadas, não movimenta dinheiro e não faz nenhuma operação por você.</p>
 
-          <h3>Taxas e cotações são só referência</h3>
-          <p>As taxas de cartão e de maquininha que já vêm preenchidas são valores de referência. As taxas padrão foram conferidas em dezembro de 2026. As empresas podem mudar essas taxas a qualquer momento, sem avisar aqui.</p>
-          <p>A cotação do dólar também muda o tempo todo, e a cotação que o seu cartão usa na hora da compra pode ser outra.</p>
-          <p>Por isso, antes de fazer qualquer operação, confira sempre a taxa e as condições no aplicativo ou no site oficial da empresa. Se o valor daqui for diferente do valor de lá, vale o de lá.</p>
-          <p>Você pode corrigir qualquer taxa em Configurações, do seu jeito.</p>
+          <h3>Taxas, selos e cotações são só referência</h3>
+          <p>As taxas de cartão e de maquininha que já vêm preenchidas são valores de referência. As taxas padrão foram conferidas em dezembro de 2026. As empresas podem mudar taxas, planos e regras a qualquer momento, sem avisar aqui.</p>
+          <p>Os selos dos cartões (Referência, Dados parciais e Sem conferência) indicam apenas o nível de conferência pública feita no app — não são garantia, certificação nem auditoria oficial das empresas.</p>
+          <p>A cotação do dólar também muda o tempo todo, e a cotação usada pelo seu cartão ou maquininha na hora da compra pode ser outra. Antes de qualquer operação, confira sempre as condições no aplicativo ou no site oficial da empresa. Se o valor daqui for diferente do de lá, vale o de lá.</p>
+          <p>Você pode editar qualquer taxa em Configurações, do seu jeito.</p>
 
           <h3>Cada caso é um caso</h3>
-          <p>IOF, câmbio e outras cobranças podem mudar conforme o cartão, o país, o plano e a situação de cada pessoa. Algumas empresas não informam todos esses custos. Quando faltar uma informação, o app avisa em Ver detalhes e não inventa um valor.</p>
-          <p>O cashback depende das regras de cada empresa e pode ser pago em pontos, créditos ou criptoativos. Por isso, ele não entra no valor que cai na sua conta.</p>
+          <p>IOF, câmbio, bandeira, modalidade e outras cobranças podem mudar conforme o cartão, o país, o plano e a situação de cada pessoa. Quando uma empresa não informa oficialmente o IOF ou outro custo, o app avisa e simula com 0% sem inventar alíquota — isso não significa isenção garantida.</p>
+          <p>Qualquer detalhe não publicado pela empresa só se confirma diretamente no suporte oficial dela. O cashback depende das regras de cada empresa e pode ter teto, carência ou ser pago em pontos, créditos ou criptoativos; por isso, fica à parte e não entra no valor que cai na sua conta.</p>
           <p>Este app não é consultoria financeira, jurídica ou de impostos. Se tiver dúvida sobre o seu caso, fale com a empresa do cartão ou com um profissional.</p>
 
           <h3>Sem promessa de ganho</h3>
-          <p>Este app não promete ganho, lucro nem resultado. O número que ele mostra é uma estimativa feita com as taxas e a cotação daquele momento.</p>
+          <p>Este app não promete ganho, lucro nem resultado. O número que ele mostra é uma estimativa feita com as taxas cadastradas e a cotação daquele momento.</p>
           <p>A decisão de realizar qualquer operação, e de qual valor usar, é sempre sua.</p>
           <p>O Cashback, a Porcentagem e o Conversor de moedas que abrem dentro deste app também mostram apenas estimativas. Os mesmos avisos destes termos valem para eles.</p>
 
@@ -1818,12 +1819,37 @@ html[data-theme="light"] .brand-row[aria-checked="true"] .dot::after{ background
           <p><a href="./privacidade.html" target="_blank" rel="noopener noreferrer">Abrir política de privacidade completa</a></p>
 
           <h3>Marcas de outras empresas</h3>
-          <p>Ton, Mercado Pago, InfinitePay, SumUp, PagSeguro, Inter Pag, PicPay, RecargaPay, Jota, Nubank, Cielo, Azulzinha da Caixa e os nomes dos cartões citados aqui pertencem aos seus respectivos donos.</p>
-          <p>Este app não tem vínculo, parceria nem patrocínio com nenhuma dessas empresas. Os nomes aparecem só para você identificar de qual taxa está falando.</p>
+          <p>Ton, Mercado Pago, InfinitePay, SumUp, Inter Pag, RecargaPay e os nomes dos cartões citados aqui (Startale, Uno, Plasma One, Peanut, Binance, Revolut, Kast, ARQ, Bitget Wallet, Solid e demais marcas que você cadastrar) pertencem aos seus respectivos donos.</p>
+          <p>Este app é independente e não tem vínculo, parceria, patrocínio nem atendimento oficial com nenhuma dessas empresas. Os nomes aparecem só para você identificar de qual taxa está falando.</p>
 
-          <p class="legal-date">Texto atualizado em 28 de dezembro de 2026.</p>
+          <h3>Contato sobre o app</h3>
+          <p>Para dúvidas ou sugestões sobre o funcionamento do Passo Certo (não sobre sua conta em cartões ou maquininhas): <a href="mailto:leandrod.anjos30@gmail.com">leandrod.anjos30@gmail.com</a>.</p>
+
+          <p class="legal-date">Texto atualizado em 29 de dezembro de 2026.</p>
           </div>
         </details>
+      </div>
+    </details>
+
+    <details class="set-fold" id="set-help">
+      <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="set-text"><span class="set-title">Ajuda e dúvidas</span><span class="set-sub">Como funciona e onde confirmar taxas</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="set-body">
+        <div class="legal">
+          <h3>Este app não é suporte das empresas</h3>
+          <p>O Passo Certo é uma calculadora independente. Não temos vínculo com as empresas de cartão ou maquininha e não temos acesso à sua conta, fatura, saldo, bloqueios ou cobranças.</p>
+
+          <h3>Detalhe não publicado se confirma no suporte oficial</h3>
+          <p>Quando uma empresa não publica o IOF, o spread, o teto de cashback ou alguma regra, o app avisa e simula sem inventar alíquota (usando 0% no IOF não informado). Qualquer detalhe não publicado deve ser confirmado diretamente no aplicativo ou no suporte oficial da empresa.</p>
+
+          <h3>Como ajustar suas taxas</h3>
+          <p>Abra <strong>Cartões</strong> ou <strong>Maquininhas</strong> aqui em Configurações e toque em <strong>Editar</strong>. Se já fez uma compra real e quer descobrir a taxa efetiva do cartão, use a seção <strong>Calibrar</strong>.</p>
+
+          <h3>O que significam os selos dos cartões</h3>
+          <p><strong>Referência</strong>: dados públicos ou confirmados conferidos em dez/2026. <strong>Dados parciais</strong>: parte das regras publicada, ainda faltam detalhes. <strong>Sem conferência</strong>: valores iniciais de referência, sem conferência completa. Em todos os casos, vale sempre o app oficial.</p>
+
+          <h3>Falar sobre o app</h3>
+          <p>Encontrou um erro no Passo Certo ou quer enviar uma sugestão? Escreva para <a href="mailto:leandrod.anjos30@gmail.com">leandrod.anjos30@gmail.com</a>.</p>
+        </div>
       </div>
     </details>
 
@@ -1921,103 +1947,73 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.5.9 · 29/12/2026';
+var APP_VERSION = 'v1.5.10 · 29/12/2026';
 
-/* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
-   empresa publica; IOF e spread ela não publica, por isso a nota manda
-   conferir no extrato. Spread e IOF seguem editáveis, sem número inventado.
-   Por isso o spread padrão começa em 0 e a tela lembra de calibrar depois de
-   uma compra real (Configurações > Calibrar). */
+/* Startale, conferido em dez/2026: cashback de 1% em USDSC é o que a
+   empresa publica; IOF, spread e teto ela não publica. Spread e IOF seguem
+   editáveis, sem número inventado. */
 var OLD_STARTALE_NOTE = "Cashback de 1% em USDSC. A empresa não publica IOF nem spread — confira no extrato. Conferido em 25/12/2026.";
-var STARTALE_NOTE = "Cashback padrão publicado de 1% em USDSC, podendo variar por região e por tier (Core, Silver, Gold). Teto, spread e IOF não estão publicados — confira no extrato. O spread 0 e o IOF 0 do app não são 0% confirmados; o teto 0 não significa teto inexistente confirmado. Aguardando confirmação oficial. Conferido em 26/12/2026.";
+var PREV_STARTALE_NOTE_V159 = "Cashback padrão publicado de 1% em USDSC, podendo variar por região e por tier (Core, Silver, Gold). Teto, spread e IOF não estão publicados — confira no extrato. O spread 0 e o IOF 0 do app não são 0% confirmados; o teto 0 não significa teto inexistente confirmado. Aguardando confirmação oficial. Conferido em 26/12/2026.";
+var STARTALE_NOTE = "Cashback de 1% em USDSC (pode variar por região/tier). Spread, IOF e teto não publicados — confira no extrato e calibre se precisar. Conferido em dez/2026.";
 
-/* Uno, conferido em 25/12/2026: cashback base de 5% (teto de US$ 20 por
-   semana e US$ 60 por mês, por isso o teto mensal cadastrado é 60) e taxa
-   FX de 1% em compra em reais, cadastrada como custo no campo de taxa de
-   câmbio. Percentual e teto podem variar no aplicativo. */
+/* Uno, conferido em dez/2026: cashback base de 5% (teto US$ 20/sem e US$ 60/mês)
+   e referência de 1% em compra em reais. IOF não publicado. */
 var PREV_UNO_NOTE = "Visa, virtual e físico. Em compra em reais, tarifa de 1%. Cashback base de 5% em compra elegível de US$ 1 ou mais, teto de US$ 20/semana e US$ 60/mês. O contrato internacional ainda prevê até 3% de câmbio e até 3% transfronteiriça; para o Brasil vale o 1% da ajuda. IOF não publicado. Conferido em 25/12/2026.";
-var UNO_NOTE = "Cashback base de 5% em USD, em compra elegível de US$ 1 ou mais, teto de US$ 20 por semana e US$ 60 por mês; o suporte disse que pode subir até 10% por 30 dias após cada amigo indicado que verificar a identidade. Sem anuidade, mensalidade ou inatividade, segundo o suporte em 26/12/2026. Saque do saldo via Pix sem tarifa da Uno, mas com a taxa de câmbio do app. Para compra em reais, manter 1% da ajuda Brasil: o suporte falou em compra sem taxas, e o contrato vigente ainda prevê até 3% de câmbio e até 3% transfronteiriça. IOF não publicado. Auditoria fechada em 26/12/2026.";
+var PREV_UNO_NOTE_V159 = "Cashback base de 5% em USD, em compra elegível de US$ 1 ou mais, teto de US$ 20 por semana e US$ 60 por mês; o suporte disse que pode subir até 10% por 30 dias após cada amigo indicado que verificar a identidade. Sem anuidade, mensalidade ou inatividade, segundo o suporte em 26/12/2026. Saque do saldo via Pix sem tarifa da Uno, mas com a taxa de câmbio do app. Para compra em reais, manter 1% da ajuda Brasil: o suporte falou em compra sem taxas, e o contrato vigente ainda prevê até 3% de câmbio e até 3% transfronteiriça. IOF não publicado. Auditoria fechada em 26/12/2026.";
+var UNO_NOTE = "Visa. Compra em reais: referência de 1% (contrato prevê até 3% + 3%). Cashback de 5% em USD (compras a partir de US$ 1; teto US$ 20/sem e US$ 60/mês). IOF não publicado. Conferido em dez/2026.";
 
-/* Peanut Card, conferido em 25/12/2026: Visa virtual emitido fora do Brasil,
-   saldo em USDC. IOF 0% cobrado pela Peanut. Em compra em reais, taxa de 1%
-   (a taxa da Visa); o contrato prevê até 2% somando a taxa de compra
-   internacional. Em dólar, 0%. Sem cashback. */
-/* Peanut Card, auditoria de 26/12/2026: o "IOF 0%" oficial fala de Pix, não do
-   cartão. Por isso a nota agora diz que o IOF do cartão não foi publicado.
-   O número iof continua 0 (sem confirmação oficial para mudar). */
+/* Peanut Card, conferido em dez/2026: Visa virtual, compra em reais câmbio
+   Visa + 1% (termos permitem até 2%), sem cashback por compra. IOF não publicado. */
 var OLD_PEANUT_NOTE = "IOF 0%. Em compra em reais, taxa de câmbio de 1% no câmbio da Visa; o contrato prevê até 2%. Sem cashback. Conferido em 25/12/2026.";
 var PREV_PEANUT_NOTE = "Em compra em reais, taxa de câmbio de 1% no câmbio da Visa; o contrato prevê até 2%. Sem cashback. IOF do cartão não publicado. Conferido em 26/12/2026.";
-var PEANUT_NOTE = "Cartão virtual sem mensalidade. Compra em reais: câmbio Visa + 1%; os termos do cartão permitem até 2% (câmbio até 1% + transfronteiriça até 1%), e não há recibo em reais que feche isso. Não tem cashback por compra; os Rewards são só da campanha de indicação, não podem ser sacados e expiram em 3 meses. Pix pela Avenia cobra R$ 0,75 por operação, mais o spread da cotação. IOF do cartão não publicado. Auditoria fechada em 26/12/2026.";
+var PREV_PEANUT_NOTE_V159 = "Cartão virtual sem mensalidade. Compra em reais: câmbio Visa + 1%; os termos do cartão permitem até 2% (câmbio até 1% + transfronteiriça até 1%), e não há recibo em reais que feche isso. Não tem cashback por compra; os Rewards são só da campanha de indicação, não podem ser sacados e expiram em 3 meses. Pix pela Avenia cobra R$ 0,75 por operação, mais o spread da cotação. IOF do cartão não publicado. Auditoria fechada em 26/12/2026.";
+var PEANUT_NOTE = "Visa virtual sem mensalidade. Compra em reais: câmbio Visa + 1% (termos permitem até 2%). Sem cashback por compra. IOF do cartão não publicado. Conferido em dez/2026.";
 
-/* Binance Card Brasil, conferido em 25/12/2026: Mastercard emitido no Brasil,
-   em reais. Conversão de cripto de 0,9%, mais o spread mostrado no app.
-   Em compra em reais no Brasil não há taxa de câmbio de fora nem IOF.
-   Cashback de 1,5% (gasto no mês abaixo de R$ 500), 2% (de R$ 500 a
-   R$ 5 mil) ou 3% (R$ 5 mil ou mais), pago em reais até o dia 10 do mês
-   seguinte, com teto de R$ 500 por mês. O teto é em reais, e o campo de
-   teto do app é em dólar, por isso fica 0 e a nota avisa. */
-/* Binance Card Brasil, auditoria de 26/12/2026: compra em reais continua 0,9%
-   + spread do app, sem IOF. A nota ganha a mudança de 18/12/2026 (compra em
-   moeda estrangeira) e a taxa de inatividade. */
+/* Binance Card Brasil, conferido em dez/2026: Mastercard emitido no Brasil,
+   sem IOF em compra nacional em reais, 0,9% de conversão (+ spread do app). */
 var OLD_BINANCE_NOTE = "Em compra em reais: conversão de cripto de 0,9%, mais o spread do app, sem IOF. Cashback de 1,5% a 3%, teto de R$ 500 por mês. Conferido em 25/12/2026.";
 var PREV_BINANCE_NOTE = "Em compra em reais: conversão de cripto de 0,9%, mais o spread do app, sem IOF. Cashback de 1,5% a 3%, teto de R$ 500 por mês. Desde 18/12/2026, compra em moeda estrangeira tem câmbio de 3% a 4%, e há taxa de inatividade de R$ 10 após 6 meses sem uso. Conferido em 26/12/2026.";
-var BINANCE_NOTE = "Cartão Mastercard emitido no Brasil, sem anuidade. Compra em reais paga com cripto custa 0,9% de conversão, e a cotação pode ter spread além disso, sem percentual publicado. Cashback de 1,5% a 3% conforme o gasto do mês, sem mínimo por compra, teto de R$ 500, pago em reais na Conta Spot até o dia 10 do mês seguinte. Sacar esse saldo via Pix custa R$ 3,50 fixos por saque. Compra nacional em reais não tem IOF, segundo o suporte. Compra em moeda estrangeira tem câmbio de 3% a 4% desde 18/12/2026, além do IOF. Auditoria fechada em 26/12/2026.";
+var PREV_BINANCE_NOTE_V159 = "Cartão Mastercard emitido no Brasil, sem anuidade. Compra em reais paga com cripto custa 0,9% de conversão, e a cotação pode ter spread além disso, sem percentual publicado. Cashback de 1,5% a 3% conforme o gasto do mês, sem mínimo por compra, teto de R$ 500, pago em reais na Conta Spot até o dia 10 do mês seguinte. Sacar esse saldo via Pix custa R$ 3,50 fixos por saque. Compra nacional em reais não tem IOF, segundo o suporte. Compra em moeda estrangeira tem câmbio de 3% a 4% desde 18/12/2026, além do IOF. Auditoria fechada em 26/12/2026.";
+var BINANCE_NOTE = "Mastercard emitido no Brasil, sem IOF em compra nacional em reais. Conversão cripto 0,9% (+ spread do app). Cashback de 1,5% a 3% em BRL na Spot (teto R$ 500/mês). Moeda estrangeira: 3% a 4% + IOF. Conferido em dez/2026.";
 
-/* Plasma One Premium, auditoria de 26/12/2026: a página oficial de planos
-   ("As of November 2026") traz cashback de até 2% em XPL no Premium; 1% é do
-   Standard. Câmbio 0% só nos primeiros US$ 3.000/mês fora do dólar, depois 1,5%. */
+/* Plasma One Premium, conferido em dez/2026: câmbio 0% até US$ 3.000/mês fora
+   do dólar, cashback em XPL por faixas, depósito Pix R$ 0,40, IOF não publicado. */
 var PREV_PLASMA_NOTE = "Plano Premium, US$ 600 por ano. Em compra fora do dólar, câmbio 0% nos primeiros US$ 3.000 por mês; depois, 1,5%. Compra em dólar sem essa taxa. Cashback de até 2%, pago em XPL. IOF não publicado. Conferido em 26/12/2026.";
-/* Nota da Plasma One enquanto aguardava o suporte (auditoria de 26/12/2026).
-   Guardada para a migração reconhecer quem ainda tem esse texto padrão. */
 var PREV_PLASMA_NOTE_SUPORTE = "Standard é grátis, mas compra em reais custa cerca de 2% de câmbio (1% da Plasma + cerca de 1% da Visa). O cashback é pago em XPL, token volátil, e cai por faixa: no Standard, 1% só até US$ 500 por mês e 0,1% acima. O Premium (US$ 55/mês ou US$ 600/ano) zera o câmbio até US$ 3.000/mês, mas o 'até 2%' não vale para todo o gasto e só compensa com gasto mensal alto. IOF não publicado. Aguardando suporte. Conferido em 26/12/2026.";
-/* Plasma One Premium fechada com o suporte humano Nico em 27/12/2026.
-   Tarifas confirmadas valem para o Premium; não foram levadas para Standard
-   nem Platinum. IOF sem confirmação: o número iof continua 0 só para o
-   cálculo não inventar alíquota, e a tela mostra "sem confirmação". */
 var PREV_PLASMA_NOTE_PIX_USD = "Plano Premium. Compra fora do dólar: câmbio 0% até US$ 3.000 por mês; acima disso, 0,5% da Plasma + cerca de 1% da Visa. Depósito por Pix: US$ 0,40 por depósito. Saque por Pix: 0,25% + US$ 1. Caixa eletrônico: US$ 1 + 0,65%. 2 cartões virtuais grátis. Não há tarifa separada de fim de semana. O cartão é emitido por um parceiro internacional, não por um banco brasileiro. Cashback pago em XPL, token volátil que pode cair de preço, às quintas-feiras: cai por faixas e conforme a categoria do lojista (no Premium, 2% até US$ 1.000 por mês, 1% de US$ 1.000 a US$ 2.000 e 0,25% acima de US$ 2.000). O cashback fica à parte e não entra no valor que cai na sua conta. IOF, spread da cotação do Pix e custo de venda do XPL seguem sem confirmação oficial. Estes dados são do Premium; Standard e Platinum têm regras próprias. Auditado com o suporte em 27/12/2026.";
 var PREV_PLASMA_NOTE_MINIMO = "Plano Premium. Compra fora do dólar: câmbio 0% até US$ 3.000 por mês; acima disso, 0,5% da Plasma + cerca de 1% da Visa. Depósito por Pix: R$ 0,40 por depósito (mínimo de R$ 10). Saque por Pix: 0,25% + US$ 1. Caixa eletrônico: US$ 1 + 0,65%. 2 cartões virtuais grátis. Não há tarifa separada de fim de semana. O cartão é emitido por um parceiro internacional, não por um banco brasileiro. Cashback pago em XPL, token volátil que pode cair de preço, às quintas-feiras: cai por faixas e conforme a categoria do lojista (no Premium, 2% até US$ 1.000 por mês, 1% de US$ 1.000 a US$ 2.000 e 0,25% acima de US$ 2.000). O cashback fica à parte e não entra no valor que cai na sua conta. A cotação do Pix pode ter spread do parceiro, sem percentual fixo publicado. IOF e custo de venda do XPL seguem sem confirmação oficial. Estes dados são do Premium; Standard e Platinum têm regras próprias. Auditado com o suporte em 27/12/2026.";
-var PLASMA_NOTE = "Plano Premium. Compra fora do dólar: câmbio 0% até US$ 3.000 por mês; acima disso, 0,5% da Plasma + cerca de 1% da Visa. Depósito por Pix: R$ 0,40 por depósito. Saque por Pix: 0,25% + US$ 1. Caixa eletrônico: US$ 1 + 0,65%. 2 cartões virtuais grátis. Não há tarifa separada de fim de semana. O cartão é emitido por um parceiro internacional, não por um banco brasileiro. Cashback pago em XPL, token volátil que pode cair de preço, às quintas-feiras: cai por faixas e conforme a categoria do lojista (no Premium, 2% até US$ 1.000 por mês, 1% de US$ 1.000 a US$ 2.000 e 0,25% acima de US$ 2.000). O cashback fica à parte e não entra no valor que cai na sua conta. A cotação do Pix pode ter spread do parceiro, sem percentual fixo publicado. IOF e custo de venda do XPL seguem sem confirmação oficial. Estes dados são do Premium; Standard e Platinum têm regras próprias. Auditado com o suporte em 27/12/2026.";
+var PREV_PLASMA_NOTE_V159 = "Plano Premium. Compra fora do dólar: câmbio 0% até US$ 3.000 por mês; acima disso, 0,5% da Plasma + cerca de 1% da Visa. Depósito por Pix: R$ 0,40 por depósito. Saque por Pix: 0,25% + US$ 1. Caixa eletrônico: US$ 1 + 0,65%. 2 cartões virtuais grátis. Não há tarifa separada de fim de semana. O cartão é emitido por um parceiro internacional, não por um banco brasileiro. Cashback pago em XPL, token volátil que pode cair de preço, às quintas-feiras: cai por faixas e conforme a categoria do lojista (no Premium, 2% até US$ 1.000 por mês, 1% de US$ 1.000 a US$ 2.000 e 0,25% acima de US$ 2.000). O cashback fica à parte e não entra no valor que cai na sua conta. A cotação do Pix pode ter spread do parceiro, sem percentual fixo publicado. IOF e custo de venda do XPL seguem sem confirmação oficial. Estes dados são do Premium; Standard e Platinum têm regras próprias. Auditado com o suporte em 27/12/2026.";
+var PLASMA_NOTE = "Plano Premium (Visa). Câmbio 0% fora do dólar até US$ 3.000/mês (depois 0,5% + ~1% Visa). Cashback em XPL (volátil): 2% até US$ 1.000/mês, 1% até US$ 2.000, 0,25% acima. Pix: R$ 0,40 depósito; IOF não publicado. Conferido em dez/2026.";
 
-/* Revolut Brasil, conferido em 25/12/2026: plano Standard em dia útil,
-   dentro da cota de R$ 1.000/mês, converter dólar para real no app não tem
-   taxa extra e tem IOF zero publicado. O cartão local em compra em reais
-   NÃO converte saldo em dólar (recusa sem reais). Depois da cota, dólar
-   para real custa 1%. Sem cashback em dinheiro (RevPoints só viram milhas). */
+/* Revolut Brasil, conferido em dez/2026: plano Standard, débito em reais sem
+   tarifa e sem IOF, cota de câmbio R$ 1.000/mês (depois 1,4%). */
 var PREV_REVOLUT_NOTE = "Plano Standard, dia útil, até R$ 1.000/mês: converter dólar para real no app sem taxa extra e IOF zero. O cartão local em compra em reais NÃO converte saldo em dólar (recusa sem reais). Após a cota: 1%. Sem cashback em dinheiro (RevPoints viram milhas). Conferido em 25/12/2026.";
-var REVOLUT_NOTE = "Conta e cartão com plano Standard grátis. Compra em reais no débito não tem tarifa publicada. Para gastar em dólar, converter reais dentro de R$ 1.000 por mês sai sem tarifa de conversão no Standard; acima disso, 1,4%. Essa conversão não tem IOF, segundo o time humano de câmbio. Acima da cota, 1,4% só sobre o excedente. Compra em reais no débito não tem IOF. Crédito usado no exterior custa 2,99% mais IOF de 3,5% no Standard, cerca de 6,59% no total. RevPoints são pontos, não dinheiro, e não saem por Pix. Pix é grátis. Auditoria fechada em 26/12/2026.";
+var PREV_REVOLUT_NOTE_V159 = "Conta e cartão com plano Standard grátis. Compra em reais no débito não tem tarifa publicada. Para gastar em dólar, converter reais dentro de R$ 1.000 por mês sai sem tarifa de conversão no Standard; acima disso, 1,4%. Essa conversão não tem IOF, segundo o time humano de câmbio. Acima da cota, 1,4% só sobre o excedente. Compra em reais no débito não tem IOF. Crédito usado no exterior custa 2,99% mais IOF de 3,5% no Standard, cerca de 6,59% no total. RevPoints são pontos, não dinheiro, e não saem por Pix. Pix é grátis. Auditoria fechada em 26/12/2026.";
+var REVOLUT_NOTE = "Plano Standard. Compra em reais no débito sem tarifa e sem IOF. Câmbio sem taxa até R$ 1.000/mês (depois 1,4%). Crédito no exterior: 2,99% + IOF 3,5%. RevPoints são pontos, não dinheiro. Conferido em dez/2026.";
 
-/* Kast, conferido em 25/12/2026: plano Standard, compra em reais elegível
-   com 0% de taxa de câmbio da Kast por promoção (01/07/2026 a 31/12/2027);
-   fora da promoção, 0,5% a 1,75%. Compra fora do dólar abaixo de US$ 25
-   soma US$ 0,10. Cashback de 1,5% em dólar até US$ 2.000/mês de gasto
-   (teto US$ 30/mês), só para abater a próxima compra no cartão. */
+/* Kast, conferido em dez/2026: plano Standard, 0% taxa KAST em reais até
+   31/12/2027, taxa US$ 0,10 abaixo de US$ 25, cashback 1,5% só próxima compra. */
 var PREV_KAST_NOTE = "Plano Standard: 0% de câmbio da Kast em reais por promoção até 31/12/2027 (fora dela: 0,5% a 1,75%). Compra em reais abaixo de US$ 25 soma US$ 0,10. Cashback de 1,5% (teto US$ 30/mês), só para abater próxima compra. IOF do cartão não publicado. Conferido em 25/12/2026.";
-/* Nota da KAST enquanto aguardava o suporte (auditoria dos 7 cartões, 26/12/2026).
-   Guardada para a migração reconhecer quem ainda tem esse texto padrão. */
 var PREV_KAST_NOTE_SUPORTE = "Plano Standard grátis. Compra em reais tem 0% da taxa de câmbio da KAST até 31/12/2027, se for elegível e paga em real. Compra fora de dólar abaixo de US$ 25 paga US$ 0,10. Cashback Standard é 1,5% até US$ 2.000 por mês, mas não pode ser sacado: só abate a próxima compra. Pix tem custo embutido na cotação, sem percentual publicado. IOF na compra com cartão: não tenho confirmação oficial. Aguardando suporte. Conferido em 26/12/2026.";
-/* KAST fechada com o suporte humano em 26/12/2026, 20:06 (horário de Brasília). */
-var KAST_NOTE = "Plano Standard grátis. No Brasil, até 2 cartões virtuais grátis; cada virtual adicional custa US$ 2. Entrega do cartão físico: US$ 50. Compra em reais tem 0% da taxa de câmbio da KAST até 31/12/2027 (promoção do Brasil). Outras moedas fora do dólar: 1,75%. Compra abaixo de US$ 25 (cerca de R$ 141,95) paga taxa fixa de US$ 0,10 (cerca de R$ 0,57), mesmo com o 0%; abaixo de cerca de R$ 37,85, essa taxa sozinha já passa de 1,5%. Cashback Standard é 1,5% até US$ 2.000 de gasto por mês (teto de US$ 30), fica bloqueado 14 dias antes do resgate e não pode ser sacado por Pix: só abate a próxima compra, sem somar ao valor que cai na conta. Não gera cashback: caixa eletrônico, adiantamento, transferências e quasi-cash, taxas, reembolso, estorno, chargeback e compras canceladas (lista de 31/08/2026). Spread embutido do Pix e IOF separado na compra com cartão: sem confirmação oficial. Auditado com o suporte em 26/12/2026.";
-/* ARQ (antigo DolarApp): nota anterior de 25/12/2026, guardada para a
-   migração única reconhecer quem ainda está com o texto padrão antigo. */
-var PREV_ARQ_NOTE = "Plano Standard (antigo DolarApp): gastar USDs em compra em reais custa 0,5% de câmbio (Cartão Local em reais sai a 0%). Sem cashback no Standard (Premium 1%/0,5%; Prestige 2%/0,5%). Sem IOF publicado nos cartões BR e em USDs. Conferido em 25/12/2026.";
-/* ARQ Global Standard: ficha auditada em 28/12/2026 (IOF 0% confirmado oficialmente). */
-var ARQ_NOTE = "Local usa saldo em BRL sem custo no Brasil; comprar USDs com BRL custa 0,5% na entrada. Premium/Prestige têm cashback (1%/2% nos primeiros US$ 500/mês, 0,5% depois) em saldo próprio que cai em USDs se a assinatura cancelar; exclusões só ATM e Finanças e Investimentos; físico Standard Global US$ 2,99 / Local R$ 15. Alguns detalhes seguem sem confirmação oficial. Conferido em 28/12/2026.";
-/* Bitget Wallet Card: relatório oficial de 25/12/2026 (web3.bitget.com, LATAM).
-   Mastercard virtual; 1,7% sobre câmbio da Mastercard em compras em reais
-   (isenção acabou em 31/07/2026); assetback 2% padrão / 3% novo titular ou US$ 100/mês. */
-var BITGET_NOTE = "Mastercard virtual (LATAM). Em compra em reais, taxa de 1,7% sobre o câmbio da Mastercard (pode haver pequena diferença não publicada). Isenção de taxa acabou em 31/07/2026. Assetback padrão de 2% (3% para novo titular ou gasto elegível de US$ 100/mês no Brasil; teto mensal só no app). IOF não publicado. Conferido em 25/12/2026.";
+var PREV_KAST_NOTE_V159 = "Plano Standard grátis. No Brasil, até 2 cartões virtuais grátis; cada virtual adicional custa US$ 2. Entrega do cartão físico: US$ 50. Compra em reais tem 0% da taxa de câmbio da KAST até 31/12/2027 (promoção do Brasil). Outras moedas fora do dólar: 1,75%. Compra abaixo de US$ 25 (cerca de R$ 141,95) paga taxa fixa de US$ 0,10 (cerca de R$ 0,57), mesmo com o 0%; abaixo de cerca de R$ 37,85, essa taxa sozinha já passa de 1,5%. Cashback Standard é 1,5% até US$ 2.000 de gasto por mês (teto de US$ 30), fica bloqueado 14 dias antes do resgate e não pode ser sacado por Pix: só abate a próxima compra, sem somar ao valor que cai na conta. Não gera cashback: caixa eletrônico, adiantamento, transferências e quasi-cash, taxas, reembolso, estorno, chargeback e compras canceladas (lista de 31/08/2026). Spread embutido do Pix e IOF separado na compra com cartão: sem confirmação oficial. Auditado com o suporte em 26/12/2026.";
+var KAST_NOTE = "Plano Standard. Compra em reais com 0% de taxa KAST até 31/12/2027; abaixo de US$ 25 soma US$ 0,10. Cashback de 1,5% (teto US$ 30/mês, 14 dias de carência, só abate próxima compra). IOF não publicado. Conferido em dez/2026.";
 
-/* Solid Card, conferido em 26/12/2026: Visa virtual grátis, tier Core (padrão).
-   Compra em reais convertida de dólar (cartão Wirex): FX 2% desde 22/12/2026
-   (era 1,5%). Compra em dólar: grátis. Prime 0,75% e Ultra 0%, mas custam
-   US$ 299 e US$ 1.199 por ano. Cashback Core: 3% nos primeiros US$ 250/mês,
-   depois 1%, sem teto mensal; desde 26/12/2026 cada compra rende sobre até
-   US$ 500. Pago 100% em FUSE ou 90% em USD/EUR/BTC, 14 dias depois. */
-var SOLID_NOTE = "Visa virtual, tier Core. Em compra em reais, FX de 2% desde 22/12/2026 (Prime 0,75%, Ultra 0%; Prime e Ultra são pagos). Compra em dólar sem taxa. A Visa pode converter o real com spread de até uns 0,5%. Os termos internacionais preveem até 3% de câmbio e até 3% transfronteiriça. IOF não publicado. Cashback de 3% nos primeiros US$ 250/mês, depois 1%, sem teto mensal; até US$ 500 por compra. Pago 100% em FUSE ou 90% em USD/EUR/BTC. Conferido em 26/12/2026.";
+/* ARQ Global Standard, conferido em dez/2026 (IOF 0% confirmado). */
+var PREV_ARQ_NOTE = "Plano Standard (antigo DolarApp): gastar USDs em compra em reais custa 0,5% de câmbio (Cartão Local em reais sai a 0%). Sem cashback no Standard (Premium 1%/0,5%; Prestige 2%/0,5%). Sem IOF publicado nos cartões BR e em USDs. Conferido em 25/12/2026.";
+var PREV_ARQ_NOTE_V159 = "Local usa saldo em BRL sem custo no Brasil; comprar USDs com BRL custa 0,5% na entrada. Premium/Prestige têm cashback (1%/2% nos primeiros US$ 500/mês, 0,5% depois) em saldo próprio que cai em USDs se a assinatura cancelar; exclusões só ATM e Finanças e Investimentos; físico Standard Global US$ 2,99 / Local R$ 15. Alguns detalhes seguem sem confirmação oficial. Conferido em 28/12/2026.";
+var ARQ_NOTE = "Plano Standard (IOF 0% confirmado). Gastar USDs em reais custa 0,5% (Cartão Local em BRL sai a 0%). Sem cashback no Standard; Premium e Prestige têm 1% e 2% nos primeiros US$ 500/mês. Conferido em dez/2026.";
+
+/* Bitget Wallet Card, referência inicial de dez/2026. */
+var PREV_BITGET_NOTE_V159 = "Mastercard virtual (LATAM). Em compra em reais, taxa de 1,7% sobre o câmbio da Mastercard (pode haver pequena diferença não publicada). Isenção de taxa acabou em 31/07/2026. Assetback padrão de 2% (3% para novo titular ou gasto elegível de US$ 100/mês no Brasil; teto mensal só no app). IOF não publicado. Conferido em 25/12/2026.";
+var BITGET_NOTE = "Mastercard virtual (LATAM). Compra em reais: 1,7% sobre câmbio Mastercard. Assetback padrão de 2% (3% em condições elegíveis; teto só no app). IOF não publicado. Conferido em dez/2026.";
+
+/* Solid Card, referência inicial de dez/2026 (tier Core). */
+var PREV_SOLID_NOTE_V159 = "Visa virtual, tier Core. Em compra em reais, FX de 2% desde 22/12/2026 (Prime 0,75%, Ultra 0%; Prime e Ultra são pagos). Compra em dólar sem taxa. A Visa pode converter o real com spread de até uns 0,5%. Os termos internacionais preveem até 3% de câmbio e até 3% transfronteiriça. IOF não publicado. Cashback de 3% nos primeiros US$ 250/mês, depois 1%, sem teto mensal; até US$ 500 por compra. Pago 100% em FUSE ou 90% em USD/EUR/BTC. Conferido em 26/12/2026.";
+var SOLID_NOTE = "Visa virtual, tier Core. Compra em reais: FX de 2% (planos pagos reduzem). Cashback: 3% nos primeiros US$ 250/mês, depois 1% (até US$ 500/compra), em FUSE ou 90% em USD/EUR/BTC. IOF não publicado. Conferido em dez/2026.";
 
 var DEFAULT_STATE = {
   cards: [
-    /* plan, cbAsset e auditStatus: ficha honesta do cashback e da auditoria.
+    /* plan, cbAsset e auditStatus: ficha honesta do cashback e do nível de conferência.
        Não entram no cálculo do líquido. Cartão criado pela pessoa pode não ter esses campos. */
     { id:"startale", name:"Startale Card",        spread:0,   cashback:1, teto:0,  iof:0, note:STARTALE_NOTE, plan:"Sem plano pago publicado", cbAsset:"USDSC", auditStatus:"parcial" },
     { id:"uno",      name:"Cartão Uno",           spread:1,   cashback:5, teto:60, iof:0, note:UNO_NOTE, plan:"Sem plano pago publicado", cbAsset:"USD (saldo principal)", auditStatus:"fechado" },
@@ -2027,7 +2023,7 @@ var DEFAULT_STATE = {
     { id:"revolut",  name:"Revolut",              spread:0,   cashback:0,   teto:0, iof:0, note:REVOLUT_NOTE, plan:"Standard", cbAsset:"RevPoints (pontos)", auditStatus:"fechado" },
     { id:"kast",     name:"Kast",                 spread:0,   cashback:1.5, teto:30, iof:0, note:KAST_NOTE, plan:"Standard", cbAsset:"Crédito USD (só próx. compra)", auditStatus:"fechado" },
     { id:"arq",           name:"ARQ Global Standard",  spread:0.5, cashback:0,   teto:0,  iof:0, note:ARQ_NOTE, plan:"Standard", cbAsset:"Sem cashback", auditStatus:"fechado" },
-    { id:"bitget-wallet", name:"Bitget Wallet",        spread:1.7, cashback:2,   teto:0,  iof:0, note:BITGET_NOTE, plan:"Não informado", cbAsset:"Assetback (auditoria pendente)", auditStatus:"pendente" },
+    { id:"bitget-wallet", name:"Bitget Wallet",        spread:1.7, cashback:2,   teto:0,  iof:0, note:BITGET_NOTE, plan:"Não informado", cbAsset:"Assetback (sem conferência)", auditStatus:"pendente" },
     { id:"solid", name:"Solid Card", spread:2, cashback:3, teto:0, iof:0, note:SOLID_NOTE, plan:"Core", cbAsset:"FUSE ou 90% em USD/EUR/BTC", auditStatus:"pendente" }
   ],
   /* Taxas do crédito à vista por modalidade. Ton: relatório oficial de
@@ -2093,6 +2089,9 @@ var DEFAULT_STATE = {
   /* Marca que a ficha auditada do ARQ Global Standard (28/12/2026) já passou
      uma vez pelos dados salvos. Não volta a rodar depois. */
   seededAuditoriaArq2812:true,
+  /* Marca que as notas curtas essenciais dos cartões (29/12/2026) já passaram
+     uma vez pelos dados salvos. Preserva notas editadas pela pessoa. */
+  seededNotasCurtasCartoes2912:true,
   prunedGenerics2512:true,
   resetPick2512:true,
   currency:"USD", amount:"", folga:0.5, /* valor sempre vazio ao abrir: quem digita é a pessoa */
@@ -2392,7 +2391,7 @@ var AUDIT_META = {
   revolut: { plan:"Standard", cbAsset:"RevPoints (pontos)", auditStatus:"fechado" },
   kast: { plan:"Standard", cbAsset:"Crédito USD (só próx. compra)", auditStatus:"fechado" },
   arq: { plan:"Standard", cbAsset:"Sem cashback", auditStatus:"fechado" },
-  "bitget-wallet": { plan:"Não informado", cbAsset:"Assetback (auditoria pendente)", auditStatus:"pendente" },
+  "bitget-wallet": { plan:"Não informado", cbAsset:"Assetback (sem conferência)", auditStatus:"pendente" },
   solid: { plan:"Core", cbAsset:"FUSE ou 90% em USD/EUR/BTC", auditStatus:"pendente" }
 };
 var AUDIT_NOTE_OLDS = {
@@ -2556,6 +2555,35 @@ function seedAuditoriaArq2812(s){
   s.seededAuditoriaArq2812 = true;
   return s;
 }
+/* Notas curtas essenciais dos cartões (29/12/2026).
+   Roda uma única vez nos dados salvos: só troca a nota de cada cartão padrão
+   quando o texto salvo for exatamente um texto padrão antigo conhecido (ou
+   undefined). Nota escrita ou apagada ("") pela pessoa, taxas, nomes,
+   histórico e cartões personalizados ficam intactos; cartão excluído não volta. */
+function seedNotasCurtasCartoes2912(s){
+  if(s.seededNotasCurtasCartoes2912) return s;
+  var mapa = {
+    startale: { novo: STARTALE_NOTE, olds: [OLD_STARTALE_NOTE, PREV_STARTALE_NOTE_V159] },
+    uno: { novo: UNO_NOTE, olds: [OLD_UNO_NOTE, PREV_UNO_NOTE, PREV_UNO_NOTE_V159] },
+    plasma: { novo: PLASMA_NOTE, olds: [PREV_PLASMA_NOTE, PREV_PLASMA_NOTE_SUPORTE, PREV_PLASMA_NOTE_PIX_USD, PREV_PLASMA_NOTE_MINIMO, PREV_PLASMA_NOTE_V159] },
+    peanut: { novo: PEANUT_NOTE, olds: [OLD_PEANUT_NOTE, PREV_PEANUT_NOTE, PREV_PEANUT_NOTE_V159] },
+    binance: { novo: BINANCE_NOTE, olds: [OLD_BINANCE_NOTE, PREV_BINANCE_NOTE, PREV_BINANCE_NOTE_V159] },
+    revolut: { novo: REVOLUT_NOTE, olds: [PREV_REVOLUT_NOTE, PREV_REVOLUT_NOTE_V159] },
+    kast: { novo: KAST_NOTE, olds: [PREV_KAST_NOTE, PREV_KAST_NOTE_SUPORTE, PREV_KAST_NOTE_V159] },
+    arq: { novo: ARQ_NOTE, olds: [PREV_ARQ_NOTE, PREV_ARQ_NOTE_V159] },
+    "bitget-wallet": { novo: BITGET_NOTE, olds: [PREV_BITGET_NOTE_V159] },
+    solid: { novo: SOLID_NOTE, olds: [PREV_SOLID_NOTE_V159] }
+  };
+  (s.cards || []).forEach(function(c){
+    if(!c || !c.id || !mapa[c.id]) return;
+    var item = mapa[c.id];
+    if(c.note === undefined || item.olds.indexOf(c.note) >= 0) c.note = item.novo;
+    if(c.id === "bitget-wallet" && c.cbAsset === "Assetback (auditoria pendente)")
+      c.cbAsset = "Assetback (sem conferência)";
+  });
+  s.seededNotasCurtasCartoes2912 = true;
+  return s;
+}
 function loadState(){
   var sysTheme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
   try{
@@ -2583,6 +2611,7 @@ function loadState(){
     var plasmaSemMinimoSeeded = s.seededPlasmaSemMinimo2712 === true; /* antes de completar com o padrão */
     var jotaLinkSeeded = s.seededJotaLink2712 === true; /* antes de completar com o padrão */
     var arqAuditadoSeeded = s.seededAuditoriaArq2812 === true; /* antes de completar com o padrão */
+    var notasCurtasSeeded = s.seededNotasCurtasCartoes2912 === true; /* antes de completar com o padrão */
     var genericsPruned = s.prunedGenerics2512 === true;
     var pickReset = s.resetPick2512 === true;
     var interUnified = s.unifiedInterPag2712 === true;
@@ -2629,6 +2658,8 @@ function loadState(){
     seedJotaLink2712(s);
     s.seededAuditoriaArq2812 = arqAuditadoSeeded;
     seedAuditoriaArq2812(s);
+    s.seededNotasCurtasCartoes2912 = notasCurtasSeeded;
+    seedNotasCurtasCartoes2912(s);
     s.prunedGenerics2512 = genericsPruned;
     pruneGenerics2512(s);
     s.resetPick2512 = pickReset;
@@ -3283,8 +3314,13 @@ function renderIofNotice(c){
 }
 function renderResult(){
   var r = calculate();
-  /* v1.4: a linha "Valor estimado" só aparece quando há resultado. */
-  $("res-estimate").hidden = !r.ok;
+  /* v1.4: a linha "Valor estimado" só aparece quando há resultado;
+     alterna para "Estimativa sem IOF confirmado" quando o cartão não tem IOF confirmado. */
+  var estEl = $("res-estimate");
+  estEl.hidden = !r.ok;
+  estEl.textContent = (r.ok && iofSemConfirmacao(r.card))
+    ? "Estimativa sem IOF confirmado. Confira no app do seu cartão."
+    : "Valor estimado. Confira no app do seu cartão.";
   setTimeout(microBumpResult, 0);
   $("question").textContent = state.currency === "USD"
     ? "Qual é o valor em dólar?" : "Qual é o valor em reais?";
@@ -3714,14 +3750,16 @@ function refreshNoteToggles(){
    digitar outro IOF em Editar, vale o número dela. */
 var IOF_UNCONFIRMED_IDS = ["plasma", "startale", "uno", "peanut", "kast", "bitget-wallet", "solid"];
 function iofSemConfirmacao(c){
-  return !!(c && IOF_UNCONFIRMED_IDS.indexOf(c.id) >= 0 && !(Number(c.iof) > 0));
+  if(!c || Number(c.iof) > 0) return false;
+  if(typeof c.iofUnconfirmed === "boolean") return c.iofUnconfirmed;
+  return IOF_UNCONFIRMED_IDS.indexOf(c.id) >= 0;
 }
 function iofListaTexto(c){
   return iofSemConfirmacao(c) ? "IOF não informado pela empresa" : "IOF "+fmtPct(c.iof||0);
 }
 function auditPillHtml(c){
   var st = c && c.auditStatus;
-  var label = st === "fechado" ? "Auditado" : st === "parcial" ? "Aguardando suporte" : st === "pendente" ? "Auditoria pendente" : "";
+  var label = st === "fechado" ? "Referência" : st === "parcial" ? "Dados parciais" : st === "pendente" ? "Sem conferência" : "";
   if(!label) return "";
   return ' <span class="audit-pill '+st+'">'+label+'</span>';
 }
@@ -3775,7 +3813,8 @@ function openCardForm(id){
   $("cf-iof").value = fmtNum(c.iof||0,2);
   $("cf-cashback").value = fmtNum(c.cashback||0,2);
   $("cf-teto").value = c.teto ? fmtNum(c.teto,2) : "0";
-  $("cf-type").value = (c.iof === 0) ? "0" : (c.iof === 3.5 ? "3.5" : "custom");
+  $("cf-type").value = iofSemConfirmacao(c) ? "unconfirmed"
+    : (Number(c.iof||0) === 0 ? "0" : (Number(c.iof) === 3.5 ? "3.5" : "custom"));
   $("cf-note").value = c.note || "";
   abrirFormLimpo($("card-form"));
   $("cf-name").focus();
@@ -4007,6 +4046,7 @@ function importJSON(text){
       if(typeof c.note === "string") out.note = c.note;
       if(typeof c.plan === "string") out.plan = c.plan;
       if(typeof c.cbAsset === "string") out.cbAsset = c.cbAsset;
+      if(typeof c.iofUnconfirmed === "boolean") out.iofUnconfirmed = c.iofUnconfirmed;
       if(c.auditStatus === "fechado" || c.auditStatus === "parcial" || c.auditStatus === "pendente")
         out.auditStatus = c.auditStatus;
       return out;
@@ -4634,7 +4674,20 @@ function bind(){
   $("card-add").addEventListener("click", function(){ openCardForm(null); });
   $("cf-cancel").addEventListener("click", function(){ fecharFormSuave($("card-form")); });
   $("cf-type").addEventListener("change", function(){
-    if($("cf-type").value !== "custom") $("cf-iof").value = fmtNum(parseFloat($("cf-type").value),2);
+    var v = $("cf-type").value;
+    if(v === "unconfirmed") $("cf-iof").value = fmtNum(0,2);
+    else if(v !== "custom") $("cf-iof").value = fmtNum(parseFloat(v),2);
+  });
+  $("cf-iof").addEventListener("input", function(){
+    var n = parseNum($("cf-iof").value);
+    if(!isFinite(n) || n < 0) return;
+    if(n === 0){
+      if($("cf-type").value !== "unconfirmed") $("cf-type").value = "0";
+    }else if(n === 3.5){
+      $("cf-type").value = "3.5";
+    }else{
+      $("cf-type").value = "custom";
+    }
   });
   $("cf-save").addEventListener("click", function(){
     var btnSalvar = this;
@@ -4647,8 +4700,10 @@ function bind(){
       toast("Taxa de câmbio, IOF, cashback e teto não podem ser negativos. Use 0 ou mais.");
       return;
     }
+    var isUnconfirmed = $("cf-type").value === "unconfirmed" && !(nums.iof > 0);
     var data = { name:name,
       spread:nums.spread, iof:nums.iof, cashback:nums.cashback, teto:nums.teto,
+      iofUnconfirmed:isUnconfirmed,
       note:$("cf-note").value.trim() };
     var idEditando = editingCardId; /* guarda o id, caso mude durante o check */
     /* dados já lidos e validados; o check aparece e então grava, salva e fecha como antes */
@@ -5090,10 +5145,10 @@ function bind(){
   console.assert(PLASMA_NOTE.indexOf("Aguardando suporte") < 0 && PLASMA_NOTE.indexOf("US$ 0,40") < 0
     && PLASMA_NOTE.indexOf("R$ 0,40") >= 0 && PLASMA_NOTE.indexOf("IOF 0%") < 0,
     "Plasma fechada: nota sem 'Aguardando suporte', sem US$ 0,40, com R$ 0,40 e sem IOF 0%");
-  console.assert(PLASMA_NOTE.indexOf("Depósito por Pix: R$ 0,40 por depósito.") >= 0
+  console.assert(PLASMA_NOTE.indexOf("R$ 0,40") >= 0
     && PLASMA_NOTE.indexOf("mínimo de R$ 10") < 0
-    && PLASMA_NOTE.indexOf("A cotação do Pix pode ter spread do parceiro, sem percentual fixo publicado. IOF e custo de venda do XPL seguem sem confirmação oficial.") >= 0,
-    "Plasma Pix em reais: frases atualizadas sem mínimo de R$ 10");
+    && PLASMA_NOTE.indexOf("IOF não publicado") >= 0,
+    "Plasma nota curta: mantém R$ 0,40 e IOF não publicado, sem mínimo de R$ 10");
   console.assert(iofListaTexto(mp.cards[0]) === "IOF não informado pela empresa" && iofListaTexto(mp.cards[1]) === "IOF 1,1%"
     && iofListaTexto({ id:"kast", iof:0 }) === "IOF não informado pela empresa",
     "IOF não informado: Plasma e Kast com IOF 0 aparecem sem confirmação; IOF editado segue igual");
@@ -5196,10 +5251,12 @@ function bind(){
     "Kast avisa que o crédito só abate a próxima compra");
   var customLine = cashbackLineHtml({ card:{ id:"meu", cashback:2 }, cashbackUsd:2, cashbackBrl:11 });
   console.assert(customLine.indexOf("Cashback à parte") >= 0, "Cartão da pessoa sem cbAsset mantém o texto antigo");
-  console.assert(auditPillHtml(defCard("uno")).indexOf("Auditado") >= 0
-    && auditPillHtml(plasmaDefault).indexOf("Auditado") >= 0
-    && auditPillHtml(defCard("solid")).indexOf("Auditoria pendente") >= 0,
-    "Pílulas de auditoria");
+  console.assert(auditPillHtml(defCard("uno")).indexOf("Referência") >= 0
+    && auditPillHtml(plasmaDefault).indexOf("Referência") >= 0
+    && auditPillHtml(defCard("startale")).indexOf("Dados parciais") >= 0
+    && auditPillHtml(defCard("solid")).indexOf("Sem conferência") >= 0
+    && auditPillHtml(defCard("uno")).indexOf("Auditado") < 0,
+    "Pílulas de conferência: Referência, Dados parciais e Sem conferência");
   console.assert(clampScale(91) === 91 && clampScale(10) === 70 && clampScale(200) === 130 && clampScale(70) === 70 && clampScale(130) === 130,
     "Tamanho do texto deve ficar entre 70% e 130%");
 
@@ -5284,10 +5341,72 @@ function bind(){
   console.assert(legal.indexOf("Cada caso é um caso") >= 0
     && legal.indexOf("Este app não é consultoria financeira, jurídica ou de impostos.") >= 0
     && legal.indexOf("As taxas padrão foram conferidas em dezembro de 2026.") >= 0
-    && legal.indexOf("Texto atualizado em 28 de dezembro de 2026.") >= 0
+    && legal.indexOf("Texto atualizado em 29 de dezembro de 2026.") >= 0
+    && legal.indexOf("não é suporte das empresas") >= 0
     && legal.indexOf("25 de dezembro de 2026") < 0
     && !!document.querySelector('#fold-terms .legal a[href*="privacidade.html"]'),
-    "v1.4.6: termos atualizados e link de privacidade");
+    "v1.5.10 Bloco 1: termos atualizados e link de privacidade");
+  var helpText = (document.querySelector("#set-help") || {}).textContent || "";
+  console.assert(helpText.indexOf("Ajuda e dúvidas") >= 0
+    && helpText.indexOf("não é suporte das empresas") >= 0
+    && helpText.indexOf("suporte oficial") >= 0,
+    "v1.5.10 Bloco 1: seção Ajuda e dúvidas em Configurações");
+  /* Bloco 2: IOF não informado e opção no formulário */
+  ["startale", "uno", "peanut", "kast", "plasma", "bitget-wallet", "solid"].forEach(function(id){
+    console.assert(iofSemConfirmacao({ id:id, iof:0 }) === true,
+      "v1.5.10 Bloco 2: " + id + " com IOF 0 deve ser sem confirmação");
+    console.assert(iofSemConfirmacao({ id:id, iof:0, iofUnconfirmed:false }) === false,
+      "v1.5.10 Bloco 2: " + id + " confirmado pelo usuário como 0% deixa de ser sem confirmação");
+  });
+  ["arq", "binance", "revolut"].forEach(function(id){
+    console.assert(iofSemConfirmacao({ id:id, iof:0 }) === false,
+      "v1.5.10 Bloco 2: " + id + " com IOF 0 é confirmado");
+  });
+  console.assert(iofSemConfirmacao({ id:"custom", iof:0, iofUnconfirmed:true }) === true
+    && iofSemConfirmacao({ id:"custom", iof:1.1, iofUnconfirmed:true }) === false,
+    "v1.5.10 Bloco 2: cartão custom respeita iofUnconfirmed só com IOF 0");
+  var optUnc = document.querySelector('#cf-type option[value="unconfirmed"]');
+  console.assert(!!optUnc && optUnc.textContent === "Não informado pela empresa (simula com 0%)",
+    "v1.5.10 Bloco 2: opção 'Não informado pela empresa (simula com 0%)' presente em #cf-type");
+  /* Bloco 3: selos e migração de notas curtas preservando nota editada */
+  DEFAULT_STATE.cards.forEach(function(c){
+    console.assert(c.note.indexOf("Auditado") < 0 && c.note.indexOf("Auditoria fechada") < 0
+      && c.note.indexOf("Aguardando suporte") < 0 && c.note.indexOf("auditoria pendente") < 0,
+      "v1.5.10 Bloco 3: nota curta limpa para " + c.id);
+  });
+  var mcurta = { seededNotasCurtasCartoes2912:false,
+    cards:[
+      { id:"startale", name:"Startale Card", spread:0, cashback:1, teto:0, iof:0, note:PREV_STARTALE_NOTE_V159 },
+      { id:"uno", name:"Cartão Uno", spread:1, cashback:5, teto:60, iof:0, note:PREV_UNO_NOTE_V159 },
+      { id:"plasma", name:"Plasma One Premium", spread:0, cashback:2, teto:0, iof:0, note:PREV_PLASMA_NOTE_V159 },
+      { id:"peanut", name:"Peanut Card", spread:1, cashback:0, teto:0, iof:0, note:PREV_PEANUT_NOTE_V159 },
+      { id:"binance", name:"Binance Card Brasil", spread:0.9, cashback:1.5, teto:0, iof:0, note:PREV_BINANCE_NOTE_V159 },
+      { id:"revolut", name:"Revolut", spread:0, cashback:0, teto:0, iof:0, note:PREV_REVOLUT_NOTE_V159 },
+      { id:"kast", name:"Kast", spread:0, cashback:1.5, teto:30, iof:0, note:PREV_KAST_NOTE_V159 },
+      { id:"arq", name:"ARQ Global Standard", spread:0.5, cashback:0, teto:0, iof:0, note:PREV_ARQ_NOTE_V159 },
+      { id:"bitget-wallet", name:"Bitget Wallet", spread:1.7, cashback:2, teto:0, iof:0, note:PREV_BITGET_NOTE_V159, cbAsset:"Assetback (auditoria pendente)" },
+      { id:"solid", name:"Solid Card", spread:2, cashback:3, teto:0, iof:0, note:PREV_SOLID_NOTE_V159 },
+      { id:"uno", name:"Uno editado", spread:1.5, cashback:4, teto:30, iof:1.1, note:"minha nota pessoal" },
+      { id:"arq", name:"ARQ sem nota", spread:0.5, cashback:0, teto:0, iof:0, note:"" },
+      { id:"meu", name:"Meu cartão", spread:1.2, cashback:2, teto:0, iof:0, note:PREV_ARQ_NOTE_V159 }
+    ]};
+  seedNotasCurtasCartoes2912(mcurta);
+  console.assert(mcurta.cards[0].note === STARTALE_NOTE && mcurta.cards[1].note === UNO_NOTE
+    && mcurta.cards[2].note === PLASMA_NOTE && mcurta.cards[3].note === PEANUT_NOTE
+    && mcurta.cards[4].note === BINANCE_NOTE && mcurta.cards[5].note === REVOLUT_NOTE
+    && mcurta.cards[6].note === KAST_NOTE && mcurta.cards[7].note === ARQ_NOTE
+    && mcurta.cards[8].note === BITGET_NOTE && mcurta.cards[8].cbAsset === "Assetback (sem conferência)"
+    && mcurta.cards[9].note === SOLID_NOTE,
+    "v1.5.10 Bloco 3: migração atualiza notas padrão v1.5.9 dos 10 cartões");
+  console.assert(mcurta.cards[10].note === "minha nota pessoal" && mcurta.cards[10].spread === 1.5
+    && mcurta.cards[10].cashback === 4 && mcurta.cards[10].iof === 1.1,
+    "v1.5.10 Bloco 3: migração preserva nota e taxas editadas pela pessoa");
+  console.assert(mcurta.cards[11].note === "", "v1.5.10 Bloco 3: migração preserva nota apagada (vazia)");
+  console.assert(mcurta.cards[12].note === PREV_ARQ_NOTE_V159, "v1.5.10 Bloco 3: não altera cartão criado pela pessoa");
+  console.assert(mcurta.seededNotasCurtasCartoes2912 === true, "v1.5.10 Bloco 3: marca migração como executada");
+  mcurta.cards[0].note = "editei depois";
+  seedNotasCurtasCartoes2912(mcurta);
+  console.assert(mcurta.cards[0].note === "editei depois", "v1.5.10 Bloco 3: migração não roda de novo");
   console.assert(cardBrandOf({ id:"plasma" }) === "visa"
     && cardBrandOf({ id:"binance" }) === "master"
     && cardBrandOf({ id:"custom", name:"Meu Visa", note:"" }) === "visa"
@@ -5297,7 +5416,7 @@ function bind(){
     && !!$("modality-seg") && !!$("paytype-seg") && !!$("inter-mode-seg")
     && $("paytype-seg").firstElementChild.getAttribute("data-paytype") === "debito",
     "v1.5.9: seletor unificado com Jeito, Bandeira e Modalidade (Débito primeiro)");
-  console.assert(APP_VERSION === "v1.5.9 · 29/12/2026", "v1.5.9: versão");
+  console.assert(APP_VERSION === "v1.5.10 · 29/12/2026", "v1.5.10: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
