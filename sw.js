@@ -1,4 +1,5 @@
-const CACHE_NAME = 'passo-certo-root-shell-v22';
+const CACHE_NAME = 'passo-certo-root-shell-v23';
+const OFFLINE_URL = './index.html';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,7 +12,8 @@ const APP_SHELL = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
-  './icons/favicon-32.png'
+  './icons/favicon-32.png',
+  './icons/favicon-96x96.png'
 ];
 
 self.addEventListener('install', event => {
@@ -32,6 +34,12 @@ self.addEventListener('activate', event => {
   );
 });
 
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -39,27 +47,49 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === 'navigate') {
-    const target = url.pathname.endsWith('/privacidade.html') ? './privacidade.html' : './index.html';
+  const isNavigation =
+    request.mode === 'navigate' ||
+    request.destination === 'document' ||
+    (request.headers.get('accept') || '').includes('text/html');
+
+  if (isNavigation) {
+    const target = url.pathname.endsWith('/privacidade.html') ? './privacidade.html' : OFFLINE_URL;
     event.respondWith(
-      fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(target, copy));
-        }
-        return response;
-      }).catch(() => caches.match(target))
+      fetch(request)
+        .then(response => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(target, copy));
+            return response;
+          }
+          return caches.open(CACHE_NAME)
+            .then(cache => cache.match(target, { ignoreSearch: true })
+              .then(cached => cached || cache.match(OFFLINE_URL, { ignoreSearch: true })))
+            .then(cached => cached || response);
+        })
+        .catch(() =>
+          caches.open(CACHE_NAME)
+            .then(cache => cache.match(target, { ignoreSearch: true })
+              .then(cached => cached || cache.match(OFFLINE_URL, { ignoreSearch: true }))
+              .then(cached => cached || cache.match('./', { ignoreSearch: true })))
+            .then(cached => cached || caches.match(OFFLINE_URL))
+        )
     );
     return;
   }
 
   event.respondWith(
-    caches.match(request).then(cached => cached || fetch(request).then(response => {
-      if (response && response.ok && response.type === 'basic') {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-      }
-      return response;
-    }))
+    caches.match(request, { ignoreSearch: true }).then(cached => {
+      if (cached) return cached;
+      return fetch(request)
+        .then(response => {
+          if (response && response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request, { ignoreSearch: true }).then(fallback => fallback || Response.error()));
+    })
   );
 });
