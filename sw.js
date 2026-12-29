@@ -1,4 +1,4 @@
-const CACHE_NAME = 'passo-certo-root-shell-v23';
+const CACHE_NAME = 'passo-certo-root-shell-v25';
 const OFFLINE_URL = './index.html';
 const APP_SHELL = [
   './',
@@ -15,6 +15,12 @@ const APP_SHELL = [
   './icons/favicon-32.png',
   './icons/favicon-96x96.png'
 ];
+
+function putInCache(requestOrKey, response) {
+  return caches.open(CACHE_NAME)
+    .then(cache => cache.put(requestOrKey, response))
+    .catch(() => {});
+}
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -59,7 +65,7 @@ self.addEventListener('fetch', event => {
         .then(response => {
           if (response && response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(target, copy));
+            event.waitUntil(putInCache(target, copy));
             return response;
           }
           return caches.open(CACHE_NAME)
@@ -85,7 +91,7 @@ self.addEventListener('fetch', event => {
         .then(response => {
           if (response && response.ok && response.type === 'basic') {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+            event.waitUntil(putInCache(request, copy));
           }
           return response;
         })

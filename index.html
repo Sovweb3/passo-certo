@@ -884,10 +884,12 @@ html[data-theme] .segmented::before{
 html[data-theme] .segmented:has(button:nth-child(2)[aria-pressed="true"])::before{ transform:translateX(calc(100% + .3rem)); }
 html[data-theme] .segmented:has(button:nth-child(3)[aria-pressed="true"])::before{ transform:translateX(calc(200% + .6rem)); }
 html[data-theme] .segmented.seg-2::before{ width:calc((100% - .6rem - .3rem) / 2); }
-html[data-theme] .segmented.seg-2:has(button:nth-child(2)[aria-pressed="true"])::before{ transform:translateX(calc(100% + .3rem)); }
+html[data-theme] .segmented.seg-2:has(button:nth-child(2)[aria-pressed="true"])::before,
+html[data-theme] .segmented.seg-2:has(button:nth-child(3)[aria-pressed="true"])::before{ transform:translateX(calc(100% + .3rem)); }
 .interpag-controls[hidden], #standard-mod-wrap[hidden]{ display:none !important; }
-.interpag-controls .sheet-label{ margin-top:.55rem; margin-bottom:.4rem; }
-.interpag-controls .segmented.seg-2{ margin-bottom:.15rem; }
+.interpag-controls .sheet-label, #standard-mod-wrap .sheet-label{ margin-top:.55rem; margin-bottom:.4rem; }
+.interpag-controls .segmented.seg-2, #standard-mod-wrap .segmented{ margin-bottom:.15rem; }
+.segmented button:disabled{ opacity:.42; cursor:default; }
 html[data-theme] .segmented button{ position:relative; z-index:1; background:transparent; }
 html[data-theme] .segmented button[aria-pressed="true"]{ background:transparent; color:var(--ink); }
 html[data-theme] .segmented button[aria-pressed="true"] small{ color:var(--gold); }
@@ -1643,7 +1645,7 @@ html[data-theme="light"] .brand-row[aria-checked="true"] .dot::after{ background
   <section id="screen-settings" class="screen" aria-label="Configurações">
     <h2 class="settings-title">Configurações</h2>
 
-    <div class="size-row">
+    <div class="size-row set-size-card">
       <span class="size-row-label" id="size-row-label">Tamanho do texto</span>
       <div class="size-ctl" role="group" aria-labelledby="size-row-label">
         <button type="button" id="size-minus" aria-label="Diminuir tamanho">−</button>
@@ -1685,14 +1687,32 @@ html[data-theme="light"] .brand-row[aria-checked="true"] .dot::after{ background
     <details class="set-fold" id="set-machines">
       <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg></span><span class="set-text"><span class="set-title">Maquininhas</span><span class="set-sub" id="sum-machines">Maquininhas · em uso</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
-        <p class="sec-sub">Aqui fica a taxa de cada maquininha no Tap, na Física e no Link. A taxa pode mudar conforme quanto você vende no mês, então confira a sua e ajuste aqui.</p>
+        <p class="sec-sub">Taxas para Visa e Mastercard. Confira o seu plano no app oficial e ajuste aqui se precisar.</p>
         <div id="machines-list"></div>
         <div class="edit-form" id="machine-form">
           <div class="field"><label for="mf-name">Nome da maquininha</label><input id="mf-name" type="text"></div>
-          <div class="field-grid">
-            <div class="field"><label for="mf-tap">Tap %</label><input id="mf-tap" type="text" min="0" inputmode="decimal"></div>
-            <div class="field"><label for="mf-fisica">Física %</label><input id="mf-fisica" type="text" min="0" inputmode="decimal"></div>
-            <div class="field"><label for="mf-link">Link %</label><input id="mf-link" type="text" min="0" inputmode="decimal"></div>
+          <div id="mf-standard-fields">
+            <div class="field-grid">
+              <div class="field"><label for="mf-tap">Tap · Crédito %</label><input id="mf-tap" type="text" min="0" inputmode="decimal"></div>
+              <div class="field"><label for="mf-tap-deb">Tap · Débito %</label><input id="mf-tap-deb" type="text" min="0" inputmode="decimal"></div>
+            </div>
+            <div class="field-grid" id="mf-fisica-fields">
+              <div class="field"><label for="mf-fisica">Física · Crédito %</label><input id="mf-fisica" type="text" min="0" inputmode="decimal"></div>
+              <div class="field"><label for="mf-fisica-deb">Física · Débito %</label><input id="mf-fisica-deb" type="text" min="0" inputmode="decimal"></div>
+            </div>
+            <div class="field-grid">
+              <div class="field"><label for="mf-link">Link · Crédito %</label><input id="mf-link" type="text" min="0" inputmode="decimal"></div>
+            </div>
+          </div>
+          <div id="mf-interpag-fields" hidden>
+            <div class="field-grid">
+              <div class="field"><label for="mf-ip-m-deb">Mastercard · Débito %</label><input id="mf-ip-m-deb" type="text" min="0" inputmode="decimal"></div>
+              <div class="field"><label for="mf-ip-m-c30">Mastercard · Créd. 30d %</label><input id="mf-ip-m-c30" type="text" min="0" inputmode="decimal"></div>
+              <div class="field"><label for="mf-ip-m-cd1">Mastercard · Créd. D+1 %</label><input id="mf-ip-m-cd1" type="text" min="0" inputmode="decimal"></div>
+              <div class="field"><label for="mf-ip-v-deb">Visa · Débito %</label><input id="mf-ip-v-deb" type="text" min="0" inputmode="decimal"></div>
+              <div class="field"><label for="mf-ip-v-c30">Visa · Créd. 30d %</label><input id="mf-ip-v-c30" type="text" min="0" inputmode="decimal"></div>
+              <div class="field"><label for="mf-ip-v-cd1">Visa · Créd. D+1 %</label><input id="mf-ip-v-cd1" type="text" min="0" inputmode="decimal"></div>
+            </div>
           </div>
           <div class="form-actions">
             <button class="btn" id="mf-save" type="button">Salvar maquininha</button>
@@ -1828,11 +1848,16 @@ html[data-theme="light"] .brand-row[aria-checked="true"] .dot::after{ background
     <div class="brand-list" id="brand-list" role="radiogroup" aria-label="Marca da maquininha"></div>
     <div class="sheet-foot">
     <div id="standard-mod-wrap">
-      <p class="sheet-label">Jeito de passar</p>
+      <p class="sheet-label" id="standard-mod-label">Jeito de passar · Visa e Mastercard</p>
       <div class="segmented" id="modality-seg" role="group" aria-label="Jeito de passar">
         <button type="button" data-modality="tap" aria-pressed="true">Tap<small id="fee-tap"></small></button>
-        <button type="button" data-modality="fisica" aria-pressed="false">Física<small id="fee-fisica"></small></button>
+        <button type="button" data-modality="fisica" id="mod-btn-fisica" aria-pressed="false">Física<small id="fee-fisica"></small></button>
         <button type="button" data-modality="link" aria-pressed="false">Link<small id="fee-link"></small></button>
+      </div>
+      <p class="sheet-label">Modalidade</p>
+      <div class="segmented seg-2" id="paytype-seg" role="group" aria-label="Modalidade de pagamento">
+        <button type="button" data-paytype="credito" aria-pressed="true">Crédito<small id="fee-pay-cred"></small></button>
+        <button type="button" data-paytype="debito" id="pay-btn-debito" aria-pressed="false">Débito<small id="fee-pay-deb"></small></button>
       </div>
     </div>
     <div class="interpag-controls" id="interpag-tap-controls" hidden>
@@ -1902,7 +1927,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão mostrada no rodapé de Configurações.
    A cada atualização, troque só este texto (número da versão e data),
    por exemplo: 'v1.2 · 27/12/2026'. O selo na tela acompanha sozinho. */
-var APP_VERSION = 'v1.5.6 · 28/12/2026';
+var APP_VERSION = 'v1.5.8 · 29/12/2026';
 
 /* Startale, conferido em 25/12/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF e spread ela não publica, por isso a nota manda
@@ -2022,28 +2047,15 @@ var DEFAULT_STATE = {
      custam mais no presencial). Nas outras, a taxa cadastrada vale
      para os três jeitos até termos o relatório delas. */
   machines: [
-    { id:"ton",          name:"Ton",          fee:3.08, fees:{ tap:3.08, fisica:3.36, link:3.19 } },
-    { id:"infinitepay",  name:"InfinitePay",  fee:3.15, fees:{ tap:3.15, fisica:3.15, link:4.20 } },
-    { id:"interpag", name:"Inter Pag", fee:2.24, fees:{ tap:2.24, fisica:0, link:0 }, tapOnly:true,
+    { id:"ton",         name:"Ton",          hasFisica:true,  fee:3.08, fees:{ tap:3.08, fisica:3.36, link:3.19 }, debitFees:{ tap:0.87, fisica:1.43, link:0 } },
+    { id:"mercadopago", name:"Mercado Pago", hasFisica:true,  fee:3.09, fees:{ tap:3.09, fisica:3.86, link:4.98 }, debitFees:{ tap:0.89, fisica:1.69, link:0 } },
+    { id:"infinitepay", name:"InfinitePay",  hasFisica:false, fee:3.15, fees:{ tap:3.15, fisica:0,    link:4.20 }, debitFees:{ tap:1.37, fisica:0,    link:0 } },
+    { id:"sumup",       name:"SumUp",        hasFisica:false, fee:3.99, fees:{ tap:3.99, fisica:0,    link:5.99 }, debitFees:{ tap:1.19, fisica:0,    link:0 } },
+    { id:"interpag",    name:"Inter Pag",    fee:2.24, fees:{ tap:2.24, fisica:0, link:0 }, tapOnly:true,
       tapRates:{ master:{ debito:1.10, credito30:2.24, creditoD1:4.84 }, visa:{ debito:3.58, credito30:2.54, creditoD1:5.14 } } },
-    { id:"sumup",        name:"SumUp",        fee:3.99, fees:{ tap:3.99, fisica:3.99, link:5.99 } },
-    { id:"mercadopago",  name:"Mercado Pago", fee:3.09, fees:{ tap:3.09, fisica:3.86, link:4.98 } },
-    { id:"pagseguro",    name:"PagSeguro",    fee:2.99, fees:{ tap:2.99, fisica:3.37, link:4.10 } },
-    /* Taxas oficiais conferidas em 25/12/2026, crédito à vista.
-       Onde não há tabela pública (Inter Pag Tap e Link, PicPay Tap) ou o jeito não existe
-       (física da RecargaPay, suspensa; Jota e Nubank não têm física),
-       fica 0 e a nota diz para ajustar em Configurações. Azulzinha: taxa
-       personalizada, começa em 1,27% (o menor valor publicado, sem
-       antecipação). */
-    { id:"picpay",       name:"PicPay",       fee:0,    fees:{ tap:0,    fisica:3.14, link:4.19 } },
-    { id:"recargapay",   name:"RecargaPay",   fee:2.99, fees:{ tap:2.99, fisica:0,    link:3.99 } },
-    /* Jota Link: 3,99% no crédito à vista, conferido na página oficial em 27/12/2026. */
-    { id:"jota",         name:"Jota",         fee:3.14, fees:{ tap:3.14, fisica:0,    link:3.99 } },
-    { id:"nubank",       name:"Nubank",       fee:3.09, fees:{ tap:3.09, fisica:0,    link:3.99 } },
-    { id:"cielo",        name:"Cielo",        fee:3.48, fees:{ tap:3.48, fisica:4.30, link:3.48 } },
-    { id:"azulzinha",    name:"Azulzinha da Caixa", fee:1.27, fees:{ tap:1.27, fisica:1.27, link:1.27 } }
+    { id:"recargapay",  name:"RecargaPay",   hasFisica:false, fee:2.99, fees:{ tap:2.99, fisica:0,    link:3.99 }, debitFees:{ tap:0.75, fisica:0,    link:0 } }
   ],
-  cardId:"", machineId:"", modality:"tap", interBrand:"master", interMode:"credito30", unifiedInterPag2712:true,
+  cardId:"", machineId:"", modality:"tap", payType:"credito", interBrand:"master", interMode:"credito30", unifiedInterPag2712:true, prunedPersonalMachines2912:true,
   /* seededUno ("Uno já semeado"): marca que o Uno já entrou uma vez.
      Quem já tinha dados salvos recebe o Uno uma única vez; se a pessoa
      excluir o Uno depois, ele não volta sozinho. */
@@ -2232,6 +2244,51 @@ function unifyInterPag2712(s){
   });
   if(!hasIp && defIp) s.machines.splice(2, 0, clone(defIp));
   s.unifiedInterPag2712 = true;
+  return s;
+}
+var REMOVED_MACHINES_2912 = ["pagseguro", "picpay", "jota", "nubank", "cielo", "azulzinha"];
+var PERSONAL_MACHINE_ORDER = ["ton", "mercadopago", "infinitepay", "sumup", "interpag", "recargapay"];
+var DEFAULT_DEBIT_FEES = {
+  ton:         { tap:0.87, fisica:1.43, link:0 },
+  mercadopago: { tap:0.89, fisica:1.69, link:0 },
+  infinitepay: { tap:1.37, fisica:0,    link:0 },
+  sumup:       { tap:1.19, fisica:0,    link:0 },
+  recargapay:  { tap:0.75, fisica:0,    link:0 }
+};
+function seedPersonalMachines2912(s){
+  if(s.prunedPersonalMachines2912) return s;
+  var kept = (s.machines || []).filter(function(m){
+    return m && REMOVED_MACHINES_2912.indexOf(m.id) < 0;
+  });
+  var byId = {};
+  kept.forEach(function(m){ if(m && m.id && !byId[m.id]) byId[m.id] = m; });
+  var ordered = [];
+  PERSONAL_MACHINE_ORDER.forEach(function(id){
+    var existing = byId[id];
+    var defM = DEFAULT_STATE.machines.filter(function(x){ return x.id === id; })[0];
+    if(existing){
+      if(id === "ton" || id === "mercadopago"){
+        existing.hasFisica = true;
+        if(!existing.debitFees || typeof existing.debitFees !== "object")
+          existing.debitFees = clone(DEFAULT_DEBIT_FEES[id]);
+      }else if(id === "infinitepay" || id === "sumup" || id === "recargapay"){
+        existing.hasFisica = false;
+        if(existing.fees) existing.fees.fisica = 0;
+        if(!existing.debitFees || typeof existing.debitFees !== "object")
+          existing.debitFees = clone(DEFAULT_DEBIT_FEES[id]);
+      }
+      ordered.push(existing);
+    }else if(defM){
+      ordered.push(clone(defM));
+    }
+  });
+  kept.forEach(function(m){
+    if(m && PERSONAL_MACHINE_ORDER.indexOf(m.id) < 0) ordered.push(m);
+  });
+  s.machines = ordered;
+  if(s.machineId && !s.machines.some(function(m){ return m && m.id === s.machineId; }))
+    s.machineId = "";
+  s.prunedPersonalMachines2912 = true;
   return s;
 }
 function seedBitget2512(s){
@@ -2535,6 +2592,7 @@ function loadState(){
     var genericsPruned = s.prunedGenerics2512 === true;
     var pickReset = s.resetPick2512 === true;
     var interUnified = s.unifiedInterPag2712 === true;
+    var personalMachinesPruned = s.prunedPersonalMachines2912 === true;
     var d = clone(DEFAULT_STATE);
     for(var k in d){ if(s[k] === undefined) s[k] = d[k]; }
     if(!s.cards.length) s.cards = d.cards;
@@ -2583,8 +2641,11 @@ function loadState(){
     resetPick2512(s);
     s.unifiedInterPag2712 = interUnified;
     unifyInterPag2712(s);
+    s.prunedPersonalMachines2912 = personalMachinesPruned;
+    seedPersonalMachines2912(s);
     s.machines = s.machines.map(normalizeMachine);
     if(["tap","fisica","link"].indexOf(s.modality) < 0) s.modality = "tap";
+    if(["credito","debito"].indexOf(s.payType) < 0) s.payType = "credito";
     if(["master","visa"].indexOf(s.interBrand) < 0) s.interBrand = "master";
     if(["debito","credito30","creditoD1"].indexOf(s.interMode) < 0) s.interMode = "credito30";
     s.amount = ""; /* nunca restaurar valor: abre vazio, a pessoa digita */
@@ -2653,9 +2714,31 @@ function normalizeMachine(m){
       m.fees[mod.id] = m.fee || 0;
   });
   if(typeof m.fee !== "number") m.fee = m.fees.tap;
+  if(typeof m.hasFisica !== "boolean"){
+    if(m.tapOnly || m.id === "interpag" || m.id === "infinitepay" || m.id === "sumup" || m.id === "recargapay")
+      m.hasFisica = false;
+    else if(m.id === "ton" || m.id === "mercadopago")
+      m.hasFisica = true;
+    else
+      m.hasFisica = !!(m.fees && m.fees.fisica > 0);
+  }
+  if(!m.debitFees || typeof m.debitFees !== "object"){
+    m.debitFees = clone(DEFAULT_DEBIT_FEES[m.id] || { tap:0, fisica:0, link:0 });
+  }
+  MODALITIES.forEach(function(mod){
+    if(typeof m.debitFees[mod.id] !== "number" || !isFinite(m.debitFees[mod.id]) || m.debitFees[mod.id] < 0)
+      m.debitFees[mod.id] = 0;
+  });
   return m;
 }
 function isInterTap(m){ return !!(m && m.id === "interpag" && m.tapRates); }
+function machineHasFisica(m){ return !!(m && !isInterTap(m) && normalizeMachine(m).hasFisica !== false); }
+function effectiveModality(m){ return (state.modality === "fisica" && m && !machineHasFisica(m)) ? "tap" : state.modality; }
+function effectivePayType(m, mod){
+  var nm = normalizeMachine(m);
+  if(mod === "link" && !(nm.debitFees.link > 0)) return "credito";
+  return state.payType === "debito" ? "debito" : "credito";
+}
 function interTapRatesOf(m){
   var def = DEFAULT_STATE.machines.filter(function(x){ return x.id === "interpag"; })[0];
   var rates = (m && m.tapRates) || (def && def.tapRates);
@@ -2667,14 +2750,19 @@ function machineModLabel(m){
     var md = state.interMode === "debito" ? "Déb." : state.interMode === "creditoD1" ? "Créd. D+1" : "Créd. 30d";
     return "Tap " + b + " " + md;
   }
-  return modalityLabel(state.modality);
+  var mod = effectiveModality(m);
+  var pt = effectivePayType(m, mod);
+  return modalityLabel(mod) + (pt === "debito" ? " · Déb." : " · Créd.");
 }
 function feePctOf(m){
   if(isInterTap(m)){
     var r = interTapRatesOf(m);
     return r[state.interMode] || 0;
   }
-  return normalizeMachine(m).fees[state.modality] || 0;
+  var nm = normalizeMachine(m);
+  var mod = effectiveModality(nm);
+  var pt = effectivePayType(nm, mod);
+  return pt === "debito" ? (nm.debitFees[mod] || 0) : (nm.fees[mod] || 0);
 }
 function uid(){ return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 
@@ -2866,69 +2954,27 @@ function renderSelectors(){
 }
 /* Notas curtas das maquininhas conferidas em 25/12/2026, uma por jeito de passar. */
 var MACHINE_NOTES = {
+  ton: {
+    tap: "Visa e Mastercard · Recebe na hora. Pix QR 0% com chave na Conta Ton (0,49% sem chave).",
+    fisica: "Visa e Mastercard · Recebe na hora (faixa R$ 3–6 mil/mês). Pix QR 0% com chave na Conta Ton.",
+    link: "Visa e Mastercard · Só crédito, recebe em 30 dias."
+  },
+  mercadopago: {
+    tap: "Visa e Mastercard · Recebe na hora. Código QR / Pix de venda cobra 0,49%.",
+    fisica: "Visa e Mastercard · Recebe na hora (faixa até R$ 3 mil/mês). Pix/QR na Point cobra 0,49%.",
+    link: "Visa e Mastercard · Só crédito, recebe na hora (3,99% em 30 dias). Pix no link cobra 0,99%."
+  },
+  infinitepay: {
+    tap: "Visa e Mastercard · Recebe em 1 dia útil (faixa até R$ 20 mil/mês).",
+    link: "Visa e Mastercard · Só crédito, recebe em 1 dia útil (cartão estrangeiro pede CPF/CNPJ)."
+  },
   sumup: {
-    /* Auditoria de 26/12/2026: a tabela oficial de set/2026 separa até R$ 3 mil
-       (3,99%) de R$ 3 mil a R$ 20 mil (3,49%). O valor cadastrado agora é 3,99%, da faixa até R$ 3 mil por mês. */
-    tap: "SumUp Tap: 3,99% até R$ 3 mil por mês; 3,49% entre R$ 3 mil e R$ 20 mil; acima disso, 3,19%. O valor cadastrado é 3,99%, da faixa até R$ 3 mil por mês. Recebe em até 1 hora ou no dia seguinte. Conferido em 26/12/2026.",
-    fisica: "SumUp física: 3,99% até R$ 3 mil por mês; 3,49% entre R$ 3 mil e R$ 20 mil. O valor cadastrado é 3,99%, da faixa até R$ 3 mil por mês. Sem aluguel. Conferido em 26/12/2026.",
-    link: "Link SumUp: 5,99%, recebe em até 2 dias úteis. Conferido em 26/12/2026."
-  },
-  interpag: {
-    tap: "Inter Pag Tap: sem tabela pública. Veja a sua taxa no app e ajuste em Configurações.",
-    fisica: "Inter Pag física: taxa pública de 4,25% (1 dia útil) ou 5,34% (na hora). Planos personalizados podem mudar (30 dias + antecipação); ajuste a sua em Configurações.",
-    link: "Inter Pag Link: sem tabela pública. Veja a sua taxa no app e ajuste em Configurações."
-  },
-  "interpag-master": {
-    tap: "Inter Pag Tap: sem taxa cadastrada neste plano. Ajuste em Configurações se usar.",
-    fisica: "Plano Inter Pag de referência (Mastercard crédito à vista, 30 dias): 2,24%. Se antecipar (+2,69%), sobe para ~4,93%.",
-    link: "Inter Pag Link: sem taxa cadastrada neste plano. Ajuste em Configurações se usar."
-  },
-  "interpag-visa": {
-    tap: "Inter Pag Tap: sem taxa cadastrada neste plano. Ajuste em Configurações se usar.",
-    fisica: "Plano Inter Pag de referência (Visa crédito à vista, 30 dias): 2,54%. Se antecipar (+2,69%), sobe para ~5,23%.",
-    link: "Inter Pag Link: sem taxa cadastrada neste plano. Ajuste em Configurações se usar."
-  },
-  pagseguro: {
-    tap: "PagBank Tap: 2,99% em promoção na Visa e Mastercard, até 28/02/2027.",
-    fisica: "PagBank física: 3,37% na hora (até R$ 5 mil por mês). A clássica cobra 4,99% na hora.",
-    /* 26/12/2026: "3,19% em 30 dias" saiu porque esse número é do simulador da
-       maquininha clássica e não ficou confirmado para o Link. Taxa segue 4,10%. */
-    link: "PagBank Link: 4,10% para receber em 2 dias; 4,20% na hora."
-  },
-  picpay: {
-    tap: "PicPay Tap: sem tabela pública, a taxa só aparece no app. Ajuste em Configurações.",
-    fisica: "PicPay física: 3,14% até R$ 20 mil por mês, no dia seguinte. Só para CNPJ. Elo: 4,91% no crédito à vista, até R$ 20 mil.",
-    link: "PicPay Link: 4,19% no dia seguinte; 3,49% em 31 dias. Só para CNPJ."
+    tap: "Visa e Mastercard · Recebe em até 1h ou 1 dia útil (faixa até R$ 3 mil/mês). Pix 0% na Conta SumUp (0,90% fora).",
+    link: "Visa e Mastercard · Só crédito, recebe em até 2 dias úteis. Pix 0% na Conta SumUp."
   },
   recargapay: {
-    tap: "RecargaPay Tap: 2,99%, recebe na hora ou no dia seguinte.",
-    fisica: "A maquininha física da RecargaPay está suspensa desde 08/01/2026.",
-    link: "RecargaPay Link: a partir de 3,99%, no dia seguinte."
-  },
-  jota: {
-    /* 26/12/2026: a página oficial confirma 3,14% no Receba Agora e Visa,
-       Mastercard e Elo. "3,12% no dia seguinte" e "até R$ 15 mil" não constam. */
-    tap: "Jota Tap: 3,14% para receber agora. Visa, Mastercard e Elo. No dia seguinte, a taxa varia com o volume e a bandeira; confira no app. Conferido em 26/12/2026.",
-    fisica: "A Jota não tem maquininha física.",
-    /* 27/12/2026: taxa oficial do link conferida em https://jota.ai/link-de-pagamento. */
-    link: "Jota Link: 3,99% no crédito à vista, recebe no próximo dia útil. Por padrão, a taxa é paga pelo cliente; se você assumir, ela sai do seu valor. Conferido em 27/12/2026."
-  },
-  nubank: {
-    tap: "Nu Tap: 3,09%, recebe na hora. Só para MEI ou CNPJ.",
-    fisica: "O Nubank não tem maquininha física.",
-    link: "Nu Link: 3,99% em 1 dia útil. Só para MEI ou CNPJ."
-  },
-  cielo: {
-    tap: "Cielo Tap: 3,48%, recebe em 1 dia. Sem mensalidade.",
-    /* 26/12/2026: "Com aluguel, de 3,45% a 4,09%" saiu (o 4,09% não foi
-       confirmado). O 4,30% cadastrado fica. */
-    fisica: "Cielo física: 4,30% sem aluguel, até R$ 15 mil por mês.",
-    link: "Cielo Link: 3,48%, recebe em 1 dia. Aceita cartão emitido fora do Brasil, à vista. No Link, só quando a cobrança é sem frete."
-  },
-  azulzinha: {
-    tap: "Azulzinha: taxa personalizada, sem tabela pública. Começa em 1,27%. Ajuste em Configurações.",
-    fisica: "Azulzinha física: taxa personalizada, a partir de 1,27% sem antecipação. Ajuste em Configurações.",
-    link: "Azulzinha Link: taxa personalizada, sem tabela pública. Ajuste em Configurações."
+    tap: "Visa e Mastercard · Recebe na hora ou em 1 dia útil.",
+    link: "Visa e Mastercard · Só crédito, recebe em 1 dia útil."
   }
 };
 
@@ -2942,11 +2988,12 @@ function renderSheet(){
     b.addEventListener("click", function(){
       var id = b.getAttribute("data-brand");
       state.machineId = (state.machineId === id) ? "" : id;
+      var newM = machine();
+      if(newM && !isInterTap(newM) && !machineHasFisica(newM) && state.modality === "fisica"){
+        state.modality = "tap";
+      }
       save(); renderSelectors(); renderResult();
     });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-modality]"), function(b){
-    b.setAttribute("aria-pressed", String(b.getAttribute("data-modality") === state.modality));
   });
   var isIp = isInterTap(m);
   $("standard-mod-wrap").hidden = isIp;
@@ -2964,45 +3011,53 @@ function renderSheet(){
     $("fee-inter-cd1").textContent = fmtPct(rIp.creditoD1);
     var bNome = state.interBrand === "visa" ? "Visa" : "Mastercard";
     $("modality-note").textContent = state.interMode === "debito"
-      ? "Inter Pag PF (só Tap no celular): " + bNome + " Débito " + fmtPct(rIp.debito) + " (recebe em 1 dia útil). Sem maquininha física e sem link."
+      ? "Tap no celular (PF) · " + bNome + " Débito " + fmtPct(rIp.debito) + " · Recebe em 1 dia útil."
       : state.interMode === "credito30"
-      ? "Inter Pag PF (só Tap no celular): " + bNome + " Crédito à vista em 30 dias " + fmtPct(rIp.credito30) + " (sem antecipação)."
-      : state.interBrand === "visa"
-      ? "Inter Pag PF (só Tap no celular): Visa Crédito com antecipação (2,69% a.m.) = 5,14% confirmado no simulador (R$ 30,84 em R$ 600)."
-      : "Inter Pag PF (só Tap no celular): Mastercard Crédito com antecipação (2,69% a.m.) ≈ 4,84% estimado (base 2,24% + antecipação; confira no simulador).";
+      ? "Tap no celular (PF) · " + bNome + " Crédito " + fmtPct(rIp.credito30) + " · Recebe em 30 dias (sem antecipação)."
+      : "Tap no celular (PF) · " + bNome + " Crédito " + fmtPct(rIp.creditoD1) + " · Recebe em 1 dia útil (com antecipação).";
     return;
   }
   if(!m){
+    $("mod-btn-fisica").hidden = false;
+    $("modality-seg").classList.remove("seg-2");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-modality]"), function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-modality") === state.modality));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-paytype]"), function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-paytype") === state.payType));
+    });
+    $("pay-btn-debito").disabled = false;
     $("fee-tap").textContent = "—";
     $("fee-fisica").textContent = "—";
     $("fee-link").textContent = "—";
+    $("fee-pay-cred").textContent = "—";
+    $("fee-pay-deb").textContent = "—";
     $("modality-note").textContent = "Selecione uma maquininha acima para ver as taxas.";
     return;
   }
-  var fees = normalizeMachine(m).fees;
-  /* 0 aqui quer dizer "sem taxa cadastrada" (sem tabela pública ou jeito
-     que não existe): mostra "ajustar" em vez de 0%. */
+  var nm = normalizeMachine(m);
+  var hasFis = machineHasFisica(nm);
+  var mod = effectiveModality(nm);
+  var pt = effectivePayType(nm, mod);
+  var linkNoDeb = !(nm.debitFees.link > 0);
+  $("mod-btn-fisica").hidden = !hasFis;
+  $("modality-seg").classList.toggle("seg-2", !hasFis);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-modality]"), function(b){
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-modality") === mod));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-paytype]"), function(b){
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-paytype") === pt));
+  });
+  $("pay-btn-debito").disabled = (mod === "link" && linkNoDeb);
+  /* 0 aqui quer dizer "sem taxa cadastrada": mostra "ajustar" em vez de 0%. */
   var feeLabel = function(v){ return v > 0 ? fmtPct(v) : "ajustar"; };
-  $("fee-tap").textContent = feeLabel(fees.tap);
-  $("fee-fisica").textContent = feeLabel(fees.fisica);
-  $("fee-link").textContent = feeLabel(fees.link);
-  var note;
-  if(m.id === "ton"){
-    note = state.modality === "tap" ? "TapTon: recebe na hora."
-      : state.modality === "fisica" ? "Maquininha física: recebe na hora. A taxa muda por faixa de faturamento; confira a sua em Configurações."
-      : "Link de pagamento: recebe em 30 dias.";
-  }else if(m.id === "mercadopago"){
-    note = state.modality === "tap" ? "Point Tap: recebe na hora."
-      : state.modality === "fisica" ? "Maquininha Point: recebe na hora. A taxa padrão é da faixa até R$ 3 mil/mês; confira a sua faixa e promoção em Configurações."
-      : "Link de pagamento: recebe na hora. Em 30 dias, a taxa cai para 3,99%.";
-  }else if(m.id === "infinitepay"){
-    /* 26/12/2026: incluído o aviso sobre cartão emitido fora do Brasil. Taxas iguais. */
-    note = "Crédito à vista em 1 dia útil, faixa até R$ 20 mil/mês, Visa/Mastercard. Elo/Amex custam mais no presencial. Confira a sua faixa e ajuste em Configurações. Cartão emitido fora do Brasil é aceito em venda feita no Brasil. O lojista recebe em reais, sem desconto de câmbio nem IOF. No link, cartão estrangeiro só no crédito à vista e pede CPF ou CNPJ brasileiro.";
-  }else if(MACHINE_NOTES[m.id]){
-    note = MACHINE_NOTES[m.id][state.modality] || MACHINE_NOTES[m.id].tap;
-  }else{
-    note = "Nesta maquininha, a taxa cadastrada vale para os três jeitos por enquanto. Dá para ajustar cada um em Configurações.";
-  }
+  $("fee-tap").textContent = feeLabel(pt === "debito" ? nm.debitFees.tap : nm.fees.tap);
+  $("fee-fisica").textContent = feeLabel(pt === "debito" ? nm.debitFees.fisica : nm.fees.fisica);
+  $("fee-link").textContent = feeLabel((pt === "debito" && !linkNoDeb) ? nm.debitFees.link : nm.fees.link);
+  $("fee-pay-cred").textContent = feeLabel(nm.fees[mod]);
+  $("fee-pay-deb").textContent = (mod === "link" && linkNoDeb) ? "só créd." : feeLabel(nm.debitFees[mod]);
+  var note = (MACHINE_NOTES[nm.id] && MACHINE_NOTES[nm.id][mod])
+    || "Visa e Mastercard · Ajuste as taxas desta maquininha em Configurações.";
   $("modality-note").textContent = note;
 }
 function openSheet(){ renderSheet(); $("machine-sheet-backdrop").classList.add("show"); }
@@ -3636,8 +3691,9 @@ function refreshNoteToggles(){
    O número salvo continua 0 para o cálculo não inventar alíquota, mas a
    tela não pode mostrar "IOF 0%" como se fosse confirmado. Se a pessoa
    digitar outro IOF em Editar, vale o número dela. */
+var IOF_UNCONFIRMED_IDS = ["plasma", "startale", "uno", "peanut", "kast", "bitget-wallet", "solid"];
 function iofSemConfirmacao(c){
-  return !!(c && c.id === "plasma" && !(Number(c.iof) > 0));
+  return !!(c && IOF_UNCONFIRMED_IDS.indexOf(c.id) >= 0 && !(Number(c.iof) > 0));
 }
 function iofListaTexto(c){
   return iofSemConfirmacao(c) ? "IOF não informado pela empresa" : "IOF "+fmtPct(c.iof||0);
@@ -3707,11 +3763,13 @@ function openCardForm(id){
 function listFee(v){ return v > 0 ? fmtPct(v) : "ajustar"; }
 function renderMachines(){
   $("machines-list").innerHTML = state.machines.map(function(m){
-    var f = normalizeMachine(m).fees;
+    var nm = normalizeMachine(m), f = nm.fees, df = nm.debitFees;
     var meta = isInterTap(m)
       ? "Só Tap · Master: Déb. " + fmtPct(m.tapRates.master.debito) + " / Créd. " + fmtPct(m.tapRates.master.credito30)
         + " · Visa: Déb. " + fmtPct(m.tapRates.visa.debito) + " / Créd. " + fmtPct(m.tapRates.visa.credito30)
-      : "Tap "+listFee(f.tap)+" · Física "+listFee(f.fisica)+" · Link "+listFee(f.link);
+      : "Tap: Déb. " + listFee(df.tap) + " / Créd. " + listFee(f.tap)
+        + (machineHasFisica(nm) ? " · Física: Déb. " + listFee(df.fisica) + " / Créd. " + listFee(f.fisica) : "")
+        + " · Link: " + listFee(f.link);
     return '<div class="item-row"><div class="iname">'+esc(m.name)
       + '<span class="imeta">'+meta+"</span></div>"
       + '<button class="mini-btn" type="button" data-edit-machine="'+esc(m.id)+'">Editar</button>'
@@ -3738,12 +3796,29 @@ function renderMachines(){
 function openMachineForm(id){
   editingMachineId = id;
   var m = id ? state.machines.filter(function(x){return x.id===id;})[0]
-             : { name:"", fee:0, fees:{ tap:0, fisica:0, link:0 } };
-  var f = normalizeMachine(m).fees;
+             : { name:"", hasFisica:true, fee:0, fees:{ tap:0, fisica:0, link:0 }, debitFees:{ tap:0, fisica:0, link:0 } };
+  var nm = normalizeMachine(m), f = nm.fees, df = nm.debitFees;
   $("mf-name").value = m.name;
-  $("mf-tap").value = fmtNum(f.tap,2);
-  $("mf-fisica").value = fmtNum(f.fisica,2);
-  $("mf-link").value = fmtNum(f.link,2);
+  if(isInterTap(m)){
+    $("mf-standard-fields").hidden = true;
+    $("mf-interpag-fields").hidden = false;
+    $("mf-ip-m-deb").value = fmtNum(m.tapRates.master.debito, 2);
+    $("mf-ip-m-c30").value = fmtNum(m.tapRates.master.credito30, 2);
+    $("mf-ip-m-cd1").value = fmtNum(m.tapRates.master.creditoD1, 2);
+    $("mf-ip-v-deb").value = fmtNum(m.tapRates.visa.debito, 2);
+    $("mf-ip-v-c30").value = fmtNum(m.tapRates.visa.credito30, 2);
+    $("mf-ip-v-cd1").value = fmtNum(m.tapRates.visa.creditoD1, 2);
+  }else{
+    var showFis = !id || machineHasFisica(nm);
+    $("mf-standard-fields").hidden = false;
+    $("mf-interpag-fields").hidden = true;
+    $("mf-fisica-fields").hidden = !showFis;
+    $("mf-tap").value = fmtNum(f.tap, 2);
+    $("mf-tap-deb").value = fmtNum(df.tap, 2);
+    $("mf-fisica").value = fmtNum(f.fisica, 2);
+    $("mf-fisica-deb").value = fmtNum(df.fisica, 2);
+    $("mf-link").value = fmtNum(f.link, 2);
+  }
   abrirFormLimpo($("machine-form"));
   $("mf-name").focus();
 }
@@ -3861,6 +3936,7 @@ function backupJSON(){
     app:"Passo Certo Cartões", versao:1,
     cards:state.cards, machines:state.machines,
     cardId:state.cardId, machineId:state.machineId, modality:state.modality,
+    payType:state.payType, interBrand:state.interBrand, interMode:state.interMode,
     seededUno:state.seededUno,
     folga:state.folga, theme:state.theme, scale:state.scale,
     history:state.history
@@ -3926,6 +4002,29 @@ function importJSON(text){
       var f = isObj(m.fees) ? m.fees : {};
       var out = { id:cleanId(m.id), name:String(m.name), fee:nonNeg(m.fee) };
       if(isObj(m.fees)) out.fees = { tap:nonNeg(f.tap), fisica:nonNeg(f.fisica), link:nonNeg(f.link) };
+      if(typeof m.hasFisica === "boolean") out.hasFisica = m.hasFisica;
+      if(isObj(m.debitFees)){
+        out.debitFees = {
+          tap:nonNeg(m.debitFees.tap),
+          fisica:nonNeg(m.debitFees.fisica),
+          link:nonNeg(m.debitFees.link)
+        };
+      }
+      if(typeof m.tapOnly === "boolean") out.tapOnly = m.tapOnly;
+      if(isObj(m.tapRates) && isObj(m.tapRates.master) && isObj(m.tapRates.visa)){
+        out.tapRates = {
+          master: {
+            debito:nonNeg(m.tapRates.master.debito),
+            credito30:nonNeg(m.tapRates.master.credito30),
+            creditoD1:nonNeg(m.tapRates.master.creditoD1)
+          },
+          visa: {
+            debito:nonNeg(m.tapRates.visa.debito),
+            credito30:nonNeg(m.tapRates.visa.credito30),
+            creditoD1:nonNeg(m.tapRates.visa.creditoD1)
+          }
+        };
+      }
       return normalizeMachine(out); /* sem "fees": usa a taxa única, como antes */
     }).filter(function(m){
       if(seen[m.id]) return false;
@@ -3961,6 +4060,9 @@ function importJSON(text){
     if(isFinite(f) && f >= 0 && f < 100) folga = f;
   }
   var hasModality = ["tap","fisica","link"].indexOf(data.modality) > -1;
+  var hasPayType = ["credito","debito"].indexOf(data.payType) > -1;
+  var hasInterBrand = ["master","visa"].indexOf(data.interBrand) > -1;
+  var hasInterMode = ["debito","credito30","creditoD1"].indexOf(data.interMode) > -1;
 
   if(Array.isArray(data.cards) && data.cards.length && !cards.length){
     toast("Os cartões desse JSON estão incompletos. Nada foi importado.");
@@ -3971,7 +4073,7 @@ function importJSON(text){
     return;
   }
   var changesData = cards.length || machines.length || hasHistory;
-  if(!changesData && folga === null && !hasModality){
+  if(!changesData && folga === null && !hasModality && !hasPayType && !hasInterBrand && !hasInterMode){
     toast("Não achei cartões nem maquininhas nesse JSON.");
     return;
   }
@@ -4015,7 +4117,10 @@ function importJSON(text){
   if(machines.length){ state.machines = machines; changed = true; }
   if(hasHistory){ state.history = history; changed = true; }
   if(folga !== null){ state.folga = folga; changed = true; } /* folga 0 também volta */
-  if(hasModality) state.modality = data.modality;
+  if(hasModality){ state.modality = data.modality; changed = true; }
+  if(hasPayType){ state.payType = data.payType; changed = true; }
+  if(hasInterBrand){ state.interBrand = data.interBrand; changed = true; }
+  if(hasInterMode){ state.interMode = data.interMode; changed = true; }
   /* volta o cartão e a maquininha ativos do backup, se ainda existirem */
   if(data.cardId != null && state.cards.some(function(c){ return c.id === String(data.cardId); }))
     state.cardId = String(data.cardId);
@@ -4402,7 +4507,19 @@ function bind(){
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-modality]"), function(b){
     b.addEventListener("click", function(){
-      state.modality = b.getAttribute("data-modality");
+      var nextMod = b.getAttribute("data-modality");
+      state.modality = nextMod;
+      var curM = machine();
+      if(nextMod === "link" && (!curM || isInterTap(curM) || !(normalizeMachine(curM).debitFees.link > 0))){
+        state.payType = "credito";
+      }
+      save(); renderSelectors(); renderResult();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-paytype]"), function(b){
+    b.addEventListener("click", function(){
+      if(b.disabled) return;
+      state.payType = b.getAttribute("data-paytype");
       save(); renderSelectors(); renderResult();
     });
   });
@@ -4529,21 +4646,75 @@ function bind(){
     if(btnSalvar._salvando) return; /* já está mostrando o check: ignora toque repetido */
     var name = $("mf-name").value.trim();
     if(!name){ toast("Dê um nome à maquininha."); return; }
-    var fees = {
-      tap:readNonNeg("mf-tap"),
-      fisica:readNonNeg("mf-fisica"),
-      link:readNonNeg("mf-link")
-    };
-    if(fees.tap === null || fees.fisica === null || fees.link === null){
-      toast("As taxas de Tap, Física e Link não podem ser negativas. Use 0 ou mais.");
+    var idEditando = editingMachineId;
+    var mEditando = idEditando ? state.machines.filter(function(x){return x.id===idEditando;})[0] : null;
+    if(isInterTap(mEditando)){
+      var tapRates = {
+        master: {
+          debito: readNonNeg("mf-ip-m-deb"),
+          credito30: readNonNeg("mf-ip-m-c30"),
+          creditoD1: readNonNeg("mf-ip-m-cd1")
+        },
+        visa: {
+          debito: readNonNeg("mf-ip-v-deb"),
+          credito30: readNonNeg("mf-ip-v-c30"),
+          creditoD1: readNonNeg("mf-ip-v-cd1")
+        }
+      };
+      if(tapRates.master.debito === null || tapRates.master.credito30 === null || tapRates.master.creditoD1 === null
+        || tapRates.visa.debito === null || tapRates.visa.credito30 === null || tapRates.visa.creditoD1 === null){
+        toast("As taxas da Inter Pag não podem ser negativas. Use 0 ou mais.");
+        return;
+      }
+      salvarComCheck(btnSalvar, function(){
+        var m = state.machines.filter(function(x){return x.id===idEditando;})[0];
+        if(m){
+          normalizeMachine(m);
+          m.name = name;
+          m.tapRates = tapRates;
+          m.fee = tapRates.master.credito30;
+          m.fees.tap = tapRates.master.credito30;
+        }
+        $("machine-form").classList.remove("show", "closing");
+        save(); renderAll(); toast("Maquininha salva.");
+      });
       return;
     }
-    var idEditando = editingMachineId;
+    var showFis = !$("mf-fisica-fields").hidden;
+    var fees = {
+      tap:readNonNeg("mf-tap"),
+      fisica:showFis ? readNonNeg("mf-fisica") : 0,
+      link:readNonNeg("mf-link")
+    };
+    var debitFees = {
+      tap:readNonNeg("mf-tap-deb"),
+      fisica:showFis ? readNonNeg("mf-fisica-deb") : 0,
+      link:0
+    };
+    if(fees.tap === null || fees.fisica === null || fees.link === null
+      || debitFees.tap === null || debitFees.fisica === null){
+      toast("As taxas não podem ser negativas. Use 0 ou mais.");
+      return;
+    }
     salvarComCheck(btnSalvar, function(){
       if(idEditando){
         var m = state.machines.filter(function(x){return x.id===idEditando;})[0];
-        if(m){ m.name = name; m.fees = fees; m.fee = fees.tap; }
-      }else state.machines.push({ id:uid(), name:name, fee:fees.tap, fees:fees });
+        if(m){
+          m.name = name;
+          m.fees = fees;
+          m.debitFees = debitFees;
+          m.fee = fees.tap;
+          if(!machineHasFisica(m) && state.machineId === m.id && state.modality === "fisica"){
+            state.modality = "tap";
+          }
+        }
+      }else{
+        state.machines.push({
+          id:uid(), name:name,
+          hasFisica:(fees.fisica > 0 || debitFees.fisica > 0),
+          fee:fees.tap, fees:fees, debitFees:debitFees
+        });
+      }
       $("machine-form").classList.remove("show", "closing");
       save(); renderAll(); toast("Maquininha salva.");
     });
@@ -4691,8 +4862,8 @@ function bind(){
     && notesOld[2].note === OLD_PEANUT_NOTE && notesOld[3].note === "minha nota binance",
     "Notas padrão antigas de Peanut e Binance devem virar as novas; nota editada fica");
   var sumupDef = DEFAULT_STATE.machines.filter(function(m){ return m.id === "sumup"; })[0];
-  console.assert(sumupDef.fees.tap === 3.99 && sumupDef.fees.fisica === 3.99 && sumupDef.fees.link === 5.99,
-    "SumUp: Tap e física 3,99% (faixa até R$ 3 mil/mês) e Link 5,99%");
+  console.assert(sumupDef.hasFisica === false && sumupDef.fees.tap === 3.99 && sumupDef.debitFees.tap === 1.19 && sumupDef.fees.link === 5.99,
+    "SumUp: Tap 3,99% créd. / 1,19% déb., sem física e Link 5,99%");
   var sumupOld = { machines:[{ id:"sumup", name:"SumUp", fee:3.49, fees:{ tap:3.49, fisica:3.49, link:5.99 } }], seededSumup2612:false };
   seedSumup2612(sumupOld);
   console.assert(sumupOld.machines[0].fees.tap === 3.99 && sumupOld.machines[0].fees.fisica === 3.99
@@ -4727,9 +4898,41 @@ function bind(){
   var peanutDef = DEFAULT_STATE.cards.filter(function(c){ return c.id === "peanut"; })[0];
   console.assert(kastDef.spread === 0 && startaleDef.spread === 0 && peanutDef.spread === 1,
     "Kast 0%, Startale 0% e Peanut 1% continuam como na auditoria oficial");
-  var jotaDef = DEFAULT_STATE.machines.filter(function(m){ return m.id === "jota"; })[0];
-  console.assert(jotaDef.fees.link === 3.99 && jotaDef.fees.tap === 3.14 && jotaDef.fees.fisica === 0,
-    "Jota: Link 3,99% (oficial, 27/12/2026), Tap 3,14% e sem física");
+  console.assert(DEFAULT_STATE.machines.map(function(m){ return m.id; }).join(",") === "ton,mercadopago,infinitepay,sumup,interpag,recargapay",
+    "v1.5.8: lista padrão contém exatamente as 6 maquininhas pessoais na ordem definida");
+  console.assert(DEFAULT_STATE.machines.every(function(m){
+    return machineHasFisica(m) === (m.id === "ton" || m.id === "mercadopago");
+  }), "v1.5.8: Física apenas em Ton e Mercado Pago");
+  var pmMig = {
+    prunedPersonalMachines2912:false, machineId:"jota",
+    machines:[
+      { id:"ton", name:"Ton", fee:2.90, fees:{ tap:2.90, fisica:3.10, link:3.19 } },
+      { id:"pagseguro", name:"PagSeguro", fee:2.99, fees:{ tap:2.99, fisica:3.37, link:4.10 } },
+      { id:"picpay", name:"PicPay", fee:0, fees:{ tap:0, fisica:3.14, link:4.19 } },
+      { id:"jota", name:"Jota", fee:3.14, fees:{ tap:3.14, fisica:0, link:3.99 } },
+      { id:"nubank", name:"Nubank", fee:3.09, fees:{ tap:3.09, fisica:0, link:3.99 } },
+      { id:"cielo", name:"Cielo", fee:3.48, fees:{ tap:3.48, fisica:4.30, link:3.48 } },
+      { id:"azulzinha", name:"Azulzinha da Caixa", fee:1.27, fees:{ tap:1.27, fisica:1.27, link:1.27 } },
+      { id:"custom-1", name:"Minha Maquininha", fee:2.50, fees:{ tap:2.50, fisica:2.50, link:0 } }
+    ]
+  };
+  seedPersonalMachines2912(pmMig);
+  console.assert(pmMig.prunedPersonalMachines2912 === true
+    && pmMig.machineId === ""
+    && pmMig.machines.map(function(m){ return m.id; }).join(",") === "ton,mercadopago,infinitepay,sumup,interpag,recargapay,custom-1"
+    && pmMig.machines[0].fees.tap === 2.90 && pmMig.machines[0].fees.fisica === 3.10
+    && pmMig.machines[0].debitFees.tap === 0.87 && pmMig.machines[0].hasFisica === true
+    && pmMig.machines[3].hasFisica === false && pmMig.machines[6].id === "custom-1",
+    "v1.5.8: migração remove as 6 antigas, preserva taxas editadas e maquininha própria e limpa machineId");
+  var prevMod = state.modality, prevPt = state.payType;
+  var tonDef = DEFAULT_STATE.machines[0], mpDef = DEFAULT_STATE.machines[1], rpDef = DEFAULT_STATE.machines[5];
+  state.modality = "tap"; state.payType = "debito";
+  console.assert(feePctOf(tonDef) === 0.87 && feePctOf(mpDef) === 0.89 && feePctOf(rpDef) === 0.75,
+    "v1.5.8: cálculo de Débito no Tap para Ton, Mercado Pago e RecargaPay");
+  state.modality = "link"; state.payType = "debito";
+  console.assert(feePctOf(tonDef) === 3.19 && effectivePayType(tonDef, "link") === "credito",
+    "v1.5.8: Link usa taxa de Crédito mesmo se payType estiver em Débito");
+  state.modality = prevMod; state.payType = prevPt;
   /* Migração única do Jota Link: link salvo em 0 vira 3,99%; link editado fica. */
   var jotaOld = { machines:[{ id:"jota", name:"Jota", fee:3.14, fees:{ tap:3.14, fisica:0, link:0 } }], seededJotaLink2712:false };
   seedJotaLink2712(jotaOld);
@@ -4867,8 +5070,11 @@ function bind(){
     && PLASMA_NOTE.indexOf("A cotação do Pix pode ter spread do parceiro, sem percentual fixo publicado. IOF e custo de venda do XPL seguem sem confirmação oficial.") >= 0,
     "Plasma Pix em reais: frases atualizadas sem mínimo de R$ 10");
   console.assert(iofListaTexto(mp.cards[0]) === "IOF não informado pela empresa" && iofListaTexto(mp.cards[1]) === "IOF 1,1%"
-    && iofListaTexto({ id:"kast", iof:0 }) === "IOF 0%",
-    "Plasma: IOF 0 salvo aparece como sem confirmação; IOF editado e outros cartões seguem iguais");
+    && iofListaTexto({ id:"kast", iof:0 }) === "IOF não informado pela empresa",
+    "IOF não informado: Plasma e Kast com IOF 0 aparecem sem confirmação; IOF editado segue igual");
+  console.assert(iofListaTexto({ id:"binance", iof:0 }) === "IOF 0%"
+    && iofListaTexto({ id:"arq", iof:0 }) === "IOF 0%",
+    "IOF 0% confirmado: Binance e ARQ continuam retornando IOF 0%");
   mp.cards[0].note = "depois";
   seedAuditoriaPlasmaFechado2712(mp);
   console.assert(mp.cards[0].note === "depois", "Plasma fechada: migração não roda de novo");
@@ -5057,7 +5263,7 @@ function bind(){
     && legal.indexOf("25 de dezembro de 2026") < 0
     && !!document.querySelector('#fold-terms .legal a[href*="privacidade.html"]'),
     "v1.4.6: termos atualizados e link de privacidade");
-  console.assert(APP_VERSION === "v1.5.6 · 28/12/2026", "v1.5.6: versão");
+  console.assert(APP_VERSION === "v1.5.8 · 29/12/2026", "v1.5.8: versão");
 })();
 
 /* Autoteste das microinterações (só funções puras). */
