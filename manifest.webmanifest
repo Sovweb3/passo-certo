@@ -2,49 +2,26 @@
   "id": "./",
   "name": "Passo Certo: Câmbio e Taxas",
   "short_name": "Passo Certo",
-  "description": "Calculadora de câmbio, taxas de cartão internacional/global, maquininha e cashback.",
+  "description": "Calculadora de câmbio, taxas de cartão internacional/global e maquininha.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0D1526",
-  "theme_color": "#0D1526",
+  "background_color": "#F6FFD9",
+  "theme_color": "#2E4A0A",
   "prefer_related_applications": false,
-  "categories": ["finance", "utilities"],
+  "categories": [
+    "finance",
+    "utilities"
+  ],
   "shortcuts": [
     {
       "name": "Cartões",
       "short_name": "Cartões",
       "description": "Simular taxas de cartão internacional/global e maquininha",
       "url": "./?tab=cartoes",
-      "icons": [
-        {
-          "src": "./icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Conversor",
-      "short_name": "Conversor",
-      "description": "Converter moedas com cotação atualizada",
-      "url": "./?tab=conversor",
-      "icons": [
-        {
-          "src": "./icons/icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Cashback",
-      "short_name": "Cashback",
-      "description": "Calcular cashback e porcentagens",
-      "url": "./?tab=cashback",
       "icons": [
         {
           "src": "./icons/icon-192.png",
@@ -84,36 +61,6 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "./screenshots/cartoes-escuro.png",
-      "sizes": "780x1688",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Simulador de cartão internacional e maquininha no tema escuro"
-    },
-    {
-      "src": "./screenshots/conversor-escuro.png",
-      "sizes": "780x1688",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Conversor de moedas bidirecional"
-    },
-    {
-      "src": "./screenshots/cashback-claro.png",
-      "sizes": "780x1688",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Calculadora de cashback e porcentagem no tema claro"
-    },
-    {
-      "src": "./screenshots/desktop-wide.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Passo Certo: câmbio, taxas de cartão e maquininha"
     }
   ]
 }
