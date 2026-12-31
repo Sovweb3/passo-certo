@@ -4,17 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<!-- v1.5.82 · 30/12/2026 — blocos proporcionais e barrinha escura:
-     sai o margin-top:auto que empurrava o Mais opções para o rodapé
-     e abria o buraco entre o resultado e ele; o espaço que sobra se
-     reparte dentro dos dois blocos (seletores e Ver detalhes descem
-     um pouco) e os tamanhos acompanham a altura da tela (dvh), com
-     respiro padrão de 12px entre blocos e até a barrinha. Ajustes:
-     Tamanho do texto e os 7 blocos com a mesma altura e respiro, e a
-     versão logo abaixo do último bloco (sem ficar no meio do vazio).
-     Barrinha no escuro toda preta/preto suave, nunca branca: aba
-     ativa em verde limão/neon (ícone e nome), inativa em cinza claro;
-     no claro ela segue branca. Cálculo, dados e configurações intactos.
+<!-- v1.5.80 · 31/12/2026 — ícones no estilo da carteira de
+     referência, igual ao outro app, adaptado ao verde/lime: linha
+     fina dentro de círculo/quadrado bem arredondado claro, ativo
+     ou aberto preenchido (verde fechado no claro, lime no escuro).
+     Embaixo sai a barrinha: Cartões e Ajustes ficam só ícones
+     soltos flutuando sobre o fundo, ativo preenchido, sem nome
+     visível (nome no aria-label). Layout, cálculo, listas e
+     Ajustes intactos.
      v1.5.79 · 30/12/2026 — Ajustes limpos e minimalistas: o bloco
      Configurações do app vira sanfona igual aos outros blocos (mesma
      setinha para baixo, abre e fecha no mesmo padrão); as linhas de
@@ -69,7 +66,7 @@
      deles não quebra nada (registro defensivo no fim do arquivo). Capturas
      do manifesto: só da versão atual (Cartões/Ajustes), nunca reaproveitar
      captura antiga com Conversor/Cashback. -->
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/profile-1024.png">
 <script>
 /* v1.5.51 · 30/12/2026 — uma cor só: verde abacate limão.
@@ -3915,144 +3912,177 @@ html[data-theme="dark"][data-palette="lime"] body::after{
   #screen-settings .app-config-row{ min-height:52px; }
 }
 
-/* ===== v1.5.82 · 30/12/2026 — blocos proporcionais, sem buraco =====
-   O Mais opções não é mais empurrado para o rodapé (margin-top:auto
-   abria um vão grande entre o resultado e ele). Agora os blocos têm
-   respiro padrão de 12px entre si, os tamanhos acompanham a altura
-   da tela (dvh, com teto) e o pouco espaço que sobra se reparte
-   dentro dos dois blocos grandes: os seletores descem um pouco no
-   primeiro e o Ver detalhes desce um pouco no resultado. Assim o
-   Mais opções fica logo abaixo do resultado e a barrinha logo
-   abaixo dele, em 390x844 e nas alturas reais vizinhas. Se algo
-   abrir (Mais opções, Ver detalhes, bloco dos Ajustes) ou o texto
-   estiver grande, a tela cresce e rola normal, com o respiro final
-   acima da barrinha. Só desenho: cálculo e dados intactos. */
-#screen-card details.fold{ margin-top:0; }
-#screen-settings .app-version{
-  margin-top:12px; margin-bottom:0;
+/* ===== v1.5.80 · 31/12/2026 — ícones da carteira de referência =====
+   Igual ao outro app, adaptado ao verde/lime: desenho de linha fina
+   (1,6) dentro de círculo/quadrado bem arredondado claro, com anel
+   e sombra leve; ativo, aberto ou pressionado fica preenchido
+   (verde fechado com desenho branco no claro, lime com desenho
+   verde fechado no escuro). Embaixo sai a barrinha/bloco: Cartões
+   e Ajustes são só ícones soltos flutuando sobre o fundo, com um
+   véu radial bem leve atrás para leitura ao rolar, ativo no
+   quadrado preenchido e inativo só o desenho. Sem nome visível
+   embaixo: o nome fica no aria-label e no topo da tela. */
+html[data-theme="light"][data-palette="lime"]{
+  --ico-bg:rgba(255,255,255,.88); --ico-ring:rgba(54,83,20,.16);
+  --ico-fg:#2E4A0A; --ico-active-bg:#2E4A0A; --ico-active-fg:#FFFFFF;
+  --ico-shadow:0 4px 14px rgba(46,74,10,.14);
+  --nav-fade:rgba(255,255,255,.82); --nav-halo:rgba(255,255,255,.85);
 }
-@media(max-width:760px){
-  main.wrap > .topbar{ margin-bottom:12px; }
-  main.wrap > .topbar .brand-pill,
-  main.wrap > .topbar .quote-compact{ height:48px; min-height:48px; }
+html[data-theme="dark"][data-palette="lime"]{
+  --ico-bg:rgba(27,42,30,.72); --ico-ring:rgba(217,249,157,.24);
+  --ico-fg:#E9F7D2; --ico-active-bg:#C9F31D; --ico-active-fg:#1C2A06;
+  --ico-shadow:0 6px 18px rgba(0,0,0,.45);
+  --nav-fade:rgba(2,6,4,.82); --nav-halo:rgba(0,0,0,.8);
+}
+svg{ stroke-width:1.6; }
 
-  /* Cartões: coluna com respiro único de 12px entre os blocos */
-  #screen-card.active{ display:flex; flex-direction:column; gap:12px; }
-  #screen-card .block,
-  #screen-card .result,
-  #screen-card details.fold{ margin-bottom:0; }
-  #screen-card .block{
-    flex:1.05 1 auto; display:flex; flex-direction:column;
-    padding:clamp(14px,2.2dvh,20px) 16px;
-  }
-  #screen-card .question{ margin:0 0 clamp(10px,1.6dvh,14px); }
-  #screen-card .amount-field{ min-height:clamp(64px,8.6dvh,78px); }
-  #screen-card .swap-btn{ min-height:clamp(64px,8.6dvh,78px); }
-  #screen-card .selectors{
-    margin-top:auto; padding-top:clamp(10px,1.8dvh,16px); gap:10px;
-  }
-  #screen-card .selector{ min-height:clamp(54px,7dvh,62px); }
-  #screen-card .result{
-    flex:1.25 1 auto; display:flex; flex-direction:column;
-    padding:clamp(14px,2.2dvh,20px) 16px;
-  }
-  #screen-card .result .r-sep{ margin:clamp(8px,1.4dvh,12px) 0; }
-  #screen-card .fee-details{ margin-top:auto; padding-top:8px; }
-  #screen-card details.fold{ flex:none; }
-  #screen-card details.fold > summary{
-    min-height:clamp(52px,6.8dvh,60px); padding:.6rem 1.15rem;
-  }
-  /* Mais opções aberto: nada estica, o bloco aberto manda na altura */
-  #screen-card.mais-aberto .block,
-  #screen-card.mais-aberto .result{ flex:none; }
-  #screen-card.mais-aberto .selectors{ margin-top:10px; padding-top:0; }
-  #screen-card.mais-aberto .fee-details{ margin-top:6px; padding-top:0; }
-
-  /* Ajustes: Tamanho do texto e os 7 blocos na mesma altura e no
-     mesmo respiro de 10px; a versão logo abaixo do último bloco */
-  #screen-settings .size-row,
-  #screen-settings .set-fold{ margin-bottom:10px; }
-  #screen-settings .size-row{ min-height:clamp(64px,9.2dvh,82px); }
-  #screen-settings .set-fold>summary{
-    min-height:clamp(64px,9.2dvh,82px); padding-top:10px; padding-bottom:10px;
-  }
-  #screen-settings .set-icon{ width:46px; height:46px; }
-  #screen-settings .app-version{ margin-top:2px; }
+/* quadrado bem arredondado claro: ícones dos Ajustes e das linhas */
+html[data-theme][data-palette="lime"] #screen-settings .set-icon,
+html[data-theme][data-palette="lime"] .app-config-ico{
+  border-radius:14px; background:var(--ico-bg); color:var(--ico-fg);
+  box-shadow:inset 0 0 0 1px var(--ico-ring), var(--ico-shadow);
+  transition:background-color .25s ease, color .25s ease;
+}
+/* círculo claro: fechar, setinhas que abrem e apagar do histórico */
+html[data-theme][data-palette="lime"] .icon-btn,
+html[data-theme][data-palette="lime"] details.fold>summary .chev,
+html[data-theme][data-palette="lime"] .fee-details>summary .chev,
+html[data-theme][data-palette="lime"] #screen-settings .set-fold>summary .chev,
+html[data-theme][data-palette="lime"] .app-config-row .chev,
+html[data-theme][data-palette="lime"] .adv-fold>summary .chev{
+  flex:none; width:32px; height:32px; border-radius:50%;
+  display:grid; place-items:center;
+  background:var(--ico-bg); color:var(--ico-fg); border:0;
+  box-shadow:inset 0 0 0 1px var(--ico-ring), var(--ico-shadow);
+  transition:background-color .25s ease, color .25s ease, transform .18s var(--ease-out);
+}
+html[data-theme][data-palette="lime"] .icon-btn{
+  width:44px; height:44px; min-width:44px; min-height:44px;
+}
+html[data-theme][data-palette="lime"] .icon-btn svg{ width:18px; height:18px; }
+html[data-theme][data-palette="lime"] details.fold>summary .chev svg,
+html[data-theme][data-palette="lime"] .fee-details>summary .chev svg,
+html[data-theme][data-palette="lime"] #screen-settings .set-fold>summary .chev svg,
+html[data-theme][data-palette="lime"] .app-config-row .chev svg,
+html[data-theme][data-palette="lime"] .adv-fold>summary .chev svg{
+  width:16px; height:16px;
+}
+html[data-theme][data-palette="lime"] .hist-row .hist-del{
+  border-radius:50%; background:var(--ico-bg);
+  box-shadow:inset 0 0 0 1px var(--ico-ring), var(--ico-shadow);
+}
+/* aberto, escolhido ou pressionado: preenchido */
+html[data-theme][data-palette="lime"] #screen-settings .set-fold[open]>summary .set-icon,
+html[data-theme][data-palette="lime"] #screen-settings .set-fold[open]>summary .chev,
+html[data-theme][data-palette="lime"] details.fold[open]>summary .chev,
+html[data-theme][data-palette="lime"] .fee-details[open]>summary .chev,
+html[data-theme][data-palette="lime"] .adv-fold[open]>summary .chev,
+html[data-theme][data-palette="lime"] .app-config-row:active .app-config-ico,
+html[data-theme][data-palette="lime"] .app-config-row:active .chev,
+html[data-theme][data-palette="lime"] .app-config-row[aria-expanded="true"] .app-config-ico,
+html[data-theme][data-palette="lime"] .app-config-row[aria-expanded="true"] .chev,
+html[data-theme][data-palette="lime"] .icon-btn:active{
+  background:var(--ico-active-bg); color:var(--ico-active-fg);
+  box-shadow:var(--ico-shadow);
+}
+/* Trocar, Copiar e limpar: mesmo fundo claro; pressionado/copiado preenche */
+html[data-theme][data-palette="lime"] #screen-card .swap-btn,
+html[data-theme][data-palette="lime"] #screen-card .result .copy-digite:not(:disabled){
+  background:var(--ico-bg); color:var(--ico-fg); border-color:transparent;
+  box-shadow:inset 0 0 0 1px var(--ico-ring), var(--ico-shadow);
+}
+html[data-theme][data-palette="lime"] #screen-card .swap-btn:active,
+html[data-theme][data-palette="lime"] #screen-card .result .copy-digite:active:not(:disabled),
+html[data-theme][data-palette="lime"] #screen-card .result .copy-digite.copied{
+  background:var(--ico-active-bg); color:var(--ico-active-fg);
+  box-shadow:var(--ico-shadow);
+}
+html[data-theme][data-palette="lime"] .amount-clear{
+  background:var(--ico-bg); color:var(--ico-fg);
+  box-shadow:inset 0 0 0 1px var(--ico-ring), var(--ico-shadow);
+}
+html[data-theme][data-palette="lime"] .amount-clear:active{
+  background:var(--ico-active-bg); color:var(--ico-active-fg);
+}
+/* escolhida na folha: bolinha preenchida com o certo dentro */
+html[data-theme][data-palette="lime"] .config-check{
+  width:27px; height:27px; border-radius:50%;
+  background:var(--ico-active-bg); color:var(--ico-active-fg);
+  box-shadow:var(--ico-shadow);
+}
+html[data-theme][data-palette="lime"] .config-check svg{ width:15px; height:15px; }
+/* bolinha da maquininha escolhida: preenchida no verde fechado */
+html[data-theme][data-palette="lime"] .brand-row .dot{
+  background:var(--ico-bg); border-color:var(--ico-ring);
+  box-shadow:inset 0 0 0 1px var(--ico-ring), var(--ico-shadow);
+}
+html[data-theme][data-palette="lime"] .brand-row[aria-checked="true"] .dot{
+  background:#2E4A0A; border-color:#2E4A0A;
+}
+html[data-theme][data-palette="lime"] .brand-row[aria-checked="true"] .dot::after{
+  background:#FFFFFF;
+}
+/* setinha do seletor de cartão na mesma linha fina */
+html[data-theme="light"][data-palette="lime"] .selector select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23365314' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"][data-palette="lime"] .selector select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C9F31D' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
-/* Barrinha no escuro: toda preta/preto suave, nunca branca. Só a aba
-   ativa ganha o verde limão/neon (ícone e nome, sobre um tingido bem
-   leve); a inativa fica em cinza claro legível, sem excesso de verde.
-   No claro a barrinha segue branca, como estava. */
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner{
-  background:#070B08;
-  border:1px solid rgba(201,243,29,.16);
-  box-shadow:0 12px 30px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.45),
-    inset 0 1px 0 rgba(255,255,255,.05);
+/* embaixo sem barra/bloco: só os dois ícones soltos sobre o fundo */
+html[data-theme][data-palette="lime"] .bottom-nav{
+  left:0; right:0; bottom:0; transform:none;
+  width:auto; max-width:none; display:block;
+  padding:20px 22px calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  background:radial-gradient(ellipse 72% 105% at 50% 108%, var(--nav-fade) 0%, transparent 72%);
+  border:0; box-shadow:none;
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+  pointer-events:none;
 }
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab,
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab:not([aria-current="page"]){
-  opacity:1; color:#C7CDC2; border-radius:999px;
+html[data-theme][data-palette="lime"] .bottom-nav-inner{
+  display:flex; justify-content:center; align-items:center; gap:72px;
+  height:auto; max-width:300px; margin:0 auto; padding:0;
+  background:transparent; border:0; border-radius:0; box-shadow:none;
 }
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab .nav-label{
-  color:#C7CDC2;
-}
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab .ico-card-body{
-  fill:none; stroke:#C7CDC2;
-}
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab .ico-card-stripe{
-  stroke:#C7CDC2;
-}
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab[aria-current="page"]{
-  background:rgba(201,243,29,.12); color:#C9F31D;
-}
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab[aria-current="page"] .nav-label{
-  color:#C9F31D;
-}
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab[aria-current="page"] .ico-card-body{
-  fill:#C9F31D; stroke:#C9F31D;
-}
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab[aria-current="page"] .ico-card-stripe{
-  stroke:#070B08;
-}
-/* engrenagem + Ajustes: sem o bloco verde escuro no escuro; neon só
-   quando é a tela atual, cinza claro quando não é */
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-settings-ball{
-  background:transparent; color:#C7CDC2; box-shadow:none; opacity:1;
-}
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-settings-ball .nav-label{
-  color:#C7CDC2;
-}
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-current="page"]{
-  background:rgba(201,243,29,.12); color:#C9F31D; opacity:1;
-}
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-current="page"] .nav-label{
-  color:#C9F31D;
-}
-
-
-/* ===== v1.5.82 · só GitHub/Chrome — bloco da barrinha desliza ===== */
-html[data-theme][data-palette="lime"] .bottom-nav-inner{position:relative;isolation:isolate}
-html[data-theme][data-palette="lime"] .bottom-nav-inner::before{
-  content:"";position:absolute;z-index:0;top:6px;bottom:6px;left:6px;
-  width:calc(50% - 6px);border-radius:999px;background:#365314;
-  transition:transform .38s cubic-bezier(.22,1,.36,1);
-}
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner::before{background:#2E4A0A;border:1px solid rgba(201,243,29,.35)}
-html[data-theme][data-palette="lime"] .bottom-nav-inner:has(#nav-settings[aria-current="page"])::before{transform:translateX(100%)}
 html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab,
-html[data-theme][data-palette="lime"] .bottom-nav-inner #nav-settings{
-  position:relative;z-index:1;flex:1 1 0;background:transparent!important;box-shadow:none!important;
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab.nav-settings-ball{
+  pointer-events:auto; flex:none;
+  width:54px; height:54px; min-width:54px; min-height:54px;
+  padding:0; border:0; border-radius:18px;
+  display:grid; place-items:center;
+  background:transparent; color:var(--ico-fg); opacity:1;
+  box-shadow:none;
+  transition:background-color .25s ease, color .25s ease, box-shadow .25s ease;
 }
-html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab[aria-current="page"] .nav-label{color:#FFFFFF!important}
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab[aria-current="page"] .nav-label{color:#C9F31D!important}
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab svg{
+  width:26px; height:26px; display:block; stroke-width:1.6;
+  filter:drop-shadow(0 1px 7px var(--nav-halo));
+  transition:color .25s ease;
+}
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab .ico-card-body{
+  fill:none; stroke:currentColor;
+}
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab .ico-card-stripe{
+  stroke:currentColor;
+}
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab[aria-current="page"],
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab:active{
+  background:var(--ico-active-bg); color:var(--ico-active-fg); opacity:1;
+  box-shadow:var(--ico-shadow);
+}
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab[aria-current="page"] svg,
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab:active svg{
+  filter:none;
+}
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab:focus-visible{
+  outline:3px solid var(--ico-active-bg); outline-offset:3px;
+}
 @media (prefers-reduced-motion: reduce){
-  html[data-theme][data-palette="lime"] .bottom-nav-inner::before{transition:none}
+  html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab,
+  html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab svg{ transition:none; }
 }
 
-/* v1.5.82 · nome inativo visível na barrinha */
-html[data-theme="light"][data-palette="lime"] .bottom-nav-inner .nav-tab:not([aria-current="page"]) .nav-label{color:#365314!important;opacity:.6}
-html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab:not([aria-current="page"]) .nav-label{color:#D9E8C3!important;opacity:.65}
 </style>
 <style>
 /* Auditoria 29/12/2026: atalho de teclado e texto só para leitor de tela. */
@@ -4063,7 +4093,7 @@ html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab:not([ari
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
   clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
-</head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff">
 <body>
 <a class="skip-link" id="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <main class="wrap" id="conteudo" tabindex="-1">
@@ -4474,16 +4504,14 @@ html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab:not([ari
   </div>
 </div>
 
+<!-- v1.5.80: sem barrinha embaixo — Cartões e Ajustes são só
+     ícones soltos flutuando sobre o fundo, mesmo desenho do outro
+     app (cartão e engrenagem de linha fina), ativo preenchido.
+     O nome de cada um fica no aria-label e no topo da tela. -->
 <nav class="bottom-nav" id="bottom-nav" aria-label="Navegação principal">
   <div class="bottom-nav-inner">
-    <button type="button" class="nav-tab" id="nav-card" data-tab="cartoes" aria-current="page">
-      <span class="nav-pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="ico-card-body" x="2.5" y="5.5" width="19" height="13" rx="3"/><path class="ico-card-stripe" d="M2.5 10h19"/></svg></span>
-      <span class="nav-label">Cartões</span>
-    </button>
-  <button type="button" class="nav-tab nav-settings-ball" id="nav-settings" data-tab="ajustes">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
-    <span class="nav-label">Ajustes</span>
-  </button>
+    <button type="button" class="nav-tab" id="nav-card" data-tab="cartoes" aria-current="page" aria-label="Cartões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><rect class="ico-card-body" x="2" y="5" width="20" height="14" rx="3"/><path class="ico-card-stripe" d="M2 10h20"/></svg></button>
+    <button type="button" class="nav-tab nav-settings-ball" id="nav-settings" data-tab="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg></button>
   </div>
 </nav>
 <div class="toast" id="toast" role="status"></div>
@@ -4514,7 +4542,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão do app. A cada atualização, troque só este texto (número da
    versão e data), por exemplo: 'v1.2 · 27/12/2026'. No rodapé dos
    Ajustes aparece só o número da versão, sem nome e sem data. */
-var APP_VERSION = 'v1.5.82 · 30/12/2026';
+var APP_VERSION = 'v1.5.80 · 31/12/2026';
 /* ===== v1.5.78: Configurações do app — idioma e moeda de exibição =====
    Idioma traduz os textos principais da interface (Cartões, Ajustes,
    resultado e esta folha). Termos e ajuda longos seguem em português
@@ -4817,10 +4845,12 @@ var PREV_PLASMA_NOTE_V1513 = "Plano Premium (Visa). Câmbio 0% fora do dólar at
 var PLASMA_NOTE = "Premium (Visa) grátis até 18/01/2027; depois, Standard com FX de 2% em reais. Não assinar o Premium. No Premium, câmbio 0% fora do dólar até US$ 3.000/mês (depois 0,5% + ~1% Visa). Cashback em XPL (volátil): 2% até US$ 1.000/mês, 1% até US$ 2.000, 0,25% acima. Pix: R$ 0,40 depósito; IOF não publicado. Conferido em dez/2026.";
 
 /* Revolut Brasil, conferido em dez/2026: plano Standard, débito em reais sem
-   tarifa e sem IOF, cota de câmbio R$ 1.000/mês (depois 1,4%). */
+   tarifa e sem IOF, cota de câmbio R$ 1.000/mês somando ida e volta; acima,
+   1,4% ida e 1,0% volta. */
 var PREV_REVOLUT_NOTE = "Plano Standard, dia útil, até R$ 1.000/mês: converter dólar para real no app sem taxa extra e IOF zero. O cartão local em compra em reais NÃO converte saldo em dólar (recusa sem reais). Após a cota: 1%. Sem cashback em dinheiro (RevPoints viram milhas). Conferido em 25/12/2026.";
 var PREV_REVOLUT_NOTE_V159 = "Conta e cartão com plano Standard grátis. Compra em reais no débito não tem tarifa publicada. Para gastar em dólar, converter reais dentro de R$ 1.000 por mês sai sem tarifa de conversão no Standard; acima disso, 1,4%. Essa conversão não tem IOF, segundo o time humano de câmbio. Acima da cota, 1,4% só sobre o excedente. Compra em reais no débito não tem IOF. Crédito usado no exterior custa 2,99% mais IOF de 3,5% no Standard, cerca de 6,59% no total. RevPoints são pontos, não dinheiro, e não saem por Pix. Pix é grátis. Auditoria fechada em 26/12/2026.";
-var REVOLUT_NOTE = "Plano Standard. Compra em reais no débito sem tarifa e sem IOF. Câmbio sem taxa até R$ 1.000/mês (depois 1,4%). Crédito no exterior: 2,99% + IOF 3,5%. RevPoints são pontos, não dinheiro. Conferido em dez/2026.";
+var PREV_REVOLUT_NOTE_V1580 = "Plano Standard. Compra em reais no débito sem tarifa e sem IOF. Câmbio sem taxa até R$ 1.000/mês (depois 1,4%). Crédito no exterior: 2,99% + IOF 3,5%. RevPoints são pontos, não dinheiro. Conferido em dez/2026.";
+var REVOLUT_NOTE = "Plano Standard. Compra em reais no débito sem tarifa e sem IOF. Câmbio sem taxa até R$ 1.000/mês somando ida e volta; acima, 1,4% ida e 1,0% volta. Crédito no exterior: 2,99% + IOF 3,5%. RevPoints são pontos, não dinheiro. Conferido em dez/2026.";
 
 /* Kast, conferido em dez/2026: plano Standard, 0% taxa KAST em reais até
    31/12/2027, taxa US$ 0,10 abaixo de US$ 25, cashback 1,5% só próxima compra. */
@@ -4937,6 +4967,9 @@ var DEFAULT_STATE = {
   /* Marca que as notas essenciais de Binance, Bitget, KAST, Solid e Plasma
      (29/12/2026) já passaram uma vez pelos dados salvos. */
   seededNotasEssenciais2912:true,
+  /* Marca que a nota do Revolut com a cota somando ida e volta (31/12/2026)
+     já passou uma vez pelos dados salvos. Preserva nota editada pela pessoa. */
+  seededRevolutNota3112:true,
   /* Marca que a remoção da maquininha padrão PicPay (29/12/2026) já passou
      uma vez pelos dados salvos. Não volta a rodar depois. */
   removedPicPay2912:true,
@@ -5640,6 +5673,22 @@ function seedNotasEssenciais2912(s){
   s.seededNotasEssenciais2912 = true;
   return s;
 }
+/* Nota do Revolut (31/12/2026): a cota de câmbio sem taxa é
+   R$ 1.000/mês somando ida e volta; acima, 1,4% ida e 1,0% volta.
+   Roda uma única vez nos dados salvos: só troca a nota do Revolut padrão
+   quando o texto salvo for exatamente um texto padrão antigo conhecido (ou
+   undefined). Nota escrita ou apagada ("") pela pessoa, taxas, nomes,
+   histórico e cartões personalizados ficam intactos; cartão excluído não volta. */
+function seedRevolutNota3112(s){
+  if(s.seededRevolutNota3112) return s;
+  var olds = [PREV_REVOLUT_NOTE, PREV_REVOLUT_NOTE_V159, PREV_REVOLUT_NOTE_V1580];
+  (s.cards || []).forEach(function(c){
+    if(!c || c.id !== "revolut") return;
+    if(c.note === undefined || olds.indexOf(c.note) >= 0) c.note = REVOLUT_NOTE;
+  });
+  s.seededRevolutNota3112 = true;
+  return s;
+}
 /* PicPay removida em 29/12/2026: o dono tentou ativar Tap e Link no CPF
    e não foi aprovado em nenhum dos dois. Roda uma única vez nos dados
    salvos, mesmo que a limpeza das maquininhas pessoais já tenha rodado:
@@ -5688,6 +5737,7 @@ function loadState(){
     var arqAuditadoSeeded = s.seededAuditoriaArq2812 === true; /* antes de completar com o padrão */
     var notasCurtasSeeded = s.seededNotasCurtasCartoes2912 === true; /* antes de completar com o padrão */
     var notasEssenciaisSeeded = s.seededNotasEssenciais2912 === true; /* antes de completar com o padrão */
+    var revolutNotaSeeded = s.seededRevolutNota3112 === true; /* antes de completar com o padrão */
     var genericsPruned = s.prunedGenerics2512 === true;
     var pickReset = s.resetPick2512 === true;
     var interUnified = s.unifiedInterPag2712 === true;
@@ -5741,6 +5791,8 @@ function loadState(){
     seedNotasCurtasCartoes2912(s);
     s.seededNotasEssenciais2912 = notasEssenciaisSeeded;
     seedNotasEssenciais2912(s);
+    s.seededRevolutNota3112 = revolutNotaSeeded;
+    seedRevolutNota3112(s);
     s.prunedGenerics2512 = genericsPruned;
     pruneGenerics2512(s);
     s.resetPick2512 = pickReset;
@@ -7748,10 +7800,10 @@ function applyLanguage(){
   var emAjustes = $("screen-settings").classList.contains("active");
   var accent = document.querySelector(".topbar .bp-accent");
   if(accent) accent.textContent = emAjustes ? t("settings") : t("cards");
-  var navCardLabel = document.querySelector("#nav-card .nav-label");
-  if(navCardLabel) navCardLabel.textContent = t("cards");
-  var navSetLabel = document.querySelector("#nav-settings .nav-label");
-  if(navSetLabel) navSetLabel.textContent = t("settings");
+  /* v1.5.80: embaixo só ícone solto, sem nome visível; o nome
+     traduzido vai no aria-label de cada botão */
+  setAria("nav-card", t("cards"));
+  setAria("nav-settings", t("settings"));
   setAria("quote-compact", t("quoteAria"));
   setText("swap-label", t("swap")); setAria("swap", t("swapAria"));
   setText("copy-label", t("copy")); setAria("copy-digite", t("copyAria"));
@@ -7834,7 +7886,7 @@ function configOptionsFor(kind){
 }
 function renderConfigOptions(){
   if(!pendingConfig) return;
-  var check = '<span class="config-check" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg></span>';
+  var check = '<span class="config-check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>';
   $("config-list").innerHTML = configOptionsFor(pendingConfig.kind).map(function(o){
     var checked = o.value === pendingConfig.value;
     var lead = o.swatch
@@ -9227,6 +9279,18 @@ function bind(){
   mcurta.cards[0].note = "editei depois";
   seedNotasCurtasCartoes2912(mcurta);
   console.assert(mcurta.cards[0].note === "editei depois", "v1.5.10 Bloco 3: migração não roda de novo");
+  /* Nota do Revolut (31/12/2026): cota somando ida e volta, taxas separadas */
+  console.assert(REVOLUT_NOTE.indexOf("R$ 1.000/mês somando ida e volta; acima, 1,4% ida e 1,0% volta") >= 0,
+    "Revolut: nota diz R$ 1.000/mês somando ida e volta; acima, 1,4% ida e 1,0% volta");
+  var mrev = { seededRevolutNota3112:false, cards:[
+    { id:"revolut", name:"Revolut", note:PREV_REVOLUT_NOTE_V1580 },
+    { id:"revolut", name:"Revolut editado", note:"minha nota pessoal" },
+    { id:"revolut", name:"Revolut sem nota", note:"" }
+  ]};
+  seedRevolutNota3112(mrev);
+  console.assert(mrev.cards[0].note === REVOLUT_NOTE && mrev.cards[1].note === "minha nota pessoal"
+    && mrev.cards[2].note === "" && mrev.seededRevolutNota3112 === true,
+    "Revolut: migração atualiza só a nota padrão antiga e preserva edição e apagada");
   /* Notas essenciais 29/12/2026: migração uma vez, preservando edição e apagada */
   console.assert(BINANCE_NOTE.indexOf("inatividade de R$ 10 após 6 meses") >= 0
     && BINANCE_NOTE.indexOf("fora do BRL, câmbio de 3% a 4%") >= 0
@@ -9463,12 +9527,14 @@ function bind(){
     && gnHand.machines[0].debitFees.tap === 1.89 && gnHand.machines[0].debitFees.link === 1.90
     && gnHand.machines[0].hasFisica === false,
     "v1.5.60: Getnet criada à mão recebe os números reais da conta uma vez");
-  console.assert(APP_VERSION === "v1.5.82 · 30/12/2026", "v1.5.82: versão");
+  console.assert(APP_VERSION === "v1.5.80 · 31/12/2026", "v1.5.80: versão");
   console.assert(document.querySelector("#swap .btn-label").textContent === "Trocar"
     && document.querySelector("#copy-digite .btn-label").textContent === "Copiar"
-    && document.querySelector("#nav-settings .nav-label").textContent === "Ajustes"
+    && document.getElementById("nav-card").getAttribute("aria-label") === "Cartões"
+    && document.getElementById("nav-settings").getAttribute("aria-label") === "Ajustes"
+    && !document.querySelector("#bottom-nav .nav-label")
     && !!document.getElementById("result-card"),
-    "v1.5.76: rótulos visíveis Trocar/Copiar/Ajustes e cartão de resultado identificável");
+    "v1.5.80: rótulos visíveis Trocar/Copiar; Cartões/Ajustes só ícone solto com nome no aria-label");
   /* v1.5.75: botão com texto visível não leva aria-label que esconda esse
      texto do nome acessível (label-content-name-mismatch). */
   var _mo = document.getElementById("machine-open");
@@ -9529,7 +9595,7 @@ function bind(){
     && !!document.querySelector("#config-sheet-backdrop #config-list")
     && !!document.querySelector("#config-sheet-backdrop #config-sheet-done")
     && !!document.querySelector("main.wrap > .topbar .quote-compact #quote-value"),
-    "v1.5.79: barrinha única Cartões/Ajustes; Configurações do app em sanfona igual aos outros blocos, 3 linhas com folha e Pronto, Ajustes sem subtítulos");
+    "v1.5.80: sem barrinha, Cartões/Ajustes só ícones soltos; Configurações do app em sanfona igual aos outros blocos, 3 linhas com folha e Pronto, Ajustes sem subtítulos");
   console.assert(PC_PALETTES.length === 1 && PC_PALETTES[0].id === "lime"
     && DEFAULT_STATE.palette === "lime"
     && DEFAULT_STATE.appearance === "dark"
