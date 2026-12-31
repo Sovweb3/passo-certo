@@ -3,8 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://olinda.bcb.gov.br https://api.frankfurter.dev https://latest.currency-api.pages.dev https://cdn.jsdelivr.net https://open.er-api.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<!-- v1.5.76 · 30/12/2026 — teste visual à risca das ferramentas de design
+     (UX360/UI Analyzer/UXBeacon/Palette Lab/PrivTab): campo do valor vira
+     a ação principal, topo quieto, líquido domina, vazio esmaecido e
+     curto, aviso sem negrito, Selecione com cara de botão, rótulos
+     Trocar/Copiar/Ajustes, texto mínimo de 12px na tela principal,
+     lime só sobre fundo escuro ou número grande e pontas de ícone
+     arredondadas. Só desenho: cálculo, taxas e dados intactos.
+     v1.5.75 — nome acessível igual ao texto visível nos botões
+     (AccessibilityChecker: label-content-name-mismatch no #machine-open;
+     mesmo ajuste em Adicionar cartão/maquininha e nas linhas do Melhor
+     caminho; −/+ do tamanho do texto entram no nome). Sem mudar visual
+     nem cálculo. v1.5.74 — correções dos testes (WAVE/Observatory/PWABuilder).
+     CSP apertada sem quebrar o arquivo único: script/style embutidos seguem
+     com 'unsafe-inline' (é um HTML só), mas handler inline (onclick etc.)
+     fica proibido, iframe/objeto ficam em 'none' e só as APIs de cotação
+     já usadas podem ser chamadas. X-Frame-Options, X-Content-Type-Options
+     e frame-ancestors só o servidor do deploy consegue enviar (cabeçalho
+     HTTP); meta não substitui isso. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://olinda.bcb.gov.br https://api.frankfurter.dev https://latest.currency-api.pages.dev https://cdn.jsdelivr.net https://open.er-api.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#04150B">
 <meta name="description" content="Calculadora de câmbio, taxas de cartão internacional/global e maquininha.">
@@ -15,6 +33,11 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://sovweb3.github.io/passo-certo/icons/profile-1024.png">
 <title>Passo Certo: Câmbio e Taxas</title>
+<!-- Manifesto e service worker (sw.js) moram na raiz do deploy, ao lado
+     deste HTML; nesta cópia de arquivo único eles não vêm junto e a falta
+     deles não quebra nada (registro defensivo no fim do arquivo). Capturas
+     do manifesto: só da versão atual (Cartões/Ajustes), nunca reaproveitar
+     captura antiga com Conversor/Cashback. -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/profile-1024.png">
 <script>
@@ -488,7 +511,7 @@ details.fold .fold-body{padding:0 1rem 1rem}
 .set-icon.slate{color:var(--muted);background:rgba(169,184,216,.16)}
 html[data-theme="light"] .set-icon.blue{color:#1f6fa8}
 .set-text{flex:1;min-width:0;display:block}
-.set-title{display:block;font-family:var(--font-sans);font-weight:700;font-size:1.22rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-title{display:block;margin:0;font-family:var(--font-sans);font-weight:700;font-size:1.22rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .set-sub{display:block;font-size:.92rem;color:var(--muted);font-weight:600;line-height:1.35;margin-top:.18rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .set-fold>summary .chev{flex:none;color:var(--muted);display:grid;place-items:center;transition:transform .18s var(--ease-out)}
 .set-fold[open]>summary .chev{transform:rotate(180deg)}
@@ -3510,6 +3533,184 @@ main.wrap:has(#screen-settings.active){
   }
 }
 
+/* ===== v1.5.76 · 30/12/2026 — teste à risca das ferramentas visuais =====
+   UXBeacon: o olho competia entre nome, cotação e pergunta; o campo do
+   valor vira a ação principal e o topo fica quieto. Palette Lab: lime
+   #C9F31D só sobre fundo escuro ou em número grande; texto pequeno em
+   fundo claro usa verde escuro (#365314/#4E7A00). UX360: nenhum texto
+   visível da tela principal abaixo de 12px. PrivTab: ponta de ícone
+   sempre arredondada. Resultado: líquido domina, maquininha secundária,
+   vazio esmaecido e curto. Só desenho. */
+svg, svg *{ stroke-linecap:round; stroke-linejoin:round; }
+
+/* 2) topo quieto: cápsulas menores, translúcidas, texto secundário */
+main.wrap > .topbar{ margin-bottom:10px; }
+main.wrap > .topbar .brand-pill,
+main.wrap > .topbar .quote-compact{
+  height:44px; min-height:44px;
+  background:color-mix(in srgb,#FFFFFF 7%,transparent);
+  border-color:color-mix(in srgb,#FFFFFF 13%,transparent);
+  box-shadow:none;
+}
+main.wrap > .topbar .brand-pill{ padding:0 12px; }
+main.wrap > .topbar .brand-pill .bp-name{
+  font-size:12.5px; font-weight:700; color:rgba(255,255,255,.78);
+}
+html[data-theme][data-palette="lime"] .brand-pill .bp-accent{ color:rgba(201,243,29,.82); }
+main.wrap > .topbar .quote-compact{ padding-left:11px; }
+main.wrap > .topbar .quote-compact #quote-value{
+  font-size:12.5px; font-weight:650; color:rgba(255,255,255,.72);
+}
+html[data-theme][data-palette="lime"] .quote-refresh-btn{ color:rgba(201,243,29,.78); }
+.quote-refresh-btn svg{ width:16px; height:16px; }
+
+/* 1) campo do valor = ação principal */
+#screen-card .question{ font-size:1.28rem; font-weight:800; margin:0 0 10px; }
+#screen-card .amount-row{ gap:8px; align-items:stretch; }
+#screen-card .amount-field{
+  min-height:64px; border-width:2px; border-style:solid;
+  padding-left:1.15rem;
+}
+html[data-theme="dark"][data-palette="lime"] #screen-card .amount-field{
+  border-color:#C9F31D;
+  box-shadow:0 0 0 3px rgba(201,243,29,.16), 0 8px 22px rgba(0,0,0,.28);
+}
+html[data-theme="light"][data-palette="lime"] #screen-card .amount-field{
+  border-color:#65A30D;
+  box-shadow:0 0 0 3px rgba(201,243,29,.45), 0 8px 22px rgba(46,74,10,.14);
+}
+html[data-theme][data-palette="lime"] #screen-card .amount-field:focus-within{
+  border-color:#C9F31D;
+  box-shadow:0 0 0 4px rgba(201,243,29,.38), 0 8px 22px rgba(0,0,0,.28);
+}
+html[data-theme="light"][data-palette="lime"] #screen-card .amount-field:focus-within{
+  border-color:#4E7A00;
+  box-shadow:0 0 0 4px rgba(132,204,22,.45), 0 8px 22px rgba(46,74,10,.16);
+}
+#screen-card #amount{ font-size:2.2rem; font-weight:800; line-height:1.05; }
+#screen-card .cur-chip{ font-size:1rem; font-weight:900; }
+html[data-theme="dark"][data-palette="lime"] #screen-card .cur-chip{ color:#C9F31D; }
+html[data-theme="light"][data-palette="lime"] #screen-card .cur-chip{ color:#365314; }
+
+/* 6) rótulos visíveis nos ícones: Trocar e Copiar */
+#screen-card .swap-btn{
+  width:auto; min-width:0; height:auto; min-height:64px; align-self:stretch;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  padding:0 14px; border-radius:999px;
+  font-size:12.5px; font-weight:800; white-space:nowrap;
+}
+#screen-card .swap-btn svg{ width:20px; height:20px; flex:none; }
+html[data-theme="dark"][data-palette="lime"] #screen-card .swap-btn{ color:#C9F31D; }
+html[data-theme="light"][data-palette="lime"] #screen-card .swap-btn{ color:#365314; }
+#screen-card .result .copy-digite{
+  width:auto; min-width:0; height:44px; min-height:44px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:0 14px; border-radius:999px; border:1px solid var(--mn-line);
+  font-size:12.5px; font-weight:800; white-space:nowrap;
+}
+html[data-theme="dark"][data-palette="lime"] #screen-card .result .copy-digite:not(:disabled){ color:#C9F31D; }
+html[data-theme="light"][data-palette="lime"] #screen-card .result .copy-digite:not(:disabled){ color:#365314; }
+.btn-label{ font-size:12.5px; line-height:1; }
+
+/* 5) Selecione forte, com cara de botão tocável */
+#screen-card .selector{ min-height:52px; }
+#screen-card .selector .sel-label{ font-size:12px; }
+#screen-card .selector select,
+#screen-card .machine-name{
+  font-size:1rem; font-weight:800;
+  border:1px solid var(--mn-line); border-radius:999px;
+  padding-top:8px; padding-bottom:8px;
+}
+#screen-card .selector select{ padding-left:14px; padding-right:30px; background-position:right 10px center; }
+#screen-card .machine-name{ flex:1 1 auto; min-width:0; padding-left:14px; padding-right:30px; }
+#screen-card .machine-name .chev{ right:9px; }
+html[data-theme="dark"][data-palette="lime"] #screen-card .selector select,
+html[data-theme="dark"][data-palette="lime"] #screen-card .machine-name{
+  background-color:rgba(201,243,29,.10); color:#F2F7E8;
+}
+html[data-theme="light"][data-palette="lime"] #screen-card .selector select,
+html[data-theme="light"][data-palette="lime"] #screen-card .machine-name{
+  background-color:#FFFFFF; color:#365314;
+}
+#screen-card .is-placeholder{ color:inherit !important; opacity:1; font-weight:800 !important; }
+html[data-theme="dark"][data-palette="lime"] #screen-card .machine-name .chev{ color:#C9F31D; }
+html[data-theme="light"][data-palette="lime"] #screen-card .machine-name .chev{ color:#4E7A00; }
+
+/* 3) resultado: líquido domina, maquininha secundária, vazio curto */
+#screen-card .result{ flex:none; }
+#screen-card .block{ flex:none; }
+#screen-card .result .r-label{ font-size:12px; }
+#screen-card .result .r-label-row{ min-height:44px; }
+#screen-card .result #res-digite{ font-size:1.85rem; font-weight:750; line-height:1.08; }
+html[data-theme="dark"][data-palette="lime"] #screen-card .result #res-digite{ color:#D9F99D; }
+html[data-theme="light"][data-palette="lime"] #screen-card .result #res-digite{ color:#365314; }
+#screen-card .result .r-sep{ margin:8px 0; }
+#screen-card .result #res-net{ font-size:3rem; font-weight:900; line-height:1.02; letter-spacing:-.015em; }
+html[data-theme="dark"][data-palette="lime"] #screen-card .result #res-net{ color:#C9F31D; }
+html[data-theme="light"][data-palette="lime"] #screen-card .result #res-net{ color:#365314; }
+#screen-card .result.result-empty #res-digite{ font-size:1.5rem; opacity:.5; }
+#screen-card .result.result-empty #res-net{ font-size:1.75rem; opacity:.5; }
+#screen-card .result.result-empty .r-sep{ margin:6px 0; }
+#screen-card .fee-details{ margin-top:6px; padding-top:0; }
+#screen-card .fee-details > summary{ min-height:44px; font-size:14px; }
+
+/* 4) aviso da cotação sem negrito forte, tom secundário */
+#screen-card .quote-used-warn{
+  font-size:12.5px; font-weight:500; line-height:1.4; color:var(--muted);
+  margin-top:4px;
+}
+
+/* 7) piso de 12px em todo texto visível da tela principal */
+#screen-card .r-hint,
+#screen-card .r-estimate,
+#screen-card .cashback-line,
+#screen-card .detail-row,
+#screen-card .detail-note,
+#screen-card .r-alert,
+#screen-card .small-note,
+#screen-card .sec-sub{ font-size:max(12px,.82rem); }
+#screen-card .folga-btn small,
+#screen-card .fold-sub,
+#screen-card .raspa-note{ font-size:12px; }
+#screen-card .amount-error{ font-size:12.5px; }
+
+/* 6) Ajustes ao lado da engrenagem, na barrinha única */
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball{
+  width:auto; min-width:0; height:44px; min-height:44px;
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  padding:0 16px 0 13px; border-radius:999px;
+  background:#4E7A00; color:#FFFFFF;
+}
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball svg{
+  width:22px; height:22px; flex:none;
+}
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball .nav-label{
+  color:#FFFFFF; font-size:14px; line-height:1; font-weight:800; white-space:nowrap;
+}
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball:not([aria-current="page"]){ opacity:.82; }
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-current="page"]{ opacity:1; }
+
+/* Mais opções logo acima da barrinha, sem esticar os cartões */
+@media(max-width:760px){
+  #screen-card.active{ display:flex; flex-direction:column; }
+  #screen-card .selectors{ margin-top:10px; padding-top:0; }
+  #screen-card details.fold{ margin-top:auto; }
+  #screen-card.mais-aberto details.fold{ margin-top:0; }
+  #screen-card.mais-aberto .amount-field{ min-height:52px; }
+  #screen-card.mais-aberto .swap-btn{ min-height:52px; padding:0 11px; }
+  #screen-card.mais-aberto #amount{ font-size:1.8rem; }
+  #screen-card.mais-aberto .result #res-digite{ font-size:1.55rem; }
+  #screen-card.mais-aberto .result #res-net{ font-size:2.3rem; }
+  #screen-card.mais-aberto .result.result-empty #res-digite{ font-size:1.35rem; }
+  #screen-card.mais-aberto .result.result-empty #res-net{ font-size:1.55rem; }
+}
+@media(max-width:380px){
+  #screen-card .swap-btn{ padding:0 11px; gap:5px; }
+  #screen-card #amount{ font-size:2rem; }
+  #screen-card .result #res-net{ font-size:2.7rem; }
+  html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball{ padding:0 13px 0 11px; }
+}
+
 </style>
 <style>
 /* Auditoria 29/12/2026: atalho de teclado e texto só para leitor de tela. */
@@ -3550,8 +3751,9 @@ main.wrap:has(#screen-settings.active){
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </label>
-        <button class="swap-btn" id="swap" type="button" aria-label="Inverter dólar e reais" title="Inverter USD/BRL">
+        <button class="swap-btn" id="swap" type="button" aria-label="Trocar dólar e reais" title="Trocar USD/BRL">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+          <span class="btn-label">Trocar</span>
         </button>
       </div>
       <p class="amount-error" id="amount-error" role="alert" hidden>Valor inválido. Use só números, com vírgula ou ponto. Ex.: 1.250,50</p>
@@ -3560,19 +3762,20 @@ main.wrap:has(#screen-settings.active){
           <span class="sel-label" id="card-select-label">Cartão</span>
           <select id="card-select" aria-labelledby="card-select-label"></select>
         </label>
-        <button class="selector machine-selector" id="machine-open" type="button" aria-haspopup="dialog" aria-controls="machine-sheet-backdrop" aria-expanded="false" aria-label="Maquininha: escolher marca e jeito de passar">
+        <button class="selector machine-selector" id="machine-open" type="button" aria-haspopup="dialog" aria-controls="machine-sheet-backdrop" aria-expanded="false">
           <span class="sel-label" id="machine-select-label">Maquininha</span>
           <span class="machine-name"><span id="machine-name">Ton</span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></span>
         </button>
       </div>
     </div>
 
-    <div class="result" aria-live="polite">
+    <div class="result result-empty" id="result-card" aria-live="polite">
       <div class="r-label-row">
         <div class="r-label">Valor na maquininha</div>
         <button class="copy-digite" id="copy-digite" type="button" aria-label="Copiar valor na maquininha" disabled>
           <svg class="ico-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <svg class="ico-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span class="btn-label">Copiar</span>
         </button>
       </div>
       <div class="r-big gold" id="res-digite">R$ —</div>
@@ -3640,14 +3843,14 @@ main.wrap:has(#screen-settings.active){
     <div class="size-row set-size-card">
       <span class="size-row-label" id="size-row-label">Tamanho do texto</span>
       <div class="size-ctl" role="group" aria-labelledby="size-row-label">
-        <button type="button" id="size-minus" aria-label="Diminuir tamanho">−</button>
+        <button type="button" id="size-minus" aria-label="− Diminuir tamanho">−</button>
         <span class="pct size-pct-wrap"><input id="size-pct" type="text" inputmode="numeric" aria-label="Porcentagem do tamanho do texto" value="100"><span class="pct-suffix" aria-hidden="true">%</span></span>
-        <button type="button" id="size-plus" aria-label="Aumentar tamanho">+</button>
+        <button type="button" id="size-plus" aria-label="+ Aumentar tamanho">+</button>
       </div>
     </div>
 
     <details class="set-fold" id="set-appearance">
-      <summary><span class="set-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span><span class="set-text"><span class="set-title">Aparência</span><span class="set-sub" id="sum-appearance">Escuro</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span><span class="set-text"><h2 class="set-title">Aparência</h2><span class="set-sub" id="sum-appearance">Escuro</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <p class="sec-sub">Escolha como o app aparece e toque em Pronto para aplicar. A escolha fica salva.</p>
         <div class="appearance-list" id="appearance-list" role="radiogroup" aria-label="Aparência">
@@ -3660,7 +3863,7 @@ main.wrap:has(#screen-settings.active){
     </details>
 
     <details class="set-fold" id="set-cards">
-      <summary><span class="set-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg></span><span class="set-text"><span class="set-title">Cartões</span><span class="set-sub" id="sum-cards">Cartões · ativo</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg></span><span class="set-text"><h2 class="set-title">Cartões</h2><span class="set-sub" id="sum-cards">Cartões · ativo</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <p class="sec-sub">Confira a taxa de câmbio, o cashback e o IOF de cada cartão. Toque em Editar para ajustar do seu jeito.</p>
         <div id="cards-list"></div>
@@ -3686,12 +3889,12 @@ main.wrap:has(#screen-settings.active){
             <button class="btn ghost" id="cf-cancel" type="button">Cancelar</button>
           </div>
         </div>
-        <button class="btn ghost block-btn" id="card-add" type="button" aria-label="Adicionar um novo cartão"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>+ Adicionar cartão</button>
+        <button class="btn ghost block-btn" id="card-add" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg>+ Adicionar cartão</button>
       </div>
     </details>
 
     <details class="set-fold" id="set-machines">
-      <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg></span><span class="set-text"><span class="set-title">Maquininhas</span><span class="set-sub" id="sum-machines">Maquininhas · em uso</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg></span><span class="set-text"><h2 class="set-title">Maquininhas</h2><span class="set-sub" id="sum-machines">Maquininhas · em uso</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <p class="sec-sub">Taxas para Visa e Mastercard. Confira o seu plano no app oficial e ajuste aqui se precisar.</p>
         <div id="machines-list"></div>
@@ -3727,12 +3930,12 @@ main.wrap:has(#screen-settings.active){
             <button class="btn ghost" id="mf-cancel" type="button">Cancelar</button>
           </div>
         </div>
-        <button class="btn ghost block-btn" id="machine-add" type="button" aria-label="Adicionar uma nova maquininha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg>+ Adicionar maquininha</button>
+        <button class="btn ghost block-btn" id="machine-add" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg>+ Adicionar maquininha</button>
       </div>
     </details>
 
     <details class="set-fold" id="set-calibrate">
-      <summary><span class="set-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="set-text"><span class="set-title">Calibrar</span><span class="set-sub">Descubra a taxa real de uma compra</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="set-text"><h2 class="set-title">Calibrar</h2><span class="set-sub">Descubra a taxa real de uma compra</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <p class="sec-sub">Fez uma compra real? Informe quanto foi em reais e quanto debitou em dólar. O app descobre a taxa real do cartão a partir dela.</p>
         <div class="field"><label for="cal-card">Cartão da compra</label><select id="cal-card"></select></div>
@@ -3747,7 +3950,7 @@ main.wrap:has(#screen-settings.active){
     </details>
 
     <details class="set-fold" id="set-history">
-      <summary><span class="set-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="set-text"><span class="set-title">Histórico</span><span class="set-sub" id="sum-history">Nenhuma operação salva ainda</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="set-text"><h2 class="set-title">Histórico</h2><span class="set-sub" id="sum-history">Nenhuma operação salva ainda</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <p class="sec-sub">Operações que você salvou na tela do cartão.</p>
         <div id="history-list"></div>
@@ -3769,7 +3972,7 @@ main.wrap:has(#screen-settings.active){
     </details>
 
     <details class="set-fold" id="set-data">
-      <summary><span class="set-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="set-text"><span class="set-title">Dados e privacidade</span><span class="set-sub">Cópia de segurança e termos</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="set-text"><h2 class="set-title">Dados e privacidade</h2><span class="set-sub">Cópia de segurança e termos</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <h3 class="set-subhead" style="margin-top:.2rem">Cópia de segurança</h3>
         <p class="sec-sub">Seus cartões, maquininhas e preferências ficam salvos só neste aparelho. Guarde uma cópia para levar para outro celular.</p>
@@ -3842,7 +4045,7 @@ main.wrap:has(#screen-settings.active){
     </details>
 
     <details class="set-fold" id="set-help">
-      <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="set-text"><span class="set-title">Ajuda e dúvidas</span><span class="set-sub">Como funciona e onde confirmar taxas</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="set-text"><h2 class="set-title">Ajuda e dúvidas</h2><span class="set-sub">Como funciona e onde confirmar taxas</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <div class="legal">
           <h3>Este app não é suporte das empresas</h3>
@@ -3915,8 +4118,9 @@ main.wrap:has(#screen-settings.active){
       <span class="nav-pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect class="ico-card-body" x="2.5" y="5.5" width="19" height="13" rx="3"/><path class="ico-card-stripe" d="M2.5 10h19"/></svg></span>
       <span class="nav-label">Cartões</span>
     </button>
-  <button type="button" class="nav-tab nav-settings-ball" id="nav-settings" data-tab="ajustes" aria-label="Ajustes">
+  <button type="button" class="nav-tab nav-settings-ball" id="nav-settings" data-tab="ajustes">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+    <span class="nav-label">Ajustes</span>
   </button>
   </div>
 </nav>
@@ -3948,7 +4152,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão do app. A cada atualização, troque só este texto (número da
    versão e data), por exemplo: 'v1.2 · 27/12/2026'. No rodapé dos
    Ajustes aparece só o número da versão, sem nome e sem data. */
-var APP_VERSION = 'v1.5.73 · 30/12/2026';
+var APP_VERSION = 'v1.5.76 · 30/12/2026';
 
 /* Startale, conferido em dez/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF, spread e teto ela não publica. Spread e IOF seguem
@@ -5625,7 +5829,7 @@ function renderCalibNotice(c){
 /* Valor enorme não quebra o resultado em duas linhas: a fonte
    encolhe conforme o tamanho do texto, sem rolagem lateral. */
 function fitResultFont(){
-  var bases = { "res-digite": 2.9, "res-net": 2.35 };
+  var bases = { "res-digite": 1.85, "res-net": 3 }; /* v1.5.76: líquido domina */
   ["res-digite","res-net"].forEach(function(id){
     var el = $(id);
     if(!el) return;
@@ -5751,6 +5955,7 @@ function renderResult(){
   $("question").textContent = state.currency === "USD"
     ? "Qual é o valor em dólar?" : "Qual é o valor em reais?";
   $("cur-chip").textContent = state.currency === "USD" ? "US$" : "R$";
+  $("result-card").classList.toggle("result-empty", !r.ok);
   if(!r.ok){
     $("res-digite").textContent = "R$ —";
     $("res-net").textContent = "R$ —";
@@ -5848,7 +6053,7 @@ function renderRank(r){
     return '<button type="button" class="rank-row'+(i===0 && m.known ? " best":"")+'"'
       + ' data-rank-machine="'+esc(m.id)+'" data-rank-modality="'+esc(m.modality)+'"'
       + ' data-rank-paytype="'+esc(m.payType)+'" data-rank-brand="'+esc(state.interBrand)+'"'
-      + ' aria-pressed="'+selected+'" aria-label="Usar '+esc(m.name)+" · "+esc(m.mod)+'">'
+      + ' aria-pressed="'+selected+'">'
       + '<span class="pos">'+(m.known ? pos : "–")+'</span>'
       + '<span class="rname">'+esc(m.name)+'<span class="fold-sub">'+esc(m.mod)+" · "+(m.known ? fmtPct(m.fee) : "ajustar")+"</span></span>"
       + '<span class="rnet">'+(m.known ? fmtBRL(m.net) : "—")+"</span>"
@@ -8365,7 +8570,42 @@ function bind(){
     && gnHand.machines[0].debitFees.tap === 1.89 && gnHand.machines[0].debitFees.link === 1.90
     && gnHand.machines[0].hasFisica === false,
     "v1.5.60: Getnet criada à mão recebe os números reais da conta uma vez");
-  console.assert(APP_VERSION === "v1.5.73 · 30/12/2026", "v1.5.73: versão");
+  console.assert(APP_VERSION === "v1.5.76 · 30/12/2026", "v1.5.76: versão");
+  console.assert(document.querySelector("#swap .btn-label").textContent === "Trocar"
+    && document.querySelector("#copy-digite .btn-label").textContent === "Copiar"
+    && document.querySelector("#nav-settings .nav-label").textContent === "Ajustes"
+    && !!document.getElementById("result-card"),
+    "v1.5.76: rótulos visíveis Trocar/Copiar/Ajustes e cartão de resultado identificável");
+  /* v1.5.75: botão com texto visível não leva aria-label que esconda esse
+     texto do nome acessível (label-content-name-mismatch). */
+  var _mo = document.getElementById("machine-open");
+  console.assert(!!_mo && !_mo.hasAttribute("aria-label")
+    && _mo.getAttribute("aria-haspopup") === "dialog"
+    && _mo.getAttribute("aria-controls") === "machine-sheet-backdrop"
+    && _mo.hasAttribute("aria-expanded")
+    && !document.getElementById("card-add").hasAttribute("aria-label")
+    && !document.getElementById("machine-add").hasAttribute("aria-label"),
+    "v1.5.75: nome acessível = texto visível (Maquininha + selecionada/Selecione)");
+  /* v1.5.74: hierarquia de títulos sem salto (WAVE) e metas de segurança. */
+  var _niveis = Array.prototype.map.call(document.querySelectorAll("h1,h2,h3,h4,h5,h6"),
+    function(h){ return Number(h.tagName.charAt(1)); });
+  var _semSalto = _niveis.length > 0 && _niveis[0] === 1 && _niveis.every(function(n, i){
+    return i === 0 || n <= _niveis[i - 1] + 1; });
+  console.assert(_semSalto, "v1.5.74: títulos em ordem, sem pular nível (h1 > h2 > h3)");
+  var _csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+  var _cspTxt = _csp ? _csp.getAttribute("content") : "";
+  console.assert(_cspTxt.indexOf("default-src 'none'") > -1
+    && _cspTxt.indexOf("script-src-attr 'none'") > -1
+    && _cspTxt.indexOf("object-src 'none'") > -1
+    && _cspTxt.indexOf("base-uri 'self'") > -1
+    && _cspTxt.indexOf("form-action 'self'") > -1
+    && _cspTxt.indexOf("https://olinda.bcb.gov.br") > -1
+    && _cspTxt.indexOf("manifest-src 'self'") > -1
+    && _cspTxt.indexOf("worker-src 'self'") > -1,
+    "v1.5.74: CSP apertada mantendo APIs de cotação, manifesto e service worker");
+  var _ref = document.querySelector('meta[name="referrer"]');
+  console.assert(!!_ref && _ref.getAttribute("content") === "no-referrer",
+    "v1.5.74: referrer no-referrer");
   console.assert(!!document.querySelector(".sheet-machine > .sheet-done-bar > #machine-sheet-done")
     && !!document.querySelector(".sheet-machine > .sheet-scroll #brand-list")
     && !document.querySelector(".sheet-machine .sheet-scroll #machine-sheet-done"),

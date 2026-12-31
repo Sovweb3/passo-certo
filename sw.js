@@ -1,4 +1,4 @@
-const CACHE_NAME = 'passo-certo-root-shell-v28-v1573';
+const CACHE_NAME = 'passo-certo-root-shell-v31-v1576';
 const OFFLINE_URL = './index.html';
 const APP_SHELL = [
   './',
@@ -13,7 +13,9 @@ const APP_SHELL = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
-  './icons/favicon-96x96.png'
+  './icons/favicon-96x96.png',
+  './screenshots/cartoes-celular.png',
+  './screenshots/cartoes-desktop.png'
 ];
 
 function putInCache(requestOrKey, response) {

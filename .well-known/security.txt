@@ -1,0 +1,4 @@
+Contact: mailto:leandrod.anjos30@gmail.com
+Expires: 2027-12-31T23:59:59-03:00
+Preferred-Languages: pt-BR, en
+Canonical: https://zippy-selkie-1792ca.netlify.app/.well-known/security.txt
