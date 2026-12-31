@@ -1,103 +1,12 @@
-const CACHE_NAME = 'passo-certo-root-shell-v37-v1582';
-const OFFLINE_URL = './index.html';
-const APP_SHELL = [
-  './',
-  './index.html',
-  './privacidade.html',
-  './manifest.webmanifest',
-  './icon.svg',
-  './icon-maskable.svg',
-  './favicon.ico',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/favicon-32.png',
-  './icons/favicon-96x96.png',
-  './screenshots/cartoes-celular.png',
-  './screenshots/cartoes-desktop.png'
-];
-
-function putInCache(requestOrKey, response) {
-  return caches.open(CACHE_NAME)
-    .then(cache => cache.put(requestOrKey, response))
-    .catch(() => {});
-}
-
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys
-        .filter(key => key.startsWith('passo-certo-') && key !== CACHE_NAME)
-        .map(key => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
-});
-
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET') return;
-
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-
-  const isNavigation =
-    request.mode === 'navigate' ||
-    request.destination === 'document' ||
-    (request.headers.get('accept') || '').includes('text/html');
-
-  if (isNavigation) {
-    const target = url.pathname.endsWith('/privacidade.html') ? './privacidade.html' : OFFLINE_URL;
-    event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            event.waitUntil(putInCache(target, copy));
-            return response;
-          }
-          return caches.open(CACHE_NAME)
-            .then(cache => cache.match(target, { ignoreSearch: true })
-              .then(cached => cached || cache.match(OFFLINE_URL, { ignoreSearch: true })))
-            .then(cached => cached || response);
-        })
-        .catch(() =>
-          caches.open(CACHE_NAME)
-            .then(cache => cache.match(target, { ignoreSearch: true })
-              .then(cached => cached || cache.match(OFFLINE_URL, { ignoreSearch: true }))
-              .then(cached => cached || cache.match('./', { ignoreSearch: true })))
-            .then(cached => cached || caches.match(OFFLINE_URL))
-        )
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then(cached => {
-      if (cached) return cached;
-      return fetch(request)
-        .then(response => {
-          if (response && response.ok && response.type === 'basic') {
-            const copy = response.clone();
-            event.waitUntil(putInCache(request, copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match(request, { ignoreSearch: true }).then(fallback => fallback || Response.error()));
-    })
-  );
+// Passo Certo Cartões oficial: guarda a tela para abrir sem internet e busca a versão nova quando tem rede.
+const CACHE='passo-certo-oficial-v38-20261231';
+const ARQUIVOS=['./','./index.html','./privacidade.html','./manifest.webmanifest','./icon.svg','./icon-maskable.svg','./favicon.ico','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./icons/favicon-32.png','./icons/favicon-96x96.png','./oficial-celular.png','./oficial-desktop.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>(x.startsWith('passo-certo-oficial-')||x.startsWith('passo-certo-root-'))&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;
+  e.respondWith(fetch(e.request).then(r=>{
+    if(r.ok&&new URL(e.request.url).origin===self.location.origin){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c))}
+    return r;
+  }).catch(()=>caches.match(e.request).then(m=>m||caches.match('./index.html'))));
 });
