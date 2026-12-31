@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<!-- v1.5.80 · 31/12/2026 — ícones no estilo da carteira de
+<!-- v1.5.81 · 31/12/2026 — barrinha de baixo igual à dos outros
+     apps Passo Certo limpos, adaptada ao verde/lime: cápsula
+     flutuante com Cartões e Ajustes lado a lado, ícone de linha
+     fina (cartão e engrenagem) + nome visível ao lado, ativo
+     preenchido (verde fechado no claro, lime no escuro). Só a
+     barrinha: layout, cálculo, listas e Ajustes intactos.
+     v1.5.80 · 31/12/2026 — ícones no estilo da carteira de
      referência, igual ao outro app, adaptado ao verde/lime: linha
      fina dentro de círculo/quadrado bem arredondado claro, ativo
      ou aberto preenchido (verde fechado no claro, lime no escuro).
@@ -4083,6 +4089,93 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab:focus-visible{
   html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab svg{ transition:none; }
 }
 
+/* ===== v1.5.81 · 31/12/2026 — barrinha igual à dos outros apps =====
+   Mesmo desenho dos Passo Certo limpos (Cashback, Conversor e o
+   visual limpo de Cartões): cápsula flutuante arredondada, duas
+   metades iguais, ícone de linha fina (1,6) com o nome visível ao
+   lado e a metade ativa preenchida. Adaptado à estrutura verde/
+   lime deste app: cápsula clara com anel e sombra leve, inativo no
+   verde de apoio, ativo verde fechado com nome branco e ícone
+   lime no claro; no escuro, cápsula verde profunda, ativo lime
+   com nome e ícone verde fechado. Altura total igual à anterior
+   (92px + área segura), para o respiro das telas não mudar. */
+html[data-theme="light"][data-palette="lime"]{
+  --nav-inactive:#4B632F; --nav-active-icon:#C9F31D;
+}
+html[data-theme="dark"][data-palette="lime"]{
+  --nav-inactive:#B9C7AD; --nav-active-icon:#365314;
+}
+html[data-theme][data-palette="lime"] .bottom-nav{
+  left:0; right:0; bottom:0; transform:none;
+  width:auto; max-width:none; display:block;
+  padding:14px 22px calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  background:radial-gradient(ellipse 72% 105% at 50% 108%, var(--nav-fade) 0%, transparent 72%);
+  border:0; box-shadow:none;
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+  pointer-events:none;
+}
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner{
+  display:grid; grid-template-columns:1fr 1fr; gap:0;
+  height:auto; max-width:430px; margin:0 auto; padding:5px;
+  background:var(--ico-bg); border:0; border-radius:999px;
+  box-shadow:inset 0 0 0 1px var(--ico-ring), var(--ico-shadow);
+  backdrop-filter:blur(12px) saturate(1.2);
+  -webkit-backdrop-filter:blur(12px) saturate(1.2);
+}
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab.nav-settings-ball,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-card,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-settings{
+  pointer-events:auto; flex:none;
+  width:auto; height:52px; min-width:0; min-height:52px;
+  padding:0 12px; border:0; border-radius:999px;
+  display:flex; flex-direction:row; align-items:center; justify-content:center; gap:8px;
+  background:transparent; color:var(--nav-inactive); opacity:1;
+  box-shadow:none; cursor:pointer;
+  transition:background-color .25s ease, color .25s ease;
+}
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab svg{
+  width:22px; height:22px; display:block; flex:none; stroke-width:1.6;
+  filter:none; transition:color .25s ease;
+}
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-label,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-card .nav-label,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-settings .nav-label,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-card[aria-current="page"] .nav-label,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-settings[aria-current="page"] .nav-label{
+  font-size:15px; line-height:1; font-weight:700; letter-spacing:-.01em;
+  color:inherit; white-space:nowrap;
+}
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab[aria-current="page"],
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab:active,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-card[aria-current="page"],
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-settings[aria-current="page"],
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-card:active,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-settings:active{
+  background:var(--ico-active-bg); color:var(--ico-active-fg); opacity:1;
+  box-shadow:none;
+}
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab[aria-current="page"] svg,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab:active svg,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-card[aria-current="page"] svg,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-settings[aria-current="page"] svg,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-card:active svg,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-settings:active svg{
+  color:var(--nav-active-icon); filter:none;
+}
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab:focus-visible,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-card:focus-visible,
+html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav-settings:focus-visible{
+  outline:3px solid var(--ico-active-bg); outline-offset:2px;
+}
+@media (max-width:380px){
+  html[data-theme][data-palette="lime"] .bottom-nav{ padding-left:16px; padding-right:16px; }
+}
+@media (prefers-reduced-motion: reduce){
+  html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab,
+  html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab svg{ transition:none; }
+}
+
 </style>
 <style>
 /* Auditoria 29/12/2026: atalho de teclado e texto só para leitor de tela. */
@@ -4504,14 +4597,14 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-tab:focus-visible{
   </div>
 </div>
 
-<!-- v1.5.80: sem barrinha embaixo — Cartões e Ajustes são só
-     ícones soltos flutuando sobre o fundo, mesmo desenho do outro
-     app (cartão e engrenagem de linha fina), ativo preenchido.
-     O nome de cada um fica no aria-label e no topo da tela. -->
+<!-- v1.5.81: barrinha embaixo igual à dos outros apps Passo
+     Certo limpos — cápsula flutuante, Cartões e Ajustes lado a
+     lado com ícone de linha fina + nome visível, ativo preenchido,
+     adaptado ao verde/lime. -->
 <nav class="bottom-nav" id="bottom-nav" aria-label="Navegação principal">
   <div class="bottom-nav-inner">
-    <button type="button" class="nav-tab" id="nav-card" data-tab="cartoes" aria-current="page" aria-label="Cartões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><rect class="ico-card-body" x="2" y="5" width="20" height="14" rx="3"/><path class="ico-card-stripe" d="M2 10h20"/></svg></button>
-    <button type="button" class="nav-tab nav-settings-ball" id="nav-settings" data-tab="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg></button>
+    <button type="button" class="nav-tab" id="nav-card" data-tab="cartoes" aria-current="page" aria-label="Cartões"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><rect class="ico-card-body" x="2" y="5" width="20" height="14" rx="3"/><path class="ico-card-stripe" d="M2 10h20"/></svg><span class="nav-label" id="nav-card-label">Cartões</span></button>
+    <button type="button" class="nav-tab nav-settings-ball" id="nav-settings" data-tab="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg><span class="nav-label" id="nav-settings-label">Ajustes</span></button>
   </div>
 </nav>
 <div class="toast" id="toast" role="status"></div>
@@ -4542,7 +4635,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão do app. A cada atualização, troque só este texto (número da
    versão e data), por exemplo: 'v1.2 · 27/12/2026'. No rodapé dos
    Ajustes aparece só o número da versão, sem nome e sem data. */
-var APP_VERSION = 'v1.5.80 · 31/12/2026';
+var APP_VERSION = 'v1.5.81 · 31/12/2026';
 /* ===== v1.5.78: Configurações do app — idioma e moeda de exibição =====
    Idioma traduz os textos principais da interface (Cartões, Ajustes,
    resultado e esta folha). Termos e ajuda longos seguem em português
@@ -7800,8 +7893,10 @@ function applyLanguage(){
   var emAjustes = $("screen-settings").classList.contains("active");
   var accent = document.querySelector(".topbar .bp-accent");
   if(accent) accent.textContent = emAjustes ? t("settings") : t("cards");
-  /* v1.5.80: embaixo só ícone solto, sem nome visível; o nome
-     traduzido vai no aria-label de cada botão */
+  /* v1.5.81: barrinha igual à dos outros apps — nome visível ao
+     lado do ícone, traduzido junto com o aria-label */
+  setText("nav-card-label", t("cards"));
+  setText("nav-settings-label", t("settings"));
   setAria("nav-card", t("cards"));
   setAria("nav-settings", t("settings"));
   setAria("quote-compact", t("quoteAria"));
@@ -9527,14 +9622,16 @@ function bind(){
     && gnHand.machines[0].debitFees.tap === 1.89 && gnHand.machines[0].debitFees.link === 1.90
     && gnHand.machines[0].hasFisica === false,
     "v1.5.60: Getnet criada à mão recebe os números reais da conta uma vez");
-  console.assert(APP_VERSION === "v1.5.80 · 31/12/2026", "v1.5.80: versão");
+  console.assert(APP_VERSION === "v1.5.81 · 31/12/2026", "v1.5.81: versão");
   console.assert(document.querySelector("#swap .btn-label").textContent === "Trocar"
     && document.querySelector("#copy-digite .btn-label").textContent === "Copiar"
     && document.getElementById("nav-card").getAttribute("aria-label") === "Cartões"
     && document.getElementById("nav-settings").getAttribute("aria-label") === "Ajustes"
-    && !document.querySelector("#bottom-nav .nav-label")
+    && document.querySelectorAll("#bottom-nav .nav-label").length === 2
+    && document.getElementById("nav-card-label").textContent === "Cartões"
+    && document.getElementById("nav-settings-label").textContent === "Ajustes"
     && !!document.getElementById("result-card"),
-    "v1.5.80: rótulos visíveis Trocar/Copiar; Cartões/Ajustes só ícone solto com nome no aria-label");
+    "v1.5.81: rótulos visíveis Trocar/Copiar; barrinha igual à dos outros apps, Cartões/Ajustes com ícone de linha fina + nome visível");
   /* v1.5.75: botão com texto visível não leva aria-label que esconda esse
      texto do nome acessível (label-content-name-mismatch). */
   var _mo = document.getElementById("machine-open");
@@ -9595,7 +9692,7 @@ function bind(){
     && !!document.querySelector("#config-sheet-backdrop #config-list")
     && !!document.querySelector("#config-sheet-backdrop #config-sheet-done")
     && !!document.querySelector("main.wrap > .topbar .quote-compact #quote-value"),
-    "v1.5.80: sem barrinha, Cartões/Ajustes só ícones soltos; Configurações do app em sanfona igual aos outros blocos, 3 linhas com folha e Pronto, Ajustes sem subtítulos");
+    "v1.5.81: barrinha cápsula igual à dos outros apps, Cartões/Ajustes com nome visível e ativo preenchido; Configurações do app em sanfona igual aos outros blocos, 3 linhas com folha e Pronto, Ajustes sem subtítulos");
   console.assert(PC_PALETTES.length === 1 && PC_PALETTES[0].id === "lime"
     && DEFAULT_STATE.palette === "lime"
     && DEFAULT_STATE.appearance === "dark"
