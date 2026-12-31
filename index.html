@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<!-- v1.5.81 · 30/12/2026 — blocos proporcionais e barrinha escura:
+<!-- v1.5.82 · 30/12/2026 — blocos proporcionais e barrinha escura:
      sai o margin-top:auto que empurrava o Mais opções para o rodapé
      e abria o buraco entre o resultado e ele; o espaço que sobra se
      reparte dentro dos dois blocos (seletores e Ver detalhes descem
@@ -3915,7 +3915,7 @@ html[data-theme="dark"][data-palette="lime"] body::after{
   #screen-settings .app-config-row{ min-height:52px; }
 }
 
-/* ===== v1.5.81 · 30/12/2026 — blocos proporcionais, sem buraco =====
+/* ===== v1.5.82 · 30/12/2026 — blocos proporcionais, sem buraco =====
    O Mais opções não é mais empurrado para o rodapé (margin-top:auto
    abria um vão grande entre o resultado e ele). Agora os blocos têm
    respiro padrão de 12px entre si, os tamanhos acompanham a altura
@@ -4031,7 +4031,7 @@ html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-settings-bal
 }
 
 
-/* ===== v1.5.81 · só GitHub/Chrome — bloco da barrinha desliza ===== */
+/* ===== v1.5.82 · só GitHub/Chrome — bloco da barrinha desliza ===== */
 html[data-theme][data-palette="lime"] .bottom-nav-inner{position:relative;isolation:isolate}
 html[data-theme][data-palette="lime"] .bottom-nav-inner::before{
   content:"";position:absolute;z-index:0;top:6px;bottom:6px;left:6px;
@@ -4049,6 +4049,10 @@ html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab[aria-cur
 @media (prefers-reduced-motion: reduce){
   html[data-theme][data-palette="lime"] .bottom-nav-inner::before{transition:none}
 }
+
+/* v1.5.82 · nome inativo visível na barrinha */
+html[data-theme="light"][data-palette="lime"] .bottom-nav-inner .nav-tab:not([aria-current="page"]) .nav-label{color:#365314!important;opacity:.6}
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab:not([aria-current="page"]) .nav-label{color:#D9E8C3!important;opacity:.65}
 </style>
 <style>
 /* Auditoria 29/12/2026: atalho de teclado e texto só para leitor de tela. */
@@ -4510,7 +4514,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão do app. A cada atualização, troque só este texto (número da
    versão e data), por exemplo: 'v1.2 · 27/12/2026'. No rodapé dos
    Ajustes aparece só o número da versão, sem nome e sem data. */
-var APP_VERSION = 'v1.5.81 · 30/12/2026';
+var APP_VERSION = 'v1.5.82 · 30/12/2026';
 /* ===== v1.5.78: Configurações do app — idioma e moeda de exibição =====
    Idioma traduz os textos principais da interface (Cartões, Ajustes,
    resultado e esta folha). Termos e ajuda longos seguem em português
@@ -9459,7 +9463,7 @@ function bind(){
     && gnHand.machines[0].debitFees.tap === 1.89 && gnHand.machines[0].debitFees.link === 1.90
     && gnHand.machines[0].hasFisica === false,
     "v1.5.60: Getnet criada à mão recebe os números reais da conta uma vez");
-  console.assert(APP_VERSION === "v1.5.81 · 30/12/2026", "v1.5.81: versão");
+  console.assert(APP_VERSION === "v1.5.82 · 30/12/2026", "v1.5.82: versão");
   console.assert(document.querySelector("#swap .btn-label").textContent === "Trocar"
     && document.querySelector("#copy-digite .btn-label").textContent === "Copiar"
     && document.querySelector("#nav-settings .nav-label").textContent === "Ajustes"
