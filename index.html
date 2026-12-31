@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<!-- v1.5.83 · 31/12/2026 — abre em tela cheia (bordas infinitas, sem
+<!-- v1.5.84 · 31/12/2026 — tela cheia adaptada ao Poco C75: respiro
+     seguro no topo abaixo da câmera (área segura + margem; instalado,
+     no mínimo a antiga barra de status + margem), blocos proporcionais
+     em fluxo natural com respiro igual de 12px, sem o vão gigante no
+     meio: "Mais opções" logo abaixo do resultado e a versão logo
+     abaixo do último bloco dos Ajustes. Em celular alto os blocos
+     crescem um degrau por igual. Tela cheia mantida.
+     v1.5.83 · 31/12/2026 — abre em tela cheia (bordas infinitas, sem
      barra de notificação/hora/Wi-Fi nem botões): manifesto com
      display fullscreen + display_override fullscreen/standalone,
      viewport-fit=cover (já estava) e respiro do topo com
@@ -15,7 +22,7 @@
      manifesto antigo (arquivo que não existia no deploy, por isso o
      Chrome dizia "Não é possível instalar o app" e mostrava ícone
      cinza); fica um manifesto só, manifest.webmanifest, com os
-     ícones novos icons/icon-192.png?v=20261231 e icons/icon-512.png?v=20261231 (cartão
+     ícones novos icons/icon-192.png?v=20261231 e icons/icon-512.png (cartão
      branco com selo lime de certo sobre o verde do app, estilo
      limpo igual ao Cashback) e o service worker sw.js ao lado.
      Só instalação: layout, cálculo, listas e Ajustes intactos.
@@ -77,14 +84,14 @@
 <meta name="description" content="Calculadora de câmbio, taxas de cartão internacional/global e maquininha.">
 <meta property="og:title" content="Passo Certo: Câmbio e Taxas">
 <meta property="og:description" content="Calcule câmbio, taxas de cartão global e maquininha em segundos.">
-<meta property="og:image" content="https://sovweb3.github.io/passo-certo/icons/icon-512.png?v=20261231">
+<meta property="og:image" content="https://sovweb3.github.io/passo-certo/icons/icon-512.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://sovweb3.github.io/passo-certo/icons/icon-512.png?v=20261231">
+<meta name="twitter:image" content="https://sovweb3.github.io/passo-certo/icons/icon-512.png">
 <title>Passo Certo: Câmbio e Taxas</title>
 <!-- Instalação (PWA): um manifesto só, manifest.webmanifest, na raiz do
      deploy ao lado deste HTML, junto com sw.js e icons/icon-192.png?v=20261231 +
-     icons/icon-512.png?v=20261231. Sem esses arquivos no deploy o Chrome não
+     icons/icon-512.png. Sem esses arquivos no deploy o Chrome não
      instala e mostra ícone cinza; nesta cópia de arquivo único a falta
      deles não quebra nada (registro defensivo no fim do arquivo). -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -4196,6 +4203,51 @@ html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav
   html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab svg{ transition:none; }
 }
 
+/* ===== v1.5.84 · 31/12/2026 — tela cheia adaptada ao Poco C75 =====
+   O dono abriu instalado em tela cheia (bordas infinitas) e o topo
+   colou na câmera: a regra antiga de celular zerava o respiro para
+   6px e apagava a área segura. Agora o topo tem respiro de verdade
+   (área segura + margem; instalado, no mínimo a altura da antiga
+   barra de status + margem, para a câmera nunca encostar no nome).
+   E sai o empurrão que jogava o "Mais opções" lá para baixo, perto
+   da barrinha, com um vão gigante no meio: os blocos descem em
+   fluxo natural, um embaixo do outro, com o mesmo respiro de 12px
+   entre eles, em Cartões e em Ajustes (a versão também entra no
+   fluxo, logo abaixo do último bloco). Em celular alto, os blocos
+   crescem um degrau por igual (campo, seletores, resultado, linhas
+   dos Ajustes), para preencher a tela proporcional, sem esticar um
+   bloco só. Tela cheia, cores, cálculo e listas intactos. */
+@media(max-width:760px){
+  main.wrap{ padding-top:calc(18px + env(safe-area-inset-top,0px)); }
+  main.wrap > .topbar{ margin-bottom:12px; }
+  #screen-card .block{ padding:16px; margin-bottom:12px; }
+  #screen-card .result{ padding:14px 16px 16px; margin-bottom:12px; }
+  #screen-card details.fold{ margin-top:0; margin-bottom:0; }
+  #screen-settings .size-row{ margin-bottom:12px; }
+  #screen-settings .app-version{ margin-top:16px; margin-bottom:0; }
+}
+/* instalado em tela cheia: sem barra de status, o respiro do topo
+   assume o lugar dela, abaixo da câmera */
+@media (display-mode:fullscreen), (display-mode:standalone){
+  main.wrap{ padding-top:calc(max(env(safe-area-inset-top,0px),36px) + 16px); }
+}
+/* celular alto (Poco C75 e afins): tudo um degrau maior, por igual */
+@media(max-width:760px) and (min-height:780px){
+  main.wrap > .topbar .brand-pill,
+  main.wrap > .topbar .quote-compact{ height:48px; min-height:48px; }
+  #screen-card .block{ padding:18px; }
+  #screen-card .question{ font-size:1.32rem; margin-bottom:12px; }
+  #screen-card .amount-field{ min-height:72px; }
+  #screen-card .swap-btn{ min-height:72px; }
+  #screen-card .selectors{ margin-top:12px; gap:10px; }
+  #screen-card .selector{ min-height:56px; }
+  #screen-card .result{ padding:16px 18px 18px; }
+  #screen-card .result .r-sep{ margin:10px 0; }
+  #screen-card details.fold > summary{ min-height:56px; }
+  #screen-settings .size-row{ padding-top:14px; padding-bottom:14px; }
+  #screen-settings .set-fold>summary{ min-height:66px; padding-top:12px; padding-bottom:12px; }
+}
+
 </style>
 <style>
 /* Auditoria 29/12/2026: atalho de teclado e texto só para leitor de tela. */
@@ -4655,7 +4707,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão do app. A cada atualização, troque só este texto (número da
    versão e data), por exemplo: 'v1.2 · 27/12/2026'. No rodapé dos
    Ajustes aparece só o número da versão, sem nome e sem data. */
-var APP_VERSION = 'v1.5.82 · 31/12/2026';
+var APP_VERSION = 'v1.5.84 · 31/12/2026';
 /* ===== v1.5.78: Configurações do app — idioma e moeda de exibição =====
    Idioma traduz os textos principais da interface (Cartões, Ajustes,
    resultado e esta folha). Termos e ajuda longos seguem em português
@@ -9642,7 +9694,7 @@ function bind(){
     && gnHand.machines[0].debitFees.tap === 1.89 && gnHand.machines[0].debitFees.link === 1.90
     && gnHand.machines[0].hasFisica === false,
     "v1.5.60: Getnet criada à mão recebe os números reais da conta uma vez");
-  console.assert(APP_VERSION === "v1.5.82 · 31/12/2026", "v1.5.82: versão");
+  console.assert(APP_VERSION === "v1.5.84 · 31/12/2026", "v1.5.84: versão");
   /* v1.5.82: instalação — um manifesto só (manifest.webmanifest), sem o
      manifesto antigo quebrado, e ícones apontando para os arquivos novos. */
   var _manLinks = document.querySelectorAll('link[rel="manifest"]');
