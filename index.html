@@ -4,7 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<!-- v1.5.79 · 30/12/2026 — Ajustes limpos e minimalistas: o bloco
+<!-- v1.5.80 · 30/12/2026 — blocos proporcionais e barrinha escura:
+     sai o margin-top:auto que empurrava o Mais opções para o rodapé
+     e abria o buraco entre o resultado e ele; o espaço que sobra se
+     reparte dentro dos dois blocos (seletores e Ver detalhes descem
+     um pouco) e os tamanhos acompanham a altura da tela (dvh), com
+     respiro padrão de 12px entre blocos e até a barrinha. Ajustes:
+     Tamanho do texto e os 7 blocos com a mesma altura e respiro, e a
+     versão logo abaixo do último bloco (sem ficar no meio do vazio).
+     Barrinha no escuro toda preta/preto suave, nunca branca: aba
+     ativa em verde limão/neon (ícone e nome), inativa em cinza claro;
+     no claro ela segue branca. Cálculo, dados e configurações intactos.
+     v1.5.79 · 30/12/2026 — Ajustes limpos e minimalistas: o bloco
      Configurações do app vira sanfona igual aos outros blocos (mesma
      setinha para baixo, abre e fecha no mesmo padrão); as linhas de
      dentro (Aparência, Idioma e Moeda) mantêm a setinha para o lado,
@@ -3904,6 +3915,121 @@ html[data-theme="dark"][data-palette="lime"] body::after{
   #screen-settings .app-config-row{ min-height:52px; }
 }
 
+/* ===== v1.5.80 · 30/12/2026 — blocos proporcionais, sem buraco =====
+   O Mais opções não é mais empurrado para o rodapé (margin-top:auto
+   abria um vão grande entre o resultado e ele). Agora os blocos têm
+   respiro padrão de 12px entre si, os tamanhos acompanham a altura
+   da tela (dvh, com teto) e o pouco espaço que sobra se reparte
+   dentro dos dois blocos grandes: os seletores descem um pouco no
+   primeiro e o Ver detalhes desce um pouco no resultado. Assim o
+   Mais opções fica logo abaixo do resultado e a barrinha logo
+   abaixo dele, em 390x844 e nas alturas reais vizinhas. Se algo
+   abrir (Mais opções, Ver detalhes, bloco dos Ajustes) ou o texto
+   estiver grande, a tela cresce e rola normal, com o respiro final
+   acima da barrinha. Só desenho: cálculo e dados intactos. */
+#screen-card details.fold{ margin-top:0; }
+#screen-settings .app-version{
+  margin-top:12px; margin-bottom:0;
+}
+@media(max-width:760px){
+  main.wrap > .topbar{ margin-bottom:12px; }
+  main.wrap > .topbar .brand-pill,
+  main.wrap > .topbar .quote-compact{ height:48px; min-height:48px; }
+
+  /* Cartões: coluna com respiro único de 12px entre os blocos */
+  #screen-card.active{ display:flex; flex-direction:column; gap:12px; }
+  #screen-card .block,
+  #screen-card .result,
+  #screen-card details.fold{ margin-bottom:0; }
+  #screen-card .block{
+    flex:1.05 1 auto; display:flex; flex-direction:column;
+    padding:clamp(14px,2.2dvh,20px) 16px;
+  }
+  #screen-card .question{ margin:0 0 clamp(10px,1.6dvh,14px); }
+  #screen-card .amount-field{ min-height:clamp(64px,8.6dvh,78px); }
+  #screen-card .swap-btn{ min-height:clamp(64px,8.6dvh,78px); }
+  #screen-card .selectors{
+    margin-top:auto; padding-top:clamp(10px,1.8dvh,16px); gap:10px;
+  }
+  #screen-card .selector{ min-height:clamp(54px,7dvh,62px); }
+  #screen-card .result{
+    flex:1.25 1 auto; display:flex; flex-direction:column;
+    padding:clamp(14px,2.2dvh,20px) 16px;
+  }
+  #screen-card .result .r-sep{ margin:clamp(8px,1.4dvh,12px) 0; }
+  #screen-card .fee-details{ margin-top:auto; padding-top:8px; }
+  #screen-card details.fold{ flex:none; }
+  #screen-card details.fold > summary{
+    min-height:clamp(52px,6.8dvh,60px); padding:.6rem 1.15rem;
+  }
+  /* Mais opções aberto: nada estica, o bloco aberto manda na altura */
+  #screen-card.mais-aberto .block,
+  #screen-card.mais-aberto .result{ flex:none; }
+  #screen-card.mais-aberto .selectors{ margin-top:10px; padding-top:0; }
+  #screen-card.mais-aberto .fee-details{ margin-top:6px; padding-top:0; }
+
+  /* Ajustes: Tamanho do texto e os 7 blocos na mesma altura e no
+     mesmo respiro de 10px; a versão logo abaixo do último bloco */
+  #screen-settings .size-row,
+  #screen-settings .set-fold{ margin-bottom:10px; }
+  #screen-settings .size-row{ min-height:clamp(64px,9.2dvh,82px); }
+  #screen-settings .set-fold>summary{
+    min-height:clamp(64px,9.2dvh,82px); padding-top:10px; padding-bottom:10px;
+  }
+  #screen-settings .set-icon{ width:46px; height:46px; }
+  #screen-settings .app-version{ margin-top:2px; }
+}
+
+/* Barrinha no escuro: toda preta/preto suave, nunca branca. Só a aba
+   ativa ganha o verde limão/neon (ícone e nome, sobre um tingido bem
+   leve); a inativa fica em cinza claro legível, sem excesso de verde.
+   No claro a barrinha segue branca, como estava. */
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner{
+  background:#070B08;
+  border:1px solid rgba(201,243,29,.16);
+  box-shadow:0 12px 30px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.05);
+}
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab,
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab:not([aria-current="page"]){
+  opacity:1; color:#C7CDC2; border-radius:999px;
+}
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab .nav-label{
+  color:#C7CDC2;
+}
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab .ico-card-body{
+  fill:none; stroke:#C7CDC2;
+}
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab .ico-card-stripe{
+  stroke:#C7CDC2;
+}
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab[aria-current="page"]{
+  background:rgba(201,243,29,.12); color:#C9F31D;
+}
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab[aria-current="page"] .nav-label{
+  color:#C9F31D;
+}
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab[aria-current="page"] .ico-card-body{
+  fill:#C9F31D; stroke:#C9F31D;
+}
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-tab[aria-current="page"] .ico-card-stripe{
+  stroke:#070B08;
+}
+/* engrenagem + Ajustes: sem o bloco verde escuro no escuro; neon só
+   quando é a tela atual, cinza claro quando não é */
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-settings-ball{
+  background:transparent; color:#C7CDC2; box-shadow:none; opacity:1;
+}
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-settings-ball .nav-label{
+  color:#C7CDC2;
+}
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-current="page"]{
+  background:rgba(201,243,29,.12); color:#C9F31D; opacity:1;
+}
+html[data-theme="dark"][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-current="page"] .nav-label{
+  color:#C9F31D;
+}
+
 </style>
 <style>
 /* Auditoria 29/12/2026: atalho de teclado e texto só para leitor de tela. */
@@ -4365,7 +4491,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão do app. A cada atualização, troque só este texto (número da
    versão e data), por exemplo: 'v1.2 · 27/12/2026'. No rodapé dos
    Ajustes aparece só o número da versão, sem nome e sem data. */
-var APP_VERSION = 'v1.5.79 · 30/12/2026';
+var APP_VERSION = 'v1.5.80 · 30/12/2026';
 /* ===== v1.5.78: Configurações do app — idioma e moeda de exibição =====
    Idioma traduz os textos principais da interface (Cartões, Ajustes,
    resultado e esta folha). Termos e ajuda longos seguem em português
@@ -9314,7 +9440,7 @@ function bind(){
     && gnHand.machines[0].debitFees.tap === 1.89 && gnHand.machines[0].debitFees.link === 1.90
     && gnHand.machines[0].hasFisica === false,
     "v1.5.60: Getnet criada à mão recebe os números reais da conta uma vez");
-  console.assert(APP_VERSION === "v1.5.79 · 30/12/2026", "v1.5.79: versão");
+  console.assert(APP_VERSION === "v1.5.80 · 30/12/2026", "v1.5.80: versão");
   console.assert(document.querySelector("#swap .btn-label").textContent === "Trocar"
     && document.querySelector("#copy-digite .btn-label").textContent === "Copiar"
     && document.querySelector("#nav-settings .nav-label").textContent === "Ajustes"
