@@ -4258,6 +4258,19 @@ html[data-theme][data-palette="lime"] .bottom-nav .bottom-nav-inner .nav-tab#nav
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
   clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
+
+<style>
+/* v1.5.85 · 31/12/2026 — itens do vídeo de UI: spring, stagger, focus ring, skeleton da cotação (toast já existia) */
+.tabbar button,.btn,.mini-btn,.chip{transition:all .35s cubic-bezier(.34,1.56,.64,1)}
+main.wrap>*{animation:rise85 .32s ease both}
+main.wrap>*:nth-child(2){animation-delay:.06s}main.wrap>*:nth-child(3){animation-delay:.12s}
+main.wrap>*:nth-child(4){animation-delay:.18s}main.wrap>*:nth-child(5){animation-delay:.24s}
+@keyframes rise85{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+:focus-visible{outline:3px solid #65a30d;outline-offset:2px}
+#quote-value.skeleton{opacity:.45;animation:pulse85 1s ease-in-out infinite}
+@keyframes pulse85{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" id="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -4707,7 +4720,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão do app. A cada atualização, troque só este texto (número da
    versão e data), por exemplo: 'v1.2 · 27/12/2026'. No rodapé dos
    Ajustes aparece só o número da versão, sem nome e sem data. */
-var APP_VERSION = 'v1.5.84 · 31/12/2026';
+var APP_VERSION = 'v1.5.85 · 31/12/2026';
 /* ===== v1.5.78: Configurações do app — idioma e moeda de exibição =====
    Idioma traduz os textos principais da interface (Cartões, Ajustes,
    resultado e esta folha). Termos e ajuda longos seguem em português
@@ -9921,6 +9934,12 @@ refreshQuote(true);
     });
   }catch(e){}
 })();
+</script>
+
+<script>
+(function(){var q=document.getElementById('quote-value');if(!q)return;
+function sync(){q.classList.toggle('skeleton',/—/.test(q.textContent))}
+new MutationObserver(sync).observe(q,{childList:true,characterData:true,subtree:true});sync()})();
 </script>
 </body>
 </html>
