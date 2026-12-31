@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<!-- v1.5.82 · 31/12/2026 — instalação corrigida: sai o link para o
+<!-- v1.5.83 · 31/12/2026 — abre em tela cheia (bordas infinitas, sem
+     barra de notificação/hora/Wi-Fi nem botões): manifesto com
+     display fullscreen + display_override fullscreen/standalone,
+     viewport-fit=cover (já estava) e respiro do topo com
+     safe-area-inset-top para a câmera não cobrir o conteúdo.
+     Vale quando instalado pelo atalho; no navegador comum a barra
+     do Chrome continua. Layout, cálculo, listas e Ajustes intactos.
+     v1.5.82 · 31/12/2026 — instalação corrigida: sai o link para o
      manifesto antigo (arquivo que não existia no deploy, por isso o
      Chrome dizia "Não é possível instalar o app" e mostrava ícone
      cinza); fica um manifesto só, manifest.webmanifest, com os
@@ -221,8 +228,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button,input,select,summary{min-height:var(--tap-comfort)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:34rem;margin:0 auto;padding:var(--space-4) var(--space-4) var(--space-4)}
-@media(min-width:760px){.wrap{max-width:38rem;padding-top:1.6rem}}
+.wrap{max-width:34rem;margin:0 auto;padding:calc(var(--space-4) + env(safe-area-inset-top,0px)) calc(var(--space-4) + env(safe-area-inset-right,0px)) var(--space-4) calc(var(--space-4) + env(safe-area-inset-left,0px))}
+@media(min-width:760px){.wrap{max-width:38rem;padding-top:calc(1.6rem + env(safe-area-inset-top,0px))}}
 
 /* topo: grade de 2 colunas — dólar e tema, na mesma altura e sem
    sobrepor nunca. A pílula do dólar é a única que encolhe
