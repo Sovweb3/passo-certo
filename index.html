@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<!-- v1.5.76 · 30/12/2026 — teste visual à risca das ferramentas de design
+<!-- v1.5.77 · 30/12/2026 — contraste do Ajustes na barrinha: fundo verde
+     escuro sólido #365314 nos dois temas, engrenagem e nome brancos
+     (8,73:1, acima do mínimo de 4,5:1; AccessibilityChecker apontou
+     3,68:1 no verde médio translúcido). Mesmo tamanho e posição.
+     v1.5.76 · 30/12/2026 — teste visual à risca das ferramentas de design
      (UX360/UI Analyzer/UXBeacon/Palette Lab/PrivTab): campo do valor vira
      a ação principal, topo quieto, líquido domina, vazio esmaecido e
      curto, aviso sem negrito, Selecione com cara de botão, rótulos
@@ -3679,7 +3683,9 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball{
   width:auto; min-width:0; height:44px; min-height:44px;
   display:inline-flex; align-items:center; justify-content:center; gap:7px;
   padding:0 16px 0 13px; border-radius:999px;
-  background:#4E7A00; color:#FFFFFF;
+  /* v1.5.77: verde escuro sólido — branco sobre #365314 = 8,73:1
+     (AccessibilityChecker apontou 3,68:1 no verde médio translúcido) */
+  background:#365314; color:#FFFFFF;
 }
 html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball svg{
   width:22px; height:22px; flex:none;
@@ -3687,7 +3693,10 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball svg{
 html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball .nav-label{
   color:#FFFFFF; font-size:14px; line-height:1; font-weight:800; white-space:nowrap;
 }
-html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball:not([aria-current="page"]){ opacity:.82; }
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-current="page"] .nav-label{
+  color:#FFFFFF;
+}
+html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball:not([aria-current="page"]){ opacity:1; }
 html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-current="page"]{ opacity:1; }
 
 /* Mais opções logo acima da barrinha, sem esticar os cartões */
@@ -4152,7 +4161,7 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão do app. A cada atualização, troque só este texto (número da
    versão e data), por exemplo: 'v1.2 · 27/12/2026'. No rodapé dos
    Ajustes aparece só o número da versão, sem nome e sem data. */
-var APP_VERSION = 'v1.5.76 · 30/12/2026';
+var APP_VERSION = 'v1.5.77 · 30/12/2026';
 
 /* Startale, conferido em dez/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF, spread e teto ela não publica. Spread e IOF seguem
@@ -8570,7 +8579,7 @@ function bind(){
     && gnHand.machines[0].debitFees.tap === 1.89 && gnHand.machines[0].debitFees.link === 1.90
     && gnHand.machines[0].hasFisica === false,
     "v1.5.60: Getnet criada à mão recebe os números reais da conta uma vez");
-  console.assert(APP_VERSION === "v1.5.76 · 30/12/2026", "v1.5.76: versão");
+  console.assert(APP_VERSION === "v1.5.77 · 30/12/2026", "v1.5.77: versão");
   console.assert(document.querySelector("#swap .btn-label").textContent === "Trocar"
     && document.querySelector("#copy-digite .btn-label").textContent === "Copiar"
     && document.querySelector("#nav-settings .nav-label").textContent === "Ajustes"
