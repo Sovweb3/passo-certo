@@ -4,7 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<!-- v1.5.77 · 30/12/2026 — contraste do Ajustes na barrinha: fundo verde
+<!-- v1.5.79 · 30/12/2026 — Ajustes limpos e minimalistas: o bloco
+     Configurações do app vira sanfona igual aos outros blocos (mesma
+     setinha para baixo, abre e fecha no mesmo padrão); as linhas de
+     dentro (Aparência, Idioma e Moeda) mantêm a setinha para o lado,
+     porque abrem a folha de escolha. Saem os subtítulos e as
+     descrições dos blocos dos Ajustes: fica só o nome curto e a
+     setinha (e o valor nas 3 linhas). Cálculo, dados, temas, idioma
+     e moeda intactos; tela Cartões intacta.
+     v1.5.78 · 30/12/2026 — Configurações do app num bloco só nos
+     Ajustes (referência adaptada ao verde/blocos do Passo Certo, sem
+     copiar o azul): Aparência, Idioma (Português/English/Español) e
+     Moeda de exibição, cada linha abrindo folha de escolha com Pronto.
+     Moeda diferente de BRL só mostra o líquido convertido ao lado;
+     o valor da maquininha continua sempre em R$ e a conta não muda.
+     Na mesma versão, o escuro ganha degradê verde profundo com
+     ondas sutis em movimento (referência adaptada, sem copiar).
+     v1.5.77 · 30/12/2026 — contraste do Ajustes na barrinha: fundo verde
      escuro sólido #365314 nos dois temas, engrenagem e nome brancos
      (8,73:1, acima do mínimo de 4,5:1; AccessibilityChecker apontou
      3,68:1 no verde médio translúcido). Mesmo tamanho e posição.
@@ -60,6 +76,9 @@ var PC_PALETTES = [
     var salvo = JSON.parse(localStorage.getItem("passoCertoCartoes.v1") || "{}");
     if(salvo && ["light","dark","system"].indexOf(salvo.appearance) > -1)
       aparencia = salvo.appearance;
+    if(salvo && ["pt","en","es"].indexOf(salvo.language) > -1)
+      document.documentElement.setAttribute("lang",
+        salvo.language === "en" ? "en" : salvo.language === "es" ? "es" : "pt-BR");
   }catch(e){}
   var tema = aparencia === "system"
     ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
@@ -3720,6 +3739,171 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
   html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball{ padding:0 13px 0 11px; }
 }
 
+/* ===== v1.5.78 · 30/12/2026 — Configurações do app num bloco só =====
+   Referência adaptada: mesmo verde, raio grande e ícones redondos
+   tingidos dos Ajustes; nada do azul do outro app. O bloco fica
+   visível com as 3 linhas e cada linha abre a folha de escolha. */
+#screen-settings .app-config{
+  background:var(--block); color:var(--ink);
+  border:1px solid var(--mn-line); border-radius:1.75rem;
+  box-shadow:0 14px 34px color-mix(in srgb,var(--grad-1) 24%,transparent);
+  padding:14px 16px 6px; margin-bottom:10px;
+}
+.app-config-head{ margin:0 2px 6px; }
+.app-config-title{ margin:0; font-size:1.08rem; font-weight:800; line-height:1.25; }
+.app-config-sub{ margin:2px 0 0; font-size:.82rem; font-weight:600; color:var(--muted); line-height:1.35; }
+.app-config-row{
+  width:100%; min-height:56px; display:flex; align-items:center; gap:12px;
+  padding:7px 2px; background:transparent; border:0; text-align:left; color:var(--ink);
+  border-bottom:1px solid var(--mn-line); border-radius:0;
+}
+.app-config-row:last-child{ border-bottom:0; }
+.app-config-row:active{ opacity:.82; }
+.app-config-ico{
+  flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center;
+  background:var(--accent-soft); color:var(--gold);
+}
+html[data-theme="light"][data-palette="lime"] .app-config-ico{ color:#365314; }
+.app-config-ico svg{ width:20px; height:20px; }
+.app-config-name{ flex:1; min-width:0; font-size:1rem; font-weight:700; line-height:1.25; overflow-wrap:anywhere; }
+.app-config-val{ flex:none; font-size:.95rem; font-weight:600; color:var(--muted); white-space:nowrap; }
+.app-config-row .chev{ flex:none; display:grid; place-items:center; color:var(--gold); }
+html[data-theme="light"][data-palette="lime"] .app-config-row .chev{ color:#365314; }
+@media(max-width:380px){
+  .app-config-name{ font-size:.96rem; }
+  .app-config-val{ font-size:.9rem; }
+}
+/* folha de escolha (Aparência / Idioma / Moeda): opções grandes,
+   escolhida com borda lime e fundo tingido, Pronto fixo embaixo */
+.sheet.sheet-config{
+  max-height:92vh; max-height:92dvh;
+  display:flex; flex-direction:column; overflow:hidden;
+  padding-top:.8rem; padding-bottom:0;
+}
+.sheet-config::before{ margin-bottom:.55rem; }
+.sheet-config .sheet-head{ flex-shrink:0; margin-bottom:.65rem; }
+.config-scroll{
+  flex:1 1 auto; min-height:0; overflow-y:auto;
+  -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  padding:2px 2px .7rem;
+}
+.config-list{ display:flex; flex-direction:column; gap:10px; }
+.config-opt{
+  width:100%; min-height:64px; padding:11px 14px; cursor:pointer;
+  display:flex; align-items:center; gap:14px; text-align:left;
+  background:var(--field); color:var(--ink);
+  border:2px solid transparent; border-radius:20px;
+}
+.config-opt .ap-swatch{
+  flex:none; width:38px; height:38px; border-radius:11px; display:block;
+  border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);
+  box-shadow:0 2px 8px color-mix(in srgb,var(--grad-1) 25%,transparent);
+}
+.config-opt .ap-swatch.light{ background:linear-gradient(180deg,#84CC16,#FFFFFF); }
+.config-opt .ap-swatch.dark{ background:linear-gradient(180deg,#1E7A34,#04150B); }
+.config-opt .ap-swatch.system{ background:linear-gradient(135deg,#FFFFFF 0 50%,#142016 50% 100%); }
+.config-flag{
+  flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center;
+  background:var(--block2); border:1px solid var(--mn-line);
+  font-size:21px; line-height:1; overflow:hidden;
+}
+.config-opt-text{ flex:1; min-width:0; display:block; }
+.config-opt-name{ display:block; font-size:1.02rem; font-weight:800; line-height:1.25; overflow-wrap:anywhere; }
+.config-opt-sub{ display:block; margin-top:2px; font-size:.85rem; font-weight:600; color:var(--muted); line-height:1.3; }
+.config-check{ flex:none; display:none; place-items:center; color:var(--gold); }
+html[data-theme="light"][data-palette="lime"] .config-check{ color:#365314; }
+.config-opt[aria-checked="true"]{
+  border-color:#C9F31D; background:var(--accent-soft);
+}
+html[data-theme="light"][data-palette="lime"] .config-opt[aria-checked="true"]{
+  border-color:#65A30D; background:#EFF6DC;
+}
+.config-opt[aria-checked="true"] .config-check{ display:grid; }
+.config-opt:active{ transform:scale(.98); }
+.sheet-config .sheet-done-bar{
+  flex:none; border-top:1px solid var(--mn-line);
+  padding:.65rem 0 calc(.8rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.sheet-config .sheet-done-bar .block-btn{
+  margin-top:0; border-radius:999px; min-height:56px; font-size:1.05rem; font-weight:800;
+}
+@media (prefers-reduced-motion: reduce){ .config-opt:active{ transform:none; } }
+/* líquido também na moeda de exibição: linha secundária, sem mandar na conta */
+.display-net{
+  margin:4px 0 0; font-size:.92rem; font-weight:750; line-height:1.35; color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.display-net b{ color:var(--positive); font-weight:900; }
+html[data-theme="light"][data-palette="lime"] .display-net b{ color:#365314; }
+.display-net[hidden]{ display:none; }
+/* celular: Ajustes um degrau mais justos para o bloco novo, o último
+   bloco e a versão caberem inteiros acima da barrinha em 390x844 */
+@media(max-width:760px){
+  #screen-settings .size-row{ margin-bottom:8px; }
+  #screen-settings .app-config{ padding:10px 16px 2px; margin-bottom:8px; }
+  #screen-settings .app-config-head{ margin-bottom:2px; }
+  #screen-settings .app-config-row{ min-height:50px; padding-top:5px; padding-bottom:5px; }
+  #screen-settings .app-config-ico{ width:36px; height:36px; }
+  #screen-settings .set-fold>summary{ min-height:56px; }
+}
+
+/* ===== v1.5.78 (mesma versão) — escuro degradê verde, estilo da
+   referência adaptado: topo em verde profundo, faixa verde viva no
+   terço de cima e base em preto suave, como o degradê do vídeo,
+   sem copiar o azul nem o desenho do outro app. Blocos em preto
+   suave esverdeado (não preto puro), texto claro com contraste AA
+   (principal 16,4:1 e secundário 11,5:1 sobre o bloco) e lime só
+   como destaque. Ondas/aurora bem sutis em CSS puro, só no escuro:
+   uma camada fixa atrás do conteúdo, movimento lento só com
+   transform (leve, sem biblioteca) e pausado para quem pediu
+   menos movimento. Modo claro intacto. */
+html[data-theme="dark"][data-palette="lime"]{
+  --bg:#020604; --block:#111915; --block2:#18231B; --field:#0D1510;
+  --white:#131E16; --active-bg:#21351F;
+  --mn-soft:#111915; --mn-soft2:#1B2A1E; --tx-track:#0A120C;
+  --tx-sheet:linear-gradient(180deg,#18231B,#0B120D);
+  --grad-1:#020B06; --grad-2:#06351B; --grad-3:#0E5A2A;
+  --grad-4:#07331B; --grad-5:#04170D; --grad-end:#020604;
+  --app-grad:linear-gradient(180deg,var(--grad-1) 0%,var(--grad-2) 18%,var(--grad-3) 38%,var(--grad-4) 58%,var(--grad-5) 78%,var(--grad-end) 100%);
+}
+/* ondas: véus verdes largos e desfocados pelo próprio degradê
+   radial (sem filtro, para não custar desempenho), deslizando
+   devagar em sentidos opostos atrás dos blocos */
+html[data-theme="dark"][data-palette="lime"] body::after{
+  content:""; position:fixed; z-index:0; pointer-events:none;
+  inset:-18% -25% auto; height:78dvh;
+  background:
+    radial-gradient(55% 42% at 18% 30%, rgba(46,160,84,.34), rgba(46,160,84,0) 70%),
+    radial-gradient(60% 46% at 84% 16%, rgba(20,110,58,.30), rgba(20,110,58,0) 72%),
+    radial-gradient(72% 40% at 52% 66%, rgba(10,70,38,.26), rgba(10,70,38,0) 74%);
+  animation:pc-ondas 22s ease-in-out infinite alternate;
+}
+@keyframes pc-ondas{
+  from{ transform:translate3d(-2.5%,-1.5%,0) scale(1); }
+  to{ transform:translate3d(2.5%,2%,0) scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce){
+  html[data-theme="dark"][data-palette="lime"] body::after{ animation:none; }
+}
+
+/* ===== v1.5.79 · 30/12/2026 — Ajustes limpos e minimalistas =====
+   Configurações do app é um bloco sanfona como os outros (mesma
+   setinha para baixo, gira ao abrir); dentro, Aparência/Idioma/
+   Moeda mantêm nome curto + valor + setinha para o lado. Sem
+   subtítulos nem descrições: todos os blocos com o mesmo respiro
+   padrão, ícone e altura iguais. */
+#screen-settings .set-fold{ margin-bottom:10px; }
+#screen-settings .size-row{ margin-bottom:10px; }
+#screen-settings .set-fold>summary{ min-height:60px; padding:10px 16px; gap:12px; }
+#screen-settings .app-config-body{ padding-top:2px; padding-bottom:8px; }
+#screen-settings .app-config-row{ min-height:54px; padding:6px 0; }
+#screen-settings .app-config-row:last-child{ border-bottom:0; }
+#screen-settings .app-config-ico{ width:38px; height:38px; }
+@media(max-width:760px){
+  #screen-settings .set-fold>summary{ min-height:58px; }
+  #screen-settings .app-config-row{ min-height:52px; }
+}
+
 </style>
 <style>
 /* Auditoria 29/12/2026: atalho de teclado e texto só para leitor de tela. */
@@ -3732,7 +3916,7 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
 </style>
 </head>
 <body>
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<a class="skip-link" id="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <main class="wrap" id="conteudo" tabindex="-1">
 
   <!-- ======== TOPO COMPARTILHADO ======== -->
@@ -3740,7 +3924,7 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
       <div class="brand-pill">
         <span class="bp-name">Passo Certo <span class="bp-accent">Cartões</span></span>
       </div>
-      <div class="quote-compact" role="group" aria-label="Cotação do dólar">
+      <div class="quote-compact" id="quote-compact" role="group" aria-label="Cotação do dólar">
         <span id="quote-value">R$ —</span>
         <button class="quote-refresh-btn" id="quote-refresh" type="button" aria-label="Atualizar cotação do dólar" title="Atualizar cotação do dólar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
@@ -3762,7 +3946,7 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
         </label>
         <button class="swap-btn" id="swap" type="button" aria-label="Trocar dólar e reais" title="Trocar USD/BRL">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
-          <span class="btn-label">Trocar</span>
+          <span class="btn-label" id="swap-label">Trocar</span>
         </button>
       </div>
       <p class="amount-error" id="amount-error" role="alert" hidden>Valor inválido. Use só números, com vírgula ou ponto. Ex.: 1.250,50</p>
@@ -3780,17 +3964,20 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
 
     <div class="result result-empty" id="result-card" aria-live="polite">
       <div class="r-label-row">
-        <div class="r-label">Valor na maquininha</div>
+        <div class="r-label" id="res-digite-label">Valor na maquininha</div>
         <button class="copy-digite" id="copy-digite" type="button" aria-label="Copiar valor na maquininha" disabled>
           <svg class="ico-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
           <svg class="ico-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-          <span class="btn-label">Copiar</span>
+          <span class="btn-label" id="copy-label">Copiar</span>
         </button>
       </div>
       <div class="r-big gold" id="res-digite">R$ —</div>
       <div class="r-sep"></div>
-      <div class="r-label">Valor líquido estimado</div>
+      <div class="r-label" id="res-net-label">Valor líquido estimado</div>
       <div class="r-big r-net" id="res-net">R$ —</div>
+      <!-- Moeda de exibição diferente de BRL: líquido convertido só como
+           exibição secundária. O valor da maquininha segue sempre em R$. -->
+      <p class="display-net" id="res-display" hidden></p>
       <!-- v1.4: linha discreta. O app mostra uma estimativa, não um valor garantido. -->
       <p class="r-estimate" id="res-estimate" hidden>Valor estimado. Confira no app do seu cartão.</p>
       <!-- v1.4: na frente ficam só os avisos que podem fazer a pessoa errar na hora. -->
@@ -3801,7 +3988,7 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
       <!-- v1.4: "Ver detalhes" guarda o que é técnico: cashback, observações do
            cartão (Startale e Uno), IOF sem confirmação e avisos da cotação. -->
       <details class="fee-details" id="fee-details">
-        <summary><span>Ver detalhes</span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <summary><span id="fee-details-label">Ver detalhes</span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
         <div class="detail-rows" id="detail-rows"></div>
         <!-- IDs preservados: antes ficavam na frente do resultado. -->
         <div class="detail-notes" id="detail-notes"></div>
@@ -3812,7 +3999,7 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
     </div>
 
     <details class="fold" id="fold-folga">
-      <summary>Mais opções
+      <summary><span id="more-options-label">Mais opções</span>
         <span class="chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="fold-body">
@@ -3821,12 +4008,12 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
           Margem mínima (0,2%). Com a cotação oscilando, prefira uma margem maior na simulação.
         </div>
         <div class="custom-folga">
-          <label for="folga-custom" style="font-weight:800">Outro %</label>
+          <label for="folga-custom" id="folga-custom-label" style="font-weight:800">Outro %</label>
           <input id="folga-custom" type="text" min="0" inputmode="decimal" placeholder="0,00" aria-label="Folga personalizada em porcentagem">
           <button class="mini-btn" id="folga-custom-apply" type="button">Usar</button>
         </div>
         <div class="custom-folga quote-manual-row">
-          <label for="quote-manual" style="font-weight:800">Cotação manual</label>
+          <label for="quote-manual" id="quote-manual-label" style="font-weight:800">Cotação manual</label>
           <input id="quote-manual" type="text" min="0" inputmode="decimal" placeholder="5,65" aria-label="Cotação manual do dólar em reais">
           <button class="mini-btn" id="quote-manual-apply" type="button">Usar</button>
           <button class="mini-btn" id="quote-auto" type="button" hidden>Voltar à automática</button>
@@ -3834,12 +4021,12 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
         <p class="sec-sub" id="quote-manual-note" style="margin:.2rem 0 .4rem"></p>
         <button class="btn ghost block-btn" id="best-path" type="button" aria-expanded="false" aria-controls="rank-list">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
-          Melhor caminho
+          <span id="best-path-label">Melhor caminho</span>
         </button>
         <div class="rank-list" id="rank-list"></div>
         <button class="btn mint block-btn" id="save-history" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
-          Salvar no histórico
+          <span id="save-history-label">Salvar no histórico</span>
         </button>
       </div>
     </details>
@@ -3858,23 +4045,22 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
       </div>
     </div>
 
-    <details class="set-fold" id="set-appearance">
-      <summary><span class="set-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span><span class="set-text"><h2 class="set-title">Aparência</h2><span class="set-sub" id="sum-appearance">Escuro</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-      <div class="set-body">
-        <p class="sec-sub">Escolha como o app aparece e toque em Pronto para aplicar. A escolha fica salva.</p>
-        <div class="appearance-list" id="appearance-list" role="radiogroup" aria-label="Aparência">
-          <button type="button" class="appearance-opt" data-appearance="light" role="radio" aria-checked="false"><span class="ap-swatch light" aria-hidden="true"></span><span class="ap-name">Claro</span></button>
-          <button type="button" class="appearance-opt" data-appearance="dark" role="radio" aria-checked="true"><span class="ap-swatch dark" aria-hidden="true"></span><span class="ap-name">Escuro</span></button>
-          <button type="button" class="appearance-opt" data-appearance="system" role="radio" aria-checked="false"><span class="ap-swatch system" aria-hidden="true"></span><span class="ap-name">Sistema</span></button>
-        </div>
-        <button class="btn block-btn appearance-done" id="appearance-done" type="button">Pronto</button>
+    <!-- v1.5.79: Configurações do app em sanfona, igual aos outros
+         blocos dos Ajustes (mesma setinha para baixo). Dentro, cada
+         linha mantém a setinha para o lado e abre a folha de escolha
+         com Pronto. Sem subtítulo: só o nome e a setinha. -->
+    <details class="set-fold" id="set-app-config">
+      <summary><span class="set-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h8M17 6h4M3 12h2M11 12h10M3 18h10M19 18h2"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg></span><span class="set-text"><h2 class="set-title" id="app-config-title">Configurações do app</h2></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="set-body app-config-body">
+      <button type="button" class="app-config-row" id="config-row-appearance" data-config-open="appearance" aria-haspopup="dialog" aria-controls="config-sheet-backdrop" aria-expanded="false"><span class="app-config-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span><span class="app-config-name" id="config-name-appearance">Aparência</span><span class="app-config-val" id="val-appearance">Escuro</span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span></button>
+      <button type="button" class="app-config-row" id="config-row-language" data-config-open="language" aria-haspopup="dialog" aria-controls="config-sheet-backdrop" aria-expanded="false"><span class="app-config-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><span class="app-config-name" id="config-name-language">Idioma</span><span class="app-config-val" id="val-language">Português</span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span></button>
+      <button type="button" class="app-config-row" id="config-row-currency" data-config-open="currency" aria-haspopup="dialog" aria-controls="config-sheet-backdrop" aria-expanded="false"><span class="app-config-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span><span class="app-config-name" id="config-name-currency">Moeda de exibição</span><span class="app-config-val" id="val-currency">BRL</span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span></button>
       </div>
     </details>
 
     <details class="set-fold" id="set-cards">
-      <summary><span class="set-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg></span><span class="set-text"><h2 class="set-title">Cartões</h2><span class="set-sub" id="sum-cards">Cartões · ativo</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg></span><span class="set-text"><h2 class="set-title">Cartões</h2></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
-        <p class="sec-sub">Confira a taxa de câmbio, o cashback e o IOF de cada cartão. Toque em Editar para ajustar do seu jeito.</p>
         <div id="cards-list"></div>
         <div class="edit-form" id="card-form">
           <div class="field"><label for="cf-name">Nome do cartão</label><input id="cf-name" type="text"></div>
@@ -3903,9 +4089,8 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
     </details>
 
     <details class="set-fold" id="set-machines">
-      <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg></span><span class="set-text"><h2 class="set-title">Maquininhas</h2><span class="set-sub" id="sum-machines">Maquininhas · em uso</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/><path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/><path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"/><path d="M16.37 2a20.16 20.16 0 0 1 0 20"/></svg></span><span class="set-text"><h2 class="set-title">Maquininhas</h2></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
-        <p class="sec-sub">Taxas para Visa e Mastercard. Confira o seu plano no app oficial e ajuste aqui se precisar.</p>
         <div id="machines-list"></div>
         <div class="edit-form" id="machine-form">
           <div class="field"><label for="mf-name">Nome da maquininha</label><input id="mf-name" type="text"></div>
@@ -3944,9 +4129,8 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
     </details>
 
     <details class="set-fold" id="set-calibrate">
-      <summary><span class="set-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="set-text"><h2 class="set-title">Calibrar</h2><span class="set-sub">Descubra a taxa real de uma compra</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span class="set-text"><h2 class="set-title">Calibrar</h2></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
-        <p class="sec-sub">Fez uma compra real? Informe quanto foi em reais e quanto debitou em dólar. O app descobre a taxa real do cartão a partir dela.</p>
         <div class="field"><label for="cal-card">Cartão da compra</label><select id="cal-card"></select></div>
         <div class="field-grid">
           <div class="field"><label for="cal-brl">Valor da compra (R$)</label><input id="cal-brl" type="text" min="0" inputmode="decimal" placeholder="0,00"></div>
@@ -3959,9 +4143,8 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
     </details>
 
     <details class="set-fold" id="set-history">
-      <summary><span class="set-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="set-text"><h2 class="set-title">Histórico</h2><span class="set-sub" id="sum-history">Nenhuma operação salva ainda</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="set-text"><h2 class="set-title">Histórico</h2></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
-        <p class="sec-sub">Operações que você salvou na tela do cartão.</p>
         <div id="history-list"></div>
         <div class="hist-actions">
           <button class="btn ghost hist-btn" id="hist-csv" type="button">
@@ -3981,10 +4164,9 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
     </details>
 
     <details class="set-fold" id="set-data">
-      <summary><span class="set-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="set-text"><h2 class="set-title">Dados e privacidade</h2><span class="set-sub">Cópia de segurança e termos</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon slate" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="set-text"><h2 class="set-title">Dados e privacidade</h2></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <h3 class="set-subhead" style="margin-top:.2rem">Cópia de segurança</h3>
-        <p class="sec-sub">Seus cartões, maquininhas e preferências ficam salvos só neste aparelho. Guarde uma cópia para levar para outro celular.</p>
         <div class="form-actions" style="margin-bottom:.9rem">
           <button class="btn" id="backup-copy" type="button">Salvar cópia</button>
           <button class="btn ghost" id="backup-download" type="button">Baixar arquivo</button>
@@ -4054,7 +4236,7 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
     </details>
 
     <details class="set-fold" id="set-help">
-      <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="set-text"><h2 class="set-title">Ajuda e dúvidas</h2><span class="set-sub">Como funciona e onde confirmar taxas</span></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <summary><span class="set-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span class="set-text"><h2 class="set-title">Ajuda e dúvidas</h2></span><span class="chev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="set-body">
         <div class="legal">
           <h3>Este app não é suporte das empresas</h3>
@@ -4100,7 +4282,7 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
         <button type="button" data-modality="fisica" id="mod-btn-fisica" aria-pressed="false">Física</button>
         <button type="button" data-modality="link" id="mod-btn-link" aria-pressed="false">Link</button>
       </div>
-      <p class="sheet-label">Bandeira</p>
+      <p class="sheet-label" id="sheet-brand-label">Bandeira</p>
       <div class="segmented seg-2 seg-slim" id="inter-brand-seg" role="group" aria-label="Bandeira do cartão">
         <button type="button" data-inter-brand="master" aria-pressed="true">Mastercard</button>
         <button type="button" data-inter-brand="visa" aria-pressed="false">Visa</button>
@@ -4120,6 +4302,28 @@ html[data-theme][data-palette="lime"] .bottom-nav-inner .nav-settings-ball[aria-
 </div>
 
 
+
+<!-- v1.5.78: folha de escolha das Configurações do app. Uma folha só
+     para Aparência, Idioma e Moeda; o conteúdo troca conforme a linha. -->
+<div class="sheet-backdrop" id="config-sheet-backdrop" inert>
+  <div class="sheet sheet-config" role="dialog" aria-modal="true" aria-labelledby="config-sheet-title" aria-describedby="config-sheet-sub">
+    <div class="sheet-head">
+      <div>
+        <h2 id="config-sheet-title">Aparência</h2>
+        <p id="config-sheet-sub">Escolha e toque em Pronto para aplicar.</p>
+      </div>
+      <button class="icon-btn" id="config-sheet-close" type="button" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="config-scroll">
+      <div class="config-list" id="config-list" role="radiogroup" aria-labelledby="config-sheet-title"></div>
+    </div>
+    <div class="sheet-done-bar">
+      <button class="btn block-btn" id="config-sheet-done" type="button">Pronto</button>
+    </div>
+  </div>
+</div>
 
 <nav class="bottom-nav" id="bottom-nav" aria-label="Navegação principal">
   <div class="bottom-nav-inner">
@@ -4161,7 +4365,269 @@ var STORE_KEY = "passoCertoCartoes.v1";
 /* Versão do app. A cada atualização, troque só este texto (número da
    versão e data), por exemplo: 'v1.2 · 27/12/2026'. No rodapé dos
    Ajustes aparece só o número da versão, sem nome e sem data. */
-var APP_VERSION = 'v1.5.77 · 30/12/2026';
+var APP_VERSION = 'v1.5.79 · 30/12/2026';
+/* ===== v1.5.78: Configurações do app — idioma e moeda de exibição =====
+   Idioma traduz os textos principais da interface (Cartões, Ajustes,
+   resultado e esta folha). Termos e ajuda longos seguem em português
+   nesta versão. Moeda de exibição só converte o líquido para mostrar
+   ao lado; o valor da maquininha continua sempre em R$. */
+var APP_LANGUAGES = [
+  { id:"pt", name:"Português", flag:"🇧🇷", htmlLang:"pt-BR", locale:"pt-BR" },
+  { id:"en", name:"English",   flag:"🇺🇸", htmlLang:"en",    locale:"en-US" },
+  { id:"es", name:"Español",   flag:"🇪🇸", htmlLang:"es",    locale:"es-ES" }
+];
+var DISPLAY_CURRENCIES = [
+  { code:"BRL", symbol:"R$",  flag:"🇧🇷", names:{ pt:"Real brasileiro",    en:"Brazilian real",    es:"Real brasileño" } },
+  { code:"USD", symbol:"$",   flag:"🇺🇸", names:{ pt:"Dólar americano",    en:"US dollar",         es:"Dólar estadounidense" } },
+  { code:"EUR", symbol:"€",   flag:"🇪🇺", names:{ pt:"Euro",               en:"Euro",              es:"Euro" } },
+  { code:"MXN", symbol:"$",   flag:"🇲🇽", names:{ pt:"Peso mexicano",      en:"Mexican peso",      es:"Peso mexicano" } },
+  { code:"ARS", symbol:"$",   flag:"🇦🇷", names:{ pt:"Peso argentino",     en:"Argentine peso",    es:"Peso argentino" } },
+  { code:"COP", symbol:"$",   flag:"🇨🇴", names:{ pt:"Peso colombiano",    en:"Colombian peso",    es:"Peso colombiano" } },
+  { code:"CLP", symbol:"$",   flag:"🇨🇱", names:{ pt:"Peso chileno",       en:"Chilean peso",      es:"Peso chileno" } },
+  { code:"PEN", symbol:"S/",  flag:"🇵🇪", names:{ pt:"Sol peruano",        en:"Peruvian sol",      es:"Sol peruano" } },
+  { code:"BOB", symbol:"Bs",  flag:"🇧🇴", names:{ pt:"Boliviano",          en:"Boliviano",         es:"Boliviano" } },
+  { code:"PYG", symbol:"₲",   flag:"🇵🇾", names:{ pt:"Guarani paraguaio",  en:"Paraguayan guaraní",es:"Guaraní paraguayo" } },
+  { code:"GTQ", symbol:"Q",   flag:"🇬🇹", names:{ pt:"Quetzal guatemalteco",en:"Guatemalan quetzal",es:"Quetzal guatemalteco" } },
+  { code:"IDR", symbol:"Rp",  flag:"🇮🇩", names:{ pt:"Rupia indonésia",    en:"Indonesian rupiah", es:"Rupia indonesia" } },
+  { code:"MYR", symbol:"RM",  flag:"🇲🇾", names:{ pt:"Ringgit malaio",     en:"Malaysian ringgit", es:"Ringgit malasio" } },
+  { code:"PHP", symbol:"₱",   flag:"🇵🇭", names:{ pt:"Peso filipino",      en:"Philippine peso",   es:"Peso filipino" } }
+];
+var I18N = {
+  pt: {
+    cards:"Cartões", settings:"Ajustes", swap:"Trocar", copy:"Copiar", select:"Selecione",
+    card:"Cartão", machine:"Maquininha", amountUsd:"Qual é o valor em dólar?",
+    amountBrl:"Qual é o valor em reais?", digiteLabel:"Valor na maquininha",
+    netLabel:"Valor líquido estimado",
+    estimate:"Valor estimado. Confira no app do seu cartão.",
+    estimateNoIof:"Estimativa sem IOF confirmado. Confira no app do seu cartão.",
+    details:"Ver detalhes", moreOptions:"Mais opções", bestPath:"Melhor caminho",
+    saveHistory:"Salvar no histórico", otherPct:"Outro %", manualQuote:"Cotação manual",
+    use:"Usar", backAuto:"Voltar à automática",
+    raspa:"Margem mínima (0,2%). Com a cotação oscilando, prefira uma margem maior na simulação.",
+    amountError:"Valor inválido. Use só números, com vírgula ou ponto. Ex.: 1.250,50",
+    amountAria:"Valor para simular", clearAmount:"Limpar valor",
+    copyAria:"Copiar valor na maquininha", swapAria:"Trocar dólar e reais",
+    quoteAria:"Cotação do dólar", refreshQuote:"Atualizar cotação do dólar",
+    textSize:"Tamanho do texto", decrease:"− Diminuir tamanho", increase:"+ Aumentar tamanho",
+    appConfig:"Configurações do app", appConfigSub:"Aparência, idioma e moeda de exibição",
+    appearance:"Aparência", language:"Idioma", displayCurrency:"Moeda de exibição",
+    light:"Claro", dark:"Escuro", system:"Sistema", done:"Pronto", close:"Fechar",
+    chooseDone:"Escolha e toque em Pronto para aplicar.",
+    currencyTitle:"Definir moeda de exibição",
+    currencySub:"Só muda a exibição do líquido. O valor da maquininha continua em R$.",
+    displayOnly:"só exibição",
+    currencyNoRate:"Sem cotação dessa moeda agora. Mantive BRL.",
+    currencyNoRateShort:"Sem cotação de {code} agora. Mostrando em BRL.",
+    version:"Versão", skip:"Pular para o conteúdo", undo:"Desfazer",
+    cancel:"Cancelar", confirm:"Confirmar",
+    hintStartBoth:"Comece digitando um valor. Depois escolha o cartão e a maquininha.",
+    hintStartCard:"Comece digitando um valor. Depois escolha o cartão.",
+    hintStartMachine:"Comece digitando um valor. Depois escolha a maquininha.",
+    hintChooseBoth:"Agora escolha o cartão e a maquininha para ver o resultado.",
+    hintChooseCard:"Agora escolha o cartão para ver o resultado.",
+    hintChooseMachine:"Agora escolha a maquininha para ver o resultado.",
+    hintType:"Digite um valor para simular a conversão e as taxas.",
+    noFee:"Esta maquininha está sem taxa. Ajuste em Configurações.",
+    dQuote:"Cotação", dCardFee:"Taxa do cartão", dEffRate:"Câmbio final do cartão",
+    perDollar:"por dólar", dFolga:"Folga", dMargin:"Margem restante",
+    dMachineFee:"Taxa da maquininha", adjust:"ajustar",
+    iofNotInformed:"não informado pela empresa",
+    folgaNames:["Exato","Raspa","Justo","Seguro","Folgado"],
+    machines:"Maquininhas", calibrate:"Calibrar",
+    calibrateSub:"Descubra a taxa real de uma compra", history:"Histórico",
+    data:"Dados e privacidade", dataSub:"Cópia de segurança e termos",
+    help:"Ajuda e dúvidas", helpSub:"Como funciona e onde confirmar taxas",
+    cardOne:"cartão", cardMany:"cartões", active:"ativo",
+    machineOne:"maquininha", machineMany:"maquininhas", inUse:"em uso",
+    savedOne:"operação salva", savedMany:"operações salvas",
+    noSaved:"Nenhuma operação salva ainda",
+    machineSheetSub:"Escolha a marca e o jeito de passar.",
+    brandAria:"Marca da maquininha", wayToPass:"Jeito de passar", brandLabel:"Bandeira",
+    modality:"Modalidade", physical:"Física", debit:"Débito", credit:"Crédito",
+    selectMachineNote:"Selecione uma maquininha acima para ver as taxas.",
+    onlyCredit:"só créd.", edit:"Editar", del:"Excluir",
+    viewNote:"Ver nota completa", collapse:"Recolher",
+    manualUsing:"Usando a cotação manual que você digitou ({v}). Ela fica até você voltar à automática ou tocar em atualizar no topo.",
+    manualHint:"Se quiser, digite a cotação do seu cartão e toque em Usar. A manual vale até você voltar à automática.",
+    quoteOffline:"Sem conexão. Usando a última cotação salva.",
+    quoteClosed:"Mercado fechado. Última cotação de {d}.",
+    quoteStale:"Cotação desatualizada. Toque em atualizar.",
+    quoteFrank:"Cotação de referência do Frankfurter, não ao vivo: o resultado é uma estimativa.",
+    quotePtax:"Cotação PTAX do Banco Central: o resultado é uma estimativa.",
+    appearanceToast:"Aparência: {v}", languageToast:"Idioma: {v}",
+    currencyToast:"Moeda de exibição: {v}"
+  },
+  en: {
+    cards:"Cards", settings:"Settings", swap:"Swap", copy:"Copy", select:"Select",
+    card:"Card", machine:"Card reader", amountUsd:"What is the amount in dollars?",
+    amountBrl:"What is the amount in reais?", digiteLabel:"Amount on the card reader",
+    netLabel:"Estimated net amount",
+    estimate:"Estimated amount. Check your card app.",
+    estimateNoIof:"Estimate without confirmed IOF. Check your card app.",
+    details:"See details", moreOptions:"More options", bestPath:"Best option",
+    saveHistory:"Save to history", otherPct:"Other %", manualQuote:"Manual rate",
+    use:"Use", backAuto:"Back to automatic",
+    raspa:"Minimum margin (0.2%). With the rate moving, prefer a bigger margin in the simulation.",
+    amountError:"Invalid amount. Use numbers only, with a comma or dot. E.g. 1,250.50",
+    amountAria:"Amount to simulate", clearAmount:"Clear amount",
+    copyAria:"Copy amount on the card reader", swapAria:"Swap dollars and reais",
+    quoteAria:"Dollar rate", refreshQuote:"Update dollar rate",
+    textSize:"Text size", decrease:"− Smaller text", increase:"+ Bigger text",
+    appConfig:"App settings", appConfigSub:"Appearance, language and display currency",
+    appearance:"Appearance", language:"Language", displayCurrency:"Display currency",
+    light:"Light", dark:"Dark", system:"System", done:"Done", close:"Close",
+    chooseDone:"Choose and tap Done to apply.",
+    currencyTitle:"Set display currency",
+    currencySub:"Only changes how the net amount is shown. The card reader amount stays in R$.",
+    displayOnly:"display only",
+    currencyNoRate:"No rate for that currency right now. Kept BRL.",
+    currencyNoRateShort:"No {code} rate right now. Showing BRL.",
+    version:"Version", skip:"Skip to content", undo:"Undo",
+    cancel:"Cancel", confirm:"Confirm",
+    hintStartBoth:"Start by typing an amount. Then choose the card and the card reader.",
+    hintStartCard:"Start by typing an amount. Then choose the card.",
+    hintStartMachine:"Start by typing an amount. Then choose the card reader.",
+    hintChooseBoth:"Now choose the card and the card reader to see the result.",
+    hintChooseCard:"Now choose the card to see the result.",
+    hintChooseMachine:"Now choose the card reader to see the result.",
+    hintType:"Type an amount to simulate the conversion and fees.",
+    noFee:"This card reader has no fee set. Adjust it in Settings.",
+    dQuote:"Rate", dCardFee:"Card fee", dEffRate:"Final card exchange rate",
+    perDollar:"per dollar", dFolga:"Margin", dMargin:"Remaining margin",
+    dMachineFee:"Card reader fee", adjust:"set it",
+    iofNotInformed:"not stated by the company",
+    folgaNames:["Exact","Minimum","Fair","Safe","Roomy"],
+    machines:"Card readers", calibrate:"Calibrate",
+    calibrateSub:"Find the real fee of a purchase", history:"History",
+    data:"Data and privacy", dataSub:"Backup and terms",
+    help:"Help and questions", helpSub:"How it works and where to confirm fees",
+    cardOne:"card", cardMany:"cards", active:"active",
+    machineOne:"card reader", machineMany:"card readers", inUse:"in use",
+    savedOne:"saved operation", savedMany:"saved operations",
+    noSaved:"No saved operations yet",
+    machineSheetSub:"Choose the brand and how to pay.",
+    brandAria:"Card reader brand", wayToPass:"How to pay", brandLabel:"Card network",
+    modality:"Type", physical:"Physical", debit:"Debit", credit:"Credit",
+    selectMachineNote:"Select a card reader above to see the fees.",
+    onlyCredit:"credit only", edit:"Edit", del:"Delete",
+    viewNote:"See full note", collapse:"Collapse",
+    manualUsing:"Using the manual rate you typed ({v}). It stays until you go back to automatic or tap update at the top.",
+    manualHint:"If you want, type your card rate and tap Use. The manual rate stays until you go back to automatic.",
+    quoteOffline:"No connection. Using the last saved rate.",
+    quoteClosed:"Market closed. Last rate from {d}.",
+    quoteStale:"Outdated rate. Tap to update.",
+    quoteFrank:"Frankfurter reference rate, not live: the result is an estimate.",
+    quotePtax:"Central Bank PTAX rate: the result is an estimate.",
+    appearanceToast:"Appearance: {v}", languageToast:"Language: {v}",
+    currencyToast:"Display currency: {v}"
+  },
+  es: {
+    cards:"Tarjetas", settings:"Ajustes", swap:"Cambiar", copy:"Copiar", select:"Selecciona",
+    card:"Tarjeta", machine:"Datáfono", amountUsd:"¿Cuál es el importe en dólares?",
+    amountBrl:"¿Cuál es el importe en reales?", digiteLabel:"Importe en el datáfono",
+    netLabel:"Importe neto estimado",
+    estimate:"Importe estimado. Revísalo en la app de tu tarjeta.",
+    estimateNoIof:"Estimación sin IOF confirmado. Revísalo en la app de tu tarjeta.",
+    details:"Ver detalles", moreOptions:"Más opciones", bestPath:"Mejor opción",
+    saveHistory:"Guardar en el historial", otherPct:"Otro %", manualQuote:"Cotización manual",
+    use:"Usar", backAuto:"Volver a la automática",
+    raspa:"Margen mínimo (0,2%). Con la cotización moviéndose, prefiere un margen mayor en la simulación.",
+    amountError:"Importe no válido. Usa solo números, con coma o punto. Ej.: 1.250,50",
+    amountAria:"Importe para simular", clearAmount:"Borrar importe",
+    copyAria:"Copiar importe en el datáfono", swapAria:"Cambiar dólares y reales",
+    quoteAria:"Cotización del dólar", refreshQuote:"Actualizar cotización del dólar",
+    textSize:"Tamaño del texto", decrease:"− Texto más pequeño", increase:"+ Texto más grande",
+    appConfig:"Configuración de la app", appConfigSub:"Apariencia, idioma y moneda de visualización",
+    appearance:"Apariencia", language:"Idioma", displayCurrency:"Moneda de visualización",
+    light:"Claro", dark:"Oscuro", system:"Sistema", done:"Listo", close:"Cerrar",
+    chooseDone:"Elige y toca Listo para aplicar.",
+    currencyTitle:"Definir moneda de visualización",
+    currencySub:"Solo cambia cómo se muestra el neto. El importe del datáfono sigue en R$.",
+    displayOnly:"solo visualización",
+    currencyNoRate:"Sin cotización de esa moneda ahora. Mantengo BRL.",
+    currencyNoRateShort:"Sin cotización de {code} ahora. Mostrando BRL.",
+    version:"Versión", skip:"Saltar al contenido", undo:"Deshacer",
+    cancel:"Cancelar", confirm:"Confirmar",
+    hintStartBoth:"Empieza escribiendo un importe. Después elige la tarjeta y el datáfono.",
+    hintStartCard:"Empieza escribiendo un importe. Después elige la tarjeta.",
+    hintStartMachine:"Empieza escribiendo un importe. Después elige el datáfono.",
+    hintChooseBoth:"Ahora elige la tarjeta y el datáfono para ver el resultado.",
+    hintChooseCard:"Ahora elige la tarjeta para ver el resultado.",
+    hintChooseMachine:"Ahora elige el datáfono para ver el resultado.",
+    hintType:"Escribe un importe para simular la conversión y las tasas.",
+    noFee:"Este datáfono no tiene tasa. Ajústala en Ajustes.",
+    dQuote:"Cotización", dCardFee:"Tasa de la tarjeta", dEffRate:"Cambio final de la tarjeta",
+    perDollar:"por dólar", dFolga:"Margen", dMargin:"Margen restante",
+    dMachineFee:"Tasa del datáfono", adjust:"ajustar",
+    iofNotInformed:"no informado por la empresa",
+    folgaNames:["Exacto","Mínimo","Justo","Seguro","Amplio"],
+    machines:"Datáfonos", calibrate:"Calibrar",
+    calibrateSub:"Descubre la tasa real de una compra", history:"Historial",
+    data:"Datos y privacidad", dataSub:"Copia de seguridad y términos",
+    help:"Ayuda y dudas", helpSub:"Cómo funciona y dónde confirmar tasas",
+    cardOne:"tarjeta", cardMany:"tarjetas", active:"activa",
+    machineOne:"datáfono", machineMany:"datáfonos", inUse:"en uso",
+    savedOne:"operación guardada", savedMany:"operaciones guardadas",
+    noSaved:"Ninguna operación guardada todavía",
+    machineSheetSub:"Elige la marca y cómo pagar.",
+    brandAria:"Marca del datáfono", wayToPass:"Cómo pagar", brandLabel:"Red de la tarjeta",
+    modality:"Modalidad", physical:"Física", debit:"Débito", credit:"Crédito",
+    selectMachineNote:"Selecciona un datáfono arriba para ver las tasas.",
+    onlyCredit:"solo créd.", edit:"Editar", del:"Eliminar",
+    viewNote:"Ver nota completa", collapse:"Contraer",
+    manualUsing:"Usando la cotización manual que escribiste ({v}). Queda hasta volver a la automática o tocar actualizar arriba.",
+    manualHint:"Si quieres, escribe la cotización de tu tarjeta y toca Usar. La manual vale hasta volver a la automática.",
+    quoteOffline:"Sin conexión. Usando la última cotización guardada.",
+    quoteClosed:"Mercado cerrado. Última cotización del {d}.",
+    quoteStale:"Cotización desactualizada. Toca para actualizar.",
+    quoteFrank:"Cotización de referencia de Frankfurter, no en vivo: el resultado es una estimación.",
+    quotePtax:"Cotización PTAX del Banco Central: el resultado es una estimación.",
+    appearanceToast:"Apariencia: {v}", languageToast:"Idioma: {v}",
+    currencyToast:"Moneda de visualización: {v}"
+  }
+};
+function languageOf(){
+  return (typeof state !== "undefined" && state && I18N[state.language]) ? state.language : "pt";
+}
+function t(key, vars){
+  var txt = (I18N[languageOf()] && I18N[languageOf()][key]) || I18N.pt[key] || key;
+  if(vars) Object.keys(vars).forEach(function(k){
+    txt = String(txt).split("{" + k + "}").join(String(vars[k]));
+  });
+  return txt;
+}
+function displayCurrencyOf(){
+  var code = (typeof state !== "undefined" && state) ? state.displayCurrency : "BRL";
+  return DISPLAY_CURRENCIES.some(function(c){ return c.code === code; }) ? code : "BRL";
+}
+/* Taxas por 1 dólar guardadas junto da cotação já buscada
+   (currency-api e ExchangeRate-API trazem todas as moedas). */
+function displayRateAvailable(code){
+  if(code === "BRL") return true;
+  if(!state || !state.quote || !(state.quote.usd > 0)) return false;
+  if(code === "USD") return true;
+  var rates = state.quote.rates || {};
+  return isFinite(rates[code]) && rates[code] > 0;
+}
+/* Converte um valor em R$ para a moeda de exibição, sem tocar na conta:
+   R$ -> dólar pela cotação em uso, dólar -> moeda pela taxa já buscada. */
+function displayConvert(netBrl, code){
+  if(code === "BRL") return netBrl;
+  if(!displayRateAvailable(code)) return null;
+  var usd = netBrl / state.quote.usd;
+  return code === "USD" ? usd : usd * state.quote.rates[code];
+}
+function fmtDisplayCurrency(value, code){
+  var lang = APP_LANGUAGES.filter(function(l){ return l.id === languageOf(); })[0];
+  try{
+    return new Intl.NumberFormat(lang ? lang.locale : "pt-BR",
+      { style:"currency", currency:code }).format(value);
+  }catch(e){
+    var cur = DISPLAY_CURRENCIES.filter(function(c){ return c.code === code; })[0];
+    return (cur ? cur.symbol + " " : code + " ") + fmtNum(value, 2);
+  }
+}
+
 
 /* Startale, conferido em dez/2026: cashback de 1% em USDSC é o que a
    empresa publica; IOF, spread e teto ela não publica. Spread e IOF seguem
@@ -4331,7 +4797,7 @@ var DEFAULT_STATE = {
   prunedGenerics2512:true,
   resetPick2512:true,
   currency:"USD", amount:"", folga:0.5, /* valor sempre vazio ao abrir: quem digita é a pessoa */
-  theme:"dark", appearance:"dark", scale:100, /* v1.5.51: estreia no escuro boreal; Claro/Escuro/Sistema em Ajustes */
+  theme:"dark", appearance:"dark", language:"pt", displayCurrency:"BRL", scale:100, /* v1.5.51: estreia no escuro boreal; Claro/Escuro/Sistema em Ajustes */
   /* v1.5.34: o tamanho do texto volta uma vez ao padrão de 100% (o
      visual dos prints em 90% virou a base das três telas). Depois
      disso, o tamanho que a pessoa escolher fica salvo normal. */
@@ -5149,6 +5615,8 @@ function loadState(){
     if(["light","dark","sepia"].indexOf(savedTheme) < 0) s.theme = sysTheme;
     s.palette = "lime"; /* v1.5.51: uma cor só; cor antiga salva não volta */
     if(["light","dark","system"].indexOf(s.appearance) < 0) s.appearance = "dark"; /* v1.5.51: sem aparência salva, escuro */
+    if(["pt","en","es"].indexOf(s.language) < 0) s.language = "pt"; /* v1.5.78 */
+    if(!DISPLAY_CURRENCIES.some(function(c){ return c.code === s.displayCurrency; })) s.displayCurrency = "BRL"; /* v1.5.78 */
     /* v1.5.34: uma vez só, o tamanho do texto volta a 100% (o 90% dos
        prints virou a base). Depois, a escolha da pessoa fica salva. */
     if(!escalaPadrao100){ s.scale = 100; s.escalaPadrao100v1534 = true; }
@@ -5444,7 +5912,8 @@ function setModalBackground(on){
 }
 function anyModalOpen(){
   return $("confirm-backdrop").classList.contains("show")
-    || $("machine-sheet-backdrop").classList.contains("show");
+    || $("machine-sheet-backdrop").classList.contains("show")
+    || $("config-sheet-backdrop").classList.contains("show");
 }
 function trapTab(container, e){
   if(e.key !== "Tab") return;
@@ -5521,7 +5990,7 @@ function esc(s){
 
 function renderSelectors(){
   var cs = $("card-select");
-  var opts = '<option value=""'+(state.cardId?"":" selected")+">Selecione</option>" + state.cards.map(function(c){
+  var opts = '<option value=""'+(state.cardId?"":" selected")+">" + esc(t("select")) + "</option>" + state.cards.map(function(c){
     return '<option value="'+esc(c.id)+'"'+(c.id===state.cardId?" selected":"")+">"+esc(c.name)+"</option>";
   }).join("");
   cs.innerHTML = opts;
@@ -5533,7 +6002,7 @@ function renderSelectors(){
     mn.textContent = m.name;
     mn.classList.remove("is-placeholder");
   }else{
-    mn.textContent = "Selecione";
+    mn.textContent = t("select");
     mn.classList.add("is-placeholder");
   }
   var cc = $("cal-card");
@@ -5624,7 +6093,7 @@ function renderSheet(){
     });
     $("pay-btn-debito").disabled = false;
     var rIp = interTapRatesOf(m);
-    var feeLabelIp = function(v){ return v > 0 ? fmtPct(v) : "ajustar"; };
+    var feeLabelIp = function(v){ return v > 0 ? fmtPct(v) : t("adjust"); };
     $("fee-pay-deb").textContent = feeLabelIp(rIp.debito);
     $("fee-pay-cred").textContent = feeLabelIp(rIp.creditoAntecipado);
     var curFeeIp = state.payType === "debito" ? rIp.debito : rIp.creditoAntecipado;
@@ -5663,7 +6132,7 @@ function renderSheet(){
     $("pay-btn-debito").disabled = false;
     $("fee-pay-cred").textContent = "—";
     $("fee-pay-deb").textContent = "—";
-    $("modality-note").textContent = "Selecione uma maquininha acima para ver as taxas.";
+    $("modality-note").textContent = t("selectMachineNote");
     restoreSheetFocus();
     return;
   }
@@ -5682,11 +6151,11 @@ function renderSheet(){
   });
   $("pay-btn-debito").disabled = (mod === "link" && linkNoDeb);
   /* 0 aqui quer dizer "sem taxa cadastrada": mostra "ajustar" em vez de 0%. */
-  var feeLabel = function(v){ return v > 0 ? fmtPct(v) : "ajustar"; };
+  var feeLabel = function(v){ return v > 0 ? fmtPct(v) : t("adjust"); };
   $("fee-pay-cred").textContent = feeLabel(nm.fees[mod]);
-  $("fee-pay-deb").textContent = (mod === "link" && linkNoDeb) ? "só créd." : feeLabel(nm.debitFees[mod]);
+  $("fee-pay-deb").textContent = (mod === "link" && linkNoDeb) ? t("onlyCredit") : feeLabel(nm.debitFees[mod]);
   var curFee = pt === "debito" ? nm.debitFees[mod] : nm.fees[mod];
-  var ptNome = pt === "debito" ? "Débito" : "Crédito";
+  var ptNome = pt === "debito" ? t("debit") : t("credit");
   var noteEntry = MACHINE_NOTES[nm.id] && MACHINE_NOTES[nm.id][mod];
   /* Nota pode ser texto único ou separada por modalidade (Getnet). */
   var detail = (noteEntry && typeof noteEntry === "object" ? noteEntry[pt] : noteEntry)
@@ -5727,7 +6196,7 @@ function renderFolgas(){
   $("folga-grid").innerHTML = FOLGAS.map(function(f){
     var pressed = Math.abs(state.folga - f.pct) < 1e-9;
     return '<button type="button" class="folga-btn" data-folga="'+f.pct+'" aria-pressed="'+pressed+'">'
-      + fmtPct(f.pct) + "<small>" + f.name + "</small></button>";
+      + fmtPct(f.pct) + "<small>" + esc((t("folgaNames") || [])[FOLGAS.indexOf(f)] || f.name) + "</small></button>";
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-folga]"), function(btn){
     btn.addEventListener("click", function(){
@@ -5735,6 +6204,7 @@ function renderFolgas(){
       save(); renderFolgas(); renderResult();
     });
   });
+  $("raspa-note").textContent = t("raspa");
   $("raspa-note").classList.toggle("show", state.folga > 0 && state.folga <= 0.2);
 }
 
@@ -5806,12 +6276,12 @@ function renderQuote(){
   var autoBtn = $("quote-auto"), manualNote = $("quote-manual-note");
   if(autoBtn) autoBtn.hidden = !q.manual;
   if(manualNote) manualNote.textContent = q.manual
-    ? "Usando a cotação manual que você digitou (" + fmtBRL(q.usd) + "). Ela fica até você voltar à automática ou tocar em atualizar no topo."
-    : "Se quiser, digite a cotação do seu cartão e toque em Usar. A manual vale até você voltar à automática.";
+    ? t("manualUsing", { v:fmtBRL(q.usd) })
+    : t("manualHint");
   /* O botão de atualizar diz a cotação atual no rótulo de acessibilidade. */
   var refreshBtn = $("quote-refresh");
   if(refreshBtn && refreshBtn.setAttribute){
-    var label = "Atualizar cotação do dólar" + (q.usd ? ". Cotação usada: " + fmtBRL(q.usd) + ". " + quoteMetaText(q) : "");
+    var label = t("refreshQuote") + (q.usd ? ". " + fmtBRL(q.usd) + ". " + quoteMetaText(q) : "");
     refreshBtn.setAttribute("aria-label", label);
   }
   if(document.activeElement !== $("cal-quote") && q.usd)
@@ -5854,15 +6324,15 @@ function quoteHelpText(q, nowMs){
   var now = nowMs ? new Date(nowMs) : new Date();
   /* Sem conexão: a última cotação salva continua valendo como estimativa. */
   if(q.cached)
-    return "Sem conexão. Usando a última cotação salva.";
+    return t("quoteOffline");
   if(quoteMarketClosed(q, nowMs))
-    return "Mercado fechado. Última cotação de " + quoteDayMonth(q) + ".";
+    return t("quoteClosed", { d:quoteDayMonth(q) });
   if(quoteStale(q, nowMs))
-    return "Cotação desatualizada. Toque em atualizar.";
+    return t("quoteStale");
   if(q.source === "Frankfurter")
-    return "Cotação de referência do Frankfurter, não ao vivo: o resultado é uma estimativa.";
+    return t("quoteFrank");
   if(q.source === "PTAX")
-    return "Cotação PTAX do Banco Central: o resultado é uma estimativa.";
+    return t("quotePtax");
   return "";
 }
 /* v1.4: separa o aviso da cotação em dois lugares.
@@ -5870,12 +6340,16 @@ function quoteHelpText(q, nowMs){
    ou cotação desatualizada). Fim de semana, PTAX e Frankfurter são
    informação técnica e vão para dentro de "Ver detalhes". */
 function quoteFrontText(q, nowMs){
-  var t = quoteHelpText(q, nowMs);
-  return (t.indexOf("Sem conexão.") === 0 || t.indexOf("Mercado fechado.") === 0 || t.indexOf("Cotação desatualizada.") === 0) ? t : "";
+  var txt = quoteHelpText(q, nowMs);
+  var front = [t("quoteOffline"), t("quoteClosed", { d:"" }), t("quoteStale")];
+  return front.some(function(prefix){
+    var head = prefix.split("{d}")[0].trim();
+    return head && txt.indexOf(head.replace(/\s*\.$/, "")) === 0;
+  }) ? txt : "";
 }
 function quoteDetailText(q, nowMs){
-  var t = quoteHelpText(q, nowMs);
-  return quoteFrontText(q, nowMs) ? "" : t;
+  var txt = quoteHelpText(q, nowMs);
+  return quoteFrontText(q, nowMs) ? "" : txt;
 }
 
 /* Linha discreta do benefício: diz o ativo real e nunca soma no líquido.
@@ -5951,6 +6425,30 @@ function renderIofNotice(c){
   el.hidden = !show;
   el.textContent = show ? "IOF: não informado pela empresa." : "";
 }
+/* Líquido também na moeda de exibição (v1.5.78): linha secundária
+   perto do resultado. BRL = nada muda. Sem cotação da moeda, aviso
+   curto e o líquido continua em BRL. A conta nunca muda. */
+function renderDisplayNet(r){
+  var el = $("res-display");
+  if(!el) return;
+  var code = displayCurrencyOf();
+  if(code === "BRL"){ el.hidden = true; el.textContent = ""; return; }
+  if(!displayRateAvailable(code)){
+    el.hidden = false;
+    el.textContent = t("currencyNoRateShort", { code:code });
+    return;
+  }
+  if(!r || !r.ok){ el.hidden = true; el.textContent = ""; return; }
+  var converted = displayConvert(r.net, code);
+  if(converted === null || !isFinite(converted)){
+    el.hidden = false;
+    el.textContent = t("currencyNoRateShort", { code:code });
+    return;
+  }
+  el.hidden = false;
+  el.innerHTML = "≈ <b>" + esc(fmtDisplayCurrency(converted, code)) + "</b> · "
+    + esc(t("displayOnly"));
+}
 function renderResult(){
   var r = calculate();
   /* v1.4: a linha "Valor estimado" só aparece quando há resultado;
@@ -5958,11 +6456,10 @@ function renderResult(){
   var estEl = $("res-estimate");
   estEl.hidden = !r.ok;
   estEl.textContent = (r.ok && iofSemConfirmacao(r.card))
-    ? "Estimativa sem IOF confirmado. Confira no app do seu cartão."
-    : "Valor estimado. Confira no app do seu cartão.";
+    ? t("estimateNoIof") : t("estimate");
   setTimeout(microBumpResult, 0);
   $("question").textContent = state.currency === "USD"
-    ? "Qual é o valor em dólar?" : "Qual é o valor em reais?";
+    ? t("amountUsd") : t("amountBrl");
   $("cur-chip").textContent = state.currency === "USD" ? "US$" : "R$";
   $("result-card").classList.toggle("result-empty", !r.ok);
   if(!r.ok){
@@ -5975,20 +6472,21 @@ function renderResult(){
     $("detail-notes").innerHTML = "";
     var hasAmount = isFinite(r.amount) && r.amount > 0;
     $("res-hint").textContent = !hasAmount && !r.card && !r.machine
-      ? "Comece digitando um valor. Depois escolha o cartão e a maquininha."
+      ? t("hintStartBoth")
       : !hasAmount && !r.card
-      ? "Comece digitando um valor. Depois escolha o cartão."
+      ? t("hintStartCard")
       : !hasAmount && !r.machine
-      ? "Comece digitando um valor. Depois escolha a maquininha."
+      ? t("hintStartMachine")
       : !r.card && !r.machine
-      ? "Agora escolha o cartão e a maquininha para ver o resultado."
-      : !r.card ? "Agora escolha o cartão para ver o resultado."
-      : !r.machine ? "Agora escolha a maquininha para ver o resultado."
-      : "Digite um valor para simular a conversão e as taxas.";
+      ? t("hintChooseBoth")
+      : !r.card ? t("hintChooseCard")
+      : !r.machine ? t("hintChooseMachine")
+      : t("hintType");
     renderCalibNotice(null);
     $("detail-rows").innerHTML = "";
     $("rank-list").innerHTML = "";
     renderIofNotice(null);
+    renderDisplayNet(r);
     fitResultFont();
     return;
   }
@@ -6001,7 +6499,7 @@ function renderResult(){
      Avisa para a pessoa não achar que a maquininha não cobra nada. */
   var hints = [];
   /* v1.4: texto curto e simples. */
-  if(!(r.feePct > 0)) hints.push("Esta maquininha está sem taxa. Ajuste em Configurações.");
+  if(!(r.feePct > 0)) hints.push(t("noFee"));
   /* O aviso da cotação (sem conexão/mercado fechado) fica pequeno
      logo abaixo, no #quote-warn; aqui não repete. */
   $("res-hint").hidden = hints.length === 0;
@@ -6009,15 +6507,15 @@ function renderResult(){
   renderCalibNotice(r.card);
   renderIofNotice(r.card);
   var rows = [
-    ["Cartão", r.card.name],
-    ["Maquininha", r.machine.name + " · " + machineModLabel(r.machine) + " · " + (r.feePct > 0 ? fmtPct(r.feePct) : "ajustar")],
-    ["Cotação", fmtBRL(r.quote) + quoteWhenShort()],
-    ["Taxa do cartão", fmtPct(r.card.spread||0)],
-    ["IOF", iofSemConfirmacao(r.card) ? "não informado pela empresa" : fmtPct(r.card.iof||0)],
-    ["Câmbio final do cartão", fmtBRL(r.effRate) + " por dólar"],
-    ["Folga", fmtPct(state.folga)],
-    ["Margem restante", fmtUSD(Math.max(r.sobraUsd,0))],
-    ["Taxa da maquininha", fmtBRL(r.fee)],
+    [t("card"), r.card.name],
+    [t("machine"), r.machine.name + " · " + machineModLabel(r.machine) + " · " + (r.feePct > 0 ? fmtPct(r.feePct) : t("adjust"))],
+    [t("dQuote"), fmtBRL(r.quote) + quoteWhenShort()],
+    [t("dCardFee"), fmtPct(r.card.spread||0)],
+    ["IOF", iofSemConfirmacao(r.card) ? t("iofNotInformed") : fmtPct(r.card.iof||0)],
+    [t("dEffRate"), fmtBRL(r.effRate) + " " + t("perDollar")],
+    [t("dFolga"), fmtPct(state.folga)],
+    [t("dMargin"), fmtUSD(Math.max(r.sobraUsd,0))],
+    [t("dMachineFee"), fmtBRL(r.fee)],
     /* v1.3: o rótulo já diz "Benefício à parte"/"Cashback à parte"; tira o mesmo
        começo do valor para não repetir. O conteúdo do benefício não muda. */
     ["Cashback", cashbackDetailText(r).replace(/^(Benefício|Cashback) à parte:\s*/, "")]
@@ -6029,6 +6527,7 @@ function renderResult(){
   var qDetail = quoteDetailText(state.quote);
   $("detail-notes").innerHTML = qDetail ? '<p class="detail-note">' + esc(qDetail) + '</p>' : "";
   if($("rank-list").classList.contains("show")) renderRank(r);
+  renderDisplayNet(r);
   fitResultFont();
   syncAmountClear();
   syncCopyDigite();
@@ -6064,7 +6563,7 @@ function renderRank(r){
       + ' data-rank-paytype="'+esc(m.payType)+'" data-rank-brand="'+esc(state.interBrand)+'"'
       + ' aria-pressed="'+selected+'">'
       + '<span class="pos">'+(m.known ? pos : "–")+'</span>'
-      + '<span class="rname">'+esc(m.name)+'<span class="fold-sub">'+esc(m.mod)+" · "+(m.known ? fmtPct(m.fee) : "ajustar")+"</span></span>"
+      + '<span class="rname">'+esc(m.name)+'<span class="fold-sub">'+esc(m.mod)+" · "+(m.known ? fmtPct(m.fee) : t("adjust"))+"</span></span>"
       + '<span class="rnet">'+(m.known ? fmtBRL(m.net) : "—")+"</span>"
       + '<span class="rank-chev" aria-hidden="true">›</span></button>';
   }).join("");
@@ -6261,12 +6760,24 @@ function quoteDayMonth(q){
   var b = brParts(d), dd = b.d, mm = b.m;
   return (dd < 10 ? "0" : "") + dd + "/" + (mm < 10 ? "0" : "") + mm;
 }
+/* Taxas das moedas de exibição (por 1 dólar) da mesma resposta já
+   buscada: currency-api usa sigla minúscula, ExchangeRate-API maiúscula. */
+function extractDisplayRates(map, lower){
+  if(!map || typeof map !== "object") return null;
+  var rates = {};
+  DISPLAY_CURRENCIES.forEach(function(c){
+    var v = parseFloat(map[lower ? c.code.toLowerCase() : c.code]);
+    if(isFinite(v) && v > 0 && v < 10000000) rates[c.code] = v;
+  });
+  return Object.keys(rates).length ? rates : null;
+}
 function parseCurrencyApiQuote(data, sourceName){
   if(!data || !data.usd) return null;
   var rate = validUsd(data.usd.brl);
   if(!rate) return null;
   var ms = data.date ? Date.parse(data.date + "T12:00:00-03:00") : NaN;
-  return { usd:rate, at:isFinite(ms) ? new Date(ms).toISOString() : null, dateOnly:true, source:sourceName || "currency-api" };
+  return { usd:rate, at:isFinite(ms) ? new Date(ms).toISOString() : null, dateOnly:true,
+    source:sourceName || "currency-api", rates:extractDisplayRates(data.usd, true) };
 }
 function parseExchangeRateQuote(data, nowMs){
   if(!data || data.result !== "success" || !data.rates) return null;
@@ -6281,7 +6792,8 @@ function parseExchangeRateQuote(data, nowMs){
        vale o dia UTC da atualização, às 12h de Brasília, só como data. */
     at = new Date(new Date(atMs).toISOString().slice(0, 10) + "T12:00:00-03:00").toISOString();
   }
-  return { usd:rate, at:at, dateOnly:!!at, source:"ExchangeRate-API" };
+  return { usd:rate, at:at, dateOnly:!!at, source:"ExchangeRate-API",
+    rates:extractDisplayRates(data.rates, false) };
 }
 /* PTAX (Banco Central): cotacaoCompra do último boletim do dia.
    Dia sem boletim volta vazio: recua um dia, até 7. */
@@ -6434,8 +6946,9 @@ function refreshQuote(silent){
     var curD = quoteDate(cur), newD = quoteDate(best);
     if(!cur.manual && curD && newD && newD < curD && cur.usd){
       /* Busca funcionou (só veio algo mais antigo): não está sem conexão. */
-      if(state.quote.cached){ state.quote.cached = false; save(); }
-      renderQuote(); renderResult();
+      if(best.rates && !state.quote.rates) state.quote.rates = best.rates;
+      if(state.quote.cached){ state.quote.cached = false; }
+      save(); renderQuote(); renderResult();
       stopQuoteSpin(startedAt);
       return;
     }
@@ -6446,6 +6959,7 @@ function refreshQuote(silent){
     state.quote.dateOnly = !!best.dateOnly;
     state.quote.manual = false;
     state.quote.cached = false;
+    if(best.rates) state.quote.rates = best.rates;
     save(); renderQuote(); renderResult();
     stopQuoteSpin(startedAt);
   }).catch(function(){
@@ -6502,12 +7016,12 @@ function renderCards(){
     var note = c.note && String(c.note).trim() ? String(c.note).trim() : "";
     return '<div class="card-item">'
       + '<div class="card-item-head"><div class="card-item-name">'+esc(c.name)+'</div>'
-      + '<button class="card-pill" type="button" data-edit-card="'+esc(c.id)+'">Editar</button>'
-      + '<button class="card-pill danger" type="button" data-del-card="'+esc(c.id)+'" aria-label="Excluir '+esc(c.name)+'">Excluir</button></div>'
+      + '<button class="card-pill" type="button" data-edit-card="'+esc(c.id)+'">'+esc(t("edit"))+'</button>'
+      + '<button class="card-pill danger" type="button" data-del-card="'+esc(c.id)+'" aria-label="'+esc(t("del"))+' '+esc(c.name)+'">'+esc(t("del"))+'</button></div>'
       + '<span class="imeta">câmbio '+fmtPct(c.spread||0)+" · cashback "+fmtPct(c.cashback||0)
       + (c.teto>0 ? " (teto "+fmtUSD(c.teto)+")" : "")+" · "+iofListaTexto(c)
       + auditPillHtml(c) + "</span>"
-      + (note ? '<span class="inote">'+esc(note)+'</span><button class="note-toggle" type="button" data-note-toggle hidden>Ver nota completa</button>' : "")
+      + (note ? '<span class="inote">'+esc(note)+'</span><button class="note-toggle" type="button" data-note-toggle hidden>'+esc(t("viewNote"))+'</button>' : "")
       + '</div>';
   }).join("");
   /* Mostra "Ver nota completa" só quando a nota passa de 2 linhas. */
@@ -6516,7 +7030,7 @@ function renderCards(){
       var note = btn.parentNode.querySelector(".inote");
       if(!note) return;
       var open = note.classList.toggle("open");
-      btn.textContent = open ? "Recolher" : "Ver nota completa";
+      btn.textContent = open ? t("collapse") : t("viewNote");
     });
   });
   refreshNoteToggles();
@@ -6570,8 +7084,8 @@ function renderMachines(){
                        : " · Link: " + listFee(f.link));
     return '<div class="item-row"><div class="iname">'+esc(m.name)
       + '<span class="imeta">'+meta+"</span></div>"
-      + '<button class="mini-btn" type="button" data-edit-machine="'+esc(m.id)+'">Editar</button>'
-      + '<button class="mini-btn danger" type="button" data-del-machine="'+esc(m.id)+'" aria-label="Excluir '+esc(m.name)+'">Excluir</button></div>';
+      + '<button class="mini-btn" type="button" data-edit-machine="'+esc(m.id)+'">'+esc(t("edit"))+'</button>'
+      + '<button class="mini-btn danger" type="button" data-del-machine="'+esc(m.id)+'" aria-label="'+esc(t("del"))+' '+esc(m.name)+'">'+esc(t("del"))+'</button></div>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-edit-machine]"), function(b){
     b.addEventListener("click", function(){ flashEditado(b); openMachineForm(b.getAttribute("data-edit-machine")); });
@@ -6734,13 +7248,13 @@ function historyPDF(){
 /* ---------- ajustes: resumos dos blocos recolhidos ---------- */
 function renderSettingsSummaries(){
   var sc = $("sum-cards"), sm = $("sum-machines"), sh = $("sum-history");
-  if(sc) sc.textContent = state.cards.length + (state.cards.length === 1 ? " cartão" : " cartões")
-    + (card() ? " · ativo: " + card().name : "");
-  if(sm) sm.textContent = state.machines.length + (state.machines.length === 1 ? " maquininha" : " maquininhas")
-    + (machine() ? " · em uso: " + machine().name : "");
+  if(sc) sc.textContent = state.cards.length + " " + (state.cards.length === 1 ? t("cardOne") : t("cardMany"))
+    + (card() ? " · " + t("active") + ": " + card().name : "");
+  if(sm) sm.textContent = state.machines.length + " " + (state.machines.length === 1 ? t("machineOne") : t("machineMany"))
+    + (machine() ? " · " + t("inUse") + ": " + machine().name : "");
   if(sh) sh.textContent = state.history.length
-    ? state.history.length + (state.history.length === 1 ? " operação salva" : " operações salvas")
-    : "Nenhuma operação salva ainda";
+    ? state.history.length + " " + (state.history.length === 1 ? t("savedOne") : t("savedMany"))
+    : t("noSaved");
 }
 
 /* ---------- backup, prompt e importação ---------- */
@@ -6752,6 +7266,7 @@ function backupJSON(){
     payType:state.payType, interBrand:state.interBrand, interAntecipar:!!state.interAntecipar,
     seededUno:state.seededUno,
     folga:state.folga, theme:state.theme, appearance:state.appearance, palette:"lime", scale:state.scale,
+    language:languageOf(), displayCurrency:displayCurrencyOf(),
     history:state.history
   }, null, 2);
 }
@@ -6943,6 +7458,10 @@ function importJSON(text){
   if(hasInterMode){ state.interMode = data.interMode; changed = true; }
   if(hasInterAntecipar){ state.interAntecipar = data.interAntecipar; changed = true; }
   if(["light","dark","system"].indexOf(data.appearance) > -1){ state.appearance = data.appearance; changed = true; }
+  if(["pt","en","es"].indexOf(data.language) > -1){ state.language = data.language; changed = true; }
+  if(DISPLAY_CURRENCIES.some(function(c){ return c.code === data.displayCurrency; })){
+    state.displayCurrency = data.displayCurrency; changed = true;
+  }
   /* volta o cartão e a maquininha ativos do backup, se ainda existirem */
   if(data.cardId != null && state.cards.some(function(c){ return c.id === String(data.cardId); }))
     state.cardId = String(data.cardId);
@@ -7014,7 +7533,9 @@ function runCalibrate(){
 }
 
 /* ---------- tema e tamanho ---------- */
-var APPEARANCE_LABELS = { light:"Claro", dark:"Escuro", system:"Sistema" };
+function appearanceLabel(ap){
+  return ap === "light" ? t("light") : ap === "system" ? t("system") : t("dark");
+}
 function appearanceOf(){
   return ["light","dark","system"].indexOf(state.appearance) > -1 ? state.appearance : "dark";
 }
@@ -7024,14 +7545,15 @@ function resolvedTheme(){
   return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
 }
 var pendingAppearance = null;
+/* Valores atuais nas 3 linhas do bloco Configurações do app. */
 function renderAppearance(){
-  var ap = appearanceOf();
-  var marcada = pendingAppearance || ap;
-  var resumo = $("sum-appearance");
-  if(resumo) resumo.textContent = APPEARANCE_LABELS[ap];
-  Array.prototype.forEach.call(document.querySelectorAll(".appearance-opt"), function(opt){
-    opt.setAttribute("aria-checked", opt.getAttribute("data-appearance") === marcada ? "true" : "false");
-  });
+  var va = $("val-appearance"), vl = $("val-language"), vc = $("val-currency");
+  if(va) va.textContent = appearanceLabel(appearanceOf());
+  if(vl){
+    var lang = APP_LANGUAGES.filter(function(l){ return l.id === languageOf(); })[0];
+    vl.textContent = lang ? lang.name : "Português";
+  }
+  if(vc) vc.textContent = displayCurrencyOf();
 }
 function applyTheme(){
   /* v1.5.51: Claro, Escuro ou Sistema (Ajustes > Aparência, Pronto
@@ -7055,27 +7577,239 @@ function applyTheme(){
   renderSettingsSummaries();
 }
 
-/* ---------- aparência: Claro, Escuro e Sistema (v1.5.51) ---------- */
+/* ---------- Configurações do app: bloco único + folha (v1.5.78) ----------
+   Aparência, Idioma e Moeda de exibição moram num bloco só nos
+   Ajustes. Tocar numa linha abre a folha de escolha; escolher só
+   marca, quem aplica e salva é o Pronto. Fechar sem Pronto descarta. */
 function paletteById(id){
   return PC_PALETTES[0];
 }
-function bindAppearance(){
-  pendingAppearance = appearanceOf();
+var pendingConfig = null; /* { kind, value } enquanto a folha está aberta */
+var configTrigger = null;
+
+function setText(id, txt){ var el = $(id); if(el) el.textContent = txt; }
+function setAria(id, txt){ var el = $(id); if(el) el.setAttribute("aria-label", txt); }
+/* Traduz os textos principais da interface. Os textos dinâmicos
+   (resultado, seletores, resumos) são traduzidos nos próprios
+   renders, que chamam t(). Termos/ajuda longos ficam em português. */
+function applyLanguage(){
+  var lang = APP_LANGUAGES.filter(function(l){ return l.id === languageOf(); })[0];
+  document.documentElement.setAttribute("lang", lang ? lang.htmlLang : "pt-BR");
+  setText("skip-link", t("skip"));
+  var emAjustes = $("screen-settings").classList.contains("active");
+  var accent = document.querySelector(".topbar .bp-accent");
+  if(accent) accent.textContent = emAjustes ? t("settings") : t("cards");
+  var navCardLabel = document.querySelector("#nav-card .nav-label");
+  if(navCardLabel) navCardLabel.textContent = t("cards");
+  var navSetLabel = document.querySelector("#nav-settings .nav-label");
+  if(navSetLabel) navSetLabel.textContent = t("settings");
+  setAria("quote-compact", t("quoteAria"));
+  setText("swap-label", t("swap")); setAria("swap", t("swapAria"));
+  setText("copy-label", t("copy")); setAria("copy-digite", t("copyAria"));
+  setAria("amount", t("amountAria")); setAria("amount-clear", t("clearAmount"));
+  setText("amount-error", t("amountError"));
+  setText("card-select-label", t("card"));
+  setText("machine-select-label", t("machine"));
+  setText("res-digite-label", t("digiteLabel"));
+  setText("res-net-label", t("netLabel"));
+  setText("fee-details-label", t("details"));
+  setText("more-options-label", t("moreOptions"));
+  setText("folga-custom-label", t("otherPct"));
+  setText("quote-manual-label", t("manualQuote"));
+  setText("folga-custom-apply", t("use"));
+  setText("quote-manual-apply", t("use"));
+  setText("quote-auto", t("backAuto"));
+  setText("best-path-label", t("bestPath"));
+  setText("save-history-label", t("saveHistory"));
+  setText("size-row-label", t("textSize"));
+  setAria("size-minus", t("decrease")); setAria("size-plus", t("increase"));
+  setText("app-config-title", t("appConfig"));
+  setText("config-name-appearance", t("appearance"));
+  setText("config-name-language", t("language"));
+  setText("config-name-currency", t("displayCurrency"));
+  /* blocos dos Ajustes: só o título curto de cada um (v1.5.79,
+     sem subtítulo; Configurações do app é traduzido acima) */
+  var folds = [
+    ["set-cards", t("cards")],
+    ["set-machines", t("machines")],
+    ["set-calibrate", t("calibrate")],
+    ["set-history", t("history")],
+    ["set-data", t("data")],
+    ["set-help", t("help")]
+  ];
+  folds.forEach(function(f){
+    var bloco = $(f[0]);
+    if(!bloco) return;
+    var titulo = bloco.querySelector(".set-title");
+    if(titulo) titulo.textContent = f[1];
+  });
+  /* folha da maquininha: títulos e rótulos principais */
+  setText("machine-sheet-title", t("machine"));
+  setText("machine-sheet-sub", t("machineSheetSub"));
+  setAria("machine-sheet-close", t("close"));
+  setAria("brand-list", t("brandAria"));
+  setText("sheet-mod-label", t("wayToPass"));
+  setAria("modality-seg", t("wayToPass"));
+  setText("sheet-brand-label", t("brandLabel"));
+  setText("sheet-pay-label", t("modality"));
+  setAria("paytype-seg", t("modality"));
+  var fisica = $("mod-btn-fisica");
+  if(fisica) fisica.textContent = t("physical");
+  [["pay-btn-debito", t("debit")], ["pay-btn-credito", t("credit")]].forEach(function(pair){
+    var btn = $(pair[0]);
+    if(btn && btn.childNodes[0]) btn.childNodes[0].nodeValue = pair[1];
+  });
+  setText("machine-sheet-done", t("done"));
+  setText("undo-btn", t("undo"));
+  setText("confirm-cancel", t("cancel"));
+  setText("confirm-ok", t("confirm"));
+  var versao = document.querySelector("#app-version .av-num");
+  if(versao) versao.textContent = APP_VERSION.split(" · ")[0].replace(/^v/, t("version") + " ");
   renderAppearance();
-  Array.prototype.forEach.call(document.querySelectorAll(".appearance-opt"), function(opt){
-    opt.addEventListener("click", function(){
-      /* escolher só marca; quem aplica é o Pronto, igual ao vídeo */
-      pendingAppearance = opt.getAttribute("data-appearance");
-      renderAppearance();
+  renderSettingsSummaries();
+}
+
+function configOptionsFor(kind){
+  if(kind === "appearance") return [
+    { value:"light",  name:t("light"),  swatch:"light" },
+    { value:"dark",   name:t("dark"),   swatch:"dark" },
+    { value:"system", name:t("system"), swatch:"system" }
+  ];
+  if(kind === "language") return APP_LANGUAGES.map(function(l){
+    return { value:l.id, name:l.name, flag:l.flag };
+  });
+  return DISPLAY_CURRENCIES.map(function(c){
+    return { value:c.code, name:c.code + " (" + c.symbol + ")",
+      sub:c.names[languageOf()] || c.names.pt, flag:c.flag };
+  });
+}
+function renderConfigOptions(){
+  if(!pendingConfig) return;
+  var check = '<span class="config-check" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg></span>';
+  $("config-list").innerHTML = configOptionsFor(pendingConfig.kind).map(function(o){
+    var checked = o.value === pendingConfig.value;
+    var lead = o.swatch
+      ? '<span class="ap-swatch ' + o.swatch + '" aria-hidden="true"></span>'
+      : '<span class="config-flag" aria-hidden="true">' + o.flag + "</span>";
+    return '<button type="button" class="config-opt" role="radio" data-config-value="'
+      + esc(o.value) + '" aria-checked="' + checked + '">' + lead
+      + '<span class="config-opt-text"><span class="config-opt-name">' + esc(o.name) + "</span>"
+      + (o.sub ? '<span class="config-opt-sub">' + esc(o.sub) + "</span>" : "")
+      + "</span>" + check + "</button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-config-value]"), function(btn){
+    btn.addEventListener("click", function(){
+      /* escolher só marca; quem aplica é o Pronto */
+      pendingConfig.value = btn.getAttribute("data-config-value");
+      renderConfigOptions();
+      var marcado = document.querySelector('[data-config-value="' + pendingConfig.value + '"]');
+      if(marcado) marcado.focus();
     });
   });
-  var pronto = $("appearance-done");
-  if(pronto) pronto.addEventListener("click", function(){
-    state.appearance = pendingAppearance || appearanceOf();
-    save(); applyTheme();
-    var bloco = $("set-appearance");
-    if(bloco) bloco.open = false;
-    toast("Aparência: " + APPEARANCE_LABELS[state.appearance]);
+}
+/* Sem taxa da moeda na cotação já buscada, tenta buscar uma vez
+   (sem trocar a cotação manual de quem digitou). */
+function ensureDisplayRates(code){
+  if(displayRateAvailable(code)) return Promise.resolve(true);
+  if(state.quote && state.quote.manual) return Promise.resolve(false);
+  return fetchQuoteChain().then(function(best){
+    if(best && best.rates){
+      state.quote.rates = best.rates;
+      save(); renderResult();
+    }
+    return displayRateAvailable(code);
+  }).catch(function(){ return false; });
+}
+function openConfigSheet(kind, trigger){
+  var atual = kind === "appearance" ? appearanceOf()
+    : kind === "language" ? languageOf() : displayCurrencyOf();
+  pendingConfig = { kind:kind, value:atual };
+  configTrigger = trigger || document.activeElement;
+  $("config-sheet-title").textContent = kind === "appearance" ? t("appearance")
+    : kind === "language" ? t("language") : t("currencyTitle");
+  $("config-sheet-sub").textContent = kind === "currency" ? t("currencySub") : t("chooseDone");
+  setAria("config-sheet-close", t("close"));
+  setText("config-sheet-done", t("done"));
+  renderConfigOptions();
+  var bd = $("config-sheet-backdrop");
+  bd.inert = false; bd.classList.add("show");
+  setModalBackground(true);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-config-open]"), function(row){
+    row.setAttribute("aria-expanded",
+      row.getAttribute("data-config-open") === kind ? "true" : "false");
+  });
+  var marcado = bd.querySelector('[data-config-value="' + atual + '"]');
+  if(marcado) marcado.focus();
+  else $("config-sheet-close").focus();
+  if(kind === "currency") ensureDisplayRates("EUR");
+}
+function closeConfigSheet(){
+  var bd = $("config-sheet-backdrop");
+  if(!bd) return;
+  var wasOpen = bd.classList.contains("show");
+  bd.classList.remove("show"); bd.inert = true;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-config-open]"), function(row){
+    row.setAttribute("aria-expanded", "false");
+  });
+  pendingConfig = null;
+  if(wasOpen){
+    if(!anyModalOpen()) setModalBackground(false);
+    returnFocus(configTrigger, bd);
+  }
+  configTrigger = null;
+}
+function applyConfigChoice(){
+  if(!pendingConfig) return;
+  var kind = pendingConfig.kind, value = pendingConfig.value;
+  if(kind === "appearance"){
+    state.appearance = value;
+    pendingAppearance = value;
+    save(); applyTheme(); closeConfigSheet();
+    toast(t("appearanceToast", { v:appearanceLabel(value) }));
+    return;
+  }
+  if(kind === "language"){
+    state.language = value;
+    save(); closeConfigSheet(); renderAll();
+    var lang = APP_LANGUAGES.filter(function(l){ return l.id === value; })[0];
+    toast(t("languageToast", { v:lang ? lang.name : value }));
+    return;
+  }
+  /* moeda de exibição: sem cotação dela, aviso curto e mantém BRL
+     (a escolha não entra; o líquido continua em reais) */
+  var pronto = $("config-sheet-done");
+  var aplicarMoeda = function(){
+    state.displayCurrency = value;
+    save(); renderAppearance(); renderResult(); closeConfigSheet();
+    toast(t("currencyToast", { v:value }));
+  };
+  if(value === "BRL" || displayRateAvailable(value)){ aplicarMoeda(); return; }
+  if(pronto) pronto.disabled = true;
+  ensureDisplayRates(value).then(function(ok){
+    if(pronto) pronto.disabled = false;
+    if(!pendingConfig || pendingConfig.kind !== "currency") return;
+    if(ok && displayRateAvailable(value)){ aplicarMoeda(); return; }
+    state.displayCurrency = "BRL";
+    save(); renderAppearance(); renderResult(); closeConfigSheet();
+    toast(t("currencyNoRate"));
+  });
+}
+function bindAppearance(){
+  pendingAppearance = appearanceOf();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-config-open]"), function(row){
+    row.addEventListener("click", function(){
+      openConfigSheet(row.getAttribute("data-config-open"), row);
+    });
+  });
+  $("config-sheet-close").addEventListener("click", closeConfigSheet);
+  $("config-sheet-done").addEventListener("click", applyConfigChoice);
+  $("config-sheet-backdrop").addEventListener("click", function(ev){
+    if(ev.target === this) closeConfigSheet();
+  });
+  document.addEventListener("keydown", function(ev){
+    if(!$("config-sheet-backdrop").classList.contains("show")) return;
+    if(ev.key === "Tab") trapTab($("config-sheet-backdrop"), ev);
+    else if(ev.key === "Escape") closeConfigSheet();
   });
   if(window.matchMedia){
     var mq = window.matchMedia("(prefers-color-scheme: dark)");
@@ -7157,6 +7891,7 @@ function copyDigiteValue(){
 }
 
 function renderAll(){
+  applyLanguage();
   applyTheme(); applyScale();
   renderSelectors(); renderFolgas(); renderQuote(); renderResult();
   renderCards(); renderMachines(); renderHistory();
@@ -7317,7 +8052,7 @@ function showScreen(which){
   $("screen-card").classList.toggle("active", which === "card");
   $("screen-settings").classList.toggle("active", which === "settings");
   var accent = document.querySelector(".topbar .bp-accent");
-  if(accent) accent.textContent = which === "settings" ? "Ajustes" : "Cartões";
+  if(accent) accent.textContent = which === "settings" ? t("settings") : t("cards");
   /* v1.5.42: sem cotação no canto de cima dos Ajustes. O topo é o
      mesmo de Cartões, então a cotação só se esconde nos Ajustes e
      volta ao abrir Cartões. A busca da cotação continua por trás. */
@@ -8579,7 +9314,7 @@ function bind(){
     && gnHand.machines[0].debitFees.tap === 1.89 && gnHand.machines[0].debitFees.link === 1.90
     && gnHand.machines[0].hasFisica === false,
     "v1.5.60: Getnet criada à mão recebe os números reais da conta uma vez");
-  console.assert(APP_VERSION === "v1.5.77 · 30/12/2026", "v1.5.77: versão");
+  console.assert(APP_VERSION === "v1.5.79 · 30/12/2026", "v1.5.79: versão");
   console.assert(document.querySelector("#swap .btn-label").textContent === "Trocar"
     && document.querySelector("#copy-digite .btn-label").textContent === "Copiar"
     && document.querySelector("#nav-settings .nav-label").textContent === "Ajustes"
@@ -8636,10 +9371,16 @@ function bind(){
     && !document.querySelector("#palette-sheet-backdrop")
     && !document.querySelector("#set-palette")
     && !document.querySelector("#palette-list")
-    && document.querySelectorAll("#screen-settings #set-appearance .appearance-opt").length === 3
-    && !!document.querySelector("#screen-settings #appearance-done")
+    && !document.querySelector("#screen-settings #set-appearance")
+    && document.querySelectorAll("#screen-settings #set-app-config .app-config-row").length === 3
+    && document.getElementById("set-app-config").tagName === "DETAILS"
+    && document.getElementById("set-app-config").classList.contains("set-fold")
+    && !document.querySelector("#screen-settings .set-sub")
+    && !document.getElementById("app-config-sub")
+    && !!document.querySelector("#config-sheet-backdrop #config-list")
+    && !!document.querySelector("#config-sheet-backdrop #config-sheet-done")
     && !!document.querySelector("main.wrap > .topbar .quote-compact #quote-value"),
-    "v1.5.71: barrinha branca única com Cartões e engrenagem dentro, sem Conversor/Cashback; Aparência Claro/Escuro/Sistema com Pronto nos Ajustes e sem lista de cores");
+    "v1.5.79: barrinha única Cartões/Ajustes; Configurações do app em sanfona igual aos outros blocos, 3 linhas com folha e Pronto, Ajustes sem subtítulos");
   console.assert(PC_PALETTES.length === 1 && PC_PALETTES[0].id === "lime"
     && DEFAULT_STATE.palette === "lime"
     && DEFAULT_STATE.appearance === "dark"
@@ -8647,6 +9388,30 @@ function bind(){
     && ["light","dark","system"].indexOf(appearanceOf()) > -1
     && ["light","dark"].indexOf(resolvedTheme()) > -1,
     "v1.5.51: uma cor só verde abacate limão, estreia no escuro e aparência válida");
+  /* v1.5.78: idioma, moeda de exibição e conversão só de exibição */
+  console.assert(APP_LANGUAGES.map(function(l){ return l.id; }).join(",") === "pt,en,es"
+    && DISPLAY_CURRENCIES.map(function(c){ return c.code; }).join(",")
+      === "BRL,USD,EUR,MXN,ARS,COP,CLP,PEN,BOB,PYG,GTQ,IDR,MYR,PHP"
+    && DEFAULT_STATE.language === "pt" && DEFAULT_STATE.displayCurrency === "BRL"
+    && ["pt","en","es"].indexOf(languageOf()) > -1
+    && I18N.en.netLabel === "Estimated net amount"
+    && I18N.es.displayCurrency === "Moneda de visualización",
+    "v1.5.78: Português/English/Español e 14 moedas, BRL padrão");
+  var _prevRates = state.quote.rates, _prevUsd = state.quote.usd;
+  state.quote.usd = 5; state.quote.rates = { EUR:0.9, BRL:5, USD:1 };
+  console.assert(displayConvert(500, "BRL") === 500
+    && displayConvert(500, "USD") === 100
+    && Math.abs(displayConvert(500, "EUR") - 90) < 1e-9
+    && displayConvert(500, "MXN") === null
+    && displayRateAvailable("EUR") === true
+    && displayRateAvailable("MXN") === false,
+    "v1.5.78: R$ 500 a R$ 5/US$ vira US$ 100 e € 90 só na exibição; sem taxa, null");
+  var _parsed = parseCurrencyApiQuote(
+    { date:"2026-12-30", usd:{ brl:5.1, eur:0.92, mxn:18 } }, "currency-api");
+  console.assert(_parsed && _parsed.usd === 5.1 && _parsed.rates.EUR === 0.92
+    && _parsed.rates.MXN === 18,
+    "v1.5.78: taxas das moedas vêm da mesma resposta já buscada");
+  state.quote.rates = _prevRates; state.quote.usd = _prevUsd;
 })();
 
 /* Autoteste das microinterações (só funções puras). */
@@ -8679,7 +9444,7 @@ refreshQuote(true);
   var el = document.getElementById("app-version");
   if(el){
     var num = document.createElement("span"); num.className = "av-num";
-    num.textContent = APP_VERSION.split(" · ")[0].replace(/^v/, "Versão ");
+    num.textContent = APP_VERSION.split(" · ")[0].replace(/^v/, t("version") + " ");
     el.textContent = ""; el.appendChild(num);
   }
 })();
@@ -8711,6 +9476,7 @@ refreshQuote(true);
   function voltarParaCartoes(){
     if(typeof closeConfirm === "function") closeConfirm();
     if(typeof closeSheet === "function") closeSheet();
+    if(typeof closeConfigSheet === "function") closeConfigSheet();
     if(typeof showScreen === "function") showScreen("card");
     atualizarAbas();
   }
@@ -8727,6 +9493,7 @@ refreshQuote(true);
         if(emAjustes()){ window.scrollTo({ top:0, behavior:smooth }); return; }
         if(typeof closeSheet === "function") closeSheet();
         if(typeof closeConfirm === "function") closeConfirm();
+        if(typeof closeConfigSheet === "function") closeConfigSheet();
         if(typeof showScreen === "function") showScreen("settings");
         atualizarAbas();
         try{ history.pushState({ tela: "ajustes" }, ""); }catch(e){}
@@ -8740,7 +9507,9 @@ refreshQuote(true);
     if(e.key !== "Escape" || !emAjustes()) return;
     var cfm = document.getElementById("confirm-backdrop");
     var sht = document.getElementById("machine-sheet-backdrop");
-    if((cfm && cfm.classList.contains("show")) || (sht && sht.classList.contains("show"))) return;
+    var cfgSht = document.getElementById("config-sheet-backdrop");
+    if((cfm && cfm.classList.contains("show")) || (sht && sht.classList.contains("show"))
+      || (cfgSht && cfgSht.classList.contains("show"))) return;
     if(marcaAjustes()) history.back();
     else voltarParaCartoes();
   }, true);
